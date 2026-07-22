@@ -22,7 +22,7 @@ export const LearningPaths: CollectionConfig = {
         { label: 'Prüfungsvorbereitung', value: 'exam' },
       ],
     },
-    { name: 'description', label: 'Einleitung', type: 'textarea', required: true },
+    { name: 'description', label: 'Einleitung', type: 'textarea' },
     { name: 'order', label: 'Reihenfolge', type: 'number', required: true, defaultValue: 10 },
     {
       name: 'modules',
@@ -33,9 +33,14 @@ export const LearningPaths: CollectionConfig = {
       labels: { singular: 'Lernmodul', plural: 'Lernmodule' },
       fields: [
         { name: 'title', label: 'Titel', type: 'text', required: true },
-        { name: 'label', label: 'Kurzbezeichnung', type: 'text', required: true },
-        { name: 'description', label: 'Beschreibung', type: 'textarea', required: true },
-        { name: 'href', label: 'Ziel-Link', type: 'text', defaultValue: '#kontakt' },
+        { name: 'description', label: 'Beschreibung', type: 'textarea' },
+        {
+          name: 'materials',
+          label: 'PDF-Unterlagen',
+          type: 'relationship',
+          relationTo: 'materials',
+          hasMany: true,
+        },
       ],
     },
   ],

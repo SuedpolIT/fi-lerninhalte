@@ -3,6 +3,7 @@ import path from 'node:path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'node:url'
 import { LearningPaths } from './collections/LearningPaths'
+import { Materials } from './collections/Materials'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -14,7 +15,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: '– Lernraum CMS' },
   },
-  collections: [Users, LearningPaths],
+  collections: [Users, Materials, LearningPaths],
   onInit: async (payload) => {
     const existing = await payload.count({ collection: 'learning-paths' })
     if (existing.totalDocs > 0) return
@@ -23,10 +24,9 @@ export default buildConfig({
       collection: 'learning-paths',
       data: {
         title: 'Grundlagenfächer', category: 'foundations', order: 10,
-        description: 'Das technische Fundament für Ausbildung, Berufsschule und alle weiteren Lernschritte.',
         modules: [
-          { title: 'Netzwerkgrundlagen', label: 'Grundlagenfach', description: 'Netzwerkmodelle, Protokolle, IP-Adressierung und grundlegende Netzwerkdienste sicher verstehen.', href: '#kontakt' },
-          { title: 'Hardwaregrundlagen', label: 'Grundlagenfach', description: 'Komponenten, Schnittstellen und das Zusammenspiel moderner Computersysteme kennenlernen.', href: '#kontakt' },
+          { title: 'Netzwerkgrundlagen' },
+          { title: 'Hardwaregrundlagen' },
         ],
       },
     })
@@ -34,11 +34,10 @@ export default buildConfig({
       collection: 'learning-paths',
       data: {
         title: 'Prüfungsvorbereitung', category: 'exam', order: 20,
-        description: 'Gezielt vorbereiten, Wissen festigen und mit einem klaren Plan durch alle Prüfungsphasen gehen.',
         modules: [
-          { title: 'Prüfungsvorbereitung Teil 1', label: 'Prüfungsbereich', description: 'Gemeinsame Kernqualifikationen strukturiert wiederholen und prüfungsnah trainieren.', href: '#kontakt' },
-          { title: 'Prüfungsvorbereitung Abschlussprojekt', label: 'Projektarbeit', description: 'Von Projektantrag und Dokumentation bis zur Präsentation und zum Fachgespräch.', href: '#kontakt' },
-          { title: 'Prüfungsvorbereitung Teil 2 – FISI', label: 'FISI', description: 'Fachrichtungsspezifische Aufgaben für angehende Fachinformatiker Systemintegration.', href: '#kontakt' },
+          { title: 'Prüfungsvorbereitung Teil 1' },
+          { title: 'Prüfungsvorbereitung Abschlussprojekt' },
+          { title: 'Prüfungsvorbereitung Teil 2 - FISI' },
         ],
       },
     })

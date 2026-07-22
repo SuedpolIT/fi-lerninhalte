@@ -14,7 +14,9 @@ Beim ersten Aufruf von `/admin` wird der erste Administrator angelegt. Die beide
 
 ## Inhalte verwalten
 
-Im Payload-Adminbereich unter **Lerninhalte → Lernpfade** können Titel, Beschreibungen, Reihenfolge, Module und Ziel-Links bearbeitet werden. Die Startseite liest diese Inhalte bei jedem Aufruf serverseitig aus Payload.
+Im Payload-Adminbereich unter **Lerninhalte → Lernpfade** können die Lernbereiche und ihre Beschreibungen gepflegt werden. Unter **Lerninhalte → Unterlagen** werden ausschließlich PDF-Dateien hochgeladen. Diese PDFs können anschließend den einzelnen Lernbereichen zugeordnet werden und erscheinen dort als Download.
+
+Der IT-Newsbereich liest den offiziellen Heise-Atomfeed serverseitig ein und aktualisiert ihn alle 30 Minuten. Angezeigt werden nur Überschrift, Anrisstext und ein aktiver Link zum Originalartikel. Feedbilder werden nicht übernommen.
 
 ## Wichtige Befehle
 
