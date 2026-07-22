@@ -1,46 +1,107 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { getHeiseNews } from '@/lib/heiseNews'
 
-type Module = { id?: string | null; title: string; label: string; description: string; href?: string | null }
-type LearningPath = { id: number | string; title: string; category: 'foundations' | 'exam'; description: string; modules?: Module[] | null }
+type Material = { id: number | string; title?: string | null; filename?: string | null; url?: string | null }
+type Module = { id?: string | null; title: string; description?: string | null; materials?: (number | string | Material)[] | null }
+type LearningPath = { id: number | string; title: string; category: 'foundations' | 'exam'; description?: string | null; modules?: Module[] | null }
 
 const fallbackPaths: LearningPath[] = [
-  { id: 'foundations', title: 'Grundlagenfächer', category: 'foundations', description: 'Das technische Fundament für Ausbildung, Berufsschule und alle weiteren Lernschritte.', modules: [
-    { title: 'Netzwerkgrundlagen', label: 'Grundlagenfach', description: 'Netzwerkmodelle, Protokolle, IP-Adressierung und grundlegende Netzwerkdienste sicher verstehen.' },
-    { title: 'Hardwaregrundlagen', label: 'Grundlagenfach', description: 'Komponenten, Schnittstellen und das Zusammenspiel moderner Computersysteme kennenlernen.' },
+  { id: 'foundations', title: 'Grundlagenfächer', category: 'foundations', modules: [
+    { title: 'Netzwerkgrundlagen' },
+    { title: 'Hardwaregrundlagen' },
   ]},
-  { id: 'exam', title: 'Prüfungsvorbereitung', category: 'exam', description: 'Gezielt vorbereiten, Wissen festigen und mit einem klaren Plan durch alle Prüfungsphasen gehen.', modules: [
-    { title: 'Prüfungsvorbereitung Teil 1', label: 'Prüfungsbereich', description: 'Gemeinsame Kernqualifikationen strukturiert wiederholen und prüfungsnah trainieren.' },
-    { title: 'Prüfungsvorbereitung Abschlussprojekt', label: 'Projektarbeit', description: 'Von Projektantrag und Dokumentation bis zur Präsentation und zum Fachgespräch.' },
-    { title: 'Prüfungsvorbereitung Teil 2 – FISI', label: 'FISI', description: 'Fachrichtungsspezifische Aufgaben für angehende Fachinformatiker Systemintegration.' },
+  { id: 'exam', title: 'Prüfungsvorbereitung', category: 'exam', modules: [
+    { title: 'Prüfungsvorbereitung Teil 1' },
+    { title: 'Prüfungsvorbereitung Abschlussprojekt' },
+    { title: 'Prüfungsvorbereitung Teil 2 - FISI' },
   ]},
 ]
+
+const resolvedMaterials = (module: Module): Material[] =>
+  (module.materials || []).filter((material): material is Material => typeof material === 'object' && material !== null)
+
+const formatDate = (value: string) => {
+  if (!value) return ''
+  return new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(value))
+}
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
-  const result = await payload.find({ collection: 'learning-paths', sort: 'order', limit: 10 })
+  const [result, news] = await Promise.all([
+    payload.find({ collection: 'learning-paths', sort: 'order', limit: 10, depth: 2 }),
+    getHeiseNews(6),
+  ])
   const paths = (result.docs.length ? result.docs : fallbackPaths) as LearningPath[]
 
   return <>
-    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
+    <div className="utility-bar"><div className="container"><span>Lernportal für angehende Fachinformatiker</span><a href="/admin">Administration</a></div></div>
     <header className="site-header">
-      <a className="brand" href="#start"><span className="brand-mark">L</span><span>Lernraum</span></a>
-      <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="#grundlagen">Grundlagen</a><a href="#pruefung">Prüfung</a><a className="nav-cta" href="/admin">CMS <span>↗</span></a></nav>
+      <div className="container header-inner">
+        <a className="brand" href="#start" aria-label="Lernraum Startseite"><span className="brand-symbol">FI</span><span><strong>Lernraum</strong><small>Fachinformatik</small></span></a>
+        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="#news">IT-News</a><a className="nav-cta" href="/admin">CMS öffnen</a></nav>
+      </div>
     </header>
+
     <main>
       <section className="hero" id="start">
-        <div className="hero-copy"><div className="eyebrow"><span /> Verstehen. Anwenden. Bestehen.</div><h1>Fachinformatik,<br/><em>verständlich.</em></h1><p className="hero-intro">Strukturierte Lerninhalte für angehende Fachinformatiker – von den technischen Grundlagen bis zur erfolgreichen Abschlussprüfung.</p><div className="hero-actions"><a className="button button-primary" href="#lernpfade">Lernpfad wählen <span>↓</span></a><a className="text-link" href="#pruefung">Zur Prüfungsvorbereitung <span>→</span></a></div></div>
-        <div className="hero-visual" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="visual-card card-main"><span className="mini-label">Dein Lernweg</span><strong>Fachinformatik</strong><div className="card-progress"><i/></div><small>Schritt für Schritt zum Ziel</small></div><div className="visual-card card-float card-code"><span>⌘</span><small>Netzwerk</small></div><div className="visual-card card-float card-idea"><span>✓</span><small>Prüfung</small></div><div className="dot-grid"/></div>
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow">Lerninhalte für die Umschulung</span>
+            <h1>Fachinformatik<br/><em>strukturiert lernen.</em></h1>
+            <p>Grundlagenfächer und Prüfungsvorbereitung an einem Ort.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#lernpfade">Lernpfade ansehen</a><a className="button button-secondary" href="#news">Aktuelle IT-News</a></div>
+          </div>
+          <div className="hero-illustration" aria-hidden="true">
+            <svg viewBox="0 0 560 430" role="img">
+              <circle cx="280" cy="220" r="185" fill="#e6eef2"/>
+              <path d="M133 315h294l34 52H99l34-52Z" fill="#3d4245"/>
+              <rect x="167" y="105" width="226" height="218" rx="12" fill="#fff" stroke="#3d4245" strokeWidth="8"/>
+              <rect x="193" y="133" width="174" height="132" rx="4" fill="#e6eef2"/>
+              <path d="M218 234l35-35 27 25 49-53" fill="none" stroke="#0075aa" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/>
+              <circle cx="329" cy="171" r="8" fill="#0075aa"/>
+              <path d="M225 291h110" stroke="#3d4245" strokeWidth="8" strokeLinecap="round"/>
+              <rect x="79" y="190" width="94" height="116" rx="8" fill="#0075aa"/>
+              <path d="M96 218h60M96 239h45M96 260h52" stroke="#fff" strokeWidth="7" strokeLinecap="round"/>
+              <circle cx="434" cy="126" r="43" fill="#0075aa"/>
+              <path d="m415 126 13 13 25-28" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+        </div>
       </section>
-      <section className="section topics" id="lernpfade"><div className="section-heading"><div><span className="section-kicker">01 — Lernpfade</span><h2>Zwei Wege.<br/>Ein klares Ziel.</h2></div><p>Wähle zwischen technischen Grundlagen und gezielter Prüfungsvorbereitung. Alle Inhalte werden direkt im CMS gepflegt.</p></div>
-        <div className="pathways">{paths.map((path, pathIndex) => <article key={path.id} className={`pathway ${path.category === 'exam' ? 'pathway-exam' : 'pathway-foundation'}`} id={path.category === 'exam' ? 'pruefung' : 'grundlagen'}><header className="pathway-header"><div><span className="pathway-index">Lernpfad {String(pathIndex + 1).padStart(2, '0')}</span><h3>{path.title}</h3></div><span className="pathway-count">{path.modules?.length ?? 0} Bereiche</span></header><p className="pathway-intro">{path.description}</p><div className="module-list">{path.modules?.map((module, moduleIndex) => <a className="module-card" href={module.href || '#kontakt'} key={module.id || `${path.id}-${moduleIndex}`}><span className="module-number">{String(moduleIndex + 1).padStart(2, '0')}</span><div><span className="tag">{module.label}</span><h4>{module.title}</h4><p>{module.description}</p></div><span className="module-arrow">↗</span></a>)}</div></article>)}</div>
+
+      <section className="quick-links"><div className="container quick-grid">
+        <a href="#grundlagen"><span className="quick-number">01</span><div><strong>Grundlagenfächer</strong><small>2 Lernbereiche</small></div><span>→</span></a>
+        <a href="#pruefung"><span className="quick-number">02</span><div><strong>Prüfungsvorbereitung</strong><small>3 Lernbereiche</small></div><span>→</span></a>
+        <a href="#news"><span className="quick-number">03</span><div><strong>IT-News</strong><small>Quelle: heise online</small></div><span>→</span></a>
+      </div></section>
+
+      <section className="section" id="lernpfade">
+        <div className="container">
+          <div className="section-heading centered"><span className="section-kicker">Lernpfade</span><h2>Unterrichtsmaterial nach Themen</h2></div>
+          <div className="path-list">{paths.map((path, pathIndex) => <article className="path-block" id={path.category === 'exam' ? 'pruefung' : 'grundlagen'} key={path.id}>
+            <div className="path-sidebar"><span>Lernpfad {String(pathIndex + 1).padStart(2, '0')}</span><h3>{path.title}</h3>{path.description && <p>{path.description}</p>}<small>{path.modules?.length || 0} Lernbereiche</small></div>
+            <div className="course-grid">{path.modules?.map((module, moduleIndex) => {
+              const materials = resolvedMaterials(module)
+              return <section className="course-card" key={module.id || `${path.id}-${moduleIndex}`}>
+                <div className="course-index">{String(moduleIndex + 1).padStart(2, '0')}</div>
+                <div className="course-body"><span className="course-type">{path.title}</span><h4>{module.title}</h4>{module.description && <p>{module.description}</p>}
+                  {module.title === 'Hardwaregrundlagen' ? <div className="downloads"><a className="course-open" href="/lernpfade/hardwaregrundlagen">Lernpfad öffnen <span>→</span></a></div> : <div className="downloads">{materials.length ? materials.map((material) => material.url && <a href={material.url} download key={material.id}><span>PDF</span>{material.title || material.filename || 'Unterlage herunterladen'}</a>) : <span className="no-material">Noch keine Inhalte hinterlegt</span>}</div>}
+                </div>
+              </section>
+            })}</div>
+          </article>)}</div>
+        </div>
       </section>
-      <section className="section progress-section"><div className="section-heading light"><div><span className="section-kicker">02 — Orientierung</span><h2>Wissen aufbauen.<br/>Sicherheit gewinnen.</h2></div><p>Jede Einheit schafft Orientierung: Grundlagen verstehen, Zusammenhänge erkennen und anwenden.</p></div><div className="stats"><div className="stat"><strong>2</strong><span>Hauptlernpfade</span></div><div className="stat"><strong>{paths.reduce((sum, path) => sum + (path.modules?.length ?? 0), 0)}</strong><span>Lernbereiche</span></div><div className="stat"><strong>2</strong><span>Grundlagenfächer</span></div><div className="stat"><strong>3</strong><span>Prüfungsbereiche</span></div></div></section>
-      <section className="quote-section"><p>„Nicht nur für die Prüfung lernen – sondern für das, <em>was danach kommt.</em>“</p><span>— Unser Lernziel</span></section>
-      <section className="contact" id="kontakt"><div className="contact-inner"><span className="section-kicker">Inhalte verwalten</span><h2>Dein Lernraum.<br/>Immer <em>aktuell.</em></h2><p>Über das CMS können Lernpfade, Module und Beschreibungen jederzeit angepasst werden.</p><a className="button button-light" href="/admin">CMS öffnen <span>↗</span></a></div><div className="contact-shape" aria-hidden="true"><span/><span/><span/></div></section>
+
+      <section className="section news-section" id="news"><div className="container">
+        <div className="section-heading split"><div><span className="section-kicker">IT-News</span><h2>Aktuelles aus der IT</h2></div><p>Quelle: heise online</p></div>
+        {news.length ? <div className="news-grid">{news.map((item) => <article className="news-card" key={item.url}><div className="news-meta"><span>heise online</span><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></div><h3>{item.title}</h3>{item.summary && <p>{item.summary}</p>}<a href={item.url} target="_blank" rel="noopener noreferrer">Artikel bei heise.de öffnen <span>↗</span></a></article>)}</div> : <div className="news-empty">Der Heise-Newsfeed ist derzeit nicht erreichbar.</div>}
+      </div></section>
     </main>
-    <footer><a className="brand" href="#start"><span className="brand-mark">L</span><span>Lernraum</span></a><p>Powered by Payload · 2026</p><div><a href="/admin">Administration ↗</a></div></footer>
+
+    <footer><div className="container footer-inner"><a className="brand brand-light" href="#start"><span className="brand-symbol">FI</span><span><strong>Lernraum</strong><small>Fachinformatik</small></span></a><p>Grundlagenfächer · Prüfungsvorbereitung · IT-News</p><a href="/admin">Administration</a></div></footer>
   </>
 }
