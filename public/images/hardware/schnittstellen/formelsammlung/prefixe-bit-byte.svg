@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Präfixe, Bit und Byte</title>
+  <desc id="desc">Bit werden durch acht geteilt, um Byte zu erhalten. Dezimalpräfixe verwenden Potenzen von 1000, Binärpräfixe Potenzen von 1024.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fafb"/><stop offset="1" stop-color="#eaf4f6"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#16839c"/></marker>
+    <style>.card{fill:#fff;stroke:#16839c;stroke-width:3}.dec{fill:#fff2df;stroke:#e88a34;stroke-width:3}.bin{fill:#edf7e8;stroke:#6c9f43;stroke-width:3}.line{stroke:#16839c;stroke-width:5;marker-end:url(#arrow)}.h{font:700 30px Arial,sans-serif;fill:#173746}.sub{font:700 21px Arial,sans-serif;fill:#173746}.t{font:18px Arial,sans-serif;fill:#304d59}.small{font:15px Arial,sans-serif;fill:#536c76}.num{font:13px Consolas,"Courier New",monospace;fill:#304d59}.unit{font:700 31px Arial,sans-serif;fill:#16839c}.factor{font:700 18px Arial,sans-serif;fill:#173746}</style>
+  </defs>
+  <rect width="1200" height="900" rx="28" fill="url(#bg)"/>
+  <text x="600" y="55" text-anchor="middle" class="h">Präfixe, Bit und Byte</text>
+  <rect x="185" y="92" width="290" height="120" rx="18" class="card"/><text x="330" y="137" text-anchor="middle" class="unit">bit (b)</text><text x="330" y="172" text-anchor="middle" class="t">kleinste Datenmenge</text>
+  <rect x="725" y="92" width="290" height="120" rx="18" class="card"/><text x="870" y="137" text-anchor="middle" class="unit">Byte (B)</text><text x="870" y="172" text-anchor="middle" class="t">1 B = 8 bit</text>
+  <line x1="475" y1="132" x2="725" y2="132" class="line"/><text x="600" y="116" text-anchor="middle" class="factor">÷ 8</text>
+  <line x1="725" y1="184" x2="475" y2="184" class="line"/><text x="600" y="208" text-anchor="middle" class="factor">× 8</text>
+  <text x="300" y="275" text-anchor="middle" class="sub">Dezimalpräfixe · Basis 10</text><text x="900" y="275" text-anchor="middle" class="sub">Binärpräfixe · Basis 2</text>
+  <rect x="60" y="300" width="480" height="465" rx="22" class="dec"/>
+  <rect x="660" y="300" width="480" height="465" rx="22" class="bin"/>
+  <text x="300" y="340" text-anchor="middle" class="t">jeder Schritt × 1.000</text><text x="900" y="340" text-anchor="middle" class="t">jeder Schritt × 1.024</text>
+  <text x="105" y="395" class="sub">kilo</text><text x="250" y="395" class="unit">k</text><text x="300" y="395" class="num">×1.000</text>
+  <text x="105" y="465" class="sub">mega</text><text x="250" y="465" class="unit">M</text><text x="300" y="465" class="num">×1.000×1.000</text>
+  <text x="105" y="535" class="sub">giga</text><text x="250" y="535" class="unit">G</text><text x="300" y="535" class="num">×1.000×1.000×1.000</text>
+  <text x="105" y="605" class="sub">tera</text><text x="250" y="605" class="unit">T</text><text x="300" y="605" class="num">×1.000×1.000×1.000×1.000</text>
+  <text x="105" y="675" class="sub">peta</text><text x="250" y="675" class="unit">P</text><text x="300" y="675" class="num">×1.000×1.000×1.000×1.000×1.000</text>
+  <text x="705" y="395" class="sub">kibi</text><text x="850" y="395" class="unit">Ki</text><text x="900" y="395" class="num">×1.024</text>
+  <text x="705" y="465" class="sub">mebi</text><text x="850" y="465" class="unit">Mi</text><text x="900" y="465" class="num">×1.024×1.024</text>
+  <text x="705" y="535" class="sub">gibi</text><text x="850" y="535" class="unit">Gi</text><text x="900" y="535" class="num">×1.024×1.024×1.024</text>
+  <text x="705" y="605" class="sub">tebi</text><text x="850" y="605" class="unit">Ti</text><text x="900" y="605" class="num">×1.024×1.024×1.024×1.024</text>
+  <text x="705" y="675" class="sub">pebi</text><text x="850" y="675" class="unit">Pi</text><text x="900" y="675" class="num">×1.024×1.024×1.024×1.024×1.024</text>
+  <text x="300" y="728" text-anchor="middle" class="small">Beispiel: 1 GB = 1.000.000.000 B</text><text x="900" y="728" text-anchor="middle" class="small">Beispiel: 1 GiB = 1.073.741.824 B</text>
+  <rect x="120" y="800" width="960" height="62" rx="16" class="card"/><text x="600" y="827" text-anchor="middle" class="sub">500 GB × 1.000 × 1.000 × 1.000 ÷ 1.024 ÷ 1.024 ÷ 1.024 = 465,66 GiB</text><text x="600" y="850" text-anchor="middle" class="small">Gleiche Bytezahl, andere Einheit: Der Speicher ist nicht verschwunden.</text>
+</svg>

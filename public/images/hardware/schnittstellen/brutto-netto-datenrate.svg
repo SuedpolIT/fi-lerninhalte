@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Von der Bruttodatenrate zur Anwendungsrate</title>
+  <desc id="desc">Vier zunehmend schmalere Stufen zeigen Bruttodatenrate, Rate nach Leitungscodierung, Protokollnutzrate und tatsächlich messbare Anwendungsrate.</desc>
+  <style>.head{font:700 30px Arial,sans-serif;fill:#465159}.label{font:700 24px Arial,sans-serif;fill:#465159}.small{font:600 18px Arial,sans-serif;fill:#59666c}.note{font:600 17px Arial,sans-serif;fill:#64747b}</style>
+  <rect width="1280" height="720" fill="#f7faf9"/><text class="head" x="640" y="50" text-anchor="middle">Vom Datenblatt bis zur messbaren Übertragung</text>
+  <path d="M120 100H1160L1070 225H210Z" fill="#d9f2f5" stroke="#27b9c7" stroke-width="3"/><text class="label" x="640" y="147" text-anchor="middle">1 · Bruttodatenrate / Linkrate</text><text class="small" x="640" y="180" text-anchor="middle">alle übertragenen Symbole oder Bits · beworbener Maximalwert</text>
+  <path d="M210 245H1070L980 370H300Z" fill="#e8f4f6" stroke="#078ab3" stroke-width="3"/><text class="label" x="640" y="292" text-anchor="middle">2 · Nach Leitungscodierung</text><text class="small" x="640" y="325" text-anchor="middle">Synchronisation · Fehlerkorrektur · physikalischer Overhead</text>
+  <path d="M300 390H980L890 515H390Z" fill="#fff7d8" stroke="#e7b830" stroke-width="3"/><text class="label" x="640" y="435" text-anchor="middle">3 · Protokollnutzrate</text><text class="small" x="640" y="466" text-anchor="middle">Header · Prüfsummen</text><text class="small" x="640" y="493" text-anchor="middle">Bestätigungen · Pausen</text>
+  <path d="M390 535H890L800 660H480Z" fill="#fff1eb" stroke="#ef8b62" stroke-width="3"/><text class="label" x="640" y="576" text-anchor="middle">4 · Anwendungsrate</text><text class="small" x="640" y="607" text-anchor="middle">Controller · Treiber · Datenträger</text><text class="small" x="640" y="634" text-anchor="middle">Dateisystem · Gegenstelle</text>
+  <text class="note" x="640" y="700" text-anchor="middle">Die Stufenbreiten sind schematisch; der tatsächliche Verlust hängt von Schnittstelle und Nutzung ab.</text>
+</svg>

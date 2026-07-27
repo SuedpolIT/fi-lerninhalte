@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Aufbau einer magnetischen Festplatte</title>
+  <desc id="desc">Eine geöffnete Festplatte zeigt Magnetscheibe, Spindelmotor, Plattenarm, Schreib-Lesekopf, Umluftfilter und Controllerplatine. Daneben zeigen getrennte Ansichten Spur und Sektoren sowie einen räumlichen Zylinder über mehrere Platteroberflächen.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f2f8f8}.head{fill:#123744}.title{font:700 38px Arial,sans-serif;fill:#fff}.case{fill:#dfe8ea;stroke:#6d858d;stroke-width:6}.platter{fill:#dff5f7;stroke:#0b7898;stroke-width:7}.ring{fill:none;stroke:#49b8c7;stroke-width:3}.hub{fill:#c4d2d5;stroke:#536e77;stroke-width:5}.arm{fill:#c7d0d3;stroke:#526c75;stroke-width:5}.headTip{fill:#e78a46;stroke:#9b582c;stroke-width:3}.controller{fill:#197b66;stroke:#0f5547;stroke-width:5}.chip{fill:#173943}.filter{fill:#fff;stroke:#8ba2a9;stroke-width:4}.num{fill:#123744;stroke:#fff;stroke-width:4}.numText{font:700 22px Arial,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}.legend{fill:#fff;stroke:#bfd3d8;stroke-width:3}.legendText{font:700 20px Arial,sans-serif;fill:#163944}.legendSub{font:17px Arial,sans-serif;fill:#425e67}.sector{fill:#f3c789;stroke:#fff;stroke-width:3}.detail{fill:#fff;stroke:#bfd3d8;stroke-width:4}.detailTitle{font:700 25px Arial,sans-serif;fill:#153a45}.label{font:700 20px Arial,sans-serif;fill:#163944}.small{font:17px Arial,sans-serif;fill:#425e67}.lead{fill:none;stroke:#3b606a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:#e78a46;stroke-width:5;stroke-dasharray:11 9;fill:none}.cylinderPlane{fill:#e7f8f9;fill-opacity:.72;stroke:#0b7898;stroke-width:5}.note{font:18px Arial,sans-serif;fill:#3f5c65}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#3b606a"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="1120"/>
+  <rect class="head" width="1600" height="105"/>
+  <circle cx="65" cy="52" r="18" fill="#49b8c7"/><circle cx="98" cy="52" r="18" fill="#0c91b7"/>
+  <text class="title" x="145" y="65">Festplatte · Mechanik, Datenspuren und Controller</text>
+
+  <!-- Geöffnetes Laufwerk: keine Textbox liegt über der Mechanik. -->
+  <rect class="case" x="55" y="145" width="920" height="625" rx="55"/>
+  <circle class="platter" cx="470" cy="440" r="250"/>
+  <circle class="ring" cx="470" cy="440" r="215"/><circle class="ring" cx="470" cy="440" r="180"/><circle class="ring" cx="470" cy="440" r="145"/><circle class="ring" cx="470" cy="440" r="110"/>
+  <circle class="hub" cx="470" cy="440" r="65"/><circle cx="470" cy="440" r="22" fill="#718990"/>
+  <circle class="hub" cx="805" cy="600" r="72"/>
+  <path class="arm" d="M788 572L550 408L522 443L754 630Z"/>
+  <path class="arm" d="M796 590L570 455L548 486L765 643Z"/>
+  <rect class="headTip" x="529" y="390" width="52" height="29" rx="8" transform="rotate(36 555 405)"/>
+  <rect class="headTip" x="551" y="440" width="50" height="27" rx="8" transform="rotate(32 576 453)"/>
+  <path d="M735 570Q805 505 875 572" fill="none" stroke="#a36a35" stroke-width="15"/>
+  <rect class="filter" x="105" y="620" width="150" height="85" rx="42"/><path d="M128 662H232" stroke="#b4c5c9" stroke-width="11"/>
+  <rect class="controller" x="615" y="680" width="285" height="65" rx="12"/><rect class="chip" x="670" y="691" width="78" height="42" rx="5"/><rect class="chip" x="782" y="691" width="62" height="42" rx="5"/>
+
+  <!-- Nummern in der Zeichnung, zugehörige Begriffe stehen ausschließlich in der Legende. -->
+  <g><circle class="num" cx="310" cy="260" r="23"/><text class="numText" x="310" y="260">1</text></g>
+  <g><circle class="num" cx="470" cy="440" r="23"/><text class="numText" x="470" y="440">2</text></g>
+  <g><circle class="num" cx="690" cy="500" r="23"/><text class="numText" x="690" y="500">3</text></g>
+  <g><circle class="num" cx="566" cy="418" r="23"/><text class="numText" x="566" y="418">4</text></g>
+  <g><circle class="num" cx="180" cy="662" r="23"/><text class="numText" x="180" y="662">5</text></g>
+  <g><circle class="num" cx="855" cy="713" r="23"/><text class="numText" x="855" y="713">6</text></g>
+
+  <!-- Getrennte Detailansichten für Oberfläche und räumlichen Zylinder. -->
+  <rect class="detail" x="1025" y="145" width="520" height="625" rx="28"/>
+  <text class="detailTitle" x="1065" y="190">Datenspuren auf einer Oberfläche</text>
+  <circle class="platter" cx="1285" cy="380" r="170"/>
+  <circle class="ring" cx="1285" cy="380" r="137"/><circle class="ring" cx="1285" cy="380" r="104"/><circle class="ring" cx="1285" cy="380" r="70"/>
+  <path class="sector" d="M1285 210A170 170 0 0 1 1405 260L1380 290A132 132 0 0 0 1285 248Z"/>
+  <path class="sector" d="M1405 260A170 170 0 0 1 1450 345L1413 353A132 132 0 0 0 1380 290Z"/>
+  <circle class="hub" cx="1285" cy="380" r="38"/>
+  <text class="label" x="1058" y="272">Sektor</text><path class="lead" d="M1125 266H1205L1335 230" marker-end="url(#arrow)"/>
+  <text class="label" x="1058" y="490">Spur</text><path class="lead" d="M1110 483H1180L1198 458" marker-end="url(#arrow)"/>
+
+  <text class="detailTitle" x="1065" y="582">Zylinder</text>
+  <text class="small" x="1065" y="610">Vollständige Spuren gleichen Radius auf allen Oberflächen</text>
+  <ellipse class="cylinderPlane" cx="1285" cy="650" rx="175" ry="28"/>
+  <ellipse class="cylinderPlane" cx="1285" cy="695" rx="175" ry="28"/>
+  <ellipse class="cylinderPlane" cx="1285" cy="740" rx="175" ry="28"/>
+  <ellipse class="dash" cx="1285" cy="650" rx="95" ry="15"/>
+  <ellipse class="dash" cx="1285" cy="695" rx="95" ry="15"/>
+  <ellipse class="dash" cx="1285" cy="740" rx="95" ry="15"/>
+  <path class="dash" d="M1190 650V740M1380 650V740"/>
+
+  <!-- Freistehende Legende unterhalb der Grafiken. -->
+  <rect class="legend" x="55" y="805" width="1490" height="235" rx="25"/>
+  <g transform="translate(90 845)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">1</text><text class="legendText" x="58" y="18">Magnetscheibe / Platter</text><text class="legendSub" x="58" y="44">Rotierende Oberfläche mit magnetischer Datenschicht</text></g>
+  <g transform="translate(545 845)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">2</text><text class="legendText" x="58" y="18">Spindelmotor</text><text class="legendSub" x="58" y="44">Dreht und zentriert den Platterstapel</text></g>
+  <g transform="translate(990 845)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">3</text><text class="legendText" x="58" y="18">Plattenarm</text><text class="legendSub" x="58" y="44">Positioniert die Köpfe radial über den Oberflächen</text></g>
+  <g transform="translate(90 930)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">4</text><text class="legendText" x="58" y="18">Schreib-/Lesekopf</text><text class="legendSub" x="58" y="44">Schwebt im Betrieb dicht über der Magnetschicht</text></g>
+  <g transform="translate(545 930)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">5</text><text class="legendText" x="58" y="18">Umluftfilter</text><text class="legendSub" x="58" y="44">Bindet Partikel aus der internen Luftströmung</text></g>
+  <g transform="translate(990 930)"><circle class="num" cx="22" cy="20" r="20"/><text class="numText" x="22" y="20">6</text><text class="legendText" x="58" y="18">Controllerplatine</text><text class="legendSub" x="58" y="44">Steuert Mechanik, Signale, Cache und Hostschnittstelle</text></g>
+  <text class="note" x="65" y="1082">Nicht maßstäblich. Der Zylinder ist ein historisches Geometriemodell; moderne Laufwerke verbergen die reale Zuordnung hinter fortlaufenden LBA-Blöcken.</text>
+</svg>

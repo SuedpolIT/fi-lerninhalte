@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Vergleich moderner Speicherarten</title>
+  <desc id="desc">Sechs Karten ordnen RAM, NVMe-SSD, SATA-SSD, HDD, Magnetband und optische Datenträger nach Flüchtigkeit, Zugriff und Einsatz ein.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfb"/><stop offset="1" stop-color="#e6f3f4"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#073d50" flood-opacity=".13"/></filter>
+    <style>
+      .h{font:700 34px Arial,sans-serif;fill:#123b4a}.sub{font:18px Arial,sans-serif;fill:#49636d}.name{font:700 23px Arial,sans-serif;fill:#123b4a}.tag{font:700 14px Arial,sans-serif;letter-spacing:.7px}.body{font:17px Arial,sans-serif;fill:#304f59}.small{font:15px Arial,sans-serif;fill:#567079}.line{stroke:#b9d4d8;stroke-width:2}.arrow{stroke:#159f84;stroke-width:4;fill:none;stroke-linecap:round}.icon{stroke:#167f99;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <marker id="head" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#159f84"/></marker>
+  </defs>
+  <rect width="1400" height="760" rx="26" fill="url(#bg)"/>
+  <text x="60" y="64" class="h">Speichermedien im Vergleich</text>
+  <text x="60" y="98" class="sub">Von sehr kurzem Zugriff bis zur kostengünstigen Offline-Aufbewahrung</text>
+
+  <g filter="url(#shadow)">
+    <g transform="translate(48 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#ef875d"/>
+      <path class="icon" d="M52 68h98v63H52zM65 82v35m18-35v35m18-35v35m18-35v35m18-35v35M68 131v12m66-12v12"/>
+      <text x="22" y="181" class="name">RAM</text><text x="22" y="211" class="tag" fill="#c45f39">FLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Direkter Zugriff</text><text x="22" y="293" class="body">Sehr kurze Latenz</text><text x="22" y="334" class="small">Arbeitsspeicher</text><text x="22" y="360" class="small">Cache (SRAM)</text><text x="22" y="401" class="small">Keine dauerhafte</text><text x="22" y="423" class="small">Datenhaltung</text>
+    </g>
+    <g transform="translate(268 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#18a58a"/>
+      <rect x="48" y="72" width="106" height="46" rx="6" class="icon"/><circle cx="61" cy="95" r="5" fill="#167f99"/><rect x="77" y="84" width="18" height="22" rx="2" fill="#167f99"/><rect x="103" y="84" width="18" height="22" rx="2" fill="#167f99"/><path d="M154 82h13v26h-13" class="icon"/>
+      <text x="22" y="181" class="name">NVMe-SSD</text><text x="22" y="211" class="tag" fill="#11836e">NICHTFLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Sehr geringe Latenz</text><text x="22" y="293" class="body">Hohe Parallelität</text><text x="22" y="334" class="small">System &amp; Apps</text><text x="22" y="360" class="small">Datenbank, VM</text><text x="22" y="401" class="small">PCIe + NVMe;</text><text x="22" y="423" class="small">mehrere Bauformen</text>
+    </g>
+    <g transform="translate(488 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#20a7bd"/>
+      <rect x="55" y="62" width="92" height="72" rx="9" class="icon"/><path class="icon" d="M70 83h62M70 98h42M70 113h52"/><circle cx="132" cy="113" r="4" fill="#167f99"/>
+      <text x="22" y="181" class="name">SATA-SSD</text><text x="22" y="211" class="tag" fill="#167f99">NICHTFLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Geringe Latenz</text><text x="22" y="293" class="body">bis ca. 560 MB/s</text><text x="22" y="334" class="small">Upgrade älterer PCs</text><text x="22" y="360" class="small">Breite Kompatibilität</text><text x="22" y="401" class="small">2,5 Zoll oder</text><text x="22" y="423" class="small">M.2-SATA</text>
+    </g>
+    <g transform="translate(708 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#177d9c"/>
+      <circle cx="101" cy="98" r="44" class="icon"/><circle cx="101" cy="98" r="10" class="icon"/><path class="icon" d="M101 54v20M132 67l-14 14M145 98h-20M130 129l-14-14"/>
+      <text x="22" y="181" class="name">HDD</text><text x="22" y="211" class="tag" fill="#176e88">NICHTFLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Mechanischer Zugriff</text><text x="22" y="293" class="body">Günstig pro TB</text><text x="22" y="334" class="small">Große Datenmengen</text><text x="22" y="360" class="small">NAS &amp; Backup-Ziel</text><text x="22" y="401" class="small">SATA oder SAS</text><text x="22" y="423" class="small">CMR / SMR</text>
+    </g>
+    <g transform="translate(928 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#677883"/>
+      <rect x="50" y="62" width="102" height="72" rx="8" class="icon"/><circle cx="79" cy="98" r="17" class="icon"/><circle cx="123" cy="98" r="17" class="icon"/><path class="icon" d="M96 98h10"/>
+      <text x="22" y="181" class="name">Magnetband</text><text x="22" y="211" class="tag" fill="#596b75">NICHTFLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Sequenzieller Zugriff</text><text x="22" y="293" class="body">Sehr hohe Kapazität</text><text x="22" y="334" class="small">Langzeitarchiv</text><text x="22" y="360" class="small">Offline-Backup</text><text x="22" y="401" class="small">LTO-10: bis 40 TB</text><text x="22" y="423" class="small">nativ je Kassette</text>
+    </g>
+    <g transform="translate(1148 142)"><rect width="202" height="430" rx="18" fill="#fff"/><rect width="202" height="9" rx="4" fill="#f1b93e"/>
+      <circle cx="101" cy="98" r="43" class="icon"/><circle cx="101" cy="98" r="9" class="icon"/><path d="M108 92l28-26" class="icon"/>
+      <text x="22" y="181" class="name">Optisch</text><text x="22" y="211" class="tag" fill="#ad7a0b">NICHTFLÜCHTIG</text>
+      <line x1="22" y1="232" x2="180" y2="232" class="line"/><text x="22" y="264" class="body">Optisches Auslesen</text><text x="22" y="293" class="body">Offline &amp; portabel</text><text x="22" y="334" class="small">CD, DVD, Blu-ray</text><text x="22" y="360" class="small">Spezialarchive</text><text x="22" y="401" class="small">Begrenzte Kapazität</text><text x="22" y="423" class="small">und Verfügbarkeit</text>
+    </g>
+  </g>
+  <path d="M100 632H1300" class="arrow" marker-end="url(#head)"/>
+  <text x="76" y="676" class="body">kurze Zugriffszeit</text><text x="1130" y="676" class="body">Archiv &amp; Offline</text>
+  <text x="76" y="716" class="small">Leistung und aktive Verarbeitung</text><text x="1050" y="716" class="small">Kapazität, Trennung und Aufbewahrung</text>
+</svg>

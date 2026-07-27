@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Funktionsblöcke einer modernen Grafikkarte</title>
+  <desc id="desc">PCI Express führt zu Befehlsverarbeitung, GPU-Recheneinheiten, Grafikspeicher, Medien- und Display-Engine sowie digitalen Bildausgängen.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fafb"/><stop offset="1" stop-color="#eaf3f5"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#167d98"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#167d98;stroke-width:3}.gpu{fill:#e8f5f7;stroke:#167d98;stroke-width:3}.accent{fill:#fff3df;stroke:#eb8b35;stroke-width:3}.memory{fill:#eff7e9;stroke:#669b3a;stroke-width:3}.line{fill:none;stroke:#167d98;stroke-width:4;marker-end:url(#arrow)}.bus{fill:none;stroke:#167d98;stroke-width:5;marker-start:url(#arrow);marker-end:url(#arrow)}.h{font:700 23px Arial,sans-serif;fill:#173746}.t{font:17px Arial,sans-serif;fill:#304d59}.small{font:15px Arial,sans-serif;fill:#4b6570}.label{font:700 16px Arial,sans-serif;fill:#167d98;letter-spacing:1px}
+    </style>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+  <text x="600" y="48" text-anchor="middle" class="h">Grafikkarte: Daten- und Signalwege</text>
+  <rect x="35" y="280" width="155" height="110" rx="16" class="accent"/>
+  <text x="112" y="320" text-anchor="middle" class="h">CPU / RAM</text><text x="112" y="350" text-anchor="middle" class="t">Betriebssystem</text><text x="112" y="376" text-anchor="middle" class="t">und Treiber</text>
+  <path d="M190 335H270" class="bus"/><text x="230" y="318" text-anchor="middle" class="label">PCIe</text>
+  <rect x="270" y="82" width="670" height="555" rx="24" class="gpu"/>
+  <text x="605" y="120" text-anchor="middle" class="h">GPU und zugehörige Funktionsblöcke</text>
+  <rect x="315" y="150" width="240" height="90" rx="14" class="box"/><text x="435" y="183" text-anchor="middle" class="h">Befehlsprozessor</text><text x="435" y="213" text-anchor="middle" class="t">Scheduler · Warteschlangen</text>
+  <rect x="595" y="150" width="300" height="90" rx="14" class="box"/><text x="745" y="183" text-anchor="middle" class="h">Firmware &amp; Verwaltung</text><text x="745" y="213" text-anchor="middle" class="t">vBIOS/UEFI · Takt · Energie</text>
+  <path d="M435 240V284" class="line"/>
+  <rect x="315" y="285" width="580" height="175" rx="18" class="box"/>
+  <text x="605" y="322" text-anchor="middle" class="h">Grafik- und Compute-Verarbeitung</text>
+  <rect x="343" y="345" width="165" height="82" rx="12" class="gpu"/><text x="425" y="377" text-anchor="middle" class="t">Shader- /</text><text x="425" y="401" text-anchor="middle" class="t">Compute-Kerne</text>
+  <rect x="523" y="345" width="165" height="82" rx="12" class="gpu"/><text x="605" y="377" text-anchor="middle" class="t">Textur &amp;</text><text x="605" y="401" text-anchor="middle" class="t">Rasterisierung</text>
+  <rect x="703" y="345" width="165" height="82" rx="12" class="gpu"/><text x="785" y="371" text-anchor="middle" class="t">optionale Matrix-</text><text x="785" y="395" text-anchor="middle" class="t">und Ray-Einheiten</text>
+  <rect x="315" y="500" width="270" height="95" rx="14" class="box"/><text x="450" y="535" text-anchor="middle" class="h">Medien-Engine</text><text x="450" y="565" text-anchor="middle" class="t">Video de-/encodieren</text>
+  <rect x="625" y="500" width="270" height="95" rx="14" class="box"/><text x="760" y="535" text-anchor="middle" class="h">Display-Engine</text><text x="760" y="565" text-anchor="middle" class="t">Timing · Farbe · DSC</text>
+  <rect x="970" y="105" width="195" height="230" rx="18" class="memory"/><text x="1067" y="143" text-anchor="middle" class="h">VRAM</text><text x="1067" y="177" text-anchor="middle" class="t">GDDR / HBM</text><text x="1067" y="210" text-anchor="middle" class="t">Texturen</text><text x="1067" y="237" text-anchor="middle" class="t">Geometrie</text><text x="1067" y="264" text-anchor="middle" class="t">Framebuffer</text><text x="1067" y="291" text-anchor="middle" class="t">Rechendaten</text>
+  <path d="M895 280H970" class="bus"/><text x="932" y="260" text-anchor="middle" class="label">Speicherbus</text>
+  <rect x="970" y="445" width="195" height="150" rx="18" class="accent"/><text x="1067" y="482" text-anchor="middle" class="h">Ausgänge</text><text x="1067" y="518" text-anchor="middle" class="t">DisplayPort</text><text x="1067" y="547" text-anchor="middle" class="t">HDMI</text><text x="1067" y="576" text-anchor="middle" class="t">USB-C*</text>
+  <path d="M895 548H970" class="line"/>
+  <text x="1067" y="625" text-anchor="middle" class="small">* nur mit unterstütztem Bildmodus</text>
+  <path d="M450 500V460" class="line"/><path d="M760 500V460" class="line"/>
+  <text x="600" y="688" text-anchor="middle" class="small">Vereinfachtes Funktionsmodell – Aufbau und Bezeichnungen variieren je nach Architektur.</text>
+</svg>

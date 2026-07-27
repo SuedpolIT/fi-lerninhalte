@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" role="img" aria-labelledby="title desc">
+  <title id="title">Signalweg von der physikalischen Größe bis zur digitalen Verarbeitung</title>
+  <desc id="desc">Eine Kette zeigt Sensor, analoge Aufbereitung, Anti-Aliasing-Filter, Abtastung und Analog-Digital-Wandler sowie optional Digital-Analog-Wandler und Aktor.</desc>
+  <defs><style>.h{font:700 30px Arial,sans-serif;fill:#465159}.l{font:700 21px Arial,sans-serif;fill:#465159}.s{font:600 16px Arial,sans-serif;fill:#59666c}.box{fill:#fff;stroke:#27b9c7;stroke-width:3}.digital{fill:#eef8fa;stroke:#078ab3;stroke-width:3}.optional{fill:#fff4e6;stroke:#ef8b62;stroke-width:3}.arrow{stroke:#64747b;stroke-width:4;fill:none;marker-end:url(#a)}</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#64747b"/></marker></defs>
+  <rect width="1280" height="600" fill="#f7faf9"/><text class="h" x="640" y="50" text-anchor="middle">Vom physikalischen Vorgang zu digitalen Daten</text>
+  <rect class="box" x="45" y="125" width="180" height="110" rx="16"/><text class="l" x="135" y="165" text-anchor="middle">Physikalische</text><text class="l" x="135" y="194" text-anchor="middle">Größe</text><text class="s" x="135" y="220" text-anchor="middle">Schall · Licht · Druck</text>
+  <rect class="box" x="275" y="125" width="180" height="110" rx="16"/><text class="l" x="365" y="175" text-anchor="middle">Sensor</text><text class="s" x="365" y="205" text-anchor="middle">elektrisches Signal</text>
+  <rect class="box" x="505" y="125" width="205" height="110" rx="16"/><text class="l" x="608" y="165" text-anchor="middle">Aufbereitung</text><text class="s" x="608" y="195" text-anchor="middle">Verstärkung · Offset</text><text class="s" x="608" y="220" text-anchor="middle">Anti-Aliasing-Filter</text>
+  <rect class="digital" x="760" y="125" width="205" height="110" rx="16"/><text class="l" x="863" y="165" text-anchor="middle">ADC</text><text class="s" x="863" y="195" text-anchor="middle">Abtastung</text><text class="s" x="863" y="220" text-anchor="middle">Quantisierung · Code</text>
+  <rect class="digital" x="1015" y="125" width="220" height="110" rx="16"/><text class="l" x="1125" y="175" text-anchor="middle">Digitale Daten</text><text class="s" x="1125" y="205" text-anchor="middle">Speichern · Übertragen</text>
+  <path class="arrow" d="M225 180H275M455 180H505M710 180H760M965 180H1015"/>
+  <text class="l" x="70" y="340">Optionaler Rückweg zur analogen Welt</text>
+  <rect class="optional" x="250" y="390" width="230" height="105" rx="16"/><text class="l" x="365" y="435" text-anchor="middle">DAC + Filter</text><text class="s" x="365" y="466" text-anchor="middle">Rekonstruktion</text>
+  <rect class="optional" x="610" y="390" width="230" height="105" rx="16"/><text class="l" x="725" y="435" text-anchor="middle">Aktor</text><text class="s" x="725" y="466" text-anchor="middle">Lautsprecher · Motor</text>
+  <rect class="optional" x="970" y="390" width="230" height="105" rx="16"/><text class="l" x="1085" y="435" text-anchor="middle">Physikalische</text><text class="l" x="1085" y="464" text-anchor="middle">Wirkung</text>
+  <path class="arrow" d="M1015 250C1015 320 365 315 365 390M480 443H610M840 443H970"/>
+  <text class="s" x="640" y="560" text-anchor="middle">ADC = Analog-Digital-Wandler · DAC = Digital-Analog-Wandler</text>
+</svg>

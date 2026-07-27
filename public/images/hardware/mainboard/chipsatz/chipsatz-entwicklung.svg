@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title desc">
+  <title id="title">Entwicklung der Chipsatz-Architektur</title>
+  <desc id="desc">Drei Blockdiagramme vergleichen die klassische Northbridge-Southbridge-Architektur, die Hub-Architektur und eine moderne CPU-PCH-Plattform.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f3f8f8}.panel{fill:#fff;stroke:#c7d8dc;stroke-width:3}.head{fill:#123744}.accent{fill:#0d91b7}.accent2{fill:#49b8c7}.old{fill:#edf1f2}.io{fill:#eaf7f4}.cpu{fill:#fff3dc}.line{fill:none;stroke:#34525d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.fast{stroke:#0d91b7}.shared{stroke:#e78a46;stroke-dasharray:12 10}.title{font:700 38px Arial,sans-serif;fill:#fff}.subtitle{font:700 25px Arial,sans-serif;fill:#123744}.box{font:700 21px Arial,sans-serif;fill:#163743;text-anchor:middle}.small{font:18px Arial,sans-serif;fill:#49636c;text-anchor:middle}.label{font:700 17px Arial,sans-serif;fill:#0d7898;text-anchor:middle}.foot{font:18px Arial,sans-serif;fill:#395862}.chip{stroke:#34525d;stroke-width:3;rx:14}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#34525d"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#0d91b7"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="960"/>
+  <rect class="head" x="0" y="0" width="1600" height="105"/>
+  <circle class="accent2" cx="65" cy="52" r="18"/><circle class="accent" cx="98" cy="52" r="18"/>
+  <text class="title" x="145" y="65">Entwicklung der Chipsatz-Architektur</text>
+
+  <g transform="translate(45 145)">
+    <rect class="panel" width="480" height="690" rx="22"/>
+    <text class="subtitle" x="240" y="48" text-anchor="middle">1 · Bridge-Architektur</text>
+    <text class="small" x="240" y="78">Northbridge und Southbridge</text>
+    <rect class="chip cpu" x="175" y="105" width="130" height="65"/><text class="box" x="240" y="145">CPU</text>
+    <rect class="chip old" x="155" y="230" width="170" height="78"/><text class="box" x="240" y="264">Northbridge</text><text class="small" x="240" y="291">schneller Pfad</text>
+    <path class="line fast" d="M240 170V230" marker-end="url(#arrowBlue)"/><text class="label" x="276" y="208">FSB</text>
+    <rect class="chip io" x="25" y="235" width="105" height="66"/><text class="box" x="77" y="276">GPU</text>
+    <rect class="chip io" x="350" y="235" width="105" height="66"/><text class="box" x="402" y="276">RAM</text>
+    <path class="line fast" d="M130 268H155M325 268H350"/>
+    <rect class="chip old" x="155" y="390" width="170" height="78"/><text class="box" x="240" y="424">Southbridge</text><text class="small" x="240" y="451">Peripherie</text>
+    <path class="line" d="M240 308V390" marker-end="url(#arrow)"/><text class="small" x="286" y="357">PCI / Link</text>
+    <rect class="chip io" x="25" y="530" width="120" height="62"/><text class="box" x="85" y="568">PCI / ISA</text>
+    <rect class="chip io" x="180" y="530" width="120" height="62"/><text class="box" x="240" y="568">ATA / USB</text>
+    <rect class="chip io" x="335" y="530" width="120" height="62"/><text class="box" x="395" y="568">Super-I/O</text>
+    <path class="line" d="M240 468V500H85V530M240 500V530M240 500H395V530"/>
+    <text class="foot" x="35" y="635">Speicher- und Grafikanbindung</text><text class="foot" x="35" y="663">liegen noch außerhalb der CPU.</text>
+  </g>
+
+  <g transform="translate(560 145)">
+    <rect class="panel" width="480" height="690" rx="22"/>
+    <text class="subtitle" x="240" y="48" text-anchor="middle">2 · Hub-Architektur</text>
+    <text class="small" x="240" y="78">MCH / GMCH und ICH</text>
+    <rect class="chip cpu" x="175" y="105" width="130" height="65"/><text class="box" x="240" y="145">CPU</text>
+    <rect class="chip old" x="155" y="230" width="170" height="78"/><text class="box" x="240" y="264">MCH / GMCH</text><text class="small" x="240" y="291">Memory Hub</text>
+    <path class="line fast" d="M240 170V230" marker-end="url(#arrowBlue)"/><text class="label" x="276" y="208">FSB</text>
+    <rect class="chip io" x="25" y="235" width="105" height="66"/><text class="box" x="77" y="276">GPU</text>
+    <rect class="chip io" x="350" y="235" width="105" height="66"/><text class="box" x="402" y="276">RAM</text>
+    <path class="line fast" d="M130 268H155M325 268H350"/>
+    <rect class="chip old" x="155" y="390" width="170" height="78"/><text class="box" x="240" y="424">ICH</text><text class="small" x="240" y="451">I/O Controller Hub</text>
+    <path class="line fast" d="M240 308V390" marker-end="url(#arrowBlue)"/><text class="label" x="310" y="357">Hub Interface</text>
+    <rect class="chip io" x="25" y="530" width="120" height="62"/><text class="box" x="85" y="568">PCI / SATA</text>
+    <rect class="chip io" x="180" y="530" width="120" height="62"/><text class="box" x="240" y="568">USB / Audio</text>
+    <rect class="chip io" x="335" y="530" width="120" height="62"/><text class="box" x="395" y="568">LPC / SIO</text>
+    <path class="line" d="M240 468V500H85V530M240 500V530M240 500H395V530"/>
+    <text class="foot" x="35" y="635">Eine dedizierte Punkt-zu-Punkt-</text><text class="foot" x="35" y="663">Verbindung ersetzt PCI als Engpass.</text>
+  </g>
+
+  <g transform="translate(1075 145)">
+    <rect class="panel" width="480" height="690" rx="22"/>
+    <text class="subtitle" x="240" y="48" text-anchor="middle">3 · Moderne Plattform</text>
+    <text class="small" x="240" y="78">CPU mit PCH / Chipsatz</text>
+    <rect class="chip cpu" x="130" y="105" width="220" height="150"/><text class="box" x="240" y="145">CPU</text><text class="small" x="240" y="178">Speichercontroller</text><text class="small" x="240" y="204">PCIe · ggf. Grafik</text><text class="small" x="240" y="230">weitere direkte I/O</text>
+    <rect class="chip io" x="15" y="125" width="95" height="62"/><text class="box" x="62" y="163">GPU</text>
+    <rect class="chip io" x="370" y="125" width="95" height="62"/><text class="box" x="417" y="163">RAM</text>
+    <rect class="chip io" x="15" y="205" width="95" height="62"/><text class="box" x="62" y="243">NVMe</text>
+    <path class="line fast" d="M110 156H130M350 156H370M110 236H130"/>
+    <rect class="chip old" x="130" y="375" width="220" height="92"/><text class="box" x="240" y="414">PCH / Chipsatz</text><text class="small" x="240" y="444">zusätzliche Plattform-I/O</text>
+    <path class="line shared" d="M240 255V375" marker-end="url(#arrow)"/><text class="small" x="316" y="322">DMI / PCIe-Link</text>
+    <rect class="chip io" x="15" y="530" width="100" height="62"/><text class="box" x="65" y="568">USB</text>
+    <rect class="chip io" x="130" y="530" width="100" height="62"/><text class="box" x="180" y="568">SATA</text>
+    <rect class="chip io" x="245" y="530" width="100" height="62"/><text class="box" x="295" y="568">PCIe</text>
+    <rect class="chip io" x="360" y="530" width="105" height="62"/><text class="box" x="412" y="556">Zusatz-</text><text class="box" x="412" y="580">controller</text>
+    <path class="line" d="M240 467V500H65V530M180 500V530M295 500V530M240 500H412V530"/>
+    <text class="foot" x="35" y="635">Zeitkritische Pfade liegen in der CPU;</text><text class="foot" x="35" y="663">Chipsatzgeräte teilen den Upstream-Link.</text>
+  </g>
+  <line x1="70" y1="890" x2="155" y2="890" class="line fast"/><text class="foot" x="175" y="897">direkter schneller Pfad</text>
+  <line x1="515" y1="890" x2="600" y2="890" class="line shared"/><text class="foot" x="620" y="897">gemeinsam genutzte Verbindung zur CPU</text>
+</svg>

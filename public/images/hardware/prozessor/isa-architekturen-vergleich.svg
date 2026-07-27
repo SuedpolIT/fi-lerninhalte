@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940" role="img" aria-labelledby="title desc">
+  <title id="title">Vergleich von x86-64, IA-64, Arm und RISC-V</title>
+  <desc id="desc">Vier Spalten vergleichen Herkunft, Grundidee, Kompatibilität, Lizenzmodell und heutige Einordnung der Prozessorarchitekturen.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f2f8f8}.head{fill:#123744}.card{fill:#fff;stroke:#c1d5da;stroke-width:3}.active{fill:#e8f7f9}.historic{fill:#f1f1f1}.open{fill:#eaf7f2}.title{font:700 38px Arial,sans-serif;fill:#fff}.name{font:700 30px Arial,sans-serif;fill:#143945;text-anchor:middle}.tag{font:700 17px Arial,sans-serif;fill:#0b7f9f;text-anchor:middle}.label{font:700 17px Arial,sans-serif;fill:#526970}.text{font:18px Arial,sans-serif;fill:#324f59}.center{font:18px Arial,sans-serif;fill:#324f59;text-anchor:middle}.status{font:700 19px Arial,sans-serif;text-anchor:middle}.statusSub{font:18px Arial,sans-serif;fill:#fff;text-anchor:middle}.line{stroke:#ccdadd;stroke-width:2}.foot{font:19px Arial,sans-serif;fill:#385761}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="940"/>
+  <rect class="head" width="1600" height="105"/>
+  <circle cx="65" cy="52" r="18" fill="#49b8c7"/><circle cx="98" cy="52" r="18" fill="#0c91b7"/>
+  <text class="title" x="145" y="65">Befehlssatzarchitekturen im Vergleich</text>
+
+  <g transform="translate(40 145)">
+    <rect class="card active" width="355" height="690" rx="22"/>
+    <text class="name" x="177" y="58">x86-64</text><text class="tag" x="177" y="86">AMD64 · Intel 64</text>
+    <line class="line" x1="25" y1="110" x2="330" y2="110"/>
+    <text class="label" x="28" y="145">HERKUNFT</text><text class="text" x="28" y="177">64-Bit-Erweiterung der</text><text class="text" x="28" y="203">x86-/IA-32-Familie</text>
+    <text class="label" x="28" y="250">GRUNDIDEE</text><text class="text" x="28" y="282">Umfangreiche historische ISA,</text><text class="text" x="28" y="308">intern moderne µOps und OoO</text>
+    <text class="label" x="28" y="355">KOMPATIBILITÄT</text><text class="text" x="28" y="387">Großes PC- und Server-</text><text class="text" x="28" y="413">Softwareökosystem</text>
+    <text class="label" x="28" y="460">LIZENZ / ANBIETER</text><text class="text" x="28" y="492">Vor allem AMD und Intel;</text><text class="text" x="28" y="518">ISA nicht offen standardisiert</text>
+    <rect x="28" y="565" width="299" height="72" rx="14" fill="#0c91b7"/><text class="status" x="177" y="596" fill="#fff">AKTIV</text><text class="statusSub" x="177" y="622">PC · Workstation · Server</text>
+  </g>
+
+  <g transform="translate(425 145)">
+    <rect class="card historic" width="355" height="690" rx="22"/>
+    <text class="name" x="177" y="58">IA-64</text><text class="tag" x="177" y="86">Itanium · EPIC</text>
+    <line class="line" x1="25" y1="110" x2="330" y2="110"/>
+    <text class="label" x="28" y="145">HERKUNFT</text><text class="text" x="28" y="177">Eigenständige Intel-/HP-</text><text class="text" x="28" y="203">Serverarchitektur</text>
+    <text class="label" x="28" y="250">GRUNDIDEE</text><text class="text" x="28" y="282">Compiler kennzeichnet</text><text class="text" x="28" y="308">explizite Parallelität</text>
+    <text class="label" x="28" y="355">KOMPATIBILITÄT</text><text class="text" x="28" y="387">Nicht binärkompatibel zu x86;</text><text class="text" x="28" y="413">Sondermechanismen nötig</text>
+    <text class="label" x="28" y="460">LIZENZ / ANBIETER</text><text class="text" x="28" y="492">Proprietäre Plattform;</text><text class="text" x="28" y="518">Intel Itanium</text>
+    <rect x="28" y="565" width="299" height="72" rx="14" fill="#77868b"/><text class="status" x="177" y="596" fill="#fff">HISTORISCH</text><text class="statusSub" x="177" y="622">Auslieferung 2021 beendet</text>
+  </g>
+
+  <g transform="translate(810 145)">
+    <rect class="card active" width="355" height="690" rx="22"/>
+    <text class="name" x="177" y="58">Arm</text><text class="tag" x="177" y="86">A · R · M Profile</text>
+    <line class="line" x1="25" y1="110" x2="330" y2="110"/>
+    <text class="label" x="28" y="145">HERKUNFT</text><text class="text" x="28" y="177">RISC-basierte Architektur</text><text class="text" x="28" y="203">mit mehreren Profilen</text>
+    <text class="label" x="28" y="250">GRUNDIDEE</text><text class="text" x="28" y="282">Skalierbare ISA und IP für</text><text class="text" x="28" y="308">verschiedene Einsatzklassen</text>
+    <text class="label" x="28" y="355">KOMPATIBILITÄT</text><text class="text" x="28" y="387">Profil, Architekturversion,</text><text class="text" x="28" y="413">Erweiterungen und ABI zählen</text>
+    <text class="label" x="28" y="460">LIZENZ / ANBIETER</text><text class="text" x="28" y="492">Arm lizenziert Architektur</text><text class="text" x="28" y="518">und Prozessor-IP an Partner</text>
+    <rect x="28" y="565" width="299" height="72" rx="14" fill="#0c91b7"/><text class="status" x="177" y="596" fill="#fff">AKTIV</text><text class="statusSub" x="177" y="622">MCU · Mobil · PC · Server</text>
+  </g>
+
+  <g transform="translate(1195 145)">
+    <rect class="card open" width="355" height="690" rx="22"/>
+    <text class="name" x="177" y="58">RISC-V</text><text class="tag" x="177" y="86">RV32 · RV64 · Erweiterungen</text>
+    <line class="line" x1="25" y1="110" x2="330" y2="110"/>
+    <text class="label" x="28" y="145">HERKUNFT</text><text class="text" x="28" y="177">Offene modulare</text><text class="text" x="28" y="203">RISC-Befehlssatzfamilie</text>
+    <text class="label" x="28" y="250">GRUNDIDEE</text><text class="text" x="28" y="282">Kleine Basis plus klar</text><text class="text" x="28" y="308">benannte Erweiterungen</text>
+    <text class="label" x="28" y="355">KOMPATIBILITÄT</text><text class="text" x="28" y="387">Basis, Erweiterungen, Profil</text><text class="text" x="28" y="413">und ABI müssen passen</text>
+    <text class="label" x="28" y="460">LIZENZ / ANBIETER</text><text class="text" x="28" y="492">ISA offen; konkrete Kerne</text><text class="text" x="28" y="518">können offen oder proprietär sein</text>
+    <rect x="28" y="565" width="299" height="72" rx="14" fill="#209b73"/><text class="status" x="177" y="596" fill="#fff">AKTIV</text><text class="statusSub" x="177" y="622">MCU · Embedded · Compute</text>
+  </g>
+  <text class="foot" x="55" y="885">Wichtig: Die ISA definiert den Softwarevertrag. Leistung, Energiebedarf und Funktionsumfang entstehen erst durch Mikroarchitektur, SoC-Design, Fertigung und Software.</text>
+</svg>

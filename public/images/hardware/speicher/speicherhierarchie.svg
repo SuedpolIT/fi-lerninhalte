@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Speicherhierarchie eines Computersystems</title>
+  <desc id="desc">Eine gestufte Pyramide ordnet Register, CPU-Caches, Arbeitsspeicher, SSD, Festplatte, Netzwerkspeicher und Archiv nach Latenz, Kapazität und Kosten pro Byte ein.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f2f8f8}.head{fill:#123744}.title{font:700 38px Arial,sans-serif;fill:#fff}.tier{stroke:#fff;stroke-width:5}.t1{fill:#0b7898}.t2{fill:#0c91b7}.t3{fill:#38aabc}.t4{fill:#65bfc7}.t5{fill:#91d1ce}.t6{fill:#b9dfd6}.name{font:700 25px Arial,sans-serif;fill:#fff;text-anchor:middle}.dark{fill:#173b45}.sub{font:18px Arial,sans-serif;fill:#fff;text-anchor:middle}.subdark{font:18px Arial,sans-serif;fill:#31545e;text-anchor:middle}.axis{font:700 20px Arial,sans-serif;fill:#294d58}.note{font:19px Arial,sans-serif;fill:#3c5b64}.line{stroke:#365c66;stroke-width:5;fill:none}.box{fill:#fff;stroke:#c2d6da;stroke-width:3;rx:18}.boxhead{font:700 21px Arial,sans-serif;fill:#153a45}.boxtext{font:18px Arial,sans-serif;fill:#415e67}
+    </style>
+    <marker id="up" markerWidth="12" markerHeight="12" refX="6" refY="3" orient="auto"><path d="M0 6L6 0L12 6Z" fill="#365c66"/></marker>
+    <marker id="down" markerWidth="12" markerHeight="12" refX="6" refY="3" orient="auto"><path d="M0 0L6 6L12 0Z" fill="#365c66"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <rect class="head" width="1600" height="105"/>
+  <circle cx="65" cy="52" r="18" fill="#49b8c7"/><circle cx="98" cy="52" r="18" fill="#0c91b7"/>
+  <text class="title" x="145" y="65">Speicherhierarchie · Nähe, Tempo und Kapazität</text>
+
+  <g transform="translate(300 150)">
+    <path class="tier t1" d="M390 0H610L650 105H350Z"/><text class="name" x="500" y="48">Register</text><text class="sub" x="500" y="78">direkt in den Ausführungseinheiten</text>
+    <path class="tier t2" d="M350 110H650L700 225H300Z"/><text class="name" x="500" y="160">L1 / L2 Cache</text><text class="sub" x="500" y="190">kernnah · flüchtig · sehr schnell</text>
+    <path class="tier t3" d="M300 230H700L755 350H245Z"/><text class="name" x="500" y="282">L3 / Last-Level-Cache</text><text class="sub" x="500" y="314">häufig geteilt oder in Slices organisiert</text>
+    <path class="tier t4" d="M245 355H755L820 485H180Z"/><text class="name" x="500" y="412">DRAM-Arbeitsspeicher</text><text class="sub" x="500" y="446">DDR / LPDDR · flüchtig · direkt adressiert</text>
+    <path class="tier t5" d="M180 490H820L890 625H110Z"/><text class="name dark" x="500" y="548">Lokaler Massenspeicher</text><text class="subdark" x="500" y="582">NVMe-/SATA-SSD · HDD · nichtflüchtig</text>
+    <path class="tier t6" d="M110 630H890L970 775H30Z"/><text class="name dark" x="500" y="691">Netzwerk und Archiv</text><text class="subdark" x="500" y="727">NAS · Object Storage · Band · optische Medien</text>
+  </g>
+
+  <text class="axis" x="180" y="180" text-anchor="middle">Tempo und Kosten/Byte steigen</text>
+  <path class="line" d="M180 860V215" marker-end="url(#up)"/>
+  <text class="axis" x="1420" y="180" text-anchor="middle">Kapazität und Zugriffszeit steigen</text>
+  <path class="line" d="M1420 215V860" marker-end="url(#down)"/>
+</svg>

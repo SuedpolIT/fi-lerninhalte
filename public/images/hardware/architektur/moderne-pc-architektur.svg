@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
+  <title id="title">Erweiterte Architektur eines modernen PC-Systems</title>
+  <desc id="desc">Übersichtliche Darstellung eines Prozessors mit Kernen, Cache, Grafik- und KI-Einheit sowie Speichercontroller. Getrennte Verbindungen führen zu Arbeitsspeicher, PCI Express und Plattformcontroller. Daten-, Adress- und Steuerinformationen sind farblich gekennzeichnet.</desc>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#078ab3"/></marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ef8b62"/></marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64747b"/></marker>
+    <style>
+      .panel{fill:#fff;stroke:#078ab3;stroke-width:4}.unit{fill:#eef8fa;stroke:#27b9c7;stroke-width:3}.soft{fill:#f7faf9;stroke:#cbd7da;stroke-width:2}.heading{font:700 28px Arial,sans-serif;fill:#465159}.label{font:700 21px Arial,sans-serif;fill:#465159}.small{font:600 17px Arial,sans-serif;fill:#59666c}.data{fill:none;stroke:#078ab3;stroke-width:5;marker-start:url(#arrowBlue);marker-end:url(#arrowBlue)}.address{fill:none;stroke:#ef8b62;stroke-width:4;marker-end:url(#arrowOrange)}.control{fill:none;stroke:#64747b;stroke-width:4;marker-start:url(#arrowGray);marker-end:url(#arrowGray)}
+    </style>
+  </defs>
+  <rect width="1280" height="900" fill="#f7faf9"/>
+
+  <text class="heading" x="640" y="46" text-anchor="middle">Erweiterte Architektur eines modernen PC-Systems</text>
+
+  <rect class="panel" x="315" y="75" width="650" height="255" rx="22"/>
+  <text class="heading" x="640" y="116" text-anchor="middle">Prozessor / SoC</text>
+  <rect class="unit" x="350" y="140" width="155" height="70" rx="12"/><text class="label" x="427" y="183" text-anchor="middle">CPU-Kerne</text>
+  <rect class="unit" x="525" y="140" width="155" height="70" rx="12"/><text class="label" x="602" y="183" text-anchor="middle">Cache</text>
+  <rect class="unit" x="700" y="140" width="230" height="70" rx="12"/><text class="label" x="815" y="171" text-anchor="middle">GPU / NPU /</text><text class="small" x="815" y="196" text-anchor="middle">Medienbeschleuniger</text>
+  <rect class="unit" x="390" y="235" width="500" height="65" rx="12"/><text class="label" x="640" y="262" text-anchor="middle">Speicher- und I/O-Controller</text><text class="small" x="640" y="286" text-anchor="middle">koordiniert Adressen, Daten und Steuerinformationen</text>
+
+  <rect class="panel" x="50" y="440" width="310" height="135" rx="18"/>
+  <text class="heading" x="205" y="490" text-anchor="middle">Arbeitsspeicher</text><text class="small" x="205" y="523" text-anchor="middle">DDR / LPDDR</text><text class="small" x="205" y="550" text-anchor="middle">Befehle und Daten</text>
+  <rect class="panel" x="485" y="440" width="310" height="135" rx="18"/>
+  <text class="heading" x="640" y="490" text-anchor="middle">PCI Express</text><text class="small" x="640" y="523" text-anchor="middle">serielle Punkt-zu-Punkt-Links</text><text class="small" x="640" y="550" text-anchor="middle">paketbasierte Übertragung</text>
+  <rect class="panel" x="920" y="440" width="310" height="135" rx="18"/>
+  <text class="heading" x="1075" y="490" text-anchor="middle">Plattformcontroller</text><text class="small" x="1075" y="523" text-anchor="middle">zusätzliche I/O-Funktionen</text><text class="small" x="1075" y="550" text-anchor="middle">je nach Plattform</text>
+
+  <path class="data" d="M500 300 V370 H205 V440"/><path class="address" d="M520 300 V390 H225 V440"/><path class="control" d="M540 300 V410 H245 V440"/>
+  <path class="data" d="M620 300 V440"/><path class="address" d="M640 300 V440"/><path class="control" d="M660 300 V440"/>
+  <path class="data" d="M780 300 V370 H1035 V440"/><path class="address" d="M800 300 V390 H1055 V440"/><path class="control" d="M820 300 V410 H1075 V440"/>
+
+  <rect class="soft" x="65" y="690" width="245" height="105" rx="15"/><text class="label" x="187" y="732" text-anchor="middle">Grafikkarte</text><text class="small" x="187" y="762" text-anchor="middle">oder Beschleuniger</text>
+  <rect class="soft" x="350" y="690" width="245" height="105" rx="15"/><text class="label" x="472" y="732" text-anchor="middle">NVMe-SSD</text><text class="small" x="472" y="762" text-anchor="middle">Massenspeicher</text>
+  <rect class="soft" x="635" y="690" width="245" height="105" rx="15"/><text class="label" x="757" y="732" text-anchor="middle">Netzwerkadapter</text><text class="small" x="757" y="762" text-anchor="middle">LAN / WLAN</text>
+  <rect class="soft" x="920" y="690" width="245" height="105" rx="15"/><text class="label" x="1042" y="725" text-anchor="middle">USB · Audio · SATA</text><text class="small" x="1042" y="754" text-anchor="middle">Eingabe, Ausgabe und</text><text class="small" x="1042" y="778" text-anchor="middle">weitere Peripherie</text>
+
+  <path class="data" d="M575 575 V625 H187 V690"/><path class="data" d="M615 575 V645 H472 V690"/><path class="data" d="M665 575 V645 H757 V690"/><path class="data" d="M1075 575 V690"/>
+
+  <rect x="55" y="835" width="1170" height="48" rx="15" fill="#fff" stroke="#cbd7da" stroke-width="2"/>
+  <line x1="90" y1="859" x2="150" y2="859" stroke="#078ab3" stroke-width="6"/><text class="small" x="165" y="865">Datenbus: Nutzdaten und Befehle</text>
+  <line x1="455" y1="859" x2="515" y2="859" stroke="#ef8b62" stroke-width="6"/><text class="small" x="530" y="865">Adressbus: Auswahl des Ziels</text>
+  <line x1="825" y1="859" x2="885" y2="859" stroke="#64747b" stroke-width="6"/><text class="small" x="900" y="865">Steuerbus: Befehle und Status</text>
+</svg>

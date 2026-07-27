@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { getHeiseNews } from '@/lib/heiseNews'
+import { Brand } from '@/components/Brand'
 
 type Material = { id: number | string; title?: string | null; filename?: string | null; url?: string | null }
 type Module = { id?: string | null; title: string; description?: string | null; materials?: (number | string | Material)[] | null }
@@ -40,8 +41,8 @@ export default async function HomePage() {
     <div className="utility-bar"><div className="container"><span>Lernportal für angehende Fachinformatiker</span><a href="/admin">Administration</a></div></div>
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#start" aria-label="Lernraum Startseite"><span className="brand-symbol">FI</span><span><strong>Lernraum</strong><small>Fachinformatik</small></span></a>
-        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="#news">IT-News</a><a className="nav-cta" href="/admin">CMS öffnen</a></nav>
+        <Brand href="#start" />
+        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="#news">IT-News</a><a className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</a><a className="nav-cta" href="/admin">CMS öffnen</a></nav>
       </div>
     </header>
 
@@ -102,6 +103,6 @@ export default async function HomePage() {
       </div></section>
     </main>
 
-    <footer><div className="container footer-inner"><a className="brand brand-light" href="#start"><span className="brand-symbol">FI</span><span><strong>Lernraum</strong><small>Fachinformatik</small></span></a><p>Grundlagenfächer · Prüfungsvorbereitung · IT-News</p><a href="/admin">Administration</a></div></footer>
+    <footer><div className="container footer-inner"><Brand href="#start" light /><p>Grundlagenfächer · Prüfungsvorbereitung · IT-News</p><a href="/admin">Administration</a></div></footer>
   </>
 }

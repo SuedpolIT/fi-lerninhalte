@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">Vereinfachter Befehlsweg in einem modernen Prozessorkern</title>
+  <desc id="desc">Das Diagramm zeigt Befehlsabruf, Sprungvorhersage, Decodierung, Umbenennung, Scheduler, parallele Ausführungseinheiten, geordneten Abschluss, Register, Cache, MMU und Arbeitsspeicher.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f2f8f8}.head{fill:#123744}.stage{fill:#fff;stroke:#31525d;stroke-width:3}.front{fill:#e7f7fa}.exec{fill:#eaf7f3}.mem{fill:#fff3dc}.ret{fill:#eef0f6}.line{fill:none;stroke:#0c91b7;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:#718990;stroke-width:4}.dash{stroke:#e58a44;stroke-dasharray:12 10}.title{font:700 38px Arial,sans-serif;fill:#fff}.h2{font:700 24px Arial,sans-serif;fill:#153944;text-anchor:middle}.text{font:19px Arial,sans-serif;fill:#3f5962;text-anchor:middle}.label{font:700 18px Arial,sans-serif;fill:#0b7898}.note{font:19px Arial,sans-serif;fill:#405b64}.chip{rx:16}.group{fill:none;stroke:#a9c4ca;stroke-width:3;stroke-dasharray:10 8;rx:22}
+    </style>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#0c91b7"/></marker>
+    <marker id="arrGray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#718990"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="920"/>
+  <rect class="head" width="1600" height="105"/>
+  <circle cx="65" cy="52" r="18" fill="#49b8c7"/><circle cx="98" cy="52" r="18" fill="#0c91b7"/>
+  <text class="title" x="145" y="65">Vom Maschinenbefehl zum Ergebnis</text>
+
+  <rect class="group" x="45" y="145" width="1510" height="210"/>
+  <text class="label" x="105" y="180" text-anchor="start">FRONTEND · Befehle bereitstellen</text>
+  <rect class="stage front chip" x="90" y="215" width="230" height="95"/>
+  <text class="h2" x="205" y="252">Fetch</text><text class="text" x="205" y="282">Befehle aus L1-I</text>
+  <rect class="stage front chip" x="405" y="215" width="230" height="95"/>
+  <text class="h2" x="520" y="252">Vorhersage</text><text class="text" x="520" y="282">Sprünge und Ziele</text>
+  <rect class="stage front chip" x="720" y="215" width="230" height="95"/>
+  <text class="h2" x="835" y="252">Decode</text><text class="text" x="835" y="282">Befehl → µOps</text>
+  <rect class="stage front chip" x="1035" y="215" width="230" height="95"/>
+  <text class="h2" x="1150" y="252">Rename</text><text class="text" x="1150" y="282">Register umbenennen</text>
+  <rect class="stage front chip" x="1320" y="215" width="190" height="95"/>
+  <text class="h2" x="1415" y="252">Scheduler</text><text class="text" x="1415" y="282">bereite µOps</text>
+  <path class="line" d="M320 262H405M635 262H720M950 262H1035M1265 262H1320" marker-end="url(#arr)"/>
+
+  <rect class="group" x="45" y="390" width="1110" height="295"/>
+  <text class="label" x="105" y="425" text-anchor="start">BACKEND · unabhängige Operationen parallel ausführen</text>
+  <rect class="stage exec chip" x="95" y="470" width="220" height="90"/><text class="h2" x="205" y="506">Integer-ALU</text><text class="text" x="205" y="537">Logik · Arithmetik</text>
+  <rect class="stage exec chip" x="370" y="470" width="220" height="90"/><text class="h2" x="480" y="506">FPU / SIMD</text><text class="text" x="480" y="537">Gleitkomma · Vektor</text>
+  <rect class="stage exec chip" x="645" y="470" width="220" height="90"/><text class="h2" x="755" y="506">Load / Store</text><text class="text" x="755" y="537">Speicherzugriffe</text>
+  <rect class="stage exec chip" x="920" y="470" width="190" height="90"/><text class="h2" x="1015" y="506">Branch</text><text class="text" x="1015" y="537">Verzweigungen</text>
+  <rect class="stage ret chip" x="360" y="605" width="485" height="55"/><text class="h2" x="602" y="641">Retire · Ergebnisse geordnet abschließen</text>
+  <path class="line" d="M1415 310V445H205V470M480 445V470M755 445V470M1015 445V470"/>
+  <path class="line thin" d="M205 560V580H602V605M480 560V580M755 560V580M1015 560V580" marker-end="url(#arrGray)"/>
+
+  <rect class="group" x="1190" y="390" width="365" height="295"/>
+  <text class="label" x="1250" y="425" text-anchor="start">DATEN UND ADRESSEN</text>
+  <rect class="stage mem chip" x="1230" y="465" width="285" height="60"/><text class="h2" x="1372" y="503">Registerdatei</text>
+  <rect class="stage mem chip" x="1230" y="550" width="285" height="60"/><text class="h2" x="1372" y="588">L1-D · TLB · MMU</text>
+  <path class="line thin" d="M1230 495H1145V515H1110M1230 580H1145V535H1110" marker-end="url(#arrGray)"/>
+
+  <rect class="stage mem chip" x="170" y="750" width="260" height="75"/><text class="h2" x="300" y="783">L2-Cache</text><text class="text" x="300" y="810">kernnah</text>
+  <rect class="stage mem chip" x="670" y="750" width="260" height="75"/><text class="h2" x="800" y="783">L3 / LLC</text><text class="text" x="800" y="810">häufig geteilt</text>
+  <rect class="stage mem chip" x="1170" y="750" width="260" height="75"/><text class="h2" x="1300" y="783">Arbeitsspeicher</text><text class="text" x="1300" y="810">höhere Latenz</text>
+  <path class="line dash" d="M300 750V705H755V560M430 787H670M930 787H1170" marker-end="url(#arrGray)"/>
+  <text class="note" x="75" y="880">Cache-Miss: Anfrage wandert zur nächsten Speicherebene · Fehlvorhersage: spekulative µOps werden verworfen und das Frontend startet am korrekten Ziel neu.</text>
+</svg>

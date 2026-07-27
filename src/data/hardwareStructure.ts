@@ -91,7 +91,7 @@ export const hardwareChapters: HardwareChapter[] = [
       },
       {
         "slug": "3-periepherie-ausgabegerate-3-2-bildschirme-neu-pdf",
-        "title": "3.2 Bildschirme Neu",
+        "title": "3.2 Bildschirme",
         "sourcePath": "3. Periepherie - Ausgabegeräte/3.2 Bildschirme_Neu.pdf",
         "sourceType": "PDF",
         "group": null
@@ -126,7 +126,7 @@ export const hardwareChapters: HardwareChapter[] = [
       },
       {
         "slug": "4-peripherie-schnittstellen-4-2-2-usb-firewire-thunderbolt-pdf",
-        "title": "4.2.2 USB Firewire Thunderbolt",
+        "title": "4.2.2 USB, FireWire und Thunderbolt",
         "sourcePath": "4. Peripherie - Schnittstellen/4.2.2 USB_Firewire_Thunderbolt.pdf",
         "sourceType": "PDF",
         "group": null
@@ -139,52 +139,24 @@ export const hardwareChapters: HardwareChapter[] = [
         "group": null
       },
       {
-        "slug": "4-peripherie-schnittstellen-4-3-1-signalarten-pdf",
-        "title": "4.3.1 Signalarten",
-        "sourcePath": "4. Peripherie - Schnittstellen/4.3.1 Signalarten.pdf",
-        "sourceType": "PDF",
-        "group": null
-      },
-      {
         "slug": "4-peripherie-schnittstellen-4-4-schnittstelle-grafikkarte-pdf",
-        "title": "4.4 Schnittstelle Grafikkarte",
+        "title": "4.4 Grafikkarte und Grafikschnittstellen",
         "sourcePath": "4. Peripherie - Schnittstellen/4.4 Schnittstelle Grafikkarte.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "4-peripherie-schnittstellen-4-5-schnittstelle-soundkarte-pdf",
-        "title": "4.5 Schnittstelle Soundkarte",
+        "title": "4.5 Soundkarte und Audioschnittstellen",
         "sourcePath": "4. Peripherie - Schnittstellen/4.5 Schnittstelle Soundkarte.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "4-peripherie-schnittstellen-4-6-formelsammlung-berechnungen-pdf",
-        "title": "4.6 Formelsammlung Berechnungen",
+        "title": "4.6 Präfixe, Bit und Byte – Formelsammlung",
         "sourcePath": "4. Peripherie - Schnittstellen/4.6 Formelsammlung Berechnungen.pdf",
         "sourceType": "PDF",
-        "group": null
-      },
-      {
-        "slug": "4-peripherie-schnittstellen-prafixe-bit-byte-odt",
-        "title": "Präfixe Bit Byte",
-        "sourcePath": "4. Peripherie - Schnittstellen/Präfixe_Bit_Byte.odt",
-        "sourceType": "ODT",
-        "group": null
-      },
-      {
-        "slug": "4-peripherie-schnittstellen-usb-neu-1-png",
-        "title": "USB-Neu 1",
-        "sourcePath": "4. Peripherie - Schnittstellen/USB-Neu_1.png",
-        "sourceType": "PNG",
-        "group": null
-      },
-      {
-        "slug": "4-peripherie-schnittstellen-usb-neu-2-png",
-        "title": "USB-Neu 2",
-        "sourcePath": "4. Peripherie - Schnittstellen/USB-Neu_2.png",
-        "sourceType": "PNG",
         "group": null
       }
     ]
@@ -196,14 +168,14 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "5-hardware-mainboard-5-1-schulung-mainboard-aufbau-pdf",
-        "title": "5.1 Schulung Mainboard Aufbau",
+        "title": "5.1 Mainboard - Aufbau und Funktionen",
         "sourcePath": "5. Hardware - Mainboard/5.1 Schulung_Mainboard_Aufbau.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "5-hardware-mainboard-5-2-schulung-mainboard-chipsatz-pdf",
-        "title": "5.2 Schulung Mainboard Chipsatz",
+        "title": "5.2 Mainboard - Chipsatz und Plattform-I/O",
         "sourcePath": "5. Hardware - Mainboard/5.2 Schulung_Mainboard_Chipsatz.pdf",
         "sourceType": "PDF",
         "group": null
@@ -217,14 +189,14 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "6-hardware-prozessoren-6-1-schulung-prozessor-pdf",
-        "title": "6.1 Schulung Prozessor",
+        "title": "6.1 Prozessor - Aufbau, Arbeitsweise und Leistung",
         "sourcePath": "6. Hardware - Prozessoren/6.1 Schulung_Prozessor.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "6-hardware-prozessoren-6-2-prozessorarchitekturen-neu-odt",
-        "title": "6.2 Prozessorarchitekturen neu",
+        "title": "6.2 Prozessorarchitekturen - x86-64, Arm und RISC-V",
         "sourcePath": "6. Hardware - Prozessoren/6.2 Prozessorarchitekturen_neu.odt",
         "sourceType": "ODT",
         "group": null
@@ -238,21 +210,21 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "7-hardware-speicher-7-1-schulung-speicher-pdf",
-        "title": "7.1 Schulung Speicher",
+        "title": "7.1 Speicherarchitektur - Cache, RAM und Massenspeicher",
         "sourcePath": "7. Hardware - Speicher/7.1 Schulung_Speicher.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "7-hardware-speicher-7-1-1-aufbau-festplatte-pdf",
-        "title": "7.1.1 Aufbau Festplatte",
+        "title": "7.1.1 Festplatte - Aufbau und Funktionsweise",
         "sourcePath": "7. Hardware - Speicher/7.1.1 Aufbau_Festplatte.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "7-hardware-speicher-7-2-schulung-speichermedien-pdf",
-        "title": "7.2 Schulung Speichermedien",
+        "title": "7.2 Speichermedien - HDD, SSD, Band und optische Medien",
         "sourcePath": "7. Hardware - Speicher/7.2 Schulung_Speichermedien.pdf",
         "sourceType": "PDF",
         "group": null
