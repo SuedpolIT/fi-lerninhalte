@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1040" viewBox="0 0 820 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Vergleich von Mikrokernel, modular-monolithischem Kernel und Hybridkernel</title>
+  <desc id="desc">Drei große, untereinander angeordnete Modelle zeigen die Lage typischer Betriebssystemkomponenten im Benutzer- und Kernelmodus.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.panel{fill:#fff;stroke:#d5e4e0;stroke-width:2}.user{fill:#e8f6f3;stroke:#169d83;stroke-width:2}.kernel{fill:#fff0ea;stroke:#ef8b70;stroke-width:2}.hardware{fill:#183846}.h{font:700 24px Arial,sans-serif;fill:#183846}.ph{font:700 20px Arial,sans-serif;fill:#183846}.t{font:700 15px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#4e6670}.w{font:700 15px Arial,sans-serif;fill:#fff}.mode{font:700 11px Arial,sans-serif;letter-spacing:.7px}.line{stroke:#6f7d84;stroke-width:2;stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="818" height="1038" rx="22"/>
+  <text class="h" x="38" y="47">Kernelarchitekturen im Vergleich</text>
+  <text class="s" x="38" y="73">Die Modelle zeigen Prinzipien. Reale Betriebssysteme kombinieren und verändern diese Bausteine.</text>
+
+  <rect class="panel" x="28" y="98" width="764" height="280" rx="16"/>
+  <text class="ph" x="50" y="132">Mikrokernel</text><text class="s" x="50" y="155">Nur grundlegende Mechanismen verbleiben im privilegierten Kern.</text>
+  <text class="mode" x="54" y="188" fill="#137d6c">BENUTZERMODUS</text>
+  <rect class="user" x="178" y="172" width="175" height="52" rx="8"/><text class="t" x="265" y="204" text-anchor="middle">Dateisystemdienst</text>
+  <rect class="user" x="365" y="172" width="150" height="52" rx="8"/><text class="t" x="440" y="204" text-anchor="middle">Treiber</text>
+  <rect class="user" x="527" y="172" width="220" height="52" rx="8"/><text class="t" x="637" y="195" text-anchor="middle">Netzwerk- und</text><text class="t" x="637" y="214" text-anchor="middle">Systemdienste</text>
+  <path class="line" d="M50 242 H770"/><text class="mode" x="54" y="264" fill="#b85540">KERNELMODUS</text>
+  <rect class="kernel" x="178" y="248" width="569" height="58" rx="8"/><text class="t" x="462" y="273" text-anchor="middle">Scheduling · IPC · Adressräume · Interrupts</text><text class="s" x="462" y="294" text-anchor="middle">kleiner privilegierter Kern</text>
+  <rect class="hardware" x="178" y="314" width="569" height="42" rx="8"/><text class="w" x="462" y="340" text-anchor="middle">Hardware</text>
+
+  <rect class="panel" x="28" y="398" width="764" height="286" rx="16"/>
+  <text class="ph" x="50" y="432">Modular-monolithischer Kernel</text><text class="s" x="50" y="455">Viele Dienste laufen im Kernelmodus, können aber als Module organisiert sein.</text>
+  <text class="mode" x="54" y="488" fill="#137d6c">BENUTZERMODUS</text>
+  <rect class="user" x="178" y="472" width="569" height="52" rx="8"/><text class="t" x="462" y="504" text-anchor="middle">Anwendungen · Shell · Systemdienste</text>
+  <path class="line" d="M50 542 H770"/><text class="mode" x="54" y="564" fill="#b85540">KERNELMODUS</text>
+  <rect class="kernel" x="178" y="548" width="177" height="58" rx="8"/><text class="t" x="266" y="582" text-anchor="middle">Prozesse · Speicher</text>
+  <rect class="kernel" x="367" y="548" width="177" height="58" rx="8"/><text class="t" x="455" y="582" text-anchor="middle">VFS · Dateisysteme</text>
+  <rect class="kernel" x="556" y="548" width="191" height="58" rx="8"/><text class="t" x="651" y="582" text-anchor="middle">Netzwerk · Treiber</text>
+  <rect class="hardware" x="178" y="614" width="569" height="46" rx="8"/><text class="w" x="462" y="642" text-anchor="middle">Hardware</text>
+
+  <rect class="panel" x="28" y="704" width="764" height="302" rx="16"/>
+  <text class="ph" x="50" y="738">Hybridkernel</text><text class="s" x="50" y="761">Praktische Mischung: ein großer Kernel mit ausgewählten ausgelagerten Diensten.</text>
+  <text class="mode" x="54" y="794" fill="#137d6c">BENUTZERMODUS</text>
+  <rect class="user" x="178" y="778" width="270" height="52" rx="8"/><text class="t" x="313" y="810" text-anchor="middle">Anwendungen · Subsysteme</text>
+  <rect class="user" x="460" y="778" width="287" height="52" rx="8"/><text class="t" x="603" y="810" text-anchor="middle">ausgewählte Dienste · Treiber</text>
+  <path class="line" d="M50 848 H770"/><text class="mode" x="54" y="870" fill="#b85540">KERNELMODUS</text>
+  <rect class="kernel" x="178" y="854" width="569" height="74" rx="8"/><text class="t" x="462" y="884" text-anchor="middle">Kernel · Executive · Speicher · I/O · IPC</text><text class="s" x="462" y="908" text-anchor="middle">Architektur und Einordnung sind produktspezifisch</text>
+  <rect class="hardware" x="178" y="936" width="569" height="46" rx="8"/><text class="w" x="462" y="964" text-anchor="middle">Hardware</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="900" viewBox="0 0 820 900" role="img" aria-labelledby="title desc">
+  <title id="title">Windows-Ein- und Ausgabepfad zu lokalen und entfernten Dateien</title>
+  <desc id="desc">Ein Schichtenmodell zeigt den Weg von einer Anwendung über Win32-API, Systemaufrufe und I/O-Manager zu Dateisystem- oder Netzwerkpfad.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.box{fill:#fff;stroke:#1686a8;stroke-width:2}.io{fill:#e8f6f3;stroke:#169d83;stroke-width:2.5}.kernel{fill:#fff0ea;stroke:#ef8b70;stroke-width:2}.hw{fill:#183846}.h{font:700 24px Arial,sans-serif;fill:#183846}.t{font:700 16px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#4e6670}.w{font:700 16px Arial,sans-serif;fill:#fff}.mode{font:700 11px Arial,sans-serif;letter-spacing:.7px}.arrow{stroke:#6f7d84;stroke-width:3;fill:none}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6f7d84"/></marker>
+  </defs>
+  <rect class="bg" x="1" y="1" width="818" height="898" rx="20"/>
+  <text class="h" x="38" y="48">Windows: ein Dateizugriff durch die I/O-Schichten</text>
+  <text class="s" x="38" y="74">Der I/O-Manager leitet Anforderungen durch gestapelte Treiber zum Ziel.</text>
+
+  <text class="mode" x="42" y="116" fill="#137d6c">BENUTZERMODUS</text>
+  <rect class="box" x="220" y="92" width="380" height="58" rx="10"/>
+  <text class="t" x="410" y="127" text-anchor="middle">Anwendung im Benutzermodus</text>
+  <path class="arrow" d="M410 150 V179" marker-end="url(#a)"/>
+  <text class="s" x="430" y="174">z. B. CreateFile · ReadFile · WriteFile</text>
+  <rect class="box" x="220" y="184" width="380" height="58" rx="10"/>
+  <text class="t" x="410" y="219" text-anchor="middle">Win32-API und Systembibliotheken</text>
+
+  <path d="M40 270 H780" stroke="#6f7d84" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="mode" x="42" y="292" fill="#b85540">KERNELMODUS</text>
+  <path class="arrow" d="M410 242 V307" marker-end="url(#a)"/>
+  <text class="s" x="430" y="287">Systemaufruf</text>
+  <rect class="io" x="160" y="312" width="500" height="74" rx="11"/>
+  <text class="t" x="410" y="343" text-anchor="middle">I/O-Manager und Objektmodell</text>
+  <text class="s" x="410" y="368" text-anchor="middle">Dateiobjekte · Handles · I/O Request Packets (IRPs)</text>
+
+  <path class="arrow" d="M410 386 V420 H190 V452" marker-end="url(#a)"/>
+  <path class="arrow" d="M410 420 H630 V452" marker-end="url(#a)"/>
+  <rect class="box" x="55" y="458" width="270" height="70" rx="10"/>
+  <text class="t" x="190" y="486" text-anchor="middle">Lokaler Dateisystempfad</text>
+  <text class="s" x="190" y="511" text-anchor="middle">NTFS · ReFS · FAT · exFAT</text>
+  <rect class="box" x="495" y="458" width="270" height="70" rx="10"/>
+  <text class="t" x="630" y="486" text-anchor="middle">Netzwerkdateipfad</text>
+  <text class="s" x="630" y="511" text-anchor="middle">SMB-Redirector und Netzwerkstack</text>
+
+  <path class="arrow" d="M190 528 V562" marker-end="url(#a)"/>
+  <rect class="kernel" x="55" y="568" width="270" height="68" rx="10"/>
+  <text class="t" x="190" y="596" text-anchor="middle">Dateisystem und Minifilter</text>
+  <text class="s" x="190" y="620" text-anchor="middle">z. B. Prüfung · Verschlüsselung</text>
+  <path class="arrow" d="M190 636 V670" marker-end="url(#a)"/>
+  <rect class="kernel" x="55" y="676" width="270" height="68" rx="10"/>
+  <text class="t" x="190" y="704" text-anchor="middle">Volume- und Speichertreiber</text>
+  <text class="s" x="190" y="728" text-anchor="middle">Klassen-, Port- und Gerätetreiber</text>
+  <path class="arrow" d="M190 744 V778" marker-end="url(#a)"/>
+  <rect class="hw" x="55" y="784" width="270" height="54" rx="10"/>
+  <text class="w" x="190" y="817" text-anchor="middle">SSD · HDD · anderes Gerät</text>
+
+  <path class="arrow" d="M630 528 V624" marker-end="url(#a)"/>
+  <rect class="kernel" x="495" y="630" width="270" height="68" rx="10"/>
+  <text class="t" x="630" y="658" text-anchor="middle">Netzwerktreiber</text>
+  <text class="s" x="630" y="682" text-anchor="middle">Anfrage über das Netzwerk senden</text>
+  <path class="arrow" d="M630 698 V778" marker-end="url(#a)"/>
+  <rect class="hw" x="495" y="784" width="270" height="54" rx="10"/>
+  <text class="w" x="630" y="817" text-anchor="middle">Netzwerk und SMB-Dateiserver</text>
+
+  <text class="s" x="410" y="870" text-anchor="middle">Vereinfachtes Modell: Filter und Treiber können den Pfad um weitere Schichten ergänzen.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="560" viewBox="0 0 820 560" role="img" aria-labelledby="title desc">
+  <title id="title">Funktionsblöcke eines PC-Schaltnetzteils</title>
+  <desc id="desc">Von 230 Volt Wechselspannung über Schutz, Filter, Gleichrichtung, PFC, Schaltstufe, Transformator und sekundäre Regelung zu den Gleichspannungsausgängen.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.box{fill:#fff;stroke:#1686a8;stroke-width:2}.accent{fill:#169d83}.warn{fill:#fff4e8;stroke:#ef8b70;stroke-width:2}.t{font:600 17px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#49636d}.w{font:700 16px Arial,sans-serif;fill:#fff}.ws{font:700 14px Arial,sans-serif;fill:#fff}.line{stroke:#49636d;stroke-width:3;fill:none}.dash{stroke:#169d83;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#49636d"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#169d83"/></marker>
+  </defs>
+  <rect class="bg" x="1" y="1" width="818" height="558" rx="22"/>
+  <text class="t" x="36" y="45">Vom Stromnetz zu den PC-Komponenten</text>
+  <text class="s" x="36" y="69">Vereinfachter Energie- und Regelweg eines modernen ATX-Schaltnetzteils</text>
+
+  <rect class="warn" x="35" y="105" width="145" height="82" rx="12"/>
+  <text class="t" x="107" y="136" text-anchor="middle">230 V AC</text>
+  <text class="s" x="107" y="160" text-anchor="middle">50 Hz, Netzseite</text>
+  <path class="line" d="M180 146 H220" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="230" y="105" width="160" height="82" rx="12"/>
+  <text class="t" x="310" y="135" text-anchor="middle">Schutz &amp; EMV</text>
+  <text class="s" x="310" y="158" text-anchor="middle">Sicherung, Filter,</text>
+  <text class="s" x="310" y="176" text-anchor="middle">Einschaltbegrenzung</text>
+  <path class="line" d="M390 146 H430" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="440" y="105" width="160" height="82" rx="12"/>
+  <text class="t" x="520" y="135" text-anchor="middle">Gleichrichtung</text>
+  <text class="s" x="520" y="158" text-anchor="middle">AC wird zu einer</text>
+  <text class="s" x="520" y="176" text-anchor="middle">hohen DC-Spannung</text>
+  <path class="line" d="M600 146 H640" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="650" y="105" width="135" height="82" rx="12"/>
+  <text class="t" x="717" y="135" text-anchor="middle">Aktive PFC</text>
+  <text class="s" x="717" y="158" text-anchor="middle">verbessert den</text>
+  <text class="s" x="717" y="176" text-anchor="middle">Leistungsfaktor</text>
+
+  <path class="line" d="M717 187 V229 H620" marker-end="url(#arrow)"/>
+  <rect class="box" x="440" y="215" width="180" height="82" rx="12"/>
+  <text class="t" x="530" y="246" text-anchor="middle">Schaltstufe</text>
+  <text class="s" x="530" y="269" text-anchor="middle">hochfrequentes Schalten</text>
+  <text class="s" x="530" y="287" text-anchor="middle">durch Leistungshalbleiter</text>
+  <path class="line" d="M440 256 H400" marker-end="url(#arrow)"/>
+
+  <rect class="accent" x="220" y="215" width="180" height="82" rx="12"/>
+  <text class="w" x="310" y="244" text-anchor="middle">Transformator</text>
+  <text class="ws" x="310" y="269" text-anchor="middle">galvanische Trennung</text>
+  <text class="ws" x="310" y="288" text-anchor="middle">und Spannungswandlung</text>
+  <path class="line" d="M310 297 V339" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="220" y="350" width="180" height="91" rx="12"/>
+  <text class="t" x="310" y="380" text-anchor="middle">Sekundärseite</text>
+  <text class="s" x="310" y="403" text-anchor="middle">Gleichrichtung, Filter</text>
+  <text class="s" x="310" y="422" text-anchor="middle">und DC/DC-Wandlung</text>
+  <path class="line" d="M400 396 H447" marker-end="url(#arrow)"/>
+
+  <rect class="accent" x="460" y="344" width="325" height="104" rx="12"/>
+  <text class="w" x="622" y="375" text-anchor="middle">Ausgänge zum Computer</text>
+  <text class="w" x="622" y="402" text-anchor="middle">+12 V · +5 V · +3,3 V · -12 V</text>
+  <text class="w" x="622" y="428" text-anchor="middle">zusätzlich +5 V Standby</text>
+
+  <path class="dash" d="M622 448 V500 H120 V188" marker-end="url(#arrowGreen)"/>
+  <text class="s" x="410" y="528" text-anchor="middle">Regelung und Schutz überwachen Ausgang, Temperatur und Fehlerzustände</text>
+</svg>

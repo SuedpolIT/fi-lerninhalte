@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Frequenz-, Zeit- und Wellenlängenmultiplexing</title>
+  <desc id="desc">Drei Diagramme zeigen die Aufteilung eines Übertragungswegs in Frequenzbänder, Zeitabschnitte oder optische Wellenlängen.</desc>
+  <rect width="1200" height="760" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif">
+    <text x="60" y="70" font-size="34" font-weight="700" fill="#24313a">Drei Arten des Multiplexings</text>
+    <text x="60" y="108" font-size="19" fill="#65737c">Mehrere getrennte Kanäle nutzen denselben physikalischen Übertragungsweg.</text>
+    <g transform="translate(65 160)">
+      <rect width="1070" height="155" rx="18" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="30" y="42" font-size="24" font-weight="700" fill="#24313a">FDM - Frequenzbereiche</text>
+      <g transform="translate(330 38)"><rect width="680" height="80" rx="10" fill="#edf2f4"/><rect x="10" y="10" width="190" height="60" rx="8" fill="#ef7d62"/><rect x="220" y="10" width="190" height="60" rx="8" fill="#f5bf3c"/><rect x="430" y="10" width="240" height="60" rx="8" fill="#39b9c4"/><g text-anchor="middle" font-size="18" font-weight="700" fill="#24313a"><text x="105" y="48">Frequenz 1</text><text x="315" y="48">Frequenz 2</text><text x="550" y="48">Frequenz 3</text></g></g>
+    </g>
+    <g transform="translate(65 350)">
+      <rect width="1070" height="155" rx="18" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="30" y="42" font-size="24" font-weight="700" fill="#24313a">TDM - Zeitabschnitte</text>
+      <g transform="translate(330 38)"><rect width="680" height="80" rx="10" fill="#edf2f4"/><g font-size="18" font-weight="700" fill="#24313a" text-anchor="middle"><rect x="10" y="10" width="100" height="60" rx="8" fill="#ef7d62"/><text x="60" y="48">A</text><rect x="120" y="10" width="100" height="60" rx="8" fill="#f5bf3c"/><text x="170" y="48">B</text><rect x="230" y="10" width="100" height="60" rx="8" fill="#39b9c4"/><text x="280" y="48">C</text><rect x="340" y="10" width="100" height="60" rx="8" fill="#ef7d62"/><text x="390" y="48">A</text><rect x="450" y="10" width="100" height="60" rx="8" fill="#f5bf3c"/><text x="500" y="48">B</text><rect x="560" y="10" width="100" height="60" rx="8" fill="#39b9c4"/><text x="610" y="48">C</text></g></g>
+    </g>
+    <g transform="translate(65 540)">
+      <rect width="1070" height="155" rx="18" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="30" y="42" font-size="24" font-weight="700" fill="#24313a">WDM - optische Wellenlängen</text>
+      <g transform="translate(470 38)"><rect width="540" height="80" rx="10" fill="#edf2f4"/><path d="M70 25 H520" stroke="#ef5a57" stroke-width="9"/><path d="M70 40 H520" stroke="#50a45b" stroke-width="9"/><path d="M70 55 H520" stroke="#277cc1" stroke-width="9"/><g font-size="16" font-weight="700" text-anchor="middle"><text x="35" y="31" fill="#b43f3d">λ1</text><text x="35" y="46" fill="#367d3f">λ2</text><text x="35" y="61" fill="#225f95">λ3</text></g></g>
+    </g>
+    <text x="600" y="730" text-anchor="middle" font-size="18" fill="#65737c">Am Ziel trennt ein Demultiplexer die gemeinsam transportierten Kanäle wieder.</text>
+  </g>
+</svg>

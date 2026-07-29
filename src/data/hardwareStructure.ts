@@ -216,13 +216,6 @@ export const hardwareChapters: HardwareChapter[] = [
         "group": null
       },
       {
-        "slug": "7-hardware-speicher-7-1-1-aufbau-festplatte-pdf",
-        "title": "7.1.1 Festplatte - Aufbau und Funktionsweise",
-        "sourcePath": "7. Hardware - Speicher/7.1.1 Aufbau_Festplatte.pdf",
-        "sourceType": "PDF",
-        "group": null
-      },
-      {
         "slug": "7-hardware-speicher-7-2-schulung-speichermedien-pdf",
         "title": "7.2 Speichermedien - HDD, SSD, Band und optische Medien",
         "sourcePath": "7. Hardware - Speicher/7.2 Schulung_Speichermedien.pdf",
@@ -230,59 +223,24 @@ export const hardwareChapters: HardwareChapter[] = [
         "group": null
       },
       {
-        "slug": "7-hardware-speicher-7-3-partitionierung-bios-uefi-pdf",
-        "title": "7.3 Partitionierung BIOS UEFI",
-        "sourcePath": "7. Hardware - Speicher/7.3 Partitionierung BIOS UEFI.pdf",
+        "slug": "7-hardware-speicher-7-1-1-aufbau-festplatte-pdf",
+        "title": "7.2.1 Festplatte - Aufbau und Funktionsweise",
+        "sourcePath": "7. Hardware - Speicher/7.1.1 Aufbau_Festplatte.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
-        "slug": "7-hardware-speicher-aufgabe-nutzwertanalyse-ram-losung-docx",
-        "title": "Aufgabe Nutzwertanalyse RAM Lösung",
-        "sourcePath": "7. Hardware - Speicher/Aufgabe_Nutzwertanalyse_RAM_Lösung.docx",
-        "sourceType": "DOCX",
+        "slug": "7-hardware-speicher-7-4-arbeitsspeicher-kennwerte-berechnungen",
+        "title": "7.2.2 Arbeitsspeicher - Kennwerte und Berechnungen",
+        "sourcePath": "7. Hardware - Speicher/Beispiele_ramberechnung.docx + RAM-Berechnungen_Beispiele.odt",
+        "sourceType": "DOCX + ODT",
         "group": null
       },
       {
-        "slug": "7-hardware-speicher-aufgabe-nutzwertanalyse-ram-docx",
-        "title": "Aufgabe Nutzwertanalyse RAM",
-        "sourcePath": "7. Hardware - Speicher/Aufgabe_Nutzwertanalyse_RAM.docx",
-        "sourceType": "DOCX",
-        "group": null
-      },
-      {
-        "slug": "7-hardware-speicher-beispiele-ramberechnung-docx",
-        "title": "Beispiele ramberechnung",
-        "sourcePath": "7. Hardware - Speicher/Beispiele_ramberechnung.docx",
-        "sourceType": "DOCX",
-        "group": null
-      },
-      {
-        "slug": "7-hardware-speicher-nutzwertanalyse-beispiel-xlsx",
-        "title": "Nutzwertanalyse Beispiel",
-        "sourcePath": "7. Hardware - Speicher/Nutzwertanalyse_Beispiel.xlsx",
-        "sourceType": "XLSX",
-        "group": null
-      },
-      {
-        "slug": "7-hardware-speicher-paritatsbespiel-odt",
-        "title": "Paritätsbespiel",
-        "sourcePath": "7. Hardware - Speicher/Paritätsbespiel.odt",
-        "sourceType": "ODT",
-        "group": null
-      },
-      {
-        "slug": "7-hardware-speicher-ram-berechnungen-beispiele-odt",
-        "title": "RAM-Berechnungen Beispiele",
-        "sourcePath": "7. Hardware - Speicher/RAM-Berechnungen_Beispiele.odt",
-        "sourceType": "ODT",
-        "group": null
-      },
-      {
-        "slug": "7-hardware-speicher-recherche-speichermedien-docx",
-        "title": "Recherche Speichermedien",
-        "sourcePath": "7. Hardware - Speicher/Recherche_Speichermedien.docx",
-        "sourceType": "DOCX",
+        "slug": "7-hardware-speicher-7-3-partitionierung-bios-uefi-pdf",
+        "title": "7.3 Partitionierung, BIOS und UEFI",
+        "sourcePath": "7. Hardware - Speicher/7.3 Partitionierung BIOS UEFI.pdf",
+        "sourceType": "PDF",
         "group": null
       }
     ]
@@ -294,9 +252,16 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "8-hardware-raid-8-1-schulung-raid-pdf",
-        "title": "8.1 Schulung RAID",
+        "title": "8.1 RAID - Grundlagen, Level und Betrieb",
         "sourcePath": "8. Hardware - RAID/8.1 Schulung_RAID.pdf",
         "sourceType": "PDF",
+        "group": null
+      },
+      {
+        "slug": "8-hardware-raid-8-2-moderne-speicherarchitekturen",
+        "title": "8.2 Moderne Speicherarchitekturen - Software-defined und verteilt",
+        "sourcePath": "Eigenständiger Lerninhalt",
+        "sourceType": "Webseite",
         "group": null
       }
     ]
@@ -308,7 +273,7 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "9-bios-uefi-9-1-schulung-bios-uefi-pdf",
-        "title": "9.1 Schulung BIOS UEFI",
+        "title": "9.1 BIOS und UEFI",
         "sourcePath": "9. BIOS UEFI/9.1 Schulung_BIOS_UEFI.pdf",
         "sourceType": "PDF",
         "group": null
@@ -322,22 +287,15 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "10-backup-systeme-10-1-datensicherungskonzept-neu-pdf",
-        "title": "10.1 Datensicherungskonzept neu",
+        "title": "10.1 Datensicherungskonzept",
         "sourcePath": "10. Backup-Systeme/10.1 Datensicherungskonzept_neu.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "10-backup-systeme-10-2-schulung-datensicherung-pdf",
-        "title": "10.2 Schulung Datensicherung",
+        "title": "10.2 Datensicherung und Sicherungsmethoden",
         "sourcePath": "10. Backup-Systeme/10.2 Schulung_Datensicherung.pdf",
-        "sourceType": "PDF",
-        "group": null
-      },
-      {
-        "slug": "10-backup-systeme-10-3-pseudocode-pdf",
-        "title": "10.3 Pseudocode",
-        "sourcePath": "10. Backup-Systeme/10.3 Pseudocode.pdf",
         "sourceType": "PDF",
         "group": null
       }
@@ -350,7 +308,7 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "11-stromversorgung-11-1-schulung-netzteil-pdf",
-        "title": "11.1 Schulung Netzteil",
+        "title": "11.1 PC-Netzteile und Stromversorgung",
         "sourcePath": "11. Stromversorgung/11.1 Schulung_Netzteil.pdf",
         "sourceType": "PDF",
         "group": null
@@ -364,9 +322,16 @@ export const hardwareChapters: HardwareChapter[] = [
     "lessons": [
       {
         "slug": "12-usv-12-1-unterbrechungsfreie-stromversorgung-pdf",
-        "title": "12.1 Unterbrechungsfreie Stromversorgung",
+        "title": "12.1 Unterbrechungsfreie Stromversorgung (USV)",
         "sourcePath": "12. USV/12.1 Unterbrechungsfreie Stromversorgung.pdf",
         "sourceType": "PDF",
+        "group": null
+      },
+      {
+        "slug": "12-usv-12-2-usv-berechnungen",
+        "title": "12.2 USV-Berechnungen für Prüfungen",
+        "sourcePath": "14. Übungsaufgaben/USV/12.2 Aufgaben_USV_AT.odt",
+        "sourceType": "ODT",
         "group": null
       }
     ]
@@ -377,44 +342,37 @@ export const hardwareChapters: HardwareChapter[] = [
     "order": 13,
     "lessons": [
       {
-        "slug": "13-software-10-3-pseudocode-pdf",
-        "title": "10.3 Pseudocode",
-        "sourcePath": "13. Software/10.3 Pseudocode.pdf",
-        "sourceType": "PDF",
-        "group": null
-      },
-      {
         "slug": "13-software-15-1-software-pdf",
-        "title": "15.1 Software",
+        "title": "13.1 Software",
         "sourcePath": "13. Software/15.1 Software.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "13-software-15-2-schulung-betriebssysteme-pdf",
-        "title": "15.2 Schulung Betriebssysteme",
+        "title": "13.2 Betriebssysteme",
         "sourcePath": "13. Software/15.2 Schulung_Betriebssysteme.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "13-software-15-3-schulung-virtualisierung-pdf",
-        "title": "15.3 Schulung Virtualisierung",
+        "title": "13.3 Virtualisierung",
         "sourcePath": "13. Software/15.3 Schulung_Virtualisierung.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
         "slug": "13-software-15-4-schadsoftware-pdf",
-        "title": "15.4 Schadsoftware",
+        "title": "13.4 Schadsoftware",
         "sourcePath": "13. Software/15.4 Schadsoftware.pdf",
         "sourceType": "PDF",
         "group": null
       },
       {
-        "slug": "13-software-15-5-pseudocode-pdf",
-        "title": "15.5 Pseudocode",
-        "sourcePath": "13. Software/15.5 Pseudocode.pdf",
+        "slug": "13-software-06-pseudocode",
+        "title": "13.5 Pseudocode",
+        "sourcePath": "13. Software/10.3 Pseudocode.pdf + 13. Software/15.5 Pseudocode.pdf",
         "sourceType": "PDF",
         "group": null
       }
@@ -585,13 +543,6 @@ export const hardwareChapters: HardwareChapter[] = [
         "sourcePath": "14. Übungsaufgaben/RAID/RAID-Übersicht_Handout_AT.xlsx",
         "sourceType": "XLSX",
         "group": "RAID"
-      },
-      {
-        "slug": "14-ubungsaufgaben-usv-12-2-aufgaben-usv-at-odt",
-        "title": "12.2 Aufgaben USV AT",
-        "sourcePath": "14. Übungsaufgaben/USV/12.2 Aufgaben_USV_AT.odt",
-        "sourceType": "ODT",
-        "group": "USV"
       },
       {
         "slug": "14-ubungsaufgaben-usv-12-3-aufgaben-usv-lt-pdf",

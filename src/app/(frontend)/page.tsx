@@ -2,6 +2,8 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { getHeiseNews } from '@/lib/heiseNews'
 import { Brand } from '@/components/Brand'
+import { headers } from 'next/headers'
+import { getLabUser } from '@/lib/labs/auth'
 
 type Material = { id: number | string; title?: string | null; filename?: string | null; url?: string | null }
 type Module = { id?: string | null; title: string; description?: string | null; materials?: (number | string | Material)[] | null }
@@ -30,6 +32,7 @@ const formatDate = (value: string) => {
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
+  const user = await getLabUser(await headers())
   const payload = await getPayload({ config })
   const [result, news] = await Promise.all([
     payload.find({ collection: 'learning-paths', sort: 'order', limit: 10, depth: 2 }),
@@ -42,7 +45,7 @@ export default async function HomePage() {
     <header className="site-header">
       <div className="container header-inner">
         <Brand href="#start" />
-        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="#news">IT-News</a><a className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</a><a className="nav-cta" href="/admin">CMS öffnen</a></nav>
+        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="/labs">Labs</a><a href="#news">IT-News</a><a className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</a><a className="nav-cta" href={user ? '/konto' : '/login'}>{user ? 'Mein Bereich' : 'Anmelden'}</a></nav>
       </div>
     </header>
 
@@ -89,7 +92,7 @@ export default async function HomePage() {
               return <section className="course-card" key={module.id || `${path.id}-${moduleIndex}`}>
                 <div className="course-index">{String(moduleIndex + 1).padStart(2, '0')}</div>
                 <div className="course-body"><span className="course-type">{path.title}</span><h4>{module.title}</h4>{module.description && <p>{module.description}</p>}
-                  {module.title === 'Hardwaregrundlagen' ? <div className="downloads"><a className="course-open" href="/lernpfade/hardwaregrundlagen">Lernpfad öffnen <span>→</span></a></div> : <div className="downloads">{materials.length ? materials.map((material) => material.url && <a href={material.url} download key={material.id}><span>PDF</span>{material.title || material.filename || 'Unterlage herunterladen'}</a>) : <span className="no-material">Noch keine Inhalte hinterlegt</span>}</div>}
+                  {module.title === 'Hardwaregrundlagen' || module.title === 'Netzwerkgrundlagen' ? <div className="downloads"><a className="course-open" href={module.title === 'Hardwaregrundlagen' ? '/lernpfade/hardwaregrundlagen' : '/lernpfade/netzwerkgrundlagen'}>Lernpfad öffnen <span>→</span></a></div> : <div className="downloads">{materials.length ? materials.map((material) => material.url && <a href={material.url} download key={material.id}><span>PDF</span>{material.title || material.filename || 'Unterlage herunterladen'}</a>) : <span className="no-material">Noch keine Inhalte hinterlegt</span>}</div>}
                 </div>
               </section>
             })}</div>

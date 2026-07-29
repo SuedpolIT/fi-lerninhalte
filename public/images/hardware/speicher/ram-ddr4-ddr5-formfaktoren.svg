@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">DDR4 und DDR5 als DIMM und SO-DIMM</title>
+  <desc id="desc">Vier schematische RAM-Module zeigen DDR4 DIMM, DDR5 DIMM, DDR4 SO-DIMM und DDR5 SO-DIMM mit unterschiedlichen Kerben und Pinzahlen.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfc"/><stop offset="1" stop-color="#e9f5f6"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#34535f" flood-opacity=".16"/></filter>
+    <pattern id="pins" width="14" height="18" patternUnits="userSpaceOnUse"><rect width="9" height="18" rx="1" fill="#e9bd48"/></pattern>
+    <style>.title{font:700 36px Arial,sans-serif;fill:#4f595e}.subtitle{font:18px Arial,sans-serif;fill:#778187}.h{font:700 24px Arial,sans-serif;fill:#4f595e}.body{font:16px Arial,sans-serif;fill:#66777e}.tag{font:700 14px Arial,sans-serif;letter-spacing:.7px}.chip{fill:#263c44;stroke:#60737a;stroke-width:2}.board4{fill:#267f75}.board5{fill:#1689a8}.note{font:14px Arial,sans-serif;fill:#778187}</style>
+  </defs>
+  <rect width="1400" height="900" rx="28" fill="url(#bg)"/>
+  <text x="60" y="66" class="title">DDR-Generation und Modulbauform</text>
+  <text x="60" y="101" class="subtitle">DDR4 und DDR5 sind nicht kompatibel - DIMM und SO-DIMM passen in unterschiedliche Geräteklassen.</text>
+
+  <g transform="translate(60 150)" filter="url(#shadow)"><rect width="620" height="288" rx="20" fill="#fff"/>
+    <text x="28" y="42" class="tag" fill="#267f75">DESKTOP / SERVER · DIMM</text>
+    <text x="28" y="78" class="h">DDR4 DIMM</text><text x="500" y="78" class="body">288 Pins</text>
+    <g transform="translate(28 108)"><path d="M0 0H564V110H350V126H318V110H0Z" class="board4"/>
+      <g transform="translate(22 18)"><rect width="60" height="58" rx="5" class="chip"/><rect x="74" width="60" height="58" rx="5" class="chip"/><rect x="148" width="60" height="58" rx="5" class="chip"/><rect x="222" width="60" height="58" rx="5" class="chip"/><rect x="296" width="60" height="58" rx="5" class="chip"/><rect x="370" width="60" height="58" rx="5" class="chip"/><rect x="444" width="60" height="58" rx="5" class="chip"/></g>
+      <rect y="92" width="318" height="18" fill="url(#pins)"/><rect x="350" y="92" width="214" height="18" fill="url(#pins)"/>
+    </g><text x="28" y="264" class="note">Kerbe und elektrische Belegung unterscheiden sich von DDR5.</text>
+  </g>
+  <g transform="translate(720 150)" filter="url(#shadow)"><rect width="620" height="288" rx="20" fill="#fff"/>
+    <text x="28" y="42" class="tag" fill="#1689a8">DESKTOP / SERVER · DIMM</text>
+    <text x="28" y="78" class="h">DDR5 DIMM</text><text x="500" y="78" class="body">288 Pins</text>
+    <g transform="translate(28 108)"><path d="M0 0H564V110H286V126H254V110H0Z" class="board5"/>
+      <g transform="translate(22 18)"><rect width="60" height="58" rx="5" class="chip"/><rect x="74" width="60" height="58" rx="5" class="chip"/><rect x="148" width="60" height="58" rx="5" class="chip"/><rect x="222" width="60" height="58" rx="5" class="chip"/><rect x="296" width="60" height="58" rx="5" class="chip"/><rect x="370" width="60" height="58" rx="5" class="chip"/><rect x="444" width="60" height="58" rx="5" class="chip"/></g>
+      <rect y="92" width="254" height="18" fill="url(#pins)"/><rect x="286" y="92" width="278" height="18" fill="url(#pins)"/>
+    </g><text x="28" y="264" class="note">PMIC auf dem Modul; zwei unabhängige 32-Bit-Subchannels.</text>
+  </g>
+
+  <g transform="translate(60 478)" filter="url(#shadow)"><rect width="620" height="288" rx="20" fill="#fff"/>
+    <text x="28" y="42" class="tag" fill="#267f75">NOTEBOOK / KOMPAKTSYSTEM · SO-DIMM</text>
+    <text x="28" y="78" class="h">DDR4 SO-DIMM</text><text x="500" y="78" class="body">260 Pins</text>
+    <g transform="translate(94 108)"><path d="M0 0H430V110H245V126H215V110H0Z" class="board4"/>
+      <g transform="translate(22 18)"><rect width="58" height="58" rx="5" class="chip"/><rect x="72" width="58" height="58" rx="5" class="chip"/><rect x="144" width="58" height="58" rx="5" class="chip"/><rect x="216" width="58" height="58" rx="5" class="chip"/><rect x="288" width="58" height="58" rx="5" class="chip"/></g>
+      <rect y="92" width="215" height="18" fill="url(#pins)"/><rect x="245" y="92" width="185" height="18" fill="url(#pins)"/>
+    </g><text x="28" y="264" class="note">Kürzer als ein DIMM; nicht in einen Desktop-DIMM-Sockel stecken.</text>
+  </g>
+  <g transform="translate(720 478)" filter="url(#shadow)"><rect width="620" height="288" rx="20" fill="#fff"/>
+    <text x="28" y="42" class="tag" fill="#1689a8">NOTEBOOK / KOMPAKTSYSTEM · SO-DIMM</text>
+    <text x="28" y="78" class="h">DDR5 SO-DIMM</text><text x="500" y="78" class="body">262 Pins</text>
+    <g transform="translate(94 108)"><path d="M0 0H430V110H205V126H175V110H0Z" class="board5"/>
+      <g transform="translate(22 18)"><rect width="58" height="58" rx="5" class="chip"/><rect x="72" width="58" height="58" rx="5" class="chip"/><rect x="144" width="58" height="58" rx="5" class="chip"/><rect x="216" width="58" height="58" rx="5" class="chip"/><rect x="288" width="58" height="58" rx="5" class="chip"/></g>
+      <rect y="92" width="175" height="18" fill="url(#pins)"/><rect x="205" y="92" width="225" height="18" fill="url(#pins)"/>
+    </g><text x="28" y="264" class="note">Andere Pinzahl, Kerbe und Belegung als DDR4 SO-DIMM.</text>
+  </g>
+  <text x="60" y="832" class="note">Schematische Vorderansicht, nicht maßstabsgetreu. Die Kerbe verhindert nur passende Fehlkombinationen - Datenblatt und Mainboardhandbuch bleiben maßgeblich.</text>
+</svg>

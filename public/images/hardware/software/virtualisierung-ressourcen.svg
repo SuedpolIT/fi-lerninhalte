@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="940" viewBox="0 0 820 940" role="img" aria-labelledby="title desc">
+  <title id="title">Virtualisierung und logische Ressourcentrennung</title><desc id="desc">Drei große Bereiche zeigen Speicherpartitionen, VLANs und Rechenvirtualisierung.</desc>
+  <defs><style>.bg{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.panel{fill:#fff;stroke:#d5e4e0;stroke-width:2}.blue{fill:#e9f6fb;stroke:#1686a8;stroke-width:2}.green{fill:#e8f6f3;stroke:#169d83;stroke-width:2}.orange{fill:#fff0ea;stroke:#ef8b70;stroke-width:2}.dark{fill:#183846}.h{font:700 24px Arial,sans-serif;fill:#183846}.ph{font:700 20px Arial,sans-serif;fill:#183846}.t{font:700 15px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#4e6670}.w{font:700 15px Arial,sans-serif;fill:#fff}.line{stroke:#6f7d84;stroke-width:3;fill:none}</style></defs>
+  <rect class="bg" x="1" y="1" width="818" height="938" rx="20"/><text class="h" x="38" y="48">Logische Trennung gemeinsamer Ressourcen</text><text class="s" x="38" y="74">Ähnliche Grundidee, aber unterschiedliche technische Ebenen und Schutzeigenschaften.</text>
+  <rect class="panel" x="28" y="100" width="764" height="238" rx="16"/><text class="ph" x="50" y="136">Speicher: Partitionierung</text><text class="s" x="50" y="162">Ein physischer Datenträger erhält mehrere logisch adressierbare Bereiche.</text>
+  <rect class="dark" x="80" y="190" width="660" height="52" rx="8"/><text class="w" x="410" y="222" text-anchor="middle">Physischer Datenträger</text>
+  <rect class="blue" x="80" y="258" width="200" height="52" rx="8"/><rect class="green" x="300" y="258" width="200" height="52" rx="8"/><rect class="orange" x="520" y="258" width="220" height="52" rx="8"/>
+  <text class="t" x="180" y="290" text-anchor="middle">Systempartition</text><text class="t" x="400" y="290" text-anchor="middle">Datenpartition</text><text class="t" x="630" y="290" text-anchor="middle">Wiederherstellung</text>
+  <rect class="panel" x="28" y="360" width="764" height="250" rx="16"/><text class="ph" x="50" y="396">Netzwerk: VLAN</text><text class="s" x="50" y="422">Ein gemeinsamer Switch transportiert mehrere logisch getrennte Layer-2-Broadcast-Domänen.</text>
+  <rect class="dark" x="300" y="452" width="220" height="54" rx="8"/><text class="w" x="410" y="485" text-anchor="middle">VLAN-fähiger Switch</text>
+  <path class="line" d="M410 506 V536 H170 V552 M410 536 V552 M410 536 H650 V552"/>
+  <rect class="blue" x="70" y="552" width="200" height="40" rx="8"/><rect class="green" x="310" y="552" width="200" height="40" rx="8"/><rect class="orange" x="550" y="552" width="200" height="40" rx="8"/>
+  <text class="t" x="170" y="577" text-anchor="middle">VLAN 10</text><text class="t" x="410" y="577" text-anchor="middle">VLAN 20</text><text class="t" x="650" y="577" text-anchor="middle">VLAN 30</text>
+  <rect class="panel" x="28" y="632" width="764" height="278" rx="16"/><text class="ph" x="50" y="668">Rechenleistung: virtuelle Maschinen und Container</text><text class="s" x="50" y="694">CPU, RAM, Geräte und Betriebssystemfunktionen werden kontrolliert zugeteilt.</text>
+  <rect class="blue" x="70" y="724" width="205" height="52" rx="8"/><rect class="green" x="307" y="724" width="205" height="52" rx="8"/><rect class="orange" x="545" y="724" width="205" height="52" rx="8"/>
+  <text class="t" x="172" y="756" text-anchor="middle">VM 1</text><text class="t" x="409" y="756" text-anchor="middle">VM 2</text><text class="t" x="647" y="756" text-anchor="middle">Container</text>
+  <rect class="dark" x="70" y="798" width="680" height="46" rx="8"/><text class="w" x="410" y="827" text-anchor="middle">Hypervisor beziehungsweise Host-Kernel und Laufzeit</text>
+  <rect class="dark" x="70" y="858" width="680" height="34" rx="8"/><text class="w" x="410" y="881" text-anchor="middle">Physische CPU · RAM · Speicher · Netzwerk · Geräte</text>
+</svg>
