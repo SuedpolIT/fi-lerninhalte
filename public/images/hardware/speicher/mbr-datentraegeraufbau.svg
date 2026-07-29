@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" role="img" aria-labelledby="title desc">
+  <title id="title">Aufbau eines MBR-Datenträgers</title>
+  <desc id="desc">Der erste Sektor enthält Bootcode, Datenträgersignatur, vier Partitionseinträge und die Kennung 55 AA. Der übrige Datenträger enthält primäre Partitionen oder eine erweiterte Partition mit logischen Laufwerken.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfc"/><stop offset="1" stop-color="#eaf5f6"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#34535f" flood-opacity=".14"/></filter>
+    <style>.title{font:700 36px Arial,sans-serif;fill:#4f595e}.subtitle{font:18px Arial,sans-serif;fill:#778187}.label{font:700 19px Arial,sans-serif;fill:#4f595e}.small{font:14px Arial,sans-serif;fill:#66777e}.tiny{font:13px Arial,sans-serif;fill:#66777e}.tag{font:700 14px Arial,sans-serif;letter-spacing:.7px}</style>
+  </defs>
+  <rect width="1400" height="660" rx="28" fill="url(#bg)"/>
+  <text x="60" y="66" class="title">MBR-Datenträger - Verwaltungsdaten nur am Anfang</text>
+  <text x="60" y="101" class="subtitle">Der komplette Master Boot Record liegt in einem 512-Byte-Sektor an LBA 0.</text>
+  <g transform="translate(60 145)" filter="url(#shadow)">
+    <rect width="1280" height="188" rx="18" fill="#fff"/>
+    <text x="28" y="37" class="tag" fill="#c95c43">LBA 0 · MASTER BOOT RECORD</text>
+    <g transform="translate(28 62)">
+      <rect width="525" height="92" rx="12" fill="#fff0ec" stroke="#efaa99"/>
+      <text x="262" y="39" text-anchor="middle" class="label">Bootcode</text><text x="262" y="67" text-anchor="middle" class="small">Byte 0-439 · maximal 440 Byte</text>
+      <rect x="525" width="165" height="92" fill="#fff8e8" stroke="#ead18d"/>
+      <text x="607" y="35" text-anchor="middle" class="label">Signatur</text><text x="607" y="61" text-anchor="middle" class="tiny">Byte 440-443</text><text x="607" y="80" text-anchor="middle" class="tiny">+ 2 reserviert</text>
+      <rect x="690" width="430" height="92" fill="#dff3f5" stroke="#8cced5"/>
+      <text x="905" y="35" text-anchor="middle" class="label">Partitionstabelle</text><text x="905" y="61" text-anchor="middle" class="small">4 Einträge × 16 Byte</text><text x="905" y="81" text-anchor="middle" class="tiny">Byte 446-509</text>
+      <rect x="1120" width="104" height="92" rx="12" fill="#e7f6ed" stroke="#9acaae"/>
+      <text x="1172" y="35" text-anchor="middle" class="label">55 AA</text><text x="1172" y="61" text-anchor="middle" class="tiny">Byte</text><text x="1172" y="79" text-anchor="middle" class="tiny">510-511</text>
+    </g>
+  </g>
+  <text x="60" y="390" class="label">Vom MBR beschriebener Nutzbereich</text>
+  <g transform="translate(60 420)">
+    <rect width="1280" height="135" rx="16" fill="#fff" stroke="#cadadd" stroke-width="2"/>
+    <rect width="150" height="135" rx="16" fill="#fff2df"/><text x="75" y="54" text-anchor="middle" class="label">MBR</text><text x="75" y="82" text-anchor="middle" class="small">LBA 0</text>
+    <rect x="150" width="270" height="135" fill="#e8f7f9"/><text x="285" y="54" text-anchor="middle" class="label">Primäre Partition 1</text><text x="285" y="82" text-anchor="middle" class="small">direkter Tabelleneintrag</text>
+    <rect x="420" width="220" height="135" fill="#d8eef1"/><text x="530" y="54" text-anchor="middle" class="label">Primär 2</text><text x="530" y="82" text-anchor="middle" class="small">optional</text>
+    <rect x="640" width="640" height="135" rx="16" fill="#f2f6f7"/>
+    <text x="960" y="33" text-anchor="middle" class="label">Erweiterte Partition (optional)</text>
+    <rect x="670" y="50" width="170" height="61" rx="9" fill="#fce8e2" stroke="#efaa99"/><text x="755" y="76" text-anchor="middle" class="small">EBR 1</text><text x="755" y="98" text-anchor="middle" class="tiny">+ logisch 1</text>
+    <rect x="870" y="50" width="170" height="61" rx="9" fill="#fce8e2" stroke="#efaa99"/><text x="955" y="76" text-anchor="middle" class="small">EBR 2</text><text x="955" y="98" text-anchor="middle" class="tiny">+ logisch 2</text>
+    <rect x="1070" y="50" width="170" height="61" rx="9" fill="#fce8e2" stroke="#efaa99"/><text x="1155" y="76" text-anchor="middle" class="small">weitere EBRs</text><text x="1155" y="98" text-anchor="middle" class="tiny">verkettete Liste</text>
+  </g>
+  <text x="60" y="637" class="small">Keine GPT-Sicherung am Datenträgerende · keine CRC-Prüfsumme · höchstens vier MBR-Partitionseinträge.</text>
+</svg>

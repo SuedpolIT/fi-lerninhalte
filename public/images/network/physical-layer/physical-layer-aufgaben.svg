@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Aufgaben der Bitübertragungsschicht</title>
+  <desc id="desc">Digitale Bitfolgen werden durch eine Physical Layer in elektrische, optische oder elektromagnetische Signale umgesetzt und am Empfänger zurückgewandelt.</desc>
+  <rect width="1200" height="700" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif">
+    <text x="60" y="70" font-size="34" font-weight="700" fill="#24313a">Schicht 1 verbindet Bits und Medium</text>
+    <text x="60" y="108" font-size="19" fill="#65737c">Die Bedeutung der Daten bleibt für die PHY unsichtbar.</text>
+    <g transform="translate(65 165)">
+      <rect width="250" height="190" rx="18" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="125" y="50" text-anchor="middle" font-size="23" font-weight="700" fill="#24313a">Bitfolge</text>
+      <text x="125" y="112" text-anchor="middle" font-family="Consolas, monospace" font-size="28" font-weight="700" fill="#078bb5">10110010</text>
+      <text x="125" y="154" text-anchor="middle" font-size="17" fill="#65737c">aus Schicht 2</text>
+    </g>
+    <path d="M330 245 H390 V230 L420 260 L390 290 V275 H330 Z" fill="#078bb5"/>
+    <g transform="translate(430 145)">
+      <rect width="340" height="230" rx="18" fill="#fff" stroke="#39b9c4" stroke-width="4"/>
+      <text x="170" y="47" text-anchor="middle" font-size="24" font-weight="700" fill="#24313a">Physical Layer</text>
+      <g font-size="17" fill="#4f5d65"><text x="35" y="90">• Codierung und Modulation</text><text x="35" y="123">• Pegel, Frequenz, Wellenlänge</text><text x="35" y="156">• Takt und Synchronisation</text><text x="35" y="189">• Stecker, Medium und Reichweite</text></g>
+    </g>
+    <path d="M780 245 H840 V230 L870 260 L840 290 V275 H780 Z" fill="#078bb5"/>
+    <g transform="translate(885 165)">
+      <rect width="250" height="190" rx="18" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="125" y="50" text-anchor="middle" font-size="23" font-weight="700" fill="#24313a">Signal</text>
+      <path d="M30 120 H65 V80 H100 V145 H135 V95 H170 V130 H220" fill="none" stroke="#ef7d62" stroke-width="8" stroke-linejoin="round"/>
+      <text x="125" y="170" text-anchor="middle" font-size="17" fill="#65737c">auf dem Medium</text>
+    </g>
+    <g transform="translate(90 445)">
+      <rect width="310" height="145" rx="18" fill="#fff0e8"/>
+      <text x="155" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#24313a">Kupfer</text>
+      <text x="155" y="80" text-anchor="middle" font-size="18" fill="#4f5d65">elektrische Signale</text><text x="155" y="110" text-anchor="middle" font-size="17" fill="#65737c">Spannung, Strom, Frequenz</text>
+    </g>
+    <g transform="translate(445 445)">
+      <rect width="310" height="145" rx="18" fill="#e9f5dc"/>
+      <text x="155" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#24313a">Glasfaser</text>
+      <text x="155" y="80" text-anchor="middle" font-size="18" fill="#4f5d65">optische Signale</text><text x="155" y="110" text-anchor="middle" font-size="17" fill="#65737c">Leistung und Wellenlänge</text>
+    </g>
+    <g transform="translate(800 445)">
+      <rect width="310" height="145" rx="18" fill="#e3f1f7"/>
+      <text x="155" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#24313a">Funk</text>
+      <text x="155" y="80" text-anchor="middle" font-size="18" fill="#4f5d65">elektromagnetische Wellen</text><text x="155" y="110" text-anchor="middle" font-size="17" fill="#65737c">Frequenzband und Kanal</text>
+    </g>
+    <text x="600" y="650" text-anchor="middle" font-size="18" fill="#65737c">Der Empfänger führt den Vorgang in Gegenrichtung aus.</text>
+  </g>
+</svg>

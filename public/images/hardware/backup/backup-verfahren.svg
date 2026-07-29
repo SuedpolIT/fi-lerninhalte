@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1230" viewBox="0 0 1536 1230" role="img" aria-labelledby="title desc">
+  <title id="title">Restore-Ketten der Sicherungsverfahren</title>
+  <desc id="desc">Drei übereinander angeordnete Bereiche zeigen Vollsicherung, inkrementelle und differenzielle Sicherung.</desc>
+  <style>.title{font:700 46px Arial,sans-serif;fill:#555e63}.subtitle{font:24px Arial,sans-serif;fill:#687176}.method{font:700 28px Arial,sans-serif;fill:#555e63}.label{font:700 21px Arial,sans-serif;fill:#555e63}.copy{font:20px Arial,sans-serif;fill:#4f595e}.boxtext{font:700 24px Arial,sans-serif;fill:#fff}.plus{font:700 32px Arial,sans-serif;fill:#687176}.note{font:700 19px Arial,sans-serif;fill:#0088b5}</style>
+  <rect width="1536" height="1230" rx="26" fill="#f7fafb"/>
+  <rect x="64" y="48" width="10" height="85" rx="5" fill="#39b9c4"/>
+  <text x="104" y="82" class="title">Sicherungsverfahren und Restore-Ketten</text>
+  <text x="104" y="122" class="subtitle">Welche Sicherungssätze für den gewünschten Datenstand benötigt werden</text>
+
+  <!-- Vollsicherung -->
+  <g transform="translate(72 180)">
+    <rect width="1392" height="285" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="16" height="285" rx="8" fill="#0088b5"/>
+    <text x="55" y="58" class="method">Vollsicherung</text>
+    <text x="55" y="98" class="copy">Alle ausgewählten Daten liegen in einem eigenständigen Sicherungssatz.</text>
+    <g transform="translate(395 135)"><rect width="235" height="92" rx="16" fill="#0088b5"/><text x="117" y="57" text-anchor="middle" class="boxtext">Voll</text></g>
+    <text x="690" y="174" class="label">Restore benötigt:</text>
+    <g transform="translate(910 135)"><rect width="235" height="92" rx="16" fill="#0088b5"/><text x="117" y="57" text-anchor="middle" class="boxtext">Voll</text></g>
+    <text x="1200" y="174" class="copy">ein Sicherungssatz</text>
+  </g>
+
+  <!-- Inkrementell -->
+  <g transform="translate(72 495)">
+    <rect width="1392" height="305" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="16" height="305" rx="8" fill="#39b9c4"/>
+    <text x="55" y="58" class="method">Inkrementelle Sicherung</text>
+    <text x="55" y="98" class="copy">Jedes Inkrement enthält die Änderungen seit der unmittelbar vorherigen Sicherung.</text>
+    <g transform="translate(55 150)"><rect width="190" height="88" rx="15" fill="#0088b5"/><text x="95" y="55" text-anchor="middle" class="boxtext">Voll</text></g><text x="265" y="205" class="plus">+</text>
+    <g transform="translate(310 150)"><rect width="190" height="88" rx="15" fill="#39b9c4"/><text x="95" y="55" text-anchor="middle" class="boxtext">Inkr. 1</text></g><text x="520" y="205" class="plus">+</text>
+    <g transform="translate(565 150)"><rect width="190" height="88" rx="15" fill="#39b9c4"/><text x="95" y="55" text-anchor="middle" class="boxtext">Inkr. 2</text></g><text x="775" y="205" class="plus">+</text>
+    <g transform="translate(820 150)"><rect width="190" height="88" rx="15" fill="#39b9c4"/><text x="95" y="55" text-anchor="middle" class="boxtext">Inkr. 3</text></g>
+    <text x="1055" y="174" class="label">Restore:</text><text x="1055" y="209" class="copy"><tspan x="1055">Voll plus alle benötigten</tspan><tspan x="1055" dy="28">Inkremente der Reihe nach</tspan></text>
+    <text x="55" y="277" class="note">Kleine tägliche Sicherungen - dafür eine längere klassische Wiederherstellungskette.</text>
+  </g>
+
+  <!-- Differenziell -->
+  <g transform="translate(72 830)">
+    <rect width="1392" height="305" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="16" height="305" rx="8" fill="#ef7d62"/>
+    <text x="55" y="58" class="method">Differenzielle Sicherung</text>
+    <text x="55" y="98" class="copy">Jede Differenz enthält sämtliche Änderungen seit der letzten Vollsicherung.</text>
+    <g transform="translate(55 150)"><rect width="220" height="88" rx="15" fill="#0088b5"/><text x="110" y="55" text-anchor="middle" class="boxtext">Voll</text></g><text x="300" y="205" class="plus">+</text>
+    <g transform="translate(350 150)"><rect width="250" height="88" rx="15" fill="#ef7d62"/><text x="125" y="55" text-anchor="middle" class="boxtext">Differenz 3</text></g>
+    <text x="655" y="174" class="label">Restore:</text><text x="655" y="209" class="copy">Voll plus eine passende Differenzsicherung</text>
+    <g transform="translate(1085 145)"><rect width="245" height="98" rx="16" fill="#fdf2ef" stroke="#ef7d62" stroke-width="3"/><text x="122" y="39" text-anchor="middle" class="label">Differenz 1 und 2</text><text x="122" y="70" text-anchor="middle" class="copy">werden nicht benötigt</text></g>
+    <text x="55" y="277" class="note">Kürzere Restore-Kette - die tägliche Differenz wird bis zur nächsten Vollsicherung größer.</text>
+  </g>
+  <text x="768" y="1190" text-anchor="middle" class="subtitle">Produkte können die Ketten intern optimieren; die Abhängigkeiten müssen dennoch geprüft werden.</text>
+</svg>

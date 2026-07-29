@@ -21,6 +21,10 @@ const plainText = (value: unknown): string =>
   textValue(value).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 
 export async function getHeiseNews(limit = 6): Promise<NewsItem[]> {
+  // Die lokale Vorschau läuft in einer abgeschirmten Umgebung ohne ausgehenden
+  // Netzwerkzugriff. Im Produktionsbetrieb wird der Heise-Feed weiterhin geladen.
+  if (process.env.NODE_ENV === 'development') return []
+
   try {
     const response = await fetch(HEISE_FEED_URL, {
       headers: { Accept: 'application/atom+xml, application/xml;q=0.9' },

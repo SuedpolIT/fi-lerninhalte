@@ -2,6 +2,7 @@ export type ContentSection = {
   heading: string
   paragraphs?: string[]
   bullets?: string[]
+  codeBlocks?: { label: string; code: string }[]
   formulas?: { label: string; formula: string; example: string[] }[]
   timeline?: { label: string; text: string }[]
   table?: { headers: string[]; rows: string[][] }
@@ -2745,6 +2746,26 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
           ['ECC/Modultyp', 'Muss von der gesamten Plattform unterstützt werden.'],
         ],
       } },
+      { heading: 'DDR4, DDR5, DIMM und SO-DIMM erkennen', paragraphs: [
+        'DDR4 und DDR5 bezeichnen die Speichergeneration. DIMM und SO-DIMM bezeichnen dagegen die Bauform. Ein DDR4-UDIMM und ein DDR5-UDIMM besitzen zwar jeweils 288 Kontakte, verwenden aber unterschiedliche Kerben, elektrische Belegungen und Spannungen. Sie sind nicht austauschbar. Bei den kompakten Modulen besitzt DDR4 SO-DIMM 260 Kontakte und DDR5 SO-DIMM 262 Kontakte.',
+        'Die Kerben in der Grafik sind bewusst deutlich hervorgehoben. In der Praxis darf ein Modul niemals allein nach Augenmaß ausgewählt oder mit Kraft eingesetzt werden. Mainboardhandbuch, Speichergeneration, Bauform, Modulart, Kapazitätsgrenzen und Herstellerfreigaben müssen zusammenpassen.',
+      ], image: { src: '/images/hardware/speicher/ram-ddr4-ddr5-formfaktoren.svg', alt: 'Schematischer Vergleich von DDR4 und DDR5 als DIMM und SO-DIMM mit unterschiedlichen Kerben und Pinzahlen', caption: 'Generation und Bauform: DDR4 und DDR5 verwenden unterschiedliche Kerben und Belegungen. DIMMs sind lang, SO-DIMMs kompakter.' } },
+      { heading: 'ECC, UDIMM und Registered DIMM unterscheiden', paragraphs: [
+        'ECC und Registered beschreiben nochmals andere Eigenschaften. ECC ergänzt Prüfinformationen zur Erkennung und Korrektur von Speicherfehlern. Registered bedeutet, dass ein Register beziehungsweise Register Clock Driver Befehls-, Adress- und Taktsignale puffert. Deshalb kann es sowohl ECC UDIMMs als auch ECC RDIMMs geben. Ein RDIMM ist nicht einfach nur ein „DIMM mit ECC“.',
+        'DDR5 besitzt unabhängig vom Modulformat On-Die-ECC innerhalb jedes DRAM-Chips. Diese interne Korrektur verbessert die Fertigungs- und Zellzuverlässigkeit, stellt dem Speichercontroller aber nicht automatisch die zusätzlichen Prüfbits eines System-ECC-Moduls bereit. Ein gewöhnliches DDR5-UDIMM wird dadurch nicht zu einem ECC-UDIMM.',
+        'RDIMMs tragen wegen ihrer Kapazität und Organisation häufig deutlich mehr Speicherbausteine und können auf einer Modulseite in zwei Reihen bestückt sein. Die sichtbare Anzahl oder Anordnung der Chips ist jedoch kein sicherer Beleg für ECC, Registered oder die Rank-Anzahl; entscheidend sind Modulkennzeichnung, SPD-Daten und Plattformdokumentation.',
+      ], image: { src: '/images/hardware/speicher/ram-ecc-udimm-rdimm.svg', alt: 'Schematischer Vergleich von UDIMM ohne ECC, ECC UDIMM und Registered ECC DIMM mit Register Clock Driver', caption: 'Schutz und Pufferung: ECC ergänzt Prüfbits; Registered puffert Steuer- und Adresssignale. Beide Eigenschaften können gemeinsam vorkommen.' }, table: {
+        headers: ['Bezeichnung', 'Beschreibt', 'Typische Merkmale', 'Nicht daraus ableiten'],
+        rows: [
+          ['DDR4', 'Speichergeneration', '1,2 V; DIMM 288 Pins; SO-DIMM 260 Pins', 'Bauform, ECC oder Registered sind nicht automatisch festgelegt.'],
+          ['DDR5', 'Speichergeneration', '1,1 V; DIMM 288 Pins; SO-DIMM 262 Pins; PMIC und zwei Subchannels', 'On-Die-ECC bedeutet nicht automatisch System-ECC.'],
+          ['DIMM', 'Lange Modulbauform', 'Typisch Desktop, Workstation und Server', 'Kann UDIMM, RDIMM, ECC oder Non-ECC sein.'],
+          ['SO-DIMM', 'Kompakte Modulbauform', 'Typisch Notebook, Mini-PC und kompakte Systeme', 'Nicht jedes Notebook verwendet steckbare Module; verlöteter RAM und CAMM2 existieren ebenfalls.'],
+          ['ECC', 'Fehlererkennung/-korrektur auf Systemebene', 'Zusätzliche Prüfbits; Plattformunterstützung erforderlich', 'Chipanzahl und Aufdruck allein sind keine sichere Kompatibilitätsprüfung.'],
+          ['UDIMM', 'Ungepufferte Signalanbindung', 'Kurzer Signalpfad; häufig Client-Systeme', 'UDIMM kann Non-ECC oder ECC sein.'],
+          ['RDIMM', 'Registrierte Befehls-/Adresssignale', 'RCD reduziert elektrische Last; typisch Server', 'Nicht mit UDIMM mischen; passende CPU und Plattform erforderlich.'],
+        ],
+      } },
       { heading: 'Passendes Medium für typische Aufgaben', table: {
         headers: ['Aufgabe', 'Naheliegende Wahl', 'Begründung'],
         rows: [
@@ -2776,6 +2797,2154 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       { label: 'Micron: SSD-Grundlagen und Entwicklung von SLC bis QLC', url: 'https://www.micron.com/about/micron-glossary/solid-state-drives' },
       { label: 'Micron: NAND-Flash und QLC-Einordnung', url: 'https://www.micron.com/products/storage/nand-flash' },
       { label: 'Seagate: aktuelle HDD-Techniken und CMR-/SMR-Zuordnung', url: 'https://www.seagate.com/ca/en/products/cmr-smr-list/' },
+      { label: 'Crucial: DDR4 und DDR5 - Pinzahlen, Kerben, Spannung und Subchannels', url: 'https://uk.crucial.com/articles/about-memory/everything-about-ddr5-ram' },
+      { label: 'Kingston: DDR5-Modulformen von UDIMM und SO-DIMM bis RDIMM', url: 'https://www.kingston.com/en/blog/pc-performance/ddr5-overview' },
+      { label: 'Kingston: ECC, Unbuffered und Registered Server Memory', url: 'https://www.kingston.com/en/support/technical/products/server-memory' },
+      { label: 'Micron: DDR5 On-Die-ECC und System-RAS unterscheiden', url: 'https://www.micron.com/about/blog/company/partners/redefining-performance-with-ddr5-and-4th-gen-intel-xeon-scalable' },
+      { label: 'Micron: Registered DIMMs und elektrische Entlastung des Speichercontrollers', url: 'https://www.micron.com/products/memory/dram-modules/rdimm' },
+    ],
+  },
+  '7-hardware-speicher-7-3-partitionierung-bios-uefi-pdf': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'Vor einer Betriebssysteminstallation müssen Firmware-Modus, Partitionsschema, Bootloader, Dateisysteme und Zielmedium zusammenpassen. Aktuelle PCs starten normalerweise per UEFI von einem GPT-Datenträger. BIOS mit MBR bleibt für ältere Systeme und Kompatibilitätsfälle wichtig, besitzt aber deutliche Grenzen. Partitionieren beschreibt dabei nur das Aufteilen eines Datenträgers; Formatieren legt anschließend ein Dateisystem in einer Partition oder einem logischen Volume an.',
+    sections: [
+      { heading: 'Vom Einschalten bis zum Betriebssystem', paragraphs: [
+        'Firmware initialisiert Prozessor, Speicher und notwendige Geräte, wählt anhand ihrer Startreihenfolge einen Bootpfad und übergibt die Kontrolle an einen Bootloader. Dieser lädt Betriebssystemkern, Initial-RAM-Dateisysteme und Treiber beziehungsweise startet weitere Bootmanager. Erst das Betriebssystem stellt anschließend seine vollständige Laufzeitumgebung bereit.',
+        'Für eine Installation werden ein zum Zielsystem passendes Startmedium, Zugriff auf Installationsdaten, ein vorbereiteter Datenträger und eine geplante Systemkonfiguration benötigt. Installationsdaten können lokal auf USB, DVD oder einem Image liegen oder über aktuelle Netzwerkverfahren wie PXE, HTTP Boot und ein Deployment-System bereitgestellt werden. FTP ist dafür heute nicht die einzige und häufig nicht die bevorzugte Möglichkeit.',
+      ], image: { src: '/images/hardware/speicher/partitionierung-bootmodelle.svg', alt: 'Vergleich der Startketten BIOS mit MBR und UEFI mit GPT sowie redundanter Aufbau einer GUID Partition Table', caption: 'BIOS/MBR und UEFI/GPT sind unterschiedliche Startmodelle. UEFI lädt eine EFI-Anwendung aus der EFI System Partition; GPT hält Header und Partitionseinträge zusätzlich als Sicherung am Datenträgerende.' } },
+      { heading: 'BIOS: historischer PC-Firmwarestandard', paragraphs: [
+        'BIOS steht für Basic Input/Output System. Es initialisiert klassische PC-Hardware, führt den Power-on Self-Test aus, wählt ein Startgerät und lädt beim Festplattenstart den ersten Sektor an die Adresse 0000:7C00. Der dortige MBR-Bootcode muss mit sehr wenig Platz auskommen und lädt deshalb meist weitere Bootloaderstufen.',
+        'Der Prozessor startet auf x86 zunächst in einem zum Real Mode kompatiblen Zustand. Daraus folgt jedoch nicht, dass das Betriebssystem nur 16-Bit-Code oder höchstens 1 MiB RAM verwenden kann. Der Bootloader beziehungsweise Kernel schaltet später in Protected Mode oder Long Mode und verwendet den verfügbaren Adressraum. Die Real-Mode-Grenze betrifft die frühe Startphase und die klassischen BIOS-Dienste.',
+        'Die Bytes 55 AA am Ende eines MBR kennzeichnen einen gültig aufgebauten Bootsektor. Sie allein beweisen weder, dass ein funktionsfähiges Betriebssystem vorhanden ist, noch machen sie ein Medium automatisch startfähig. Ob und wie BIOS-Firmware Signatur, Bootcode und aktive Partition auswertet, gehört zum jeweiligen Bootpfad.',
+      ] },
+      { heading: 'UEFI: moderner Firmwarestandard', paragraphs: [
+        'UEFI steht für Unified Extensible Firmware Interface. Der aktuelle Standard ist UEFI 2.11. UEFI definiert Boot Manager, Gerätepfade, Variablen, ausführbare EFI-Anwendungen, Laufzeitdienste und Protokolle. Grafische Oberflächen und Netzwerkfunktionen sind möglich, aber nicht jede Firmware muss jede Komfortfunktion anbieten.',
+        'Beim normalen Datenträgerstart liest UEFI eine EFI-Anwendung aus der EFI System Partition (ESP). Die ESP verwendet ein von UEFI unterstütztes FAT-Dateisystem; auf heutigen Windows-x64-Systemen ist FAT32 üblich und vorgeschrieben. UEFI „versteht“ deshalb nicht pauschal jedes FAT- oder beliebige Dateisystem. Boot-Einträge liegen als Firmwarevariablen vor und verweisen auf eine konkrete Datei, beispielsweise den Windows Boot Manager oder GRUB/shim.',
+        'CSM steht für Compatibility Support Module und emuliert Teile des historischen BIOS-Starts. Es ist auf vielen aktuellen Plattformen nicht mehr vorhanden oder standardmäßig deaktiviert. Für Neuinstallationen wird UEFI ohne CSM empfohlen. Ein System kann dennoch mehrere UEFI-Bootloader, Installationsmedien und Rettungssysteme besitzen; UEFI schließt einen Rescue-Start keineswegs aus.',
+      ], table: {
+        headers: ['Merkmal', 'Legacy-BIOS', 'UEFI'],
+        rows: [
+          ['Bootquelle', 'Bootcode im ersten Sektor, anschließend weitere Stufen', 'EFI-Anwendung aus einer ESP oder über einen definierten Netzwerkpfad'],
+          ['Datenträgerschema beim Windows-Systemstart', 'Üblicherweise MBR', 'GPT erforderlich'],
+          ['Bootverwaltung', 'Bootreihenfolge und Bootcode auf Datenträgern', 'Firmwarevariablen mit Geräte- und Dateipfaden'],
+          ['Sicherer Start', 'Kein standardisiertes Secure Boot', 'Secure Boot kann EFI-Images vor der Ausführung prüfen'],
+          ['Aktuelle Bedeutung', 'Legacy- und Spezialfälle', 'Standard für moderne PCs und Server'],
+        ],
+      } },
+      { heading: 'Secure Boot richtig einordnen', paragraphs: [
+        'Secure Boot ist ein UEFI-Mechanismus zur Signaturprüfung von EFI-Treibern und Bootanwendungen. Die Firmware vertraut Schlüsseln und Zertifikaten in ihren Signaturdatenbanken und verweigert Images, deren Signatur nicht vertrauenswürdig ist oder die gesperrt wurden. Secure Boot verschlüsselt den Datenträger nicht und ersetzt weder TPM, BitLocker/LUKS noch die Sicherheitsfunktionen des Betriebssystems.',
+        'Freie Betriebssysteme werden nicht grundsätzlich ausgeschlossen. Viele Linux-Distributionen verwenden einen signierten shim-Bootloader und eine weitere Vertrauenskette. Eigene Schlüssel oder ein deaktivierter Secure-Boot-Modus sind je nach Plattform ebenfalls möglich. Entscheidend sind Firmwarekonfiguration, Signaturen und Richtlinien, nicht die Lizenzform des Betriebssystems.',
+      ], bullets: [
+        'Secure Boot setzt UEFI-Betrieb ohne aktives Legacy-CSM voraus.',
+        'Ein gültig signierter Bootloader kann trotzdem verwundbar sein; Sperrlisten und Updates bleiben notwendig.',
+        'Firmwarepasswort, TPM, Laufwerksverschlüsselung und Secure Boot schützen unterschiedliche Angriffsflächen.',
+        'Vor Firmware- oder Schlüsseländerungen Wiederherstellungsschlüssel einer Laufwerksverschlüsselung sichern.',
+      ] },
+      { heading: 'Installationsplanung', timeline: [
+        { label: '1. Hardware und Daten sichern', text: 'Kompatibilität prüfen, wichtige Daten extern sichern und die exakte Zielplatte identifizieren.' },
+        { label: '2. Startmodus festlegen', text: 'Für aktuelle Systeme UEFI wählen, CSM nach Möglichkeit deaktivieren und Secure-Boot-Anforderungen klären.' },
+        { label: '3. Installationsquelle vorbereiten', text: 'USB-, optisches oder Netzwerkmedium passend zum Firmwaremodus erstellen und Integrität prüfen.' },
+        { label: '4. Partitionsschema planen', text: 'GPT, ESP, Betriebssystem-, Daten-, Swap- und Recovery-Bereiche anhand des Einsatzzwecks festlegen.' },
+        { label: '5. Partitionieren und formatieren', text: 'Partitionstabelle und Partitionen anlegen, anschließend passende Dateisysteme oder Volume-Manager einrichten.' },
+        { label: '6. Betriebssystem installieren', text: 'Bootloader, Benutzer, Hostname, Netzwerk, Mountpunkte, Zeitzone und weitere Systemeinstellungen konfigurieren.' },
+        { label: '7. Start und Wiederherstellung testen', text: 'UEFI-Boot-Eintrag, Secure Boot, Updates, Rettungsmedium und Wiederherstellungsweg kontrollieren.' },
+      ] },
+      { heading: 'Was ist eine Partition?', paragraphs: [
+        'Eine Partition ist ein zusammenhängender, durch Start-LBA und Länge beschriebener Bereich eines Blockgeräts. Die Partitionstabelle beschreibt diese Bereiche und ihre Typen. Erst ein Dateisystem wie NTFS, ext4, XFS oder FAT32 macht eine normale Dateiablage möglich. Alternativ kann eine Partition als Swap, RAID-Mitglied, verschlüsselter Container, Physical Volume oder ZFS-vdev dienen.',
+        'Partitionen können Betriebssystem, Benutzerdaten, Recovery-Umgebung und andere Aufgaben trennen. Linux kann Dateisysteme mit unterschiedlichen Mountoptionen einbinden, etwa read-only, noexec, nosuid oder nodev. Solche Optionen reduzieren bestimmte Risiken, sind aber kein vollständiges Sicherheitskonzept. Eine separate /tmp-Partition ist möglich, heute werden dafür auch tmpfs, Namespaces und systemd-Mechanismen verwendet.',
+        'Eine pauschale Leistungssteigerung durch mehrere Partitionen ist bei demselben physischen Medium nicht zu erwarten. Vorteile entstehen eher durch Organisation, Wiederherstellung, getrennte Kapazitätsgrenzen, verschiedene Dateisysteme oder die Verteilung auf wirklich unabhängige Datenträger.',
+      ] },
+      { heading: 'CHS und LBA', paragraphs: [
+        'CHS adressiert historische Laufwerke über Cylinder, Head und Sector. Die Geometrie passte schon bei späteren HDDs nicht mehr direkt zur realen Anordnung und wurde durch Übersetzungen erweitert. Moderne Betriebssysteme und Controller verwenden Logical Block Addressing (LBA): Blöcke werden vom Anfang des Geräts fortlaufend nummeriert.',
+        'Partitionstabellen speichern Start und Länge deshalb heute als LBA-Werte. Bei MBR existieren zusätzlich historische CHS-Felder, die moderne Werkzeuge meist nur noch als Kompatibilitätswerte setzen. Bei GPT spielen CHS-Werte keine Rolle.',
+      ] },
+      { heading: 'Aufbau des Master Boot Record', paragraphs: [
+        'Der MBR belegt den ersten logischen Sektor, typischerweise 512 Byte an LBA 0. Das klassische Layout enthält bis zu 440 Byte Bootcode, eine 4 Byte lange Datenträgersignatur, zwei reservierte Byte, vier Partitionseinträge zu je 16 Byte und die Abschlusskennung 55 AA. Manche Bootloader verwenden Teilbereiche abweichend; die Tabelle und Signatur müssen jedoch an ihren festgelegten Positionen liegen.',
+        'Jeder Partitionseintrag enthält unter anderem Boot-Indikator, historischen Start- und End-CHS-Wert, einen 1-Byte-Typcode, Start-LBA und Anzahl der Sektoren. Der Boot-Indikator 80h kennzeichnet die aktive Partition; 00h bedeutet nicht aktiv. Der Typcode beschreibt die erwartete Verwendung, ist aber kein zuverlässiger Ersatz für die Prüfung des tatsächlichen Inhalts.',
+      ], image: { src: '/images/hardware/speicher/mbr-datentraegeraufbau.svg', alt: 'Aufteilung eines klassischen MBR-Datenträgers mit Bootcode, Datenträgersignatur, Partitionstabelle, Bootsektorkennung und Partitionen', caption: 'MBR im direkten Vergleich zu GPT: Sämtliche Verwaltungsdaten liegen nur in LBA 0. Es gibt weder einen Sicherungsheader noch Prüfsummen für die Partitionstabelle.' }, table: {
+        headers: ['Offset', 'Größe', 'Inhalt'],
+        rows: [
+          ['0x000', 'bis 440 Byte', 'Bootcode der ersten Stufe beziehungsweise frei verwendbarer Bereich'],
+          ['0x1B8', '4 Byte', 'Windows/NT-Datenträgersignatur'],
+          ['0x1BC', '2 Byte', 'reserviert'],
+          ['0x1BE', '64 Byte', 'vier Partitionseinträge mit jeweils 16 Byte'],
+          ['0x1FE', '2 Byte', 'Bootsektorkennung 55 AA'],
+        ],
+      } },
+      { heading: 'Primäre, erweiterte und logische MBR-Partitionen', paragraphs: [
+        'Die MBR-Tabelle besitzt nur vier Einträge. Diese können vier primäre Partitionen beschreiben oder einen Eintrag für eine erweiterte Partition verwenden. Die erweiterte Partition ist ein Container; innerhalb davon bilden Extended Boot Records eine verkettete Liste logischer Partitionen.',
+        'Ein EBR enthält normalerweise keinen für den Start benötigten Haupt-Bootcode. Sein erster relevanter Eintrag beschreibt die zugehörige logische Partition, ein weiterer verweist relativ zum Anfang der erweiterten Partition auf den nächsten EBR. Praktische Betriebssystemgrenzen verhindern eine tatsächlich unbegrenzte Anzahl logischer Partitionen.',
+      ], table: {
+        headers: ['MBR-Typ', 'Bedeutung'],
+        rows: [
+          ['Primär', 'Direkt in einem der vier MBR-Einträge beschrieben.'],
+          ['Erweitert', 'Container für logische Partitionen; historische Typcodes sind unter anderem 05h und 0Fh.'],
+          ['Logisch', 'Innerhalb der erweiterten Partition über eine EBR-Kette beschrieben.'],
+        ],
+      } },
+      { heading: 'Die MBR-Kapazitätsgrenze', paragraphs: [
+        'Start-LBA und Sektoranzahl sind im MBR jeweils 32 Bit breit. Bei 512 Byte großen logischen Sektoren können dadurch maximal 2³² Sektoren adressiert werden. Das ergibt 2 TiB. 4Kn-Geräte verschieben die mathematische Grenze auf 16 TiB, lösen aber nicht die übrigen MBR-Einschränkungen und können Kompatibilitätsprobleme verursachen. Für aktuelle große Datenträger ist GPT die richtige Wahl.',
+      ], formulas: [
+        { label: 'MBR-Grenze bei 512-Byte-Sektoren', formula: '2³² Sektoren × 512 Byte = 2.199.023.255.552 Byte', example: ['2.199.023.255.552 Byte ÷ 1.099.511.627.776 Byte/TiB', '= 2 TiB adressierbarer Bereich'] },
+      ] },
+      { heading: 'GUID Partition Table (GPT)', paragraphs: [
+        'GPT steht für GUID Partition Table und ist Bestandteil des UEFI-Standards. Sie verwendet 64-Bit-LBA-Felder, global eindeutige Kennungen für Datenträger, Partitionstyp und einzelne Partition, CRC32-Prüfsummen sowie eine Sicherung der Verwaltungsdaten am Ende des Datenträgers.',
+        'LBA 0 enthält weiterhin einen Protective MBR. Sein Typcode EEh signalisiert älteren MBR-Werkzeugen, dass der Datenträger belegt ist. Der primäre GPT-Header liegt üblicherweise an LBA 1, danach folgt das primäre Partition Entry Array. Am Datenträgerende liegen Sicherungseinträge und Backup-Header. Das erlaubt Erkennung und begrenzte Reparatur beschädigter Verwaltungsdaten, ersetzt aber kein Backup der Nutzdaten.',
+        'Der Standard erlaubt sehr große Datenträger; die konkrete Grenze hängt von logischer Blockgröße, Betriebssystem, Treibern und Implementierung ab. Windows legt bei GPT standardmäßig Platz für 128 Partitionseinträge an und unterstützt damit bis zu 128 Partitionen pro Datenträger. Die oft genannte theoretische 8-ZiB-Grenze gilt für 64-Bit-LBA bei 512-Byte-Blöcken, ist aber keine allgemeine Produktfreigabe.',
+      ], table: {
+        headers: ['Eigenschaft', 'MBR', 'GPT'],
+        rows: [
+          ['Adressierung', '32-Bit Start-LBA und Sektoranzahl', '64-Bit-LBA-Felder'],
+          ['Partitionen', 'Vier primäre Einträge; mehr über erweiterte Partition', 'Unter Windows standardmäßig bis zu 128 Einträge'],
+          ['Typkennung', '1-Byte-Typcode', '128-Bit-Typ-GUID'],
+          ['Identität', 'Optionale 32-Bit-Datenträgersignatur', 'Disk GUID und eindeutige Partition GUIDs'],
+          ['Integritätsprüfung', 'Keine Prüfsumme der Tabelle', 'CRC32 für Header und Partition Entry Array'],
+          ['Redundanz', 'Keine standardmäßige Sicherung', 'Primärer und Backup-Header mit Eintragsarrays'],
+        ],
+      } },
+      { heading: 'Wichtige GPT-Partitionstypen', paragraphs: [
+        'Eine Typ-GUID beschreibt die vorgesehene Verwendung einer Partition. Die einzelne Partition besitzt zusätzlich eine eigene Unique Partition GUID. Beides darf nicht verwechselt werden. Ein Dateisystem lässt sich nicht allein aus der Typ-GUID sicher bestimmen.',
+      ], table: {
+        headers: ['Partitionstyp', 'Einsatz'],
+        rows: [
+          ['EFI System Partition (ESP)', 'Enthält EFI-Bootloader, Treiber und Bootmanagerdaten; FAT-Dateisystem.'],
+          ['Microsoft Reserved (MSR)', 'Reservierter Verwaltungsbereich auf Windows-GPT-Datenträgern.'],
+          ['Microsoft Basic Data', 'Typischer Bereich für NTFS, ReFS oder andere Windows-Datenvolumes.'],
+          ['Windows Recovery', 'Windows Recovery Environment und Hersteller-/Wiederherstellungsfunktionen.'],
+          ['Linux filesystem data', 'Allgemeine Linux-Dateisystempartition.'],
+          ['Linux swap', 'Auslagerungsbereich und optionaler Ruhezustand, passend dimensioniert.'],
+          ['Linux LVM', 'Physical Volume für den Logical Volume Manager.'],
+          ['BIOS boot partition', 'Kleiner Bereich für GRUB-Code bei BIOS-Start von GPT, kein Dateisystem.'],
+        ],
+      } },
+      { heading: 'ESP, MSR, Betriebssystem und Recovery bei Windows', paragraphs: [
+        'Eine typische UEFI-Windows-Installation auf GPT enthält eine FAT32-formatierte EFI System Partition, eine Microsoft Reserved Partition, die Windows-Partition und eine getrennte Windows-Recovery-Partition. Größen und Reihenfolge richten sich nach der aktuellen Microsoft-Dokumentation und dem Deployment-Szenario; starre, aus älteren Versionen übernommene Werte sollten nicht ungeprüft verwendet werden.',
+        'Der UEFI-Modus und das Partitionsschema des Systemdatenträgers müssen zusammenpassen. Wird Windows Setup im UEFI-Modus gestartet, erwartet es für den Systemstart GPT. Wird das Medium versehentlich im Legacy-Modus gestartet, kann eine falsche Installation oder eine Fehlermeldung entstehen. Zusätzliche reine Datenträger können unabhängig vom Systemstart MBR oder GPT verwenden, wobei GPT meist vorzuziehen ist.',
+      ] },
+      { heading: 'Partition, Dateisystem, Volume und Pool unterscheiden', table: {
+        headers: ['Ebene', 'Beispiele', 'Aufgabe'],
+        rows: [
+          ['Blockgerät', 'NVMe-SSD, SATA-HDD, virtuelles Laufwerk', 'Stellt adressierbare Blöcke bereit.'],
+          ['Partitionstabelle', 'GPT, MBR', 'Teilt das Blockgerät in Bereiche und kennzeichnet deren Verwendung.'],
+          ['Partition', '/dev/nvme0n1p2, Windows-Datenträgerpartition', 'Begrenzter Bereich des Blockgeräts.'],
+          ['Volume-Management', 'Linux LVM, Windows Storage Spaces, md RAID', 'Abstrahiert, kombiniert, spiegelt oder verteilt Speicherbereiche.'],
+          ['Dateisystem', 'NTFS, ReFS, ext4, XFS, FAT32', 'Verwaltet Dateien, Verzeichnisse, Metadaten und freien Platz.'],
+          ['Storage-Pool-Dateisystem', 'ZFS, btrfs in bestimmten Konfigurationen', 'Verbindet Volume-/Pool- und Dateisystemfunktionen enger.'],
+        ],
+      }, paragraphs: [
+        'Der historische „dynamische Datenträger“ von Windows ist für neue allgemeine Bereitstellungen nicht mit modernen Storage-Spaces-Konzepten gleichzusetzen. ZFS ist ebenfalls nicht einfach nur ein virtuelles Laufwerk, sondern kombiniert Storage-Pools, Volumes, Dateisysteme, Prüfsummen und weitere Funktionen.',
+      ] },
+      { heading: 'Alignment: Partitionsgrenzen richtig ausrichten', paragraphs: [
+        'Advanced-Format-HDDs arbeiten typischerweise mit 4-KiB-Physischen Sektoren, auch wenn 512e nach außen 512-Byte-Blöcke emuliert. SSDs verwalten NAND intern in Pages und Erase Blocks, deren Größe das Laufwerk dem Host nicht vollständig offenlegt. Die Aussage, SSDs hätten einfach „4-kB- oder 8-kB-Sektoren“, vermischt interne Flash-Strukturen mit logischen Blockgrößen.',
+        'Beginnt eine Partition ungünstig, kann ein Dateisystemblock mehrere physische Sektoren berühren. Das verursacht zusätzliche Lese-, Änderungs- und Schreibvorgänge. Historische MBR-Tools starteten die erste Partition häufig bei LBA 63; 63 × 512 Byte ist nicht durch 4096 Byte teilbar. Moderne Werkzeuge richten standardmäßig an 1-MiB-Grenzen aus. Das ist durch übliche Sektor- und RAID-Stripe-Einheiten teilbar und bietet ausreichend Spielraum für viele Speichertechniken.',
+      ], formulas: [
+        { label: 'Historische Fehlausrichtung', formula: 'Startoffset = 63 × 512 Byte = 32.256 Byte', example: ['32.256 Byte ÷ 4.096 Byte = 7,875', 'Der Start liegt nicht auf einer 4-KiB-Grenze.'] },
+        { label: 'Moderner 1-MiB-Start', formula: 'Startoffset = 2.048 × 512 Byte = 1.048.576 Byte', example: ['1.048.576 Byte ÷ 4.096 Byte = 256', 'Der Start liegt exakt auf einer 4-KiB-Grenze.'] },
+      ] },
+      { heading: 'Werkzeuge unter Windows, Linux und FreeBSD', table: {
+        headers: ['System', 'Werkzeug', 'Einsatz'],
+        rows: [
+          ['Windows', 'Datenträgerverwaltung', 'Grafisches Erstellen, Löschen, Formatieren und Verwalten üblicher Volumes.'],
+          ['Windows', 'diskpart / PowerShell Storage', 'Skriptbare Datenträger-, Partitions- und Volume-Verwaltung.'],
+          ['Windows', 'MBR2GPT', 'Unterstützte Konvertierung eines Windows-Systemdatenträgers von MBR zu GPT nach Prüfung.'],
+          ['Linux', 'fdisk / cfdisk / sfdisk', 'Aktuelle util-linux-Versionen verwalten MBR und GPT.'],
+          ['Linux', 'parted', 'MBR/GPT, Größenangaben und Alignmentinformationen; gut für Skripte und große Datenträger.'],
+          ['Linux', 'gdisk / sgdisk', 'GPT-orientierte interaktive beziehungsweise skriptbare Verwaltung.'],
+          ['Linux', 'lsblk / blkid / findmnt', 'Blockgeräte, Signaturen, Dateisysteme und Mounts anzeigen.'],
+          ['FreeBSD', 'gpart', 'GEOM-basiertes Verwalten von GPT und weiteren Schemata.'],
+        ],
+      }, paragraphs: [
+        'Aktuelle Linux-fdisk-Versionen sind nicht mehr auf MBR beschränkt. Das alte BSD disklabel ist für bestimmte Legacy-Layouts relevant, während moderne FreeBSD-Systeme üblicherweise gpart verwenden. Vor schreibenden Befehlen sind Gerätename, Modell, Größe, Seriennummer und vorhandene Signaturen mehrfach zu prüfen.',
+      ] },
+      { heading: 'Sicheres Partitionierungslabor mit einer Imagedatei', paragraphs: [
+        'Partitionierungsbefehle können in Sekunden vollständige Datenträgerstrukturen überschreiben. Für Übungen wird deshalb eine Imagedatei statt einer realen SSD oder HDD verwendet. Die folgenden Linux-Befehle benötigen passende Rechte und dürfen nur auf das neu erzeugte Loop-Gerät angewendet werden. Der von losetup ausgegebene Gerätename wird ausdrücklich kontrolliert.',
+      ], timeline: [
+        { label: '1. Leeres Abbild anlegen', text: 'truncate -s 2G ~/partition-lab.img erzeugt eine dünn bereitgestellte 2-GiB-Datei ohne unnötiges Schreiben von Nullen.' },
+        { label: '2. Loop-Gerät verbinden', text: 'sudo losetup --find --show --partscan ~/partition-lab.img gibt beispielsweise /dev/loop0 zurück.' },
+        { label: '3. Identität kontrollieren', text: 'lsblk -o NAME,SIZE,TYPE,MODEL überprüft Größe und Typ. Niemals einen geratenen /dev/sdX-Namen verwenden.' },
+        { label: '4. GPT und Partitionen anlegen', text: 'Mit fdisk, gdisk oder parted auf dem bestätigten Loop-Gerät arbeiten; Änderungen vor dem Schreiben nochmals anzeigen.' },
+        { label: '5. Ergebnis auslesen', text: 'fdisk -l, parted print oder sgdisk -p zeigen Schema, Start-LBA, Größe und Typ.' },
+        { label: '6. Loop-Gerät trennen', text: 'sudo losetup -d /dev/loopX trennt ausschließlich das zuvor ausgegebene Gerät; danach kann die Imagedatei entfernt werden.' },
+      ], formulas: [
+        { label: 'Beispiel: GPT mit parted im Labor', formula: 'sudo parted -a optimal /dev/loopX --script mklabel gpt', example: ['sudo parted -a optimal /dev/loopX --script mkpart primary 1MiB 1025MiB', 'sudo parted /dev/loopX unit MiB print', 'X immer durch die tatsächlich ausgegebene Loop-Nummer ersetzen.'] },
+      ] },
+      { heading: 'MBR und GPT untersuchen', paragraphs: [
+        'Lesende Werkzeuge machen die Strukturen sichtbar. Unter Linux zeigen fdisk -l, sfdisk -d, parted print und sgdisk -p eine Partitionstabelle. sgdisk -i 1 zeigt Details zur ersten GPT-Partition. Hexdump oder od können einzelne Bytes darstellen, sollten im Unterricht aber durch eine erklärende Strukturübersicht ergänzt werden.',
+        'Ein bloßes Auslesen des Bytes an Offset 450 zeigt beim MBR den Typcode des ersten Partitionseintrags. Bei einem Protective MBR ist dort typischerweise EEh zu finden. Daraus folgt jedoch nicht, dass der GPT-Header oder seine CRC korrekt ist. GPT-fähige Werkzeuge prüfen dafür Header, Eintragsarray und Sicherungskopie.',
+      ] },
+      { heading: 'Dateisysteme nach der Partitionierung', paragraphs: [
+        'Partitionieren und Formatieren sind getrennte Schritte. mkfs-Werkzeuge erzeugen ein Dateisystem, mkswap initialisiert einen Linux-Swap-Bereich. Der generische Aufruf mkfs -t ext4 existiert, üblicher sind direkte Programme wie mkfs.ext4, mkfs.xfs oder mkfs.vfat. Der falsche Gerätename zerstört vorhandene Daten, weshalb auch hier ausschließlich bestätigte Zielpartitionen verwendet werden.',
+        'Ein Dateisystem organisiert Daten in Blöcken beziehungsweise Clustern und hält Metadaten über Dateien, Verzeichnisse, Eigentümer, Zeiten und freie Bereiche. Superblöcke enthalten zentrale Strukturinformationen. Journaling protokolliert beabsichtigte Metadatenänderungen beziehungsweise - je nach Modus - zusätzlich Daten, damit das Dateisystem nach einem Abbruch konsistent wiederhergestellt werden kann. Journaling ist kein Backup.',
+      ], table: {
+        headers: ['Begriff', 'Bedeutung'],
+        rows: [
+          ['Block / Cluster', 'Kleinste vom Dateisystem gemeinsam verwaltete Zuordnungseinheit.'],
+          ['Metadaten', 'Informationen über Struktur und Eigenschaften, nicht der eigentliche Dateiinhalt.'],
+          ['Superblock', 'Zentrale Parameter und Statusinformationen eines Unix-artigen Dateisystems; häufig mit Sicherungskopien.'],
+          ['Journal', 'Protokoll geplanter Änderungen zur Konsistenzwiederherstellung nach einem Abbruch.'],
+          ['Mountpunkt', 'Verzeichnis, an dem ein Dateisystem in den Namensraum eingebunden wird.'],
+        ],
+      } },
+      { heading: 'Fehler vermeiden und Wiederherstellung planen', bullets: [
+        'Vor jeder Änderung Backup und Wiederherstellbarkeit prüfen; Partitionieren ersetzt kein Backup.',
+        'Gerät über Modell, Seriennummer, Kapazität und Verbindung identifizieren - nicht nur über /dev/sdX.',
+        'Firmwaremodus und Systemdatenträgerschema vor der Installation kontrollieren.',
+        'Bei UEFI die ESP nicht als normale Datenpartition verwenden oder mit Betriebssystemdateien überladen.',
+        'Partitionstyp und tatsächliches Dateisystem getrennt prüfen.',
+        'Alignment moderne Werkzeuge automatisch wählen lassen und anschließend Startoffset kontrollieren.',
+        'Vor einem Schreibbefehl die geplante Tabelle anzeigen; bei Automatisierung Tests mit Images durchführen.',
+        'Nach Änderungen Bootfähigkeit, Recovery-Umgebung, Verschlüsselungsschlüssel und Datensicherung testen.',
+      ] },
+    ],
+    notes: [
+      'Alle Themen des Ausgangsdokuments wurden übernommen: Installation, BIOS, UEFI, Secure Boot, MBR, CHS/LBA, primäre/erweiterte/logische Partitionen, EBR, GPT, PMBR, GUIDs, Volumes, Alignment, Werkzeuge, Loopback-Labor, Dateisystemblöcke, Superblock und Journaling.',
+      'Die Real-Mode-Aussage wurde korrigiert: BIOS startet x86 zunächst im 16-Bit-kompatiblen Modus, begrenzt das spätere Betriebssystem aber nicht auf 1 MiB RAM.',
+      'Die Aussage, nach einem UEFI-Start seien keine weiteren UEFI- oder Rettungssysteme möglich, wurde entfernt. Mehrere UEFI-Bootloader und Rescue-Medien sind regulär möglich.',
+      'Secure Boot wird nicht mehr als pauschales Hindernis für freie Betriebssysteme dargestellt; signierte Linux-Bootketten und eigene Schlüssel wurden eingeordnet.',
+      'UEFI-FAT-Unterstützung wurde präzisiert: Die ESP nutzt ein UEFI-kompatibles FAT-Dateisystem; UEFI unterstützt nicht automatisch beliebige Dateisysteme.',
+      'MBR-Signatur, aktive Partition, 2-TiB-Grenze und 4Kn-Ausnahme wurden differenziert erklärt.',
+      'GPT-Redundanz, CRC32, Disk-/Typ-/Partition-GUID, ESP, MSR, Recovery und BIOS-Boot-Partition wurden ergänzt beziehungsweise korrigiert.',
+      'Die pauschale SSD-Sektorgrößenangabe wurde durch die Trennung von logischen Blöcken, NAND-Pages und Erase Blocks ersetzt.',
+      'Linux-fdisk wird aktuell als GPT- und MBR-fähig eingeordnet; Windows Storage Spaces und die Rolle von ZFS wurden ergänzt.',
+      'Die Übung verwendet eine sichere Imagedatei mit Loop-Gerät und truncate statt schreibintensivem dd auf einem möglicherweise verwechselten Datenträger.',
+    ],
+    sources: [
+      { label: 'UEFI Forum: UEFI Specification 2.11', url: 'https://uefi.org/specs/UEFI/2.11/' },
+      { label: 'UEFI Forum: Boot Manager und Secure-Boot-Variablen', url: 'https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html' },
+      { label: 'Microsoft: Windows im UEFI- oder Legacy-BIOS-Modus starten', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode?view=windows-11' },
+      { label: 'Microsoft: MBR- und GPT-Partitionsschema konvertieren und einordnen', url: 'https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-a-gpt-disk-into-an-mbr-disk' },
+      { label: 'Microsoft: UEFI/GPT-Partitionierung für Windows', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11' },
+      { label: 'Microsoft: Windows Setup mit MBR oder GPT', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-installing-using-the-mbr-or-gpt-partition-style?view=windows-11' },
+      { label: 'util-linux: fdisk-Handbuch', url: 'https://man7.org/linux/man-pages/man8/fdisk.8.html' },
+      { label: 'GNU Parted: Benutzerhandbuch', url: 'https://www.gnu.org/software/parted/manual/parted.html' },
+      { label: 'FreeBSD: gpart-Handbuch', url: 'https://man.freebsd.org/cgi/man.cgi?query=gpart&sektion=8' },
+    ],
+  },
+  '7-hardware-speicher-7-4-arbeitsspeicher-kennwerte-berechnungen': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'Kennwerte von Arbeitsspeicher beschreiben nicht nur seine Kapazität. Für Auswahl, Vergleich und Fehlersuche müssen DDR-Generation, Datenrate, theoretische Bandbreite, Speicherkanäle, Timings, Spannung, Bauform und Modulorganisation gemeinsam betrachtet werden. Besonders wichtig ist die Trennung von Taktfrequenz in MHz und Übertragungsrate in MT/s: DDR4-3200 steht für 3.200 Millionen Transfers pro Sekunde, nicht für einen physikalischen Takt von 3.200 MHz.',
+    sections: [
+      { heading: 'Die wichtigsten Kennwerte im Überblick', table: {
+        headers: ['Kennwert', 'Beispiel', 'Bedeutung'],
+        rows: [
+          ['Kapazität', '16 GB', 'Datenmenge eines Moduls; die nutzbare Gesamtkapazität ergibt sich aus allen kompatibel bestückten Modulen.'],
+          ['DDR-Generation', 'DDR4 / DDR5', 'Elektrische und mechanische Generation. Verschiedene Generationen sind nicht untereinander steckkompatibel.'],
+          ['Datenrate', 'DDR5-6000', '6.000 MT/s je Datenleitung. MT/s bezeichnet Transfers pro Sekunde und ist keine reine Taktfrequenz.'],
+          ['PC-Kennung', 'PC5-48000', 'Gerundete theoretische Bandbreite eines 64-Bit-Datenpfads in MB/s: 6.000 MT/s × 8 Byte = 48.000 MB/s.'],
+          ['Timings', '30-36-36-76', 'Wartezeiten in Taktzyklen, typischerweise CL-tRCD-tRP-tRAS. Erst mit der Datenrate werden daraus Zeiten in Nanosekunden.'],
+          ['Spannung', 'z. B. 1,1 V', 'Versorgungs- oder Profilwert; zulässige Werte hängen von Standard, Modul und Plattform ab.'],
+          ['Bauform', 'DIMM / SO-DIMM', 'Mechanische Modulform für Desktop-/Server- beziehungsweise kompakte Notebook-Systeme.'],
+          ['Organisation', '1Rx8 / 2Rx8', 'Anzahl der Ranks und Datenbreite der DRAM-Bausteine; wichtig für Kompatibilität und Bestückungsregeln.'],
+          ['Fehlerkorrektur / Pufferung', 'ECC UDIMM / RDIMM', 'ECC ergänzt Prüfbits. Registered Module entlasten zusätzlich den Speichercontroller elektrisch.'],
+        ],
+      } },
+      { heading: 'Datenrate und physikalischer Takt', paragraphs: [
+        'DDR bedeutet Double Data Rate. Pro Taktschwingungszyklus werden Daten an der steigenden und an der fallenden Flanke übertragen. Deshalb ist die nominelle Datenrate doppelt so groß wie die zugrunde liegende I/O-Taktfrequenz. DDR4-3200 arbeitet somit mit 3.200 MT/s bei etwa 1.600 MHz I/O-Takt; DDR5-6000 mit 6.000 MT/s bei etwa 3.000 MHz I/O-Takt.',
+        'Produktseiten verwenden umgangssprachlich häufig MHz für den Wert hinter DDR4 oder DDR5. Fachlich korrekt ist dort MT/s. MHz beschreibt Zyklen pro Sekunde, MT/s die Anzahl der Datentransfers. Diese Unterscheidung verhindert Fehler bei Latenz- und Bandbreitenberechnungen.',
+      ], formulas: [
+        { label: 'I/O-Takt aus der DDR-Datenrate', formula: 'I/O-Takt in MHz = Datenrate in MT/s ÷ 2', example: ['DDR4-3200: 3.200 ÷ 2 = 1.600 MHz', 'DDR5-6000: 6.000 ÷ 2 = 3.000 MHz', 'DDR5-8000: 8.000 ÷ 2 = 4.000 MHz'] },
+      ] },
+      { heading: 'Theoretische Speicherbandbreite', paragraphs: [
+        'Ein gewöhnlicher DDR4- oder DDR5-DIMM stellt ohne ECC insgesamt 64 Datenleitungen bereit. 64 Bit entsprechen 8 Byte. Die theoretische Bandbreite eines 64-Bit-Datenpfads ergibt sich deshalb aus Datenrate × 8 Byte. Das Ergebnis ist eine Obergrenze; Protokollaufwand, Zugriffsmuster, Speichercontroller und CPU begrenzen die praktisch erreichbare Nutzdatenrate.',
+        'DDR5 teilt einen DIMM intern in zwei unabhängige 32-Bit-Subchannels auf; bei ECC sind es zweimal 40 Bit einschließlich Prüfbits. Beide Subchannels ergeben für Nutzdaten zusammen weiterhin 64 Bit. Sie dürfen nicht mit den Speicherkanälen des Prozessors verwechselt werden. Mehrere aktive CPU-Speicherkanäle vervielfachen die theoretische Gesamtbandbreite nur, wenn Plattform und Bestückung diese parallel nutzen.',
+      ], formulas: [
+        { label: 'Bandbreite eines Datenpfads', formula: 'Bandbreite in GB/s = Datenrate in MT/s × Busbreite in Bit ÷ 8 ÷ 1.000', example: ['DDR4-3200: 3.200 × 64 ÷ 8 ÷ 1.000 = 25,6 GB/s', 'DDR5-6000: 6.000 × 64 ÷ 8 ÷ 1.000 = 48 GB/s', 'DDR5-8000: 8.000 × 64 ÷ 8 ÷ 1.000 = 64 GB/s'] },
+        { label: 'Gesamtbandbreite mehrerer CPU-Speicherkanäle', formula: 'Gesamtbandbreite = Bandbreite je Kanal × Anzahl aktiver Kanäle', example: ['Dual-Channel mit DDR4-3200: 25,6 × 2 = 51,2 GB/s', 'Dual-Channel mit DDR5-6000: 48 × 2 = 96 GB/s', 'Die Modulanzahl allein beweist noch keinen Mehrkanalbetrieb; die Bestückungsregeln der Plattform sind maßgeblich.'] },
+      ], table: {
+        headers: ['DDR-Bezeichnung', 'PC-Bezeichnung', 'Bandbreite je 64-Bit-Datenpfad'],
+        rows: [
+          ['DDR4-2933', 'PC4-23400', 'ca. 23,5 GB/s'],
+          ['DDR4-3200', 'PC4-25600', '25,6 GB/s'],
+          ['DDR5-4800', 'PC5-38400', '38,4 GB/s'],
+          ['DDR5-5200', 'PC5-41600', '41,6 GB/s'],
+          ['DDR5-6000', 'PC5-48000', '48,0 GB/s'],
+          ['DDR5-8000', 'PC5-64000', '64,0 GB/s'],
+        ],
+      } },
+      { heading: 'Timings und CAS-Latenz verstehen', paragraphs: [
+        'Die Timingfolge 30-36-36-76 gibt Wartezeiten in Taktzyklen an. CL beziehungsweise CAS Latency ist die Zahl der Taktzyklen zwischen einem passenden Lesebefehl und der Bereitstellung der angeforderten Daten. tRCD beschreibt die Verzögerung zwischen dem Aktivieren einer Zeile und dem Spaltenzugriff, tRP das Vorladen für einen Zeilenwechsel und tRAS die Mindestzeit, die eine Zeile aktiv bleiben muss.',
+        'Ein kleinerer CL-Wert ist nur bei gleicher Datenrate unmittelbar schneller. Steigt die Datenrate, wird jeder Taktzyklus kürzer. Deshalb können DDR4-3200 CL16 und DDR5-6000 CL30 trotz verschiedener Zahlen dieselbe rechnerische CAS-Latenz von 10 ns besitzen. Die tatsächliche Speicherzugriffszeit eines Systems umfasst weitere Timings, Controller-, Warteschlangen- und Architekturanteile und ist größer als dieser CL-Einzelwert.',
+      ], formulas: [
+        { label: 'CAS-Latenz aus Datenrate und CL', formula: 'CAS-Latenz in ns = 2.000 × CL ÷ Datenrate in MT/s', example: ['DDR4-3200 CL16: 2.000 × 16 ÷ 3.200 = 10 ns', 'DDR5-6000 CL30: 2.000 × 30 ÷ 6.000 = 10 ns', 'DDR5-6000 CL36: 2.000 × 36 ÷ 6.000 = 12 ns', 'DDR5-8000 CL38: 2.000 × 38 ÷ 8.000 = 9,5 ns'] },
+        { label: 'Gleichwertige Rechnung mit I/O-Takt', formula: 'CAS-Latenz in ns = 1.000 × CL ÷ I/O-Takt in MHz', example: ['DDR4-3200 besitzt 1.600 MHz I/O-Takt.', '1.000 × 16 ÷ 1.600 = 10 ns'] },
+      ] },
+      { heading: 'Beispielmodule vollständig auswerten', table: {
+        headers: ['Modulkennwert', 'Bandbreite', 'rechnerische CAS-Latenz'],
+        rows: [
+          ['DDR5-4800, CL40, PC5-38400', '4.800 × 8 = 38.400 MB/s', '2.000 × 40 ÷ 4.800 = 16,7 ns'],
+          ['DDR5-5200, CL40, PC5-41600', '5.200 × 8 = 41.600 MB/s', '2.000 × 40 ÷ 5.200 = 15,4 ns'],
+          ['DDR4-2933, CL21, PC4-23400', '2.933 × 8 ≈ 23.464 MB/s', '2.000 × 21 ÷ 2.933 ≈ 14,3 ns'],
+          ['DDR4-2133, CL15, PC4-17000', '2.133 × 8 ≈ 17.064 MB/s', '2.000 × 15 ÷ 2.133 ≈ 14,1 ns'],
+        ],
+      }, paragraphs: [
+        'Die Beispiele aus den beiden Unterrichtsunterlagen wurden zu einer einheitlichen Rechenweise zusammengeführt. Frühere konkrete Verkaufspreise wurden nicht übernommen, weil sie keine technische Moduleigenschaft sind und schnell veralten. Für eine Kaufentscheidung kommen Kapazität, Kompatibilität, Bestückung, Stabilität, Garantie und der aktuelle Preis hinzu.',
+      ] },
+      { heading: 'Kennwerte richtig vergleichen', bullets: [
+        'Zuerst Kompatibilität prüfen: DDR-Generation, Bauform, Modulart, Kapazitätsgrenzen, unterstützte Datenraten und Bestückungsregeln von CPU und Mainboard.',
+        'Datenrate in MT/s und theoretische Bandbreite bewerten; die PC-Kennung ist im Wesentlichen die Bandbreite eines 64-Bit-Datenpfads in MB/s.',
+        'CL nicht allein vergleichen, sondern mit der Datenrate in Nanosekunden umrechnen.',
+        'Mehrkanalbetrieb nur anrechnen, wenn die Module in den vorgesehenen Slots stecken und der Speichercontroller die Kanäle parallel betreibt.',
+        'XMP- und EXPO-Profile sind Übertaktungsprofile außerhalb der normalen JEDEC-Grundkonfiguration und müssen von Plattform und Firmware unterstützt werden.',
+        'ECC, Registered und Rank-Organisation sind Funktions- und Kompatibilitätsmerkmale; sie sagen nicht allein aus, welches Modul schneller ist.',
+      ] },
+    ],
+    notes: [
+      'Die Inhalte aus Beispiele_ramberechnung.docx und RAM-Berechnungen_Beispiele.odt wurden vollständig zu einer Seite zusammengeführt.',
+      'Die als MHz bezeichneten DDR-Werte wurden fachlich korrekt als Datenraten in MT/s eingeordnet; der physikalische I/O-Takt wird separat erklärt.',
+      'Die Bandbreitenformel wurde um Busbreite, Bit-Byte-Umrechnung und mehrere CPU-Speicherkanäle ergänzt. DDR5-Subchannels werden von CPU-Speicherkanälen unterschieden.',
+      'Die Latenzformel wurde vereinheitlicht und alle Rechenbeispiele aus beiden Quellen wurden übernommen beziehungsweise rundungsbedingt präzisiert.',
+      'Zeitabhängige Beispielpreise wurden entfernt; technische Modulkennwerte und Rechenwege bleiben erhalten.',
+    ],
+    sources: [
+      { label: 'Crucial: Speicherkennwerte, Datenrate, Bandbreite und Latenz', url: 'https://www.crucial.com/support/articles-faq-memory/common-memory-specifications' },
+      { label: 'Crucial: Timings und Umrechnung der CAS-Latenz', url: 'https://www.crucial.com/content/crucial/en-us/home/support/articles-faq-memory/what-are-memory-timings.html' },
+      { label: 'Crucial: DDR-Bezeichnungen und theoretische Transferraten', url: 'https://www.crucial.com/content/crucial/en-us/home/support/memory-speeds-compatability.html' },
+      { label: 'Kingston: Speicherkanäle und Bestückungsregeln', url: 'https://www.kingston.com/en/memory/memory-population-rules' },
+      { label: 'Micron: DDR5-Architektur mit zwei unabhängigen Subchannels', url: 'https://www.micron.com/content/dam/micron/global/public/products/white-paper/ddr5-new-features-white-paper.pdf' },
+    ],
+  },
+  '8-hardware-raid-8-1-schulung-raid-pdf': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'RAID fasst mehrere physische Datenträger zu einem oder mehreren logischen Laufwerken zusammen. Je nach RAID-Level stehen höhere Leistung, bessere Verfügbarkeit oder ein günstigeres Verhältnis aus Nutzkapazität und Redundanz im Vordergrund. RAID schützt den laufenden Betrieb vor bestimmten Datenträgerausfällen, ersetzt aber niemals ein unabhängiges Backup: Löschen, Schadsoftware, Dateisystemfehler, Fehlkonfiguration, Controllerdefekte und Standortschäden können weiterhin alle Kopien im Verbund betreffen.',
+    sections: [
+      { heading: 'Was RAID leistet - und was nicht', paragraphs: [
+        'RAID bedeutet Redundant Array of Independent Disks. Mehrere HDDs oder SSDs werden durch Striping, Spiegelung, Parität oder eine Kombination dieser Verfahren organisiert. Das Betriebssystem sieht abhängig von der Umsetzung meist ein logisches Blockgerät. Redundanz erhöht die Verfügbarkeit während eines Datenträgerausfalls; sie garantiert weder Datenintegrität noch Wiederherstellbarkeit.',
+        'Ein Backup besitzt einen eigenen Lebenszyklus, mehrere Versionen und idealerweise eine vom Produktivsystem getrennte Kopie. Ein RAID repliziert dagegen Änderungen sofort: Wird eine Datei gelöscht oder verschlüsselt, betrifft das den Verbund. Auch ein Hot Spare ist kein Backup, sondern lediglich ein bereitstehender Ersatzdatenträger für den automatischen Rebuild.',
+      ], bullets: [
+        'RAID 0 besitzt keine Redundanz und erhöht das Ausfallrisiko des gesamten Verbunds.',
+        'RAID 1, 5, 6 und 10 können definierte Datenträgerausfälle überstehen, solange der Verbund nicht über seine Toleranz hinaus ausfällt.',
+        'Regelmäßige, getestete Backups bleiben unabhängig vom gewählten RAID-Level erforderlich.',
+        'Monitoring, Konsistenzprüfungen, Ersatzteilstrategie und dokumentierte Wiederherstellung gehören zum RAID-Betrieb.',
+      ] },
+      { heading: 'Software-, Hardware- und Firmware-RAID', table: {
+        headers: ['Umsetzung', 'Arbeitsweise', 'Stärken', 'Grenzen und Einordnung'],
+        rows: [
+          ['Software-RAID', 'Betriebssystem beziehungsweise Storage-Stack verwaltet Metadaten, Datenverteilung und Wiederherstellung.', 'Flexibel, transparent, keine spezielle Controllerbindung; moderne CPUs bewältigen RAID-Berechnungen meist ohne problematische Last.', 'Boot- und Recovery-Konzept müssen zur Plattform passen. Funktionen und Verwaltung hängen vom Betriebssystem ab.'],
+          ['Hardware-RAID', 'Dedizierter Controller stellt Virtual Drives bereit und verwaltet Laufwerke, Cache, Patrol Read, Rebuild und Hot Spares.', 'Betriebssystemunabhängige Abstraktion, geschützter Write-Back-Cache und zentrale Laufwerksverwaltung möglich.', 'Zusätzliche Kosten und Abhängigkeit von Controller, Firmware, Metadatenformat und Ersatzhardware.'],
+          ['Firmware-/Host-RAID', 'Firmware stellt ein RAID-Metadatenformat bereit; ein Betriebssystemtreiber erledigt wesentliche Arbeit.', 'Kann den Systemstart und einfache Plattformkonfiguration vereinfachen.', 'Wird oft als Fake-RAID bezeichnet; portabler und leistungsfähiger ist es nicht automatisch. Treiber- und Plattformbindung beachten.'],
+          ['Storage-Appliance / verteiltes Storage', 'NAS, SAN oder Cluster verteilen Daten und Redundanz über Laufwerke, Knoten oder Standorte.', 'Zusätzliche Integritäts-, Snapshot-, Replikations- und Skalierungsfunktionen möglich.', 'Nicht jedes verteilte Verfahren ist klassisches RAID. Fehlerdomänen und Quorum müssen separat geplant werden.'],
+        ],
+      }, paragraphs: [
+        'Historische Aussagen, Software-RAID belaste die CPU grundsätzlich stark und Hardware-RAID sei immer schneller, gelten nicht pauschal. Entscheidend sind Workload, Datenträger, Queue-Tiefe, Controller, Cache-Schutz, Treiber und Implementierung. Moderne Software-Stacks können Hardware-RAID bei Transparenz, Flexibilität und Leistung übertreffen; dedizierte Controller bleiben in anderen Umgebungen sinnvoll.',
+      ] },
+      { heading: 'Grundbegriffe eines RAID-Verbunds', table: {
+        headers: ['Begriff', 'Bedeutung'],
+        rows: [
+          ['Physical Drive', 'Physischer Datenträger, beispielsweise HDD, SATA-SSD oder NVMe-SSD.'],
+          ['Drive Group / Array', 'Gruppe physischer Datenträger, aus der ein oder mehrere logische Laufwerke entstehen können. Die genaue Bezeichnung ist herstellerspezifisch.'],
+          ['Virtual Drive / Logical Drive', 'Vom Controller oder Storage-Stack bereitgestelltes logisches Blockgerät. Darauf können Partitionen, Dateisysteme oder weitere Storage-Schichten liegen.'],
+          ['Strip / Chunk', 'Zusammenhängende Datenmenge, die auf einen einzelnen Datenträger eines Stripes geschrieben wird. Hersteller verwenden „Stripe Size“ teilweise abweichend für diese Größe.'],
+          ['Full Stripe', 'Zusammengehörige Chunks über alle Datenpositionen einer Stripe-Zeile. Bei Paritäts-RAID kommen zusätzlich Paritätsblöcke hinzu.'],
+          ['Stripe Width', 'Anzahl der am Stripe beteiligten Datenträger beziehungsweise Datenpositionen; die genaue Zählweise muss zur Dokumentation des Systems passen.'],
+          ['Mirror', 'Identische Nutzdatenkopie auf einem weiteren Datenträger oder innerhalb eines Spiegelpaares.'],
+          ['Parity', 'Berechnete Redundanzinformation, mit der fehlende Daten innerhalb der vorgesehenen Ausfalltoleranz rekonstruiert werden.'],
+          ['Degraded', 'Verbund ist noch verfügbar, besitzt aber nicht mehr seine vollständige Redundanz.'],
+          ['Rebuild', 'Rekonstruktion fehlender Daten auf einen Ersatzdatenträger. Währenddessen sind Leistung und Ausfallsicherheit reduziert.'],
+          ['Hot Spare', 'Bereitstehender Ersatzdatenträger, den Controller oder Software bei einem Ausfall automatisch in den Verbund einbinden können.'],
+        ],
+      } },
+      { heading: 'Striping, Spiegelung und verteilte Parität', paragraphs: [
+        'Striping verteilt aufeinanderfolgende Datenblöcke über mehrere Datenträger und ermöglicht parallele Zugriffe. Spiegelung schreibt dieselben Daten auf mehrere Mitglieder. Paritäts-RAID speichert neben den Daten berechnete Redundanzblöcke. RAID 5 verteilt eine Paritätsinformation, RAID 6 zwei voneinander unabhängige Paritätsinformationen über die Mitglieder, damit kein einzelner Paritätsdatenträger zum dauerhaften Engpass wird.',
+        'Die Grafik zeigt das Prinzip, nicht jedes mögliche Layout. Controller und Software können Paritätsrotation, Datenreihenfolge, Chunk-Größe und RAID-10-Anordnung unterschiedlich umsetzen. Metadaten und Layout müssen deshalb bei einer Wiederherstellung bekannt sein.',
+      ], image: { src: '/images/hardware/raid/raid-levels-vergleich.svg', alt: 'Schematischer Vergleich der Datenverteilung bei RAID 0, RAID 1, RAID 5, RAID 6 und RAID 10', caption: 'RAID 0 verteilt nur Daten, RAID 1 spiegelt, RAID 5 und 6 verteilen Parität, RAID 10 verteilt Daten über Spiegelpaare.' } },
+      { heading: 'Parität mit XOR nachvollziehen', paragraphs: [
+        'Bei einer einfachen XOR-Parität wird jedes Bit der Datenblöcke miteinander verknüpft. XOR liefert 1, wenn an einer Stelle eine ungerade Zahl von Einsen vorliegt. Kennt man alle übrigen Datenblöcke und die Parität, lässt sich genau ein fehlender Block rekonstruieren. RAID 6 verwendet zusätzlich eine zweite, mathematisch unabhängige Redundanzinformation; eine bloße zweite identische XOR-Parität würde keinen zweiten Ausfall absichern.',
+      ], formulas: [
+        { label: 'Parität aus drei Datenblöcken', formula: 'P = A XOR B XOR C', example: ['A = 01010010', 'B = 11101011', 'C = 11001101', 'P = 01110100'] },
+        { label: 'Fehlenden Datenblock B rekonstruieren', formula: 'B = A XOR C XOR P', example: ['01010010 XOR 11001101 XOR 01110100', '= 11101011', 'Damit ist der ursprüngliche Block B wiederhergestellt.'] },
+      ] },
+      { heading: 'Die gebräuchlichen RAID-Level', table: {
+        headers: ['Level', 'Mindestzahl', 'Nutzkapazität bei gleich großen Medien', 'Ausfalltoleranz', 'Typische Eigenschaften'],
+        rows: [
+          ['JBOD / Linear', '1 beziehungsweise 2 für Verkettung', 'Summe der Kapazitäten', 'Keine', 'Kein RAID-Level. Einzelne oder verkettete Datenträger ohne Redundanz; unterschiedliche Größen möglich.'],
+          ['RAID 0', '2', 'N × S', 'Keine', 'Striping; hohe sequentielle Leistung und volle Kapazität, aber Ausfall eines Mitglieds zerstört den gesamten Verbund.'],
+          ['RAID 1', '2', 'S bei Zweiwegspiegelung', 'Ein Mitglied der Spiegelgruppe; bei Mehrfachspiegelung entsprechend mehr', 'Sehr einfache Redundanz, gute Leseleistung möglich, jeder Datenblock wird vollständig gespiegelt.'],
+          ['RAID 5', '3', '(N - 1) × S', '1 Datenträger', 'Verteilte einfache Parität; gute Leseleistung, Schreibaufwand durch Daten- und Paritätsaktualisierung.'],
+          ['RAID 6', '4', '(N - 2) × S', '2 Datenträger', 'Zwei unabhängige verteilte Paritäten; höhere Sicherheit bei langen Rebuilds, zusätzlicher Schreibaufwand.'],
+          ['RAID 10', '4', 'N ÷ 2 × S bei Zweiwegspiegeln', 'Mindestens 1; mehrere nur bei unterschiedlichen Spiegelpaaren', 'Striping über Spiegelpaare; gute Lese- und Schreibleistung, schnelle Rekonstruktion, aber 50 Prozent Kapazität bei Zweiwegspiegelung.'],
+        ],
+      }, paragraphs: [
+        'N ist die Zahl der Mitglieder und S die Kapazität des kleinsten verwendeten Datenträgers. Bei unterschiedlich großen Medien bleibt ohne herstellerspezifische Erweiterungen Kapazität oberhalb von S häufig ungenutzt. Angezeigte Nutzkapazität wird zusätzlich durch Controller-Metadaten, Dateisystem und die Unterscheidung von GB und GiB beeinflusst.',
+      ] },
+      { heading: 'Historische und verschachtelte RAID-Level', paragraphs: [
+        'RAID 2 verteilte Daten bitweise und verwendete Hamming-Code, RAID 3 arbeitete byteweise mit einem dedizierten Paritätsdatenträger und RAID 4 blockweise ebenfalls mit dedizierter Parität. Diese Level sind im allgemeinen Serverbetrieb ungebräuchlich. Moderne Laufwerke besitzen eigene Fehlerkorrektur, während RAID 5 und 6 den dauerhaften Engpass einer einzelnen Paritätsplatte durch rotierende Parität vermeiden.',
+        'Verschachtelte Level kombinieren mehrere Gruppen. RAID 10 ist ein Stripe über Spiegelpaare; RAID 01 spiegelt zwei Stripe-Sets und besitzt ungünstigere Fehlerdomänen. RAID 50 verteilt Daten über mehrere RAID-5-Gruppen, RAID 60 über mehrere RAID-6-Gruppen. Die Ausfalltoleranz hängt dann davon ab, in welchen Untergruppen die Defekte auftreten. Bezeichnungen wie RAID 00, 05, 5E, 5EE, RAID 7 oder RAID n können hersteller- oder produktspezifisch sein und müssen anhand der konkreten Dokumentation bewertet werden.',
+      ], table: {
+        headers: ['Level', 'Aufbau', 'Wichtige Konsequenz'],
+        rows: [
+          ['RAID 01', 'Spiegelung kompletter RAID-0-Sets', 'Nach einem Ausfall ist ein ganzes Stripe-Set betroffen; meist weniger robust als RAID 10.'],
+          ['RAID 10', 'Striping über RAID-1-Spiegelpaare', 'Mehrere Ausfälle sind möglich, solange nicht beide Mitglieder desselben Spiegelpaares ausfallen.'],
+          ['RAID 50', 'Striping über mindestens zwei RAID-5-Gruppen', 'Je Gruppe darf ein Mitglied ausfallen; gute Kapazität und Parallelität, aber Paritäts-Rebuild bleibt kritisch.'],
+          ['RAID 60', 'Striping über mindestens zwei RAID-6-Gruppen', 'Je Gruppe dürfen zwei Mitglieder ausfallen; höhere Redundanz bei mehr Kapazitäts- und Schreibaufwand.'],
+        ],
+      } },
+      { heading: 'RAID-Level passend auswählen', paragraphs: [
+        'Die Auswahl ist ein Kompromiss aus nutzbarer Kapazität, Anschaffungskosten, gewünschter Verfügbarkeit, Wiederherstellungszeit und Leistung. Pauschale Ranglisten sind irreführend: Kleine zufällige Schreibzugriffe, große sequenzielle Transfers, Virtualisierung, Datenbanken und Archivdaten stellen unterschiedliche Anforderungen. Auch die Anzahl der Laufwerke, SSD- oder HDD-Technik, Queue-Tiefe und Controller-Cache verändern das Ergebnis.',
+      ], table: {
+        headers: ['Priorität', 'Naheliegende Level', 'Einordnung'],
+        rows: [
+          ['Maximale Leistung ohne Redundanz', 'RAID 0', 'Nur für reproduzierbare oder anderweitig geschützte Daten; ein Ausfall betrifft den gesamten Verbund.'],
+          ['Einfache Redundanz und schnelle Wiederherstellung', 'RAID 1', 'Geeignet für kleine Verbünde; Kapazitätswirkungsgrad bei Zweiwegspiegelung 50 Prozent.'],
+          ['Kapazität mit einfacher Redundanz', 'RAID 5', 'Für passende Workloads und begrenzte Verbundgrößen; während eines Rebuilds besteht keine Reserve für einen weiteren Ausfall.'],
+          ['Zwei Ausfälle tolerieren', 'RAID 6', 'Für größere HDD-Verbünde oft sinnvoller als RAID 5; Schreibaufwand und Rebuild-Fenster berücksichtigen.'],
+          ['Hohe gemischte Leistung und Redundanz', 'RAID 10', 'Gute Wahl für latenzkritische, schreibintensive Workloads, benötigt jedoch mehr Rohkapazität.'],
+          ['Große skalierte Gruppen', 'RAID 50 / RAID 60', 'Fehlerdomänen und Gruppengröße bewusst planen; Ausfälle pro Untergruppe betrachten.'],
+        ],
+      }, bullets: [
+        'Herstellerfreigaben für Laufwerkstyp, Firmware, Schnittstelle, Sektorformat und maximale Mitgliederzahl prüfen.',
+        'Rebuild-Dauer, URE-/Medienfehler-Risiko und reduzierte Leistung im degradierten Zustand einplanen.',
+        'Keine pauschale Mischung aus HDD und SSD oder unterschiedlich schnellen Laufwerken vornehmen.',
+        'Backup-, Restore-, Monitoring- und Ersatzteilkonzept vor der Inbetriebnahme festlegen.',
+      ] },
+      { heading: 'Cache, Schreibstrategien und Stromausfallschutz', paragraphs: [
+        'Write Through bestätigt einen Schreibvorgang erst, nachdem die Daten auf den Zielmedien beziehungsweise in einer abgesicherten Schicht angekommen sind. Write Back bestätigt früher und kann deutlich schneller sein, benötigt aber nichtflüchtig geschützten Cache, beispielsweise CacheVault/Flash-Backup und eine funktionsfähige Energiequelle. Die historische Einstellung „Write Back trotz fehlender BBU“ riskiert bei Stromausfall bestätigte, aber noch nicht dauerhaft geschriebene Daten und darf nicht als normale Empfehlung übernommen werden.',
+        'Read Ahead kann bei vorhersagbaren sequenziellen Zugriffen helfen, bei zufälligen Zugriffen oder SSDs aber nutzlos beziehungsweise nachteilig sein. Adaptive Verfahren beobachten das Zugriffsmuster. Direct I/O und Cached I/O bezeichnen herstellerspezifische Wege zwischen Host, Controller-Cache und Medien; ihre Bedeutung ist im jeweiligen Handbuch zu prüfen.',
+      ], table: {
+        headers: ['Funktion', 'Nutzen', 'Betriebsanforderung'],
+        rows: [
+          ['Write Through', 'Hohe Sicherheit ohne flüchtige Bestätigung', 'Kann langsamer sein; tatsächliche Persistenz des Laufwerks und dessen Cache beachten.'],
+          ['Write Back', 'Bündelt und beschleunigt Schreibzugriffe', 'Nur mit wirksamem Cache-Schutz, Alarmierung und regelmäßig geprüftem Zustand.'],
+          ['Read Ahead', 'Lädt erwartete Folgeblöcke vor', 'Nur für passende sequenzielle Zugriffsmuster aktivieren und messen.'],
+          ['Patrol Read / Scrub', 'Liest Medien regelmäßig und erkennt latente Fehler vor einem Rebuild', 'Zeitplan, Priorität und Ergebnisüberwachung einrichten.'],
+          ['Background Initialization / Consistency Check', 'Initialisiert beziehungsweise prüft Spiegel- und Paritätskonsistenz', 'Leistungswirkung und Wartungsfenster berücksichtigen.'],
+          ['SSD-Cache / CacheCade', 'Häufig gelesene oder geschriebene Daten auf schnellerem Medium puffern', 'Lizenz, Schreibfestigkeit, Ausfallschutz und Cache-Kohärenz des Produkts prüfen.'],
+        ],
+      } },
+      { heading: 'Betrieb, Ausfall und Rebuild', timeline: [
+        { label: '1. Zustand überwachen', text: 'Controller, Virtual Drives, physische Medien, Cache-Schutz, Temperatur, Fehlerzähler und Ereignisprotokolle zentral überwachen.' },
+        { label: '2. Fehler eindeutig zuordnen', text: 'Gehäuse, Slot, Seriennummer, WWN und LED-Kennung prüfen. Niemals allein nach wechselnden Gerätenamen austauschen.' },
+        { label: '3. Backup prüfen', text: 'Vor Rebuild oder Umbau kontrollieren, ob aktuelle, lesbare und getestete Sicherungen vorhanden sind.' },
+        { label: '4. Ersatzmedium einsetzen', text: 'Kompatibles Medium mit ausreichender Kapazität verwenden; Hot Spare oder Replace-/Copyback-Verfahren gemäß Hersteller anwenden.' },
+        { label: '5. Rebuild beobachten', text: 'Fortschritt, neue Medienfehler, Temperatur und Anwendungsleistung überwachen. Der Verbund ist währenddessen besonders gefährdet.' },
+        { label: '6. Konsistenz und Anwendung testen', text: 'Nach Abschluss optimalen Zustand, Patrol Read/Scrub, Dateisystem, Anwendungen und Backup erneut prüfen.' },
+      ], paragraphs: [
+        'Ein Rebuild liest große Teile aller verbliebenen Mitglieder und belastet Medien sowie Anwendungen. Bei großen HDDs kann dies viele Stunden oder Tage dauern. RAID 6 oder kleinere Fehlerdomänen können das Risiko eines zweiten Fehlers reduzieren, ersetzen aber auch hier kein Backup. Ein absichtlich simulierter Ausfall darf ausschließlich in einem isolierten Labor mit entbehrlichen Daten erfolgen.',
+      ] },
+      { heading: 'Linux-Verwaltung kompakt', paragraphs: [
+        'Unter Linux stehen für Software-RAID vor allem der Kernel-MD-Treiber mit mdadm sowie Device Mapper RAID zur Verfügung. Hardware-Controller werden mit dem jeweiligen Herstellerwerkzeug, einer Weboberfläche, Redfish/IPMI-Integration oder der UEFI-Konfiguration verwaltet. Für aktuelle Broadcom/LSI-Controller ist StorCLI beziehungsweise StorCLI2 üblich; MegaCLI ist ein Legacy-Werkzeug. Adaptec/Microchip stellt ARCCONF bereit.',
+        'Im Unterricht reicht die sichere Statuskontrolle. Kommandos zum Löschen, Erstellen, Offline-Schalten oder erzwungenen Zusammenbauen eines Arrays sind produktverändernd und gehören in ein vorbereitetes Labor sowie in die zum konkreten Controller passende Dokumentation. Die alten vollständigen MegaCLI-/ARCCONF-Konfigurationen und historischen dd-Messreihen werden deshalb nicht als allgemeine Anleitung übernommen.',
+      ], table: {
+        headers: ['Aufgabe', 'Typische Möglichkeit', 'Beispiel zur lesenden Kontrolle'],
+        rows: [
+          ['Linux Software-RAID', 'mdadm, /proc/mdstat und sysfs', 'cat /proc/mdstat; mdadm --detail /dev/md0'],
+          ['Broadcom/LSI Hardware-RAID', 'StorCLI / StorCLI2; ältere Systeme MegaCLI', 'storcli /c0 show; storcli /c0 /vall show'],
+          ['Adaptec/Microchip Hardware-RAID', 'ARCCONF', 'arcconf getconfig 1'],
+          ['Einzellaufwerke', 'smartctl beziehungsweise nvme-cli, sofern der Controller die Daten durchreicht', 'smartctl -a /dev/sdX; nvme smart-log /dev/nvme0'],
+          ['Leistungsmessung', 'fio mit dokumentiertem Blockprofil, Queue-Tiefe, Laufzeit und direktem I/O', 'Messung nur auf einem ausdrücklich dafür vorgesehenen Testziel; niemals ungeprüft auf Produktivgeräten.'],
+        ],
+      }, bullets: [
+        'Statusausgaben und Ereignisse zuerst sichern, bevor Änderungen vorgenommen werden.',
+        'Werkzeugversion muss zu Controllerfamilie und Firmware passen.',
+        'Cache- und RAID-Policies nicht aus alten Beispielen übernehmen, sondern anhand von Workload und Schutzmechanismen festlegen.',
+        'dd ist kein vollständiger Storage-Benchmark; Seiten-Cache, Datenquelle, Blockgröße, Synchronisation und Zielmedium können Ergebnisse massiv verfälschen.',
+      ] },
+      { heading: 'Windows und Controller-Verwaltung kompakt', paragraphs: [
+        'Unter Windows und Windows Server stellt Storage Spaces mehrere physische Datenträger als Speicherpool zusammen. Daraus entstehen virtuelle Datenträger mit einfacher, gespiegelter oder paritätsbasierter Resilienz. Storage Spaces Direct erweitert dieses Prinzip auf mehrere Server eines Clusters. Für Verwaltung und Überwachung stehen je nach Umgebung die Einstellungen beziehungsweise Systemsteuerung, Windows Admin Center, Server-Manager, Failovercluster-Manager und die PowerShell-Storage-Cmdlets zur Verfügung.',
+        'Ein Hardware-RAID-Controller arbeitet unterhalb des Betriebssystems. Windows sieht häufig nur das vom Controller bereitgestellte logische Laufwerk. Datenträgerverwaltung, Get-Disk oder SMART-Werte allein zeigen dann nicht zuverlässig den Zustand aller physischen Mitglieder, des Controller-Caches oder eines laufenden Rebuilds. Dafür sind das freigegebene Herstellerwerkzeug, die Managementoberfläche des Servers oder Controllers und dessen Ereignisprotokoll maßgeblich.',
+      ], table: {
+        headers: ['Aufgabe', 'Typische Möglichkeit', 'Beispiel zur lesenden Kontrolle'],
+        rows: [
+          ['Windows Storage Spaces', 'Windows Admin Center, Server-Manager oder PowerShell-Modul Storage', 'Get-StoragePool; Get-VirtualDisk; Get-PhysicalDisk'],
+          ['Storage Spaces Direct', 'Windows Admin Center, Failovercluster-Manager und PowerShell', 'Get-Cluster; Get-StorageHealthAction; Get-VirtualDisk'],
+          ['Windows-Datenträgeransicht', 'Datenträgerverwaltung, Get-Disk und Get-Volume', 'Get-Disk; Get-Volume'],
+          ['Broadcom/LSI Hardware-RAID', 'StorCLI / StorCLI2 für die unterstützte Controllerfamilie', 'storcli /c0 show; storcli /c0 /vall show'],
+          ['Adaptec/Microchip Hardware-RAID', 'ARCCONF für die unterstützte Controllerfamilie', 'arcconf getconfig 1'],
+          ['Server- und Controller-Management', 'Herstelleroberfläche, BMC/Redfish, Ereignisprotokoll oder UEFI-Konfiguration', 'Zustand von Array, physischen Laufwerken, Cache-Schutz, Hot Spare und Rebuild kontrollieren.'],
+        ],
+      }, bullets: [
+        'Storage Spaces, dynamische Datenträger und ein Hardware-RAID sind unterschiedliche Techniken und dürfen nicht gleichgesetzt werden.',
+        'Vor Änderungen die Zuordnung aus physischem Laufwerk, Slot, Seriennummer, Speicherpool beziehungsweise Array und virtuellem Datenträger dokumentieren.',
+        'PowerShell-Cmdlets und Herstellerwerkzeuge als Administrator nur auf dem vorgesehenen System ausführen; zunächst ausschließlich Statusinformationen lesen.',
+        'Treiber, Firmware, Verwaltungswerkzeug und Controllerfamilie müssen zueinander passen. Warnungen im Windows-Ereignisprotokoll ergänzen, aber ersetzen nicht die Controllerdiagnose.',
+      ] },
+    ],
+    notes: [
+      'Alle fachlichen Kernthemen wurden übernommen: Software-, Hardware- und Firmware-RAID, Controllerfunktionen, Grundbegriffe, Striping, Spiegelung, XOR-Parität, RAID-Level 0 bis 6, JBOD, verschachtelte Level, Auswahlkriterien, Cache-Policies, Hot Spare, Ausfall und Rebuild.',
+      'Die Definition von Strip/Chunk, Full Stripe und Stripe Width wurde korrigiert; Hersteller verwenden „Stripe Size“ nicht einheitlich.',
+      'Die fehlerhafte XOR-Rekonstruktion wurde berichtigt und enthält nun alle für die Wiederherstellung erforderlichen Datenblöcke.',
+      'Software-RAID wird nicht mehr pauschal als CPU-belastet und Hardware-RAID nicht mehr pauschal als schneller dargestellt.',
+      'RAID-10-Ausfalltoleranz wird korrekt über Spiegelpaare erklärt; mehrere Ausfälle sind nur in unterschiedlichen Paaren tolerierbar.',
+      'Ungeschütztes Write Back trotz fehlender BBU wurde als Datenrisiko eingeordnet. Moderne CacheVault-/Flash-Backup-Verfahren wurden ergänzt.',
+      'Historische Controllerwerte, alte dd-Benchmarkzahlen und umfangreiche destruktive MegaCLI-/ARCCONF-Befehlsfolgen wurden entfernt. Die Verwaltungsoptionen bleiben in einer kompakten, überwiegend lesenden Übersicht erhalten.',
+      'StorCLI/StorCLI2 ersetzt MegaCLI für aktuelle Broadcom/LSI-Controller; mdadm, dm-raid, ARCCONF, smartctl, nvme-cli und fio wurden zeitgemäß eingeordnet.',
+    ],
+    sources: [
+      { label: 'Linux Kernel: RAID arrays und MD-Zustände', url: 'https://docs.kernel.org/admin-guide/md.html' },
+      { label: 'Linux Kernel: Device Mapper RAID, Level, Chunk-Größe und Rebuild', url: 'https://docs.kernel.org/admin-guide/device-mapper/dm-raid.html' },
+      { label: 'Linux Kernel: RAID-4/5/6-Cache und Write-Hole', url: 'https://docs.kernel.org/driver-api/md/raid5-cache.html' },
+      { label: 'Red Hat: Software-RAID mit mdadm verwalten', url: 'https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/managing_storage_devices/managing-raid_managing-storage-devices' },
+      { label: 'Microsoft Learn: Storage Spaces unter Windows Server', url: 'https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview' },
+      { label: 'Microsoft Learn: Storage Spaces Direct - Aufbau und Verwaltungswerkzeuge', url: 'https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview' },
+      { label: 'Broadcom: StorCLI MR 8.2 und unterstützte RAID-Level', url: 'https://docs.broadcom.com/doc/StorCLI_Avenger_8.2-008.0002.0000.0016.pdf' },
+      { label: 'Broadcom: CacheVault und Cache-Policies', url: 'https://docs.broadcom.com/doc/12353174' },
+      { label: 'Microchip: ARCCONF Command Line Utility User Guide', url: 'https://ww1.microchip.com/downloads/aemDocuments/documents/adaptec/documents/4.2.0_ARCCONF_Command_Line_Utility_User_Guide_for_Adaptec_SmartRAID_4300_Series_NVMe_RAID_Accelerator_Controller.pdf' },
+    ],
+  },
+  '8-hardware-raid-8-2-moderne-speicherarchitekturen': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'Klassisches RAID bleibt eine wichtige Grundlage, schützt aber zunächst einen lokalen Verbund von Datenträgern. Virtualisierte Rechenzentren, Cloud-Plattformen und hochverfügbare Anwendungen verteilen Speicherfunktionen zusätzlich über Software, Server und Standorte. Dieses Kapitel ordnet die dabei verwendeten Begriffe und Architekturen ein.',
+    sections: [
+      { heading: 'RAID bleibt die Grundlage - aber nicht die ganze Lösung', paragraphs: [
+        'RAID fasst mehrere Datenträger zu einem logischen Verbund zusammen und kann je nach Level Leistung, Kapazitätsnutzung oder Ausfallsicherheit verbessern. Damit ist RAID weder überholt noch automatisch eine vollständige Hochverfügbarkeitslösung. Ein lokaler RAID-Verbund schützt beispielsweise nicht gegen den Ausfall des gesamten Servers, eine fehlerhafte Anwendung, versehentliches Löschen, Schadsoftware oder den Verlust eines Standorts.',
+        'Moderne Speicherplattformen übernehmen bekannte Grundideen wie Striping, Spiegelung und Parität, wenden sie aber auf größere Fehlerdomänen an. Daten oder Redundanzinformationen können nicht nur auf verschiedenen Laufwerken, sondern auf unterschiedlichen Servern, Racks oder Standorten liegen. Die konkrete Schutzwirkung hängt von der Platzierungsregel und der tatsächlich getrennten Fehlerdomäne ab.',
+      ], bullets: [
+        'RAID schützt innerhalb der dafür vorgesehenen Fehlerdomäne vor bestimmten Hardwareausfällen.',
+        'Hochverfügbarkeit hält einen Dienst trotz definierter Ausfälle erreichbar.',
+        'Replikation erzeugt zusätzliche Datenkopien, kann aber auch logische Fehler weiterreichen.',
+        'Ein Backup bewahrt getrennte, wiederherstellbare Datenstände auf und muss regelmäßig getestet werden.',
+      ] },
+      { heading: 'Die Ebenen einer modernen Speicherumgebung', paragraphs: [
+        'Bei der Fehlersuche muss klar sein, auf welcher Ebene eine Funktion bereitgestellt wird. Eine virtuelle Maschine sieht meist nur ein virtuelles Blockgerät. Ob darunter einzelne SSDs, ein RAID-Controller, ein verteilter Cluster oder ein Cloud-Dienst arbeitet, ist im Gastbetriebssystem häufig nicht direkt erkennbar.',
+      ], image: { src: '/images/hardware/raid/moderne-speicherarchitektur.svg', alt: 'Schichtenmodell einer modernen Speicherarchitektur von physischen Medien bis zur Anwendung', caption: 'Die Schichten können je nach Plattform anders kombiniert sein. Redundanz, Snapshots und Backups müssen immer der tatsächlich verantwortlichen Ebene zugeordnet werden.' }, table: {
+        headers: ['Ebene', 'Typische Aufgabe', 'Beispiele'],
+        rows: [
+          ['Physische Medien', 'Daten dauerhaft speichern und Medienfehler melden', 'HDD, SATA-/SAS-SSD, NVMe-SSD'],
+          ['Lokale Speicherlogik', 'Mehrere Medien bündeln oder lokal absichern', 'Hardware-RAID, Linux MD, Storage Spaces, ZFS-Mirror oder RAID-Z'],
+          ['Verteilte Speicherschicht', 'Daten über mehrere Knoten platzieren, replizieren und wiederherstellen', 'Ceph, Storage Spaces Direct'],
+          ['Zugriffsart', 'Speicher für Clients als Blöcke, Dateien oder Objekte bereitstellen', 'Blockgerät, SMB/NFS, S3-kompatible Objekt-API'],
+          ['Dateisystem und Volume', 'Dateien, Verzeichnisse, Metadaten und freien Speicher organisieren', 'NTFS, ReFS, ext4, XFS, CephFS'],
+          ['Virtualisierung und Anwendung', 'Virtuelle Datenträger beziehungsweise Anwendungsdaten nutzen', 'VHDX/QCOW2, Datenbankdateien, Container-Volumes'],
+          ['Datensicherung', 'Getrennte Wiederherstellungspunkte aufbewahren', 'Backup-Repository, Offline-/Immutable-Kopie, Standortkopie'],
+        ],
+      } },
+      { heading: 'Software-defined Storage und Scale-out', paragraphs: [
+        'Software-defined Storage trennt Speicherfunktionen stärker von einem einzelnen proprietären Controller. Software bildet Pools, platziert Daten, überwacht Komponenten und stellt logische Speicherressourcen bereit. Die Hardware bleibt wichtig, die Steuerung und Redundanzlogik liegt jedoch überwiegend in der Speichersoftware.',
+        'Scale-up erweitert ein vorhandenes System um mehr oder größere Laufwerke. Scale-out ergänzt weitere Speicherknoten und verteilt Kapazität sowie Last über diese Knoten. Scale-out kann den Ausfall ganzer Server berücksichtigen, benötigt dafür aber ein geeignetes Netzwerk, eine konsistente Clustersteuerung und bewusst definierte Fehlerdomänen.',
+      ], table: {
+        headers: ['Merkmal', 'Scale-up', 'Scale-out'],
+        rows: [
+          ['Erweiterung', 'Mehr Ressourcen in einem vorhandenen System', 'Zusätzliche Server beziehungsweise Storage-Nodes'],
+          ['Grenze', 'Gehäuse, Controller, Steckplätze und maximale Laufwerkszahl', 'Clustergröße, Netzwerk, Metadaten- und Verwaltungsarchitektur'],
+          ['Ausfallbetrachtung', 'Häufig Laufwerk, Controller oder einzelnes System', 'Zusätzlich Knoten, Rack, Netzwerkpfad und gegebenenfalls Standort'],
+          ['Datenbewegung', 'Oft Rebuild innerhalb des Systems', 'Rebuild oder Rebalancing zwischen Knoten'],
+        ],
+      } },
+      { heading: 'Block-, Datei- und Objektspeicher unterscheiden', paragraphs: [
+        'Die drei Zugriffsarten lösen unterschiedliche Aufgaben. Keine davon ist grundsätzlich moderner oder besser. Entscheidend sind Anwendung, Protokoll, Konsistenzanforderung, benötigte Metadaten und das Betriebsmodell.',
+      ], table: {
+        headers: ['Speicherart', 'Was der Client erhält', 'Typische Verwendung', 'Wichtige Folge'],
+        rows: [
+          ['Block Storage', 'Adressierbare Blöcke wie bei einem lokalen Datenträger', 'VM-Laufwerke, Datenbanken, Cluster-Volumes', 'Der Client oder Hypervisor verwaltet Partition und Dateisystem. Gemeinsamer Zugriff benötigt dafür geeignete Clustermechanismen.'],
+          ['File Storage', 'Dateien und Verzeichnisse in einem gemeinsamen Namensraum', 'Benutzerverzeichnisse, Abteilungsfreigaben, gemeinsam genutzte Projektdaten', 'Server oder Cluster verwaltet das Dateisystem; Clients greifen beispielsweise über SMB oder NFS zu.'],
+          ['Object Storage', 'Objekte mit Kennung, Nutzdaten und Metadaten über eine API', 'Backups, Medien, Archive, Data Lakes und cloudnative Anwendungen', 'Kein normales Blockgerät und üblicherweise keine klassischen Dateioperationen; Anwendungen nutzen die Objekt-API.'],
+        ],
+      } },
+      { heading: 'Cluster-Dateisystem ist nicht gleich verteiltes Dateisystem', paragraphs: [
+        'Ein Cluster-Dateisystem wie GFS2 ermöglicht mehreren Clusterknoten den koordinierten Zugriff auf dasselbe gemeinsam erreichbare Blockgerät. Verteilte Sperren, Cluster-Mitgliedschaft und Fencing verhindern, dass getrennte Knoten gleichzeitig widersprüchliche Änderungen durchführen. Die gemeinsame Blockspeicherschicht muss dabei bereits vorhanden und passend abgesichert sein.',
+        'Ein verteiltes Dateisystem verteilt Daten und Metadaten selbst über mehrere Server und stellt daraus einen gemeinsamen Namensraum bereit. CephFS verwendet beispielsweise einen Ceph Storage Cluster für die Datenablage. Der Oberbegriff verteiltes Storage ist noch weiter gefasst: Ceph kann denselben Cluster als Objekt-, Block- oder Dateispeicher bereitstellen.',
+      ], table: {
+        headers: ['Begriff', 'Gemeinsame Grundlage', 'Zentrale Besonderheit'],
+        rows: [
+          ['Cluster-Dateisystem', 'Von allen Knoten erreichbarer Blockspeicher', 'Koordinierter gleichzeitiger Dateisystemzugriff, Locking und Fencing'],
+          ['Verteiltes Dateisystem', 'Speicher- und Metadatendienste auf mehreren Knoten', 'Verteilter Namensraum und interne Datenplatzierung'],
+          ['Verteiltes Block Storage', 'Cluster stellt virtuelle Blockgeräte bereit', 'Geeignet für VM-Disks oder Dateisysteme auf dem Client'],
+          ['Verteiltes Object Storage', 'Cluster stellt Objekte über eine API bereit', 'Skalierbare Objektablage ohne klassisches Blockgerät'],
+        ],
+      } },
+      { heading: 'Replikation, Erasure Coding und Self-Healing', paragraphs: [
+        'Bei Replikation werden vollständige Kopien eines Datenobjekts oder Blocks auf getrennten Speicherzielen abgelegt. Das vereinfacht Lesezugriffe und Wiederherstellung, benötigt aber entsprechend zusätzliche Kapazität. Erasure Coding zerlegt Daten in Daten- und Redundanzfragmente. Aus einer ausreichenden Zahl verbliebener Fragmente lassen sich fehlende Teile rekonstruieren. Das ähnelt dem Grundgedanken eines Paritäts-RAIDs, arbeitet in verteilten Systemen jedoch über definierte Clusterkomponenten und Fehlerdomänen.',
+        'Self-Healing bedeutet, dass ein System erkannte fehlende oder beschädigte Kopien automatisch wieder in den gewünschten Sollzustand bringt. Dafür müssen genügend fehlerfreie Quellen, freie Kapazität und Netzwerkbandbreite vorhanden sein. Der Vorgang bleibt überwachungsbedürftig und ist kein Ersatz für eine unabhängige Sicherung.',
+      ], table: {
+        headers: ['Verfahren', 'Vorteil', 'Abwägung'],
+        rows: [
+          ['Replikation', 'Einfache Wiederherstellung und mehrere vollständige Kopien', 'Hoher Kapazitätsbedarf entsprechend der Kopienzahl'],
+          ['Erasure Coding', 'Bessere Kapazitätseffizienz bei definierter Ausfalltoleranz', 'Zusätzlicher Rechen-, Netzwerk- und Rekonstruktionsaufwand'],
+          ['Rebalancing', 'Verteilt Daten nach Erweiterung oder geänderter Auslastung neu', 'Erzeugt vorübergehend zusätzliche I/O- und Netzwerklast'],
+          ['Scrubbing', 'Prüft gespeicherte Daten und Redundanzinformationen regelmäßig', 'Benötigt Zeit und Ressourcen; gefundene Fehler müssen gemeldet und bewertet werden'],
+        ],
+      } },
+      { heading: 'Clusterbegriffe, die im Betrieb entscheidend sind', table: {
+        headers: ['Begriff', 'Bedeutung für den Speicherbetrieb'],
+        rows: [
+          ['Node', 'Ein Server oder eine Instanz, die am Cluster teilnimmt.'],
+          ['Quorum', 'Entscheidungsmehrheit beziehungsweise festgelegte Abstimmungsregel, mit der ein Cluster handlungsfähige und getrennte Teilgruppen unterscheidet.'],
+          ['Split Brain', 'Getrennte Clusterteile halten sich gleichzeitig für zuständig. Ohne Schutz drohen widersprüchliche Schreibvorgänge und Datenverlust.'],
+          ['Fencing', 'Ein fehlerhafter oder isolierter Knoten wird zuverlässig vom Zugriff auf gemeinsame Ressourcen ausgeschlossen.'],
+          ['Failure Domain', 'Komponente, deren Ausfall gemeinsam betrachtet wird, beispielsweise Laufwerk, Server, Gehäuse, Rack oder Standort.'],
+          ['Rebuild', 'Fehlende Redundanz wird nach einem Ausfall wiederhergestellt.'],
+          ['Rebalancing', 'Daten werden neu verteilt, damit Kapazität und Last wieder zur Platzierungsregel passen.'],
+        ],
+      }, bullets: [
+        'Drei Datenkopien auf demselben Server schützen nicht vor dem Ausfall dieses Servers.',
+        'Zwei Replikate in demselben Rack schützen möglicherweise nicht vor Strom- oder Netzwerkausfall des Racks.',
+        'Ein Cluster benötigt für Management-, Client- und Replikationsverkehr ausreichend Bandbreite und möglichst redundante Netzwerkpfade.',
+        'Zeitquelle, Namensauflösung, Zertifikate und Monitoring gehören ebenfalls zum zuverlässigen Clusterbetrieb.',
+      ] },
+      { heading: 'Praxisbeispiele richtig einordnen', table: {
+        headers: ['Technik', 'Einordnung', 'Typische Bereitstellung'],
+        rows: [
+          ['Ceph', 'Verteilte Speicherplattform mit Objekt-, Block- und Dateizugriff; Daten werden durch OSDs gespeichert und repliziert oder per Erasure Coding geschützt.', 'Virtualisierungscluster, Private Cloud, Object Storage und CephFS'],
+          ['Storage Spaces Direct', 'Software-defined Storage von Microsoft, das lokale Laufwerke mehrerer Windows-Server zu einem Clusterpool verbindet.', 'Hyper-V-/Windows-Server-Cluster und Azure Local'],
+          ['GFS2', 'Cluster-Dateisystem für gleichzeitigen Zugriff mehrerer Linux-Clusterknoten auf gemeinsam erreichbaren Blockspeicher.', 'Hochverfügbarkeitscluster mit Shared Storage und Fencing'],
+          ['Cloud Block Storage', 'Vom Anbieter bereitgestelltes virtuelles Blockgerät; physischer Aufbau und Redundanz liegen außerhalb der VM.', 'System- und Datenlaufwerke von virtuellen Maschinen'],
+          ['Cloud File Storage', 'Verwalteter Dateidienst, den mehrere Systeme über ein Dateifreigabeprotokoll verwenden können.', 'Gemeinsame Anwendungs- und Benutzerdaten'],
+          ['Cloud Object Storage', 'API-basierter Objektdienst mit anbieterspezifischen Klassen, Redundanz- und Lebenszyklusoptionen.', 'Backups, statische Inhalte, Protokolldaten und große unstrukturierte Datenmengen'],
+        ],
+      } },
+      { heading: 'Was eine VM oder Anwendung tatsächlich sieht', paragraphs: [
+        'Ein vServer erhält vom Anbieter normalerweise eine abstrahierte Ressource. Das Betriebssystem kann den Zustand seines virtuellen Datenträgers und Dateisystems überwachen, aber nicht automatisch die darunterliegenden Laufwerke, Storage-Nodes oder Replikate. Verantwortlichkeiten müssen deshalb aus Leistungsbeschreibung, Service Level Agreement, Plattformdokumentation und eigenem Sicherungskonzept abgeleitet werden.',
+        'Auch Anwendungen beeinflussen die Wiederherstellbarkeit. Ein Storage-Snapshot hält einen Zeitpunkt auf Speicherebene fest, ist aber ohne Koordination nicht zwingend anwendungskonsistent. Datenbanken und andere zustandsbehaftete Dienste benötigen passende Flush-, Freeze-, Quiesce- oder Backup-Verfahren. Für Entwickler bedeutet dies außerdem, Fehlerbehandlung, Wiederholungen und die Semantik des verwendeten Speicherdienstes zu berücksichtigen.',
+      ], bullets: [
+        'I/O-Leistung nicht nur anhand von MB/s beurteilen: IOPS, Latenz, Blockgröße, Queue-Tiefe und Zugriffsmuster gehören dazu.',
+        'Verfügbarkeit des Speicherdienstes und Verfügbarkeit der Anwendung getrennt betrachten.',
+        'Snapshots, Replikation, Versionierung und Backup erfüllen unterschiedliche Aufgaben.',
+        'Restore-Zeit, Restore-Punkt und regelmäßige Wiederherstellungstests verbindlich festlegen.',
+      ] },
+      { heading: 'Eine Architektur systematisch auswählen', table: {
+        headers: ['Frage', 'Warum sie wichtig ist'],
+        rows: [
+          ['Welche Daten und Anwendungen werden gespeichert?', 'Datenbank, VM, Dateifreigabe, Archiv und Object Storage erzeugen unterschiedliche Zugriffsprofile.'],
+          ['Welche Ausfälle müssen toleriert werden?', 'Laufwerk, Controller, Server, Rack, Netzwerk und Standort sind unterschiedliche Fehlerdomänen.'],
+          ['Wie viel Datenverlust und Ausfallzeit sind zulässig?', 'RPO und RTO bestimmen Replikations-, Backup- und Wiederherstellungsverfahren.'],
+          ['Wie wächst das System?', 'Kapazität, Leistung, Knotenanzahl und Netzwerk müssen gemeinsam skalieren.'],
+          ['Wer trägt welche Verantwortung?', 'Bei Cloud- und Managed-Diensten bleiben Betriebssystem, Anwendung, Berechtigungen und Backup häufig zumindest teilweise beim Kunden.'],
+          ['Wie wird der Zustand überwacht?', 'Kapazität, Latenz, Redundanz, Rebuild, Medienfehler und Clusterzustand benötigen Alarmierung.'],
+          ['Wie wird die Wiederherstellung geprüft?', 'Nur ein erfolgreich getesteter Restore belegt, dass Sicherung und Dokumentation funktionieren.'],
+        ],
+      } },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'RAID bleibt ein Baustein moderner Speichertechnik. Software-defined und verteilte Systeme erweitern die Schutz- und Skalierungsmechanismen auf mehrere Komponenten und Knoten. Entscheidend ist nicht der Produktname, sondern das Verständnis der Ebenen, Fehlerdomänen, Zugriffsarten und Verantwortlichkeiten.',
+        'Für die Praxis gilt: Zuerst klären, wo Daten liegen und welche Schicht Redundanz bereitstellt. Danach Verfügbarkeit, Datenintegrität, Backup und Wiederherstellung getrennt planen und gemeinsam testen.',
+      ] },
+    ],
+    notes: [
+      'Der Inhalt wurde als eigenständige Fortsetzung der RAID-Grundlagen erstellt und behandelt keine konkrete Dokumentenvorlage.',
+      'RAID wird als weiterhin relevante lokale Basistechnik eingeordnet, aber klar von Hochverfügbarkeit, Replikation und Backup getrennt.',
+      'Cluster-Dateisystem, verteiltes Dateisystem und verteiltes Block- beziehungsweise Object Storage werden fachlich getrennt.',
+      'Die Darstellung berücksichtigt sowohl Administration und Betrieb als auch die Sicht von Entwicklung, Datenverarbeitung und vernetzten Systemen.',
+      'Produktbeispiele dienen ausschließlich der Einordnung allgemein erklärter Architekturprinzipien.',
+    ],
+    sources: [
+      { label: 'Ceph-Dokumentation: Architektur des Ceph Storage Clusters', url: 'https://docs.ceph.com/en/latest/architecture/' },
+      { label: 'Ceph-Dokumentation: Erasure Coding', url: 'https://docs.ceph.com/en/latest/rados/operations/erasure-code/' },
+      { label: 'Microsoft Learn: Storage Spaces Direct - Architektur und Einsatz', url: 'https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview' },
+      { label: 'Microsoft Learn: Fehlertoleranz und Speichereffizienz in Storage Spaces Direct', url: 'https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance' },
+      { label: 'Red Hat: GFS2-Dateisysteme konfigurieren', url: 'https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_gfs2_file_systems/' },
+      { label: 'OpenZFS-Dokumentation: Checksums, Redundanz und RAID-Z', url: 'https://openzfs.github.io/openzfs-docs/Basic%20Concepts/RAIDZ.html' },
+    ],
+  },
+  '9-bios-uefi-9-1-schulung-bios-uefi-pdf': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'BIOS und UEFI sind Plattformfirmware: Sie bringen einen ausgeschalteten Computer in einen definierten Zustand, initialisieren die Hardware und übergeben die Kontrolle an den Bootloader eines Betriebssystems. Bei aktuellen PCs und Servern ist UEFI der Standard. Der Ausdruck „BIOS“ wird im Alltag dennoch häufig als Sammelbegriff für das Firmware-Setup verwendet.',
+    sections: [
+      { heading: 'Firmware, BIOS und UEFI unterscheiden', paragraphs: [
+        'Firmware ist Software, die eng mit einer Hardwareplattform oder einem Gerät verbunden ist. Die Plattformfirmware eines Mainboards liegt in nichtflüchtigem Flash-Speicher. Einstellungen wie Bootreihenfolge, aktivierte Controller oder Sicherheitsoptionen werden getrennt davon in nichtflüchtigen Variablen beziehungsweise batteriegepufferten Bereichen gespeichert.',
+        'Das klassische PC-BIOS - Basic Input/Output System - entstand für frühe IBM-kompatible PCs. Es initialisiert die Plattform und stellt einfache Dienste für den Start bereit. UEFI bedeutet Unified Extensible Firmware Interface und definiert eine modernere, erweiterbare Schnittstelle zwischen Plattformfirmware und Betriebssystemstart. Ein grafisches Setup oder Mausbedienung sind mögliche Herstellerfunktionen, aber nicht der entscheidende Unterschied zwischen BIOS und UEFI.',
+        'Die Knopfzelle speichert nicht die Firmware. Sie versorgt typischerweise die Echtzeituhr und bestimmte flüchtige Konfigurationsbereiche, wenn das System vom Strom getrennt ist. Die Firmware selbst bleibt auch ohne Batterie im Flash-Speicher erhalten; Einstellungen und Uhrzeit können jedoch zurückgesetzt werden.',
+      ], table: {
+        headers: ['Begriff', 'Aufgabe', 'Typischer Speicherort'],
+        rows: [
+          ['Plattformfirmware', 'Initialisiert und beschreibt die Hardware, stellt Pre-Boot-Funktionen bereit und startet den Bootmanager.', 'Flash-Baustein auf dem Mainboard'],
+          ['Firmware-Setup', 'Benutzeroberfläche zur Konfiguration der Plattformfirmware.', 'Programmteil der Firmware; Einstellungen separat gespeichert'],
+          ['Gerätefirmware', 'Steuert ein einzelnes Gerät, beispielsweise SSD, Netzwerkadapter oder Grafikkarte.', 'Flash-Speicher des jeweiligen Geräts'],
+          ['Bootloader', 'Lädt Betriebssystemkernel und weitere Startkomponenten.', 'Systemdatenträger, EFI-Systempartition oder Netzwerk'],
+        ],
+      } },
+      { heading: 'Vom Einschalten bis zum Betriebssystem', image: { src: '/images/hardware/bios-uefi/startkette.svg', alt: 'Startkette eines UEFI-Computers vom Einschalten über Hardwareinitialisierung und Bootmanager bis zum Betriebssystem', caption: 'Die Plattformfirmware bereitet das System vor. Nach der Übergabe übernimmt der Bootloader und anschließend das Betriebssystem.' }, paragraphs: [
+        'Nach dem Einschalten stabilisiert das Netzteil seine Ausgänge. Die Plattform startet die CPU, initialisiert Arbeitsspeicher, Chipsatz beziehungsweise Plattformcontroller und notwendige Geräte. Dabei laufen Selbsttests und Hardwareerkennung ab. POST steht für Power-On Self-Test; sein Umfang und seine sichtbare Ausgabe sind herstellerabhängig.',
+        'Die Firmware stellt dem Betriebssystem Hardwareinformationen und Tabellen bereit, unter anderem ACPI-Daten. Der UEFI-Bootmanager liest Bootoptionen aus nichtflüchtigen Variablen wie BootOrder und lädt eine EFI-Anwendung. Diese ist häufig der Bootloader eines Betriebssystems auf der EFI-Systempartition. Nach ExitBootServices endet der größte Teil der UEFI-Bootdienste; das Betriebssystem übernimmt die Geräte- und Ressourcenverwaltung.',
+      ], timeline: [
+        { label: '1. Einschalten und Reset', text: 'Stromversorgung stabilisieren, CPU an einem definierten Startpunkt beginnen lassen.' },
+        { label: '2. Plattform initialisieren', text: 'CPU, Arbeitsspeicher, Controller und für den Start notwendige Geräte erkennen und konfigurieren.' },
+        { label: '3. POST und Diagnose', text: 'Grundlegende Funktionsprüfungen durchführen und Fehler über Anzeige, Status-LED oder Signaltöne melden.' },
+        { label: '4. Bootziel wählen', text: 'BootOrder, BootNext oder eine Benutzerauswahl auswerten; bei Bedarf lokale, wechselbare oder netzwerkbasierte Quelle nutzen.' },
+        { label: '5. Bootloader ausführen', text: 'UEFI lädt eine EFI-Anwendung; bei Secure Boot wird deren Vertrauenswürdigkeit nach der konfigurierten Richtlinie geprüft.' },
+        { label: '6. Betriebssystem übernehmen lassen', text: 'Bootloader lädt Kernel und Startdaten; das Betriebssystem initialisiert seine Treiber und Dienste.' },
+      ] },
+      { heading: 'Legacy-BIOS und UEFI im Vergleich', paragraphs: [
+        'Legacy bezeichnet ältere Technik, die vor allem aus Kompatibilitätsgründen weiter unterstützt wird. Ein Compatibility Support Module, kurz CSM, kann auf manchen UEFI-Systemen Teile eines klassischen BIOS-Starts nachbilden. Auf aktuellen Plattformen fehlt es häufig; für Neuinstallationen wird normalerweise der native UEFI-Modus verwendet.',
+        'UEFI ist nicht grundsätzlich auf 64-Bit-Prozessoren beschränkt. Architektur des Firmware-Images und Architektur des Bootloaders müssen jedoch zueinander passen. In der heutigen PC-Praxis dominieren 64-Bit-x86- und ARM64-Systeme.',
+      ], table: {
+        headers: ['Merkmal', 'Legacy-BIOS', 'UEFI'],
+        rows: [
+          ['Startlogik', 'Liest Bootcode aus dem Startbereich eines Datenträgers und führt weitere Bootstufen aus.', 'Integrierter Bootmanager lädt EFI-Anwendungen über definierte Geräte- und Dateipfade.'],
+          ['Bootkonfiguration', 'Bootreihenfolge und Datenträgercode', 'Boot####-, BootOrder- und weitere Firmwarevariablen'],
+          ['Typisches Partitionsschema beim Systemstart', 'MBR', 'GPT mit EFI-Systempartition; UEFI kann je nach Plattform weitere Startwege unterstützen.'],
+          ['Treiber vor dem Betriebssystem', 'Legacy Option ROMs', 'UEFI-Treiber und UEFI Option ROMs möglich'],
+          ['Secure Boot', 'Nicht standardisiert', 'Standardisierte Prüfung von UEFI-Treibern und Bootanwendungen möglich'],
+          ['Heutige Rolle', 'Alt- und Spezialfälle', 'Standard moderner PCs und Server'],
+        ],
+      } },
+      { heading: 'MBR, GPT und der SATA-Modus sind getrennte Entscheidungen', paragraphs: [
+        'MBR und GPT beschreiben die Partitionierung eines Datenträgers. IDE-Kompatibilitätsmodus, AHCI und RAID beschreiben dagegen, wie ein SATA-Controller dem Betriebssystem präsentiert wird. AHCI erzwingt weder GPT noch UEFI; ebenso setzt MBR keinen IDE-Modus voraus. Die in älteren Unterlagen häufig hergestellte Kopplung ist fachlich falsch.',
+        'Für einen modernen Windows-Systemstart werden normalerweise UEFI und GPT verwendet. GPT bietet redundante Verwaltungsdaten, Prüfsummen und wesentlich mehr Partitionseinträge. MBR ist auf vier primäre Einträge begrenzt; über eine erweiterte Partition sind logische Partitionen möglich. Bei 512-Byte-Sektoren liegt die adressierbare Grenze typischerweise bei 2 TiB.',
+        'Die EFI-Systempartition, kurz ESP, enthält EFI-Anwendungen und Startdateien. Eine Microsoft Reserved Partition, kurz MSR, ist eine reservierte Verwaltungsfläche auf Windows-GPT-Datenträgern; sie enthält nicht den Windows-Bootloader. Einzelheiten zu Aufbau, PMBR, GPT-Headern und Partitionstypen werden in Kapitel 7.3 behandelt.',
+      ] },
+      { heading: 'Secure Boot und Vertrauenskette', paragraphs: [
+        'Secure Boot prüft vor der Ausführung die Signaturen beziehungsweise Hashwerte von UEFI-Treibern und Bootanwendungen anhand der hinterlegten Vertrauens- und Sperrdatenbanken. Es kann dadurch viele manipulierte oder nicht autorisierte Pre-Boot-Komponenten blockieren. Es garantiert jedoch nicht, dass ein System frei von Schadsoftware ist, und ersetzt weder Sicherheitsupdates noch Laufwerksverschlüsselung oder Schutzmechanismen des Betriebssystems.',
+        'Die wichtigsten Datenbanken sind PK für den Plattformbesitz, KEK für autorisierte Änderungen, db für erlaubte Signaturen beziehungsweise Hashwerte und dbx für gesperrte Komponenten. Auch ein korrekt signierter Bootloader kann später als verwundbar erkannt und über dbx gesperrt werden. Deshalb gehören Firmware- und Secure-Boot-Zertifikatsupdates zur Systempflege.',
+        'Linux und andere Betriebssysteme sind nicht grundsätzlich ausgeschlossen. Entscheidend ist, ob ihre Bootkette nach der eingerichteten Richtlinie vertrauenswürdig ist. Viele Distributionen verwenden einen signierten Shim-Bootloader; Plattformen können je nach Implementierung auch eigene Schlüssel verwalten.',
+      ], bullets: [
+        'Secure Boot prüft Vertrauen, verschlüsselt aber keine Daten.',
+        'TPM und Measured Boot können Messwerte der Startkette erfassen; das ist eine andere Funktion als das Blockieren nicht vertrauenswürdiger Images.',
+        'Vor Änderungen an Secure Boot oder TPM Wiederherstellungsschlüssel einer Laufwerksverschlüsselung sichern.',
+      ] },
+      { heading: 'Häufige Firmwareoptionen richtig einordnen', table: {
+        headers: ['Option', 'Bedeutung', 'Wichtiger Hinweis'],
+        rows: [
+          ['CPU-Virtualisierung', 'Intel VT-x beziehungsweise AMD-V unterstützen Hypervisoren beim sicheren Ausführen virtueller CPUs.', 'Für Geräte-Durchreichung können zusätzlich IOMMU-Funktionen wie Intel VT-d oder AMD-Vi notwendig sein.'],
+          ['SMT / Hyper-Threading', 'Ein physischer Prozessorkern stellt mehrere logische Prozessoren bereit und kann Ausführungseinheiten besser auslasten.', 'Es entstehen keine zusätzlichen vollständigen Kerne; Nutzen und Sicherheitsbewertung hängen vom Einsatz ab.'],
+          ['Turbo / Boost', 'Der Prozessor erhöht den Takt innerhalb seiner Temperatur-, Strom- und Leistungsgrenzen automatisch.', 'Kein fester Garantietakt für alle Kerne; Verhalten hängt von Plattform, Kühlung und Last ab.'],
+          ['XMP / EXPO', 'Gespeicherte Speicherprofile setzen Datenrate, Timings und Spannung für kompatible Module und Plattformen.', 'Das Aktivieren ist Speicherübertaktung. Stabilität testen und Herstellerfreigaben beachten.'],
+          ['SATA: AHCI / RAID', 'Legt die Betriebsart des SATA-Controllers fest.', 'Eine Änderung nach der Betriebssysteminstallation kann ohne passenden Treiber zu einem nicht startenden System führen.'],
+          ['Secure Boot / TPM', 'Schützt beziehungsweise misst Teile der Startkette und stellt kryptografische Funktionen bereit.', 'Vor Zurücksetzen oder Abschalten Verschlüsselungs- und Wiederherstellungsfolgen prüfen.'],
+          ['Fast Boot', 'Überspringt oder verkürzt bestimmte Initialisierungs- und Prüfabläufe.', 'Kann den Zugang zum Setup oder das Erkennen wechselbarer Geräte erschweren.'],
+        ],
+      } },
+      { heading: 'Protected Mode ist keine UEFI-Funktion', paragraphs: [
+        'Protected Mode ist ein Betriebsmodus der x86-Prozessorarchitektur. Er ermöglicht unter anderem Speicherschutz, Privilegstufen und virtuelle Adressierung. Seit dem Intel 80286 existiert eine frühe Form; der 80386 erweiterte ihn wesentlich um 32-Bit-Funktionen und Paging.',
+        'Die CPU beginnt auf klassischen x86-PCs in einem definierten, real-mode-kompatiblen Startzustand. Firmware und Bootsoftware wechseln im Verlauf in geeignete Ausführungsmodi. Protected Mode verhindert daher nicht pauschal den Zugriff eines Betriebssystems auf „das BIOS“, sondern trennt Adressräume und Privilegien. Moderne 64-Bit-Betriebssysteme verwenden den Long Mode.',
+      ] },
+      { heading: 'Redundante Firmware und sichere Updates', paragraphs: [
+        'Bezeichnungen wie DualBIOS beschreiben herstellerspezifische Redundanz- oder Wiederherstellungsverfahren. Ein Mainboard kann beispielsweise zwei Flash-Bausteine, einen geschützten Wiederherstellungsbereich oder eine Flashback-Funktion besitzen. Die Umschaltung kann automatisch, per Schalter oder über eine definierte Recovery-Prozedur erfolgen.',
+        'Redundanz schützt nicht vor jedem Fehler. Ein falsches Image, eine ungeeignete Boardrevision oder unterbrochene Stromversorgung kann das System unbrauchbar machen. Vor dem Update sind Modell, Revision, aktuelle Version, Änderungsbeschreibung, BitLocker-/LUKS-Wiederherstellung und die Herstelleranleitung zu prüfen.',
+      ], timeline: [
+        { label: '1. Bedarf klären', text: 'Update wegen Sicherheitslücke, Fehlerkorrektur, Stabilität oder benötigter Hardwareunterstützung durchführen - nicht wahllos.' },
+        { label: '2. Exakte Plattform identifizieren', text: 'Hersteller, Modell, Boardrevision und aktuelle Firmwareversion kontrollieren.' },
+        { label: '3. Wiederherstellung vorbereiten', text: 'Recovery-Verfahren, Verschlüsselungsschlüssel, stabile Stromversorgung und wichtige Einstellungen sichern.' },
+        { label: '4. Vorgesehenes Werkzeug verwenden', text: 'Nur freigegebenes Image und Herstellerverfahren einsetzen; Update nicht unterbrechen.' },
+        { label: '5. Ergebnis prüfen', text: 'Defaults und notwendige Einstellungen kontrollieren, Bootfähigkeit, Geräte, Sicherheit und Stabilität testen.' },
+      ] },
+      { heading: 'PXE und Netzwerkstart', paragraphs: [
+        'PXE steht für Preboot eXecution Environment. Ein Client erhält üblicherweise über DHCP beziehungsweise ergänzende Mechanismen Netzwerkkonfiguration und Informationen über einen Bootdienst. Anschließend lädt er Startkomponenten über ein unterstütztes Protokoll. Bei UEFI werden EFI-Netzwerk-Bootloader verwendet; klassisches PXE und moderne HTTP-Boot-Verfahren sind zu unterscheiden.',
+        'Netzwerkstart eignet sich für automatisierte Betriebssysteminstallation, Thin Clients, zustandslose Systeme, Rettungsumgebungen und zentral verwaltete Rollouts. DHCP, Bootdienst, Firmwarearchitektur und Bootdatei müssen zusammenpassen. In produktiven Netzen sind Segmentierung, Zugriffsschutz, signierte Bootkomponenten und die Absicherung der Bereitstellungsserver wichtig.',
+      ] },
+      { heading: 'ACPI: Zusammenarbeit von Firmware und Betriebssystem', image: { src: '/images/hardware/bios-uefi/acpi-zustaende.svg', alt: 'Übersicht wichtiger ACPI-Systemzustände von G0 S0 über Schlafzustände bis Soft Off und Mechanical Off', caption: 'ACPI unterscheidet globale Systemzustände, Schlafzustände, Gerätezustände und Prozessorzustände. Diese Ebenen dürfen nicht miteinander verwechselt werden.' }, paragraphs: [
+        'ACPI bedeutet Advanced Configuration and Power Interface. Die Firmware stellt Tabellen und definierte Methoden bereit, mit denen das Betriebssystem Plattformtopologie, Geräte, Energieversorgung, Akkus, thermische Zonen und Ereignisse wie Netzschalter oder das Schließen eines Notebookdeckels verwalten kann. Das Betriebssystem trifft dabei einen großen Teil der Energieverwaltungsentscheidungen.',
+        'Nicht jede Plattform unterstützt jeden klassischen Schlafzustand. Moderne Geräte verwenden häufig S0 Low Power Idle, auch Modern Standby genannt, statt S3. Sichtbare Bezeichnungen im Betriebssystem sind deshalb nicht immer eine direkte Eins-zu-eins-Abbildung der ACPI-Zustände.',
+      ], table: {
+        headers: ['Ebene', 'Beispiele', 'Bedeutung'],
+        rows: [
+          ['Globale Zustände', 'G0 Working, G1 Sleeping, G2 Soft Off, G3 Mechanical Off', 'Beschreiben den Gesamtzustand des Systems.'],
+          ['System-Schlafzustände', 'S1 bis S4; S5 ist Soft Off', 'Unterscheiden Energieverbrauch, erhaltenen Kontext und Aufwachzeit.'],
+          ['Gerätezustände', 'D0 bis D3', 'Beschreiben den Energiezustand einzelner Geräte.'],
+          ['Prozessor-Leerlaufzustände', 'C0, C1 und tiefere C-Zustände', 'C0 arbeitet; tiefere Zustände sparen mehr Energie und benötigen länger zum Verlassen.'],
+          ['Leistungszustände', 'P0 bis Pn', 'Beschreiben Leistungs-/Frequenzpunkte; moderne Steuerung kann zusätzlich CPPC verwenden.'],
+        ],
+      } },
+      { heading: 'Fehlerdiagnose und verantwortungsvolle Konfiguration', bullets: [
+        'Vor Änderungen aktuelle Werte fotografieren oder exportieren und immer nur eine Einstellung gleichzeitig ändern.',
+        'Bei POST-Fehlern Herstellerhandbuch, Diagnose-LEDs, Codeanzeige und Signaltöne auswerten; Codes sind nicht herstellerübergreifend einheitlich.',
+        'Nach einem Firmware-Reset Bootmodus, Bootreihenfolge, SATA-/RAID-Modus, Secure Boot, TPM, Lüftersteuerung und Speicherprofil kontrollieren.',
+        'Clear CMOS nur nach Handbuch und im spannungsfreien Zustand durchführen. Es löscht Einstellungen, repariert aber keine beschädigte Firmware.',
+        'Instabilität nach XMP/EXPO oder manueller Übertaktung zuerst mit Standardwerten gegenprüfen.',
+        'Firmwarepasswort dokumentiert verwalten. Ein vergessenes Passwort lässt sich bei Business- und Serversystemen nicht immer durch Entfernen der Batterie löschen.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'UEFI ist heute die übliche Plattformfirmware-Schnittstelle. Sie initialisiert das System, beschreibt Hardware über Tabellen, verwaltet Bootoptionen und kann eine signaturgeprüfte Startkette unterstützen. BIOS, UEFI, Bootloader, Betriebssystem und Gerätefirmware bleiben dabei unterschiedliche Ebenen.',
+        'Für die Praxis ist besonders wichtig, unabhängige Einstellungen nicht miteinander zu vermischen: UEFI/Legacy betrifft den Startmodus, GPT/MBR die Partitionstabelle, AHCI/RAID den Storage-Controller und Secure Boot die Vertrauensprüfung. Änderungen an einer dieser Ebenen können ein installiertes System unbootbar machen und müssen vorbereitet, dokumentiert und getestet werden.',
+      ] },
+    ],
+    notes: [
+      'Alle Themen des Ausgangsdokuments wurden übernommen: BIOS/UEFI-Grundlagen, POST, Bootmanager, Protected Mode, Secure Boot, Turbo/Boost, Virtualisierung, SMT, SATA-Modi, redundante Firmware, XMP, PXE, MBR/GPT und ACPI.',
+      'Die Knopfzelle wurde korrekt von Flash-Speicher und nichtflüchtigen Firmwarevariablen abgegrenzt.',
+      'Die unzutreffenden Kopplungen IDE = MBR und AHCI = GPT wurden entfernt; Controller-Modus und Partitionstabelle sind unabhängig.',
+      'UEFI wurde nicht mehr pauschal als ausschließlich 64-Bit beschrieben. Firmware- und Bootloaderarchitektur müssen zueinander passen.',
+      'Secure Boot wurde als Vertrauensprüfung statt als vollständiger Malware-Ausschluss eingeordnet und um PK, KEK, db und dbx ergänzt.',
+      'Protected Mode, Turbo/Boost, Virtualisierung und SMT wurden als Prozessorfunktionen eingeordnet, die lediglich über die Firmware konfigurierbar sein können.',
+      'Die veraltete Gleichsetzung von S3 mit allgemeinem Standby wurde um S0 Low Power Idle und die getrennten ACPI-Ebenen ergänzt.',
+      'MBR/GPT wird hier für die Firmwareeinordnung zusammengefasst; die ausführliche Behandlung bleibt in Kapitel 7.3.',
+    ],
+    sources: [
+      { label: 'UEFI Forum: UEFI Specification 2.11', url: 'https://uefi.org/specs/UEFI/2.11/' },
+      { label: 'UEFI Forum: UEFI Boot Manager und Bootvariablen', url: 'https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html' },
+      { label: 'UEFI Forum: ACPI Specification 6.6', url: 'https://uefi.org/specs/ACPI/6.6/' },
+      { label: 'UEFI Forum: ACPI Schlaf- und Aufwachzustände', url: 'https://uefi.org/specs/ACPI/6.6/16_Waking_and_Sleeping.html' },
+      { label: 'Microsoft Learn: Secure Boot und Trusted Boot', url: 'https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/trusted-boot' },
+      { label: 'Microsoft Learn: Windows im UEFI- oder Legacy-BIOS-Modus starten', url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode?view=windows-11' },
+      { label: 'Intel: Extreme Memory Profile (XMP)', url: 'https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html' },
+      { label: 'Intel: Boot Agent und PXE 2.1', url: 'https://edc.intel.com/content/www/us/en/design/products/ethernet/adapters-and-devices-user-guide/30.6/intel-boot-agent/' },
+    ],
+  },
+  '10-backup-systeme-10-1-datensicherungskonzept-neu-pdf': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'Ein Datensicherungskonzept beschreibt verbindlich, welche Daten und Systeme gesichert werden, wie häufig und wie lange Sicherungen aufbewahrt werden, wer verantwortlich ist und wie eine Wiederherstellung abläuft. Ein technisch erfolgreich gemeldeter Backupjob genügt nicht: Erst ein geprüfter Restore zeigt, ob Daten im geforderten Zeitraum tatsächlich wieder nutzbar sind.',
+    sections: [
+      { heading: 'Warum ein Sicherungskonzept notwendig ist', paragraphs: [
+        'Datenverlust entsteht nicht nur durch defekte Laufwerke. Häufige Ursachen sind Fehlbedienung, fehlerhafte Software, beschädigte Dateisysteme, kompromittierte Zugangsdaten, Schadsoftware, Diebstahl, Brand, Wasser, Ausfall eines Standorts oder eine fehlerhafte Änderung. Ein Konzept betrachtet deshalb Technik, Organisation, Personal, Sicherheit und Notfallabläufe gemeinsam.',
+        'Eine Datensicherung erzeugt einen zeitlich getrennten Datenbestand, aus dem sich ein früherer Zustand wiederherstellen lässt. RAID, synchrone Replikation und Hochverfügbarkeit erhöhen die Verfügbarkeit, übernehmen Fehler oder Löschvorgänge aber möglicherweise sofort und sind daher allein kein Backup. Auch ein Snapshot ist nur dann ein belastbarer Sicherungsbaustein, wenn Aufbewahrung, Unabhängigkeit, Schutz und Wiederherstellung passend geplant sind.',
+      ], bullets: [
+        'Backup: kontrollierte Sicherung von Daten, Konfigurationen und gegebenenfalls vollständigen Systemzuständen.',
+        'Restore: Rücksicherung einzelner Objekte, Anwendungen, Systeme oder kompletter Umgebungen.',
+        'Disaster Recovery: Wiederanlauf nach einem größeren Ausfall anhand priorisierter Verfahren.',
+        'Archivierung: langfristige, regelgebundene Aufbewahrung; verfolgt andere Ziele als ein operatives Backup.',
+      ] },
+      { heading: 'Die sieben Schritte des Datensicherungskonzepts', image: { src: '/images/hardware/backup/sicherungskonzept-zyklus.svg', alt: 'Vertikale Liste der sieben Schritte eines Datensicherungskonzepts von der Anforderungsanalyse bis zur abschließenden Dokumentation', caption: 'Die sieben Schritte führen von der Anforderungsanalyse bis zum dokumentierten Abschluss des Datensicherungskonzepts. Bei späteren Änderungen kann das bestehende Konzept erneut überprüft werden.' }, timeline: [
+        { label: '1. Anforderungen analysieren', text: 'Geschäftsprozesse, Systeme, Daten, Abhängigkeiten, Bedrohungen, rechtliche Vorgaben sowie RPO und RTO ermitteln.' },
+        { label: '2. Sicherungsstrategie planen', text: 'Sicherungsintervalle, Aufbewahrung, Versionen, Standorte, Verantwortlichkeiten und Prioritäten festlegen.' },
+        { label: '3. Sicherungsmethoden auswählen', text: 'Voll-, inkrementelle, differenzielle, imagebasierte, anwendungskonsistente oder andere geeignete Verfahren kombinieren.' },
+        { label: '4. Lösung implementieren', text: 'Software, Speicherziele, Netz, Konten, Verschlüsselung, Automatisierung und Alarmierung sicher einrichten.' },
+        { label: '5. Überwachen und validieren', text: 'Jobs, Kapazität, Aufbewahrung, Integrität und Unveränderbarkeit kontrollieren; Fehler verbindlich bearbeiten.' },
+        { label: '6. Wiederherstellung planen und testen', text: 'Restore-Reihenfolge, Ersatzsysteme, Schlüssel, Zugangsdaten, Zuständigkeiten und Kommunikationswege praktisch erproben.' },
+        { label: '7. Dokumentieren und verbessern', text: 'Konfigurationen, Abläufe und Testergebnisse aktuell halten und nach Änderungen oder Vorfällen anpassen.' },
+      ] },
+      { heading: 'Anforderungsanalyse mit den W-Fragen', table: {
+        headers: ['Frage', 'Zu klärende Punkte', 'Beispiel'],
+        rows: [
+          ['Was wird gesichert?', 'Dateien, Datenbanken, virtuelle Maschinen, Verzeichnisdienste, Konfigurationen, Zertifikate, Quellcode und Cloud-Daten', 'Neben Nutzdaten auch Wiederaufbauinformationen und Schlüssel berücksichtigen.'],
+          ['Warum wird gesichert?', 'Betriebsfortführung, Schutz vor Fehlbedienung oder Angriff, Nachweis- und Aufbewahrungspflichten', 'Ziele bestimmen Aufbewahrung und Schutzbedarf.'],
+          ['Wie viel?', 'Aktuelles Datenvolumen, Änderungsrate, Kompression, Deduplizierung und erwartetes Wachstum', 'Kapazitätsreserve und Ablauf alter Sicherungen planen.'],
+          ['Wann und wie oft?', 'Geschäftszeiten, Änderungsrate, RPO, Sicherungsfenster und Netzlast', 'Kritische Daten häufiger als selten veränderte Archive sichern.'],
+          ['Wohin?', 'Lokales Repository, Band, getrenntes Rechenzentrum, Cloud oder Kombination', 'Mindestens eine unabhängige Fehlerdomäne einplanen.'],
+          ['Wie lange?', 'Versionierung, Aufbewahrungsfristen, Löschkonzept und Speicherbedarf', 'Kurzfristige viele Versionen und langfristige ausgewählte Stände kombinieren.'],
+          ['Wer?', 'Datenverantwortliche, IT-Betrieb, Informationssicherheit, Datenschutz, Dienstleister und Vertretungen', 'Erstellung, Kontrolle und Restore-Freigabe klar trennen.'],
+          ['Wie wird geprüft?', 'Jobstatus, Integritätsprüfung, Stichproben, Teilrestore und vollständiger Wiederanlauftest', 'Ein regelmäßiger Test muss Daten und benötigte Zeit bewerten.'],
+        ],
+      } },
+      { heading: 'RPO, RTO und Aufbewahrung', paragraphs: [
+        'Das Recovery Point Objective, RPO, beschreibt den maximal akzeptierten Datenverlust gemessen als Zeitspanne. Bei einem RPO von vier Stunden muss die Sicherungs- oder Replikationsstrategie gewährleisten, dass im vorgesehenen Schadensfall höchstens die Änderungen der letzten vier Stunden fehlen.',
+        'Das Recovery Time Objective, RTO, beschreibt die maximal akzeptierte Zeit bis zur Wiederherstellung eines Dienstes. Dazu gehören nicht nur das Kopieren der Daten, sondern auch Bereitstellung von Hardware oder Cloudressourcen, Installation, Schlüsselzugriff, Abhängigkeiten, Validierung und Freigabe. RPO und RTO sind geschäftliche Anforderungen und dürfen nicht allein vom verfügbaren Backupwerkzeug bestimmt werden.',
+        'Aufbewahrungsdauer und Anzahl der Wiederherstellungspunkte müssen getrennt betrachtet werden. Viele kurzfristige Versionen helfen bei häufigen Änderungen; monatliche oder jährliche Stände können Nachweis- oder Langzeitbedarf abdecken. Personenbezogene Daten dürfen nicht ohne Zweck und Rechtsgrundlage unbegrenzt in Sicherungen verbleiben. Lösch-, Sperr- und Wiederherstellungsverfahren sind deshalb gemeinsam zu planen.',
+      ], table: {
+        headers: ['Anforderung', 'Leitfrage', 'Auswirkung auf das Konzept'],
+        rows: [
+          ['RPO', 'Wie alt darf der jüngste wiederherstellbare Stand höchstens sein?', 'Sicherungs- und gegebenenfalls Replikationsintervall'],
+          ['RTO', 'Wie lange darf der Dienst ausfallen?', 'Restore-Technik, Priorität, Personal, Ersatzressourcen und Bandbreite'],
+          ['Retention', 'Wie lange werden welche Wiederherstellungspunkte benötigt?', 'Kapazität, Medienrotation, Unveränderbarkeit und Löschregeln'],
+          ['Wiederanlaufreihenfolge', 'Welche Abhängigkeiten müssen zuerst verfügbar sein?', 'Runbook für Identität, Netzwerk, Storage, Datenbank und Anwendung'],
+        ],
+      } },
+      { heading: '3-2-1-1-0 als Planungsregel', image: { src: '/images/hardware/backup/32110-regel.svg', alt: 'Darstellung der Backupregel 3-2-1-1-0 mit drei Datenkopien, zwei Speicherarten, einer externen, einer offline oder unveränderbaren Kopie und null ungeprüften Fehlern', caption: '3-2-1-1-0 ist eine nützliche Merkhilfe, ersetzt aber keine Risikoanalyse. Jede Kopie muss zum vorgesehenen Schadensfall unabhängig und wiederherstellbar sein.' }, paragraphs: [
+        'Die 3-2-1-Regel empfiehlt drei aktuelle Datenkopien auf zwei geeigneten Speicherarten, davon mindestens eine an einem getrennten Ort. Moderne Erweiterungen ergänzen eine offline, air-gapped oder unveränderbare Kopie und das Ziel null ungeprüfter Fehler nach automatischer Kontrolle und Restore-Test.',
+        'Die Zählweise ist eine Planungsregel und kein Produktstandard. Zwei Ordner auf demselben NAS sind keine unabhängigen Kopien. Auch ein Cloudziel ist nicht automatisch getrennt, wenn dieselben kompromittierten Administratorkonten alle Sicherungen löschen können. Unabhängige Identitäten, Mehrpersonenfreigaben, unveränderbare Aufbewahrung und getrennte Fehlerdomänen verbessern den Schutz.',
+      ] },
+      { heading: 'Daten und Systeme kategorisieren', paragraphs: [
+        'Nicht alle Informationen benötigen dieselbe Sicherung. Eine Klassifizierung verhindert sowohl Unterversorgung kritischer Systeme als auch unnötige Kosten für unkritische oder reproduzierbare Daten. Kategorien müssen mit den jeweiligen Daten- und Prozessverantwortlichen abgestimmt werden.',
+      ], table: {
+        headers: ['Kriterium', 'Mögliche Kategorien', 'Folge für die Sicherung'],
+        rows: [
+          ['Geschäftlicher Wert', 'geschäftskritisch, wichtig, unterstützend, reproduzierbar', 'Priorität, RPO, RTO und Testtiefe'],
+          ['Schutzbedarf', 'normal, hoch, sehr hoch bezüglich Vertraulichkeit, Integrität und Verfügbarkeit', 'Verschlüsselung, Zugriff, Standort und Protokollierung'],
+          ['Rechtliche Bindung', 'Aufbewahrungspflicht, Löschpflicht, Nachweisbedarf, Vertragsvorgabe', 'Retention, Unveränderbarkeit und dokumentierte Löschung'],
+          ['Datenart', 'Datenbank, Benutzerdatei, Konfiguration, VM, Quellcode, Protokoll, Medienbestand', 'Anwendungskonsistenz und passendes Restore-Verfahren'],
+          ['Änderungsrate', 'kontinuierlich, täglich, selten, unverändert', 'Sicherungsintervall und Versionenzahl'],
+          ['Datenmenge und Wachstum', 'klein bis sehr groß, stabil bis stark wachsend', 'Kapazität, Bandbreite, Sicherungsfenster und Kosten'],
+          ['Reproduzierbarkeit', 'nicht ersetzbar, aus Quelle erneut erzeugbar, Installationsmedium verfügbar', 'Priorität und notwendiger Sicherungsumfang'],
+        ],
+      } },
+      { heading: 'Speicherziele und Medien auswählen', table: {
+        headers: ['Ziel oder Medium', 'Stärken', 'Grenzen und Schutzmaßnahmen'],
+        rows: [
+          ['Externes Laufwerk', 'Einfach, transportabel und für kleine Umgebungen günstig', 'Nach der Sicherung trennen, verschlüsseln, sicher lagern und Medienzustand überwachen.'],
+          ['Backup-Repository / Server', 'Automatisierung, zentrale Verwaltung und schnelle Restores', 'Vom Produktivnetz und von Standardadministratoren logisch trennen; RAID allein ist kein Backup.'],
+          ['NAS', 'Dateibasierter Zugriff, zentrale Kapazität und einfache Integration', 'Snapshots, getrennte Konten, unveränderbare Bereiche oder replizierte Kopie vorsehen.'],
+          ['Band', 'Hohe Kapazität, transportierbar und nach Entnahme physisch offline', 'Laufwerke, Medienrotation, passende Lagerung, Katalog und regelmäßige Lesetests erforderlich.'],
+          ['Cloud-Backup', 'Externer Standort, skalierbare Kapazität und verwaltete Funktionen möglich', 'Identitäten, Kosten, Datenstandort, Exit-Strategie, Bandbreite, Verschlüsselung und Anbieterabhängigkeit bewerten.'],
+          ['Optische Medien', 'Je nach Medium offline und für ausgewählte kleine Bestände geeignet', 'Begrenzte Kapazität, Alterung, Laufwerksverfügbarkeit und Schreibaufwand; heute eher Spezialfall.'],
+          ['USB-Stick', 'Kompakt und unkompliziert', 'Für alleinige regelmäßige Unternehmenssicherung meist ungeeignet: Verlust, Verschleiß und fehlende Zustandskontrolle.'],
+        ],
+      } },
+      { heading: 'DAS, NAS und SAN unterscheiden', image: { src: '/images/hardware/backup/das-nas-san.svg', alt: 'Vergleich der Speicheranbindung bei DAS, NAS und SAN mit Servern, Clients, Datei- und Blockzugriff', caption: 'DAS beschreibt direkt angeschlossenen Speicher, NAS stellt Dateien über ein Netzwerk bereit, SAN stellt Servern Blockgeräte über ein Speichernetz zur Verfügung.' }, table: {
+        headers: ['Architektur', 'Bereitstellung', 'Typischer Zugriff', 'Einordnung für Backups'],
+        rows: [
+          ['DAS - Direct Attached Storage', 'Speicher ist direkt mit einem Host verbunden, intern oder extern.', 'Blockgerät für diesen Host, beispielsweise SATA, SAS, NVMe oder USB', 'Einfaches lokales Ziel; physische und logische Trennung sowie Medienrotation beachten.'],
+          ['NAS - Network Attached Storage', 'Ein Speichersystem stellt Dateifreigaben im IP-Netz bereit.', 'Dateiebene, beispielsweise SMB oder NFS', 'Zentrales Repository möglich; nicht automatisch gegen kompromittierte Konten oder Standortausfall geschützt.'],
+          ['SAN - Storage Area Network', 'Ein Speichernetz stellt Servern entfernte Blockgeräte beziehungsweise LUNs bereit.', 'Blockebene, häufig Fibre Channel oder iSCSI; weitere Varianten sind möglich', 'Hohe Leistung und zentrale Storagefunktionen; produktives SAN und Backupkopie müssen dennoch getrennte Risiken abdecken.'],
+        ],
+      }, paragraphs: [
+        'DAS ist nicht grundsätzlich „nicht teilbar“: Ein Host kann direkt angeschlossenen Speicher über Dateidienste an andere Systeme freigeben. Die Speicheranbindung selbst bleibt jedoch direkt. NAS und SAN beschreiben ebenfalls keine Sicherungsmethode, sondern die Art der Speicherbereitstellung.',
+      ] },
+      { heading: 'Sicherungsmethode und Anwendungskonsistenz', paragraphs: [
+        'Dateikopie, Imagebackup, Snapshot, Vollsicherung sowie inkrementelle und differenzielle Verfahren haben unterschiedliche Eigenschaften. Kapitel 10.2 behandelt diese Methoden ausführlich. Für das Konzept ist zunächst entscheidend, welches Wiederherstellungsziel jede Methode erfüllt und welche Abhängigkeiten bestehen.',
+        'Bei laufenden Datenbanken, Verzeichnisdiensten und virtuellen Maschinen reicht ein beliebiger Kopierzeitpunkt nicht immer aus. Crash-konsistente Sicherungen entsprechen ungefähr einem unerwarteten Stromausfall. Anwendungskonsistente Sicherungen koordinieren Schreibpuffer, Transaktionen und gegebenenfalls Protokolle. Das eingesetzte Verfahren muss von Anwendung und Hersteller unterstützt und im Restore getestet werden.',
+      ], bullets: [
+        'Metadaten, Berechtigungen, Eigentümer, Zeitstempel, Links und erweiterte Attribute bei Bedarf mit sichern.',
+        'Konfigurationsdateien, Lizenzinformationen, Zertifikate und Schlüssel samt sicherem Wiederherstellungsweg berücksichtigen.',
+        'Abhängigkeiten wie DNS, Identitätsdienst, Datenbank, Secrets und Netzkonfiguration in die Wiederanlaufplanung aufnehmen.',
+        'Deduplizierung und Kompression sparen Speicher, dürfen aber nicht die einzige Integritätskontrolle ersetzen.',
+      ] },
+      { heading: 'Sicherheit der Sicherungsumgebung', paragraphs: [
+        'Backup-Systeme besitzen weitreichende Zugriffe und enthalten häufig den vollständigen Datenbestand eines Unternehmens. Sie sind daher ein besonders wertvolles Angriffsziel. Verwaltung, Datenübertragung, gespeicherte Sicherungen und Schlüsselverwaltung müssen als eigene Sicherheitszone geplant werden.',
+      ], bullets: [
+        'Separate Administrationskonten und Mehrfaktor-Authentisierung verwenden; tägliche Benutzerkonten nicht für Backupadministration einsetzen.',
+        'Minimal notwendige Rechte vergeben und Löschung oder Verkürzung der Aufbewahrung besonders schützen.',
+        'Sicherungen bei Übertragung und Speicherung angemessen verschlüsseln; Schlüssel getrennt sichern und Wiederherstellung testen.',
+        'Offline- oder unveränderbare Kopie vorsehen, die kompromittierte Produktiv- oder Backupkonten nicht sofort verändern können.',
+        'Backupverkehr, Verwaltungszugriff und Repository nach Möglichkeit segmentieren und überwachen.',
+        'Manipulationen, fehlgeschlagene Jobs, Kapazitätsengpässe und Änderungen an Richtlinien alarmieren.',
+      ] },
+      { heading: 'Überwachung, Validierung und Restore-Tests', table: {
+        headers: ['Prüfebene', 'Was wird geprüft?', 'Warum reicht die vorherige Ebene nicht?'],
+        rows: [
+          ['Jobstatus', 'Start, Ende, Laufzeit, Datenmenge und gemeldete Fehler', 'Ein grüner Job kann unvollständige Auswahl oder fachlich falsche Daten enthalten.'],
+          ['Integrität', 'Prüfsummen, Katalog, Lesbarkeit und Konsistenz des Sicherungssatzes', 'Lesbare Blöcke garantieren noch keine startfähige Anwendung.'],
+          ['Objekt-Restore', 'Einzelne Datei, Nachricht, Tabelle oder Konfiguration zurückholen', 'Beweist nicht den vollständigen Wiederanlauf aller Abhängigkeiten.'],
+          ['System-Restore', 'System oder VM in isolierter Umgebung wiederherstellen und starten', 'Startfähigkeit allein belegt noch keine fachlich korrekte Anwendung.'],
+          ['Notfallübung', 'Priorisierte Dienste, Personal, Kommunikation, RPO und RTO unter realistischen Bedingungen prüfen', 'Erst die Übung bewertet Technik, Ablauf und Verantwortung gemeinsam.'],
+        ],
+      }, bullets: [
+        'Testergebnis, Dauer, verwendeten Wiederherstellungspunkt, Abweichungen und Folgemaßnahmen dokumentieren.',
+        'Tests isoliert durchführen, damit alte Systeme oder Daten keine Produktion, Identitäten oder Netzwerke beeinflussen.',
+        'Nach Änderungen an Anwendung, Infrastruktur, Backupsoftware oder Schlüsseln erneut testen.',
+      ] },
+      { heading: 'Notfallwiederherstellung als Schritt-für-Schritt-Plan', timeline: [
+        { label: '1. Ereignis bewerten und eindämmen', text: 'Ursache, betroffene Systeme und möglichen Angriff klären; Wiederherstellung nicht in eine weiterhin kompromittierte Umgebung starten.' },
+        { label: '2. Entscheidung und Rollen aktivieren', text: 'Notfallleitung, Technik, Fachverantwortliche, Informationssicherheit, Datenschutz und Dienstleister nach Plan einbinden.' },
+        { label: '3. Saubere Zielumgebung bereitstellen', text: 'Vertrauenswürdige Identitäten, Netz, Hardware oder Cloudressourcen sowie notwendige Schlüssel vorbereiten.' },
+        { label: '4. Wiederherstellungspunkt auswählen', text: 'Zeitpunkt anhand des Schadensverlaufs wählen und Sicherung auf Integrität sowie Schadsoftware prüfen.' },
+        { label: '5. Abhängigkeiten in Reihenfolge herstellen', text: 'Beispielsweise Netzwerk, DNS, Identität, Storage, Datenbank und danach Anwendungen wiederherstellen.' },
+        { label: '6. Technisch und fachlich validieren', text: 'Start, Datenkonsistenz, Berechtigungen, Schnittstellen und Geschäftsprozesse durch zuständige Personen prüfen.' },
+        { label: '7. Freigeben, beobachten und nachbereiten', text: 'Produktionsfreigabe dokumentieren, verstärkt überwachen und Erkenntnisse in Konzept und Schutzmaßnahmen übernehmen.' },
+      ] },
+      { heading: 'Was in der Dokumentation stehen muss', bullets: [
+        'Geltungsbereich, Daten- und Systeminventar einschließlich Verantwortlicher und Abhängigkeiten',
+        'Schutzbedarf, Bedrohungen, RPO, RTO, Aufbewahrung und Wiederanlaufreihenfolge',
+        'Sicherungsplan mit Verfahren, Zeitplan, Speicherzielen, Versionen und Kapazitätsplanung',
+        'Architektur, Konten, Rollen, Schlüsselverwaltung, Verschlüsselung und Netzwerkpfade',
+        'Überwachung, Alarmwege, Vertretung, Eskalation und regelmäßige Kontrollaufgaben',
+        'Restore-Anleitungen für Einzelobjekte, Systeme und den vollständigen Notfall',
+        'Testkalender, Protokolle, Ergebnisse, Abweichungen und verantwortliche Folgemaßnahmen',
+        'Änderungshistorie sowie regelmäßiger und anlassbezogener Überprüfungstermin',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Ein belastbares Datensicherungskonzept beginnt bei Geschäftsanforderungen und endet nicht beim erfolgreichen Backupjob. Es verbindet Datenklassifizierung, RPO, RTO, Sicherungsmethoden, Speicherziele, Schutzmaßnahmen, Verantwortlichkeiten, Dokumentation und getestete Wiederherstellung.',
+        'Die zentrale Kontrollfrage lautet: Können die benötigten Daten und Dienste nach dem vorgesehenen Schadensfall vollständig, vertrauenswürdig und innerhalb der vereinbarten Zeit wiederhergestellt werden? Wenn dies nicht praktisch nachgewiesen wurde, ist die Sicherung noch nicht ausreichend validiert.',
+      ] },
+    ],
+    notes: [
+      'Alle Inhalte des Ausgangsdokuments wurden übernommen: sieben Konzeptschritte, W-Fragen, Sicherungsmedien, DAS/NAS/SAN und Datenkategorien.',
+      'RPO, RTO, Aufbewahrung, Wiederanlaufreihenfolge und Anwendungskonsistenz wurden als aktuelle Planungsgrundlagen ergänzt.',
+      'RAID, Replikation, Snapshot, Backup und Archivierung werden fachlich getrennt.',
+      'Die Speicherziele wurden um heutige Sicherheitsanforderungen wie getrennte Identitäten, Verschlüsselung, Offline- beziehungsweise unveränderbare Kopien und Ransomware-Schutz erweitert.',
+      'Die alte DAS/NAS/SAN-Darstellung wurde inhaltlich korrigiert: DAS kann über den Host freigegeben werden; SAN stellt Blockspeicher und NAS Dateidienste bereit.',
+      'Erfolgsmeldung, Integritätsprüfung, Objekt-Restore, System-Restore und Notfallübung werden als unterschiedliche Prüfebenen dargestellt.',
+      'Datenschutz, Löschkonzept, Schlüsselwiederherstellung und Dokumentationspflichten wurden in das Gesamtkonzept integriert.',
+    ],
+    sources: [
+      { label: 'BSI IT-Grundschutz: CON.3 Datensicherungskonzept', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/03_CON_Konzepte_und_Vorgehensweisen/CON_3_Datensicherungskonzept_Edition_2023.pdf?__blob=publicationFile&v=3' },
+      { label: 'BSI Standard 200-4: Vorschläge zu Business-Continuity-Strategien', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/Hilfsmittel/Standard200_4_BCM/Standard_200-4_Vorschlaege_zu_BC_Strategien.pdf?__blob=publicationFile&v=5' },
+      { label: 'CISA: StopRansomware Guide - offline, verschlüsselte und getestete Backups', url: 'https://www.cisa.gov/stopransomware/ransomware-guide' },
+      { label: 'NIST SP 800-34 Rev. 1: Contingency Planning Guide', url: 'https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final' },
+      { label: 'Microsoft Learn: Schutz und Wiederherstellbarkeit unveränderbarer Backup-Vaults', url: 'https://learn.microsoft.com/en-us/azure/backup/azure-backup-data-protection-best-practices' },
+    ],
+  },
+  '10-backup-systeme-10-2-schulung-datensicherung-pdf': {
+    reviewedOn: '27. Juli 2026',
+    intro: 'Datensicherung überführt ausgewählte Daten und Systemzustände in getrennte Wiederherstellungspunkte. Vollständige, inkrementelle und differenzielle Sicherungen unterscheiden sich darin, welche Änderungen sie aufnehmen und welche Sicherungssätze für einen Restore benötigt werden. Entscheidend ist nicht nur eine kurze Sicherungszeit, sondern eine zuverlässig beherrschte Wiederherstellungskette.',
+    sections: [
+      { heading: 'Ursachen für Datenverlust', paragraphs: [
+        'Die prozentuale Verteilung von Datenverlustursachen aus alten Schulungsunterlagen ist heute nicht mehr belastbar. Geräte, Cloudnutzung, Bedrohungen und Erhebungsmethoden haben sich grundlegend verändert. Für ein Sicherungskonzept ist ohnehin wichtiger, alle relevanten Schadensklassen zu berücksichtigen, statt eine einzelne historische Statistik zu übernehmen.',
+      ], table: {
+        headers: ['Ursache', 'Beispiele', 'Was ein Backup leisten kann'],
+        rows: [
+          ['Bedienungs- und Administrationsfehler', 'versehentliches Löschen, Überschreiben, falsches Skript oder fehlerhafte Berechtigung', 'Früheren Datenstand bereitstellen, wenn ausreichend Versionen vorhanden sind.'],
+          ['Hardware- und Medienfehler', 'defektes Laufwerk, Controllerfehler, beschädigtes Dateisystem oder Head-Crash', 'Daten auf unabhängiger Hardware wiederherstellen.'],
+          ['Software- und Anwendungsfehler', 'fehlerhaftes Update, beschädigte Datenbank oder Synchronisationsfehler', 'Konsistenten Zustand vor der fehlerhaften Änderung zurückholen.'],
+          ['Schadsoftware und Sabotage', 'Ransomware, kompromittierte Konten, absichtliche Löschung', 'Nur ausreichend getrennte, geschützte und saubere Sicherungen helfen.'],
+          ['Physische Ereignisse', 'Brand, Wasser, Diebstahl, Überspannung oder Standortausfall', 'Kopie in einer anderen Fehlerdomäne beziehungsweise an einem anderen Ort nutzen.'],
+          ['Verlust von Cloud- oder SaaS-Daten', 'Fehlkonfiguration, Benutzerlöschung, Kontoübernahme oder abgelaufene Aufbewahrung', 'Export oder unabhängige Sicherung nach Verantwortungsmodell wiederherstellen.'],
+        ],
+      } },
+      { heading: 'Backup, Archiv, Image, Snapshot und Replikation', table: {
+        headers: ['Begriff', 'Zweck', 'Wichtige Abgrenzung'],
+        rows: [
+          ['Backup', 'Zeitlich getrennte Sicherung für eine spätere Wiederherstellung', 'Benötigt Aufbewahrung, Schutz, Kontrolle und getesteten Restore.'],
+          ['Archivierung', 'Langfristige, regelgebundene Aufbewahrung von Informationen', 'Dient Nachweis und Wiederauffindbarkeit; ist nicht automatisch ein kurzfristiges Betriebsbackup.'],
+          ['Image-Sicherung', 'Sichert ein vollständiges System, Volume oder virtuelle Maschine einschließlich Struktur und Startinformationen.', 'Moderne Images sind nicht zwingend sektorweise 1:1-Klone und können leere Blöcke auslassen.'],
+          ['Snapshot', 'Hält einen Datenstand innerhalb eines Storage-, Dateisystem- oder Virtualisierungssystems fest.', 'Kann von derselben Plattform und demselben Administratorzugang abhängen; nicht automatisch eine unabhängige Kopie.'],
+          ['Replikation', 'Überträgt Daten laufend oder zeitversetzt auf ein anderes System.', 'Kann Löschung, Verschlüsselung und logische Fehler ebenfalls replizieren.'],
+          ['Synchronisation', 'Gleicht aktuelle Dateien oder Datenstände zwischen Zielen ab.', 'Ohne Versionierung entsteht häufig kein älterer Wiederherstellungspunkt.'],
+        ],
+      } },
+      { heading: 'Was heute gesichert werden muss', paragraphs: [
+        'Eigene Dokumente, Bilder und Datenbanken bleiben wichtig. Für eine zuverlässige Wiederherstellung reichen Nutzdateien allein jedoch häufig nicht aus. Moderne Systeme bestehen aus Konfigurationen, Identitäten, Secrets, Zertifikaten, Anwendungen, Abhängigkeiten und externen Diensten.',
+        'Installationspakete lassen sich nicht immer erneut aus dem Internet beziehen. Versionen können verschwinden, Repositories ändern sich und Lizenzen oder Herstellerportale sind im Notfall möglicherweise nicht erreichbar. Deshalb muss bewusst entschieden werden, welche Installationsmedien, Pakete, Container-Images, Quelltexte und Lizenzinformationen für den Wiederaufbau benötigt werden.',
+      ], bullets: [
+        'Benutzer- und Unternehmensdaten einschließlich Datenbanken und Dateifreigaben',
+        'Betriebssystem- und Anwendungskonfiguration, Gruppenrichtlinien und Verzeichnisdienste',
+        'Virtuelle Maschinen, Containerdefinitionen und Infrastructure-as-Code-Dateien',
+        'Zertifikate, Schlüssel und Secrets mit getrenntem, geschütztem Wiederherstellungsweg',
+        'Netzwerk-, Firewall-, Switch-, Router- und Storage-Konfigurationen',
+        'Quellcode, Builddefinitionen, Abhängigkeiten und benötigte Installationspakete',
+        'Dokumentation, Notfallpläne, Kontakt- und Lizenzinformationen',
+      ] },
+      { heading: 'Vollsicherung', paragraphs: [
+        'Eine Vollsicherung übernimmt bei jedem Lauf alle für den Sicherungssatz ausgewählten Daten. Sie bildet einen eigenständigen Ausgangspunkt für die Wiederherstellung. Das bedeutet nicht zwingend, dass das Ziel jedes Mal alle Blöcke erneut physisch speichert: Deduplizierung und andere Repositoryfunktionen können identische Daten intern gemeinsam ablegen.',
+      ], table: {
+        headers: ['Vorteile', 'Nachteile und Grenzen'],
+        rows: [
+          ['Einfache Wiederherstellung aus einem Sicherungssatz', 'Hohe zu übertragende Datenmenge und längeres Sicherungsfenster'],
+          ['Kurze und übersichtliche Restore-Kette', 'Mehr Speicherbedarf ohne Deduplizierung oder Kompression'],
+          ['Guter neuer Ausgangspunkt nach langer Änderungskette', 'Belastet Quelle, Netzwerk und Repository stärker'],
+        ],
+      } },
+      { heading: 'Inkrementelle Sicherung', paragraphs: [
+        'Eine inkrementelle Sicherung übernimmt Änderungen seit der jeweils letzten erfolgreichen Sicherung - unabhängig davon, ob diese vollständig oder inkrementell war. Klassisch benötigt ein Restore die letzte Vollsicherung und alle danach erforderlichen Inkremente in der richtigen Reihenfolge.',
+        'Moderne Backupprodukte können eine synthetische Vollsicherung im Repository erzeugen oder einen gewünschten Stand direkt präsentieren. Intern bleiben trotzdem Abhängigkeiten zwischen Datenblöcken, Metadaten und Wiederherstellungspunkten bestehen. Ein beschädigtes Glied kann mehrere spätere Punkte betreffen.',
+      ], table: {
+        headers: ['Vorteile', 'Nachteile und Grenzen'],
+        rows: [
+          ['Kleine tägliche Datenmenge und meist kurzes Sicherungsfenster', 'Klassisch längere und komplexere Restore-Kette'],
+          ['Geringerer Speicherbedarf für Änderungen', 'Abhängigkeit von Vollsicherung und benötigten Inkrementen'],
+          ['Häufige Wiederherstellungspunkte wirtschaftlich möglich', 'Kette, Katalog und Repository müssen regelmäßig geprüft werden'],
+        ],
+      } },
+      { heading: 'Differenzielle Sicherung', paragraphs: [
+        'Eine differenzielle Sicherung übernimmt bei jedem Lauf alle Änderungen seit der letzten Vollsicherung. Der erste Lauf ist meist klein; danach wächst die Datenmenge bis zur nächsten Vollsicherung. Für den klassischen Restore werden die letzte Vollsicherung und nur die gewünschte beziehungsweise jüngste passende differenzielle Sicherung benötigt.',
+      ], table: {
+        headers: ['Vorteile', 'Nachteile und Grenzen'],
+        rows: [
+          ['Kürzere Restore-Kette als bei klassischer inkrementeller Sicherung', 'Differenzsicherung wächst bis zur nächsten Vollsicherung'],
+          ['Nur Vollsicherung und eine Differenzsicherung erforderlich', 'Wiederholt bereits seit der Vollsicherung erfasste Änderungen'],
+          ['Einfacher Kompromiss zwischen Voll- und Inkrementalsicherung', 'Täglicher Transfer und Speicherbedarf steigen im Sicherungszyklus'],
+        ],
+      } },
+      { heading: 'Sicherungsverfahren und Restore-Ketten', image: { src: '/images/hardware/backup/backup-verfahren.svg', alt: 'Vergleich der Restore-Ketten von Vollsicherung, inkrementeller und differenzieller Sicherung', caption: 'Klassische Restore-Ketten: Vollsicherung allein, Vollsicherung plus alle benötigten Inkremente oder Vollsicherung plus eine passende Differenzsicherung.' }, table: {
+        headers: ['Verfahren', 'Gesichert wird', 'Klassisch für den Restore benötigt'],
+        rows: [
+          ['Voll', 'Alle ausgewählten Daten', 'Gewünschte Vollsicherung'],
+          ['Inkrementell', 'Änderungen seit der letzten Sicherung', 'Letzte Vollsicherung plus alle erforderlichen Inkremente bis zum Zielzeitpunkt'],
+          ['Differenziell', 'Änderungen seit der letzten Vollsicherung', 'Letzte Vollsicherung plus die gewünschte beziehungsweise jüngste Differenzsicherung'],
+        ],
+      } },
+      { heading: 'Beispielhafter Sicherungsplan', paragraphs: [
+        'Ein Zeitplan muss aus RPO, Datenmenge, Änderungsrate, Sicherungsfenster und gewünschter Restore-Zeit entstehen. Die folgende Woche ist daher ein Beispiel und keine allgemeine Vorgabe.',
+      ], table: {
+        headers: ['Zeitpunkt', 'Beispielaktion', 'Zweck'],
+        rows: [
+          ['Sonntag', 'Vollsicherung', 'Neuer eigenständiger Ausgangspunkt'],
+          ['Montag bis Samstag', 'Tägliche inkrementelle Sicherung', 'Änderungen mit geringerer täglicher Datenmenge sichern'],
+          ['Monatsende', 'Zusätzlicher länger aufbewahrter Stand', 'Monatlichen Wiederherstellungspunkt nach Aufbewahrungsplan bilden'],
+          ['Regelmäßig', 'Synthetische Vollsicherung oder neuer aktiver Vollsatz je nach Produkt', 'Kettenlänge begrenzen und Repository pflegen'],
+          ['Nach Plan', 'Objekt-, System- und Notfall-Restore testen', 'Wiederherstellbarkeit und benötigte Zeit nachweisen'],
+        ],
+      }, bullets: [
+        'Sohn: häufige kurzfristige Sicherungen, beispielsweise täglich.',
+        'Vater: länger aufbewahrte Wochensicherungen.',
+        'Großvater: ausgewählte Monats- oder Jahressicherungen.',
+        'Das Generationenprinzip beschreibt Aufbewahrungsstufen. Mediennamen, Zeitpunkte und Anzahl müssen zum Unternehmen passen.',
+      ] },
+      { heading: 'Wie Backupsoftware Änderungen erkennt', paragraphs: [
+        'Das Windows-Archivattribut existiert weiterhin. Eine Anwendung kann FILE_ATTRIBUTE_ARCHIVE verwenden, um Dateien für Sicherung oder andere Verarbeitung zu markieren. Es ist jedoch kein verlässliches allgemeines Modell für moderne plattformübergreifende Backups.',
+        'Aktuelle Produkte verwenden je nach Quelle unter anderem Zeitstempel, Dateigröße, Dateisystemjournale, Änderungsblockverfolgung, Snapshots, Datenbankprotokolle, Objektversionen, APIs, Hashwerte oder eigene Kataloge. Nur das Änderungsdatum kann problematisch sein, etwa bei zurückgesetzter Uhrzeit, kopierten Metadaten oder nicht erkannten Anwendungsabhängigkeiten.',
+      ], table: {
+        headers: ['Mechanismus', 'Geeignet für', 'Zu beachten'],
+        rows: [
+          ['Archivbit', 'Bestimmte Windows-Dateisicherungen und ältere Verfahren', 'Andere Programme können es verändern; nicht plattformübergreifend.'],
+          ['Zeitstempel und Größe', 'Einfache Dateivergleiche', 'Erkennt nicht jede inhaltliche Änderung zuverlässig.'],
+          ['Dateisystemjournal', 'Effiziente Ermittlung geänderter Dateien', 'Journalverlust, Überlauf und unterstützte Dateisysteme berücksichtigen.'],
+          ['Changed Block Tracking', 'VM- und Block-Backups', 'Metadatenkonsistenz und produktspezifische Resetverfahren beachten.'],
+          ['Hash / Prüfsumme', 'Inhaltliche Identifikation und Integritätskontrolle', 'Benötigt Rechenleistung und beweist allein keine Anwendungskonsistenz.'],
+          ['Anwendungs-API / Transaktionslog', 'Datenbanken und SaaS-Dienste', 'Restore-Reihenfolge und unterstützte Konsistenzverfahren einhalten.'],
+        ],
+      } },
+      { heading: 'Konsistenz laufender Systeme', paragraphs: [
+        'Eine gewöhnliche Dateikopie kann geöffnete oder sich gleichzeitig ändernde Daten in einem uneinheitlichen Zustand erfassen. Crash-konsistent bedeutet, dass der Datenstand ungefähr einem unerwarteten Systemausfall entspricht. Anwendungskonsistent bedeutet, dass die Anwendung Schreibpuffer und Transaktionen für den Sicherungszeitpunkt koordiniert.',
+        'Unter Windows koordiniert der Volume Shadow Copy Service, VSS, Backupanwendung, Writer und Snapshot-Provider. Unterstützte Anwendungen können Transaktionen abschließen, Protokolle wechseln und Schreibvorgänge kurz einfrieren. Andere Plattformen und Anwendungen besitzen eigene Snapshot-, Dump- oder Log-Backup-Verfahren. Ein Snapshot liefert dabei den konsistenten Zeitpunkt; die dauerhafte Kopie auf ein geschütztes Ziel bleibt eine getrennte Aufgabe.',
+      ], bullets: [
+        'Dateiserver: geöffnete Dateien, Berechtigungen und Dateisystemmetadaten berücksichtigen.',
+        'Datenbank: herstellerunterstütztes Backup, Transaktionslogs und Restore-Reihenfolge verwenden.',
+        'Virtuelle Maschine: Hypervisor- und Gastintegration prüfen; ein VM-Snapshot allein ist kein Langzeitbackup.',
+        'Verzeichnisdienst: Systemzustand, Replikation und autoritative beziehungsweise nicht autoritative Wiederherstellung beachten.',
+      ] },
+      { heading: 'Validierung ist mehr als „Bit für Bit“', paragraphs: [
+        'Nicht jedes Backupprogramm vergleicht nach der Sicherung automatisch jedes Bit mit der Quelle. Je nach Produkt werden Prüfsummen beim Lesen, Übertragen oder Speichern erzeugt, Datenblöcke stichprobenartig oder vollständig gelesen, Kataloge geprüft oder Hintergrund-Scrubs ausgeführt. Diese Funktionen müssen konfiguriert und überwacht werden.',
+        'Ein identischer Datenblock kann dennoch fachlich unbrauchbar sein, wenn bereits die Quelle inkonsistent war, Daten fehlten, der falsche Umfang gewählt wurde oder Schlüssel und Abhängigkeiten nicht verfügbar sind. Deshalb ergänzen sich technische Integritätsprüfung und praktischer Restore-Test.',
+      ], table: {
+        headers: ['Prüfung', 'Aussage'],
+        rows: [
+          ['Job erfolgreich', 'Der geplante Ablauf endete ohne gemeldeten Fehler.'],
+          ['Prüfsumme / Lesetest', 'Gespeicherte Daten sind technisch lesbar und seit der Erfassung nicht unbemerkt verändert.'],
+          ['Katalogprüfung', 'Wiederherstellungspunkte und zugehörige Objekte sind auffindbar.'],
+          ['Objekt-Restore', 'Eine Datei, Nachricht oder ein Anwendungsobjekt kann zurückgeholt werden.'],
+          ['System- oder Anwendungs-Restore', 'Abhängigkeiten, Startfähigkeit und fachliche Konsistenz funktionieren gemeinsam.'],
+        ],
+      } },
+      { heading: 'Wiederherstellung vorbereiten und durchführen', timeline: [
+        { label: '1. Schaden und Ziel bestimmen', text: 'Benötigte Daten, Zielzeitpunkt, Ursache und weiterhin bestehende Gefährdung klären.' },
+        { label: '2. Passenden Wiederherstellungspunkt wählen', text: 'RPO, Datenintegrität, Malwareverdacht und Abhängigkeiten berücksichtigen.' },
+        { label: '3. Zielumgebung vorbereiten', text: 'Ausreichend Kapazität, passende Softwareversionen, Konten, Schlüssel und isoliertes Netz bereitstellen.' },
+        { label: '4. Restore-Kette verarbeiten', text: 'Voll-, inkrementelle beziehungsweise differenzielle Sätze in der vom Produkt vorgesehenen Form einlesen.' },
+        { label: '5. Technisch und fachlich prüfen', text: 'Dateien, Berechtigungen, Datenbanken, Anwendungen und Schnittstellen kontrollieren.' },
+        { label: '6. Freigeben und dokumentieren', text: 'Produktionsübergabe, Datenstand, Abweichungen, Dauer und Folgemaßnahmen festhalten.' },
+      ], paragraphs: [
+        'Das Ablageformat beeinflusst die Wiederherstellung. Lose Dateien lassen sich einfach prüfen, proprietäre Container ermöglichen oft Deduplizierung, Verschlüsselung und Katalogfunktionen, benötigen aber kompatible Software. Offene Archivformate wie ZIP sind verbreitet, bilden jedoch nicht automatisch alle Dateisystemmetadaten oder anwendungskonsistenten Zustände ab.',
+      ] },
+      { heading: 'Aktuelle Sicherungsmedien', table: {
+        headers: ['Medium oder Ziel', 'Heutige Rolle', 'Wichtige Punkte'],
+        rows: [
+          ['Backup-Repository auf HDD/SSD', 'Schnelle zentrale Sicherung und Wiederherstellung', 'RAID, Kapazität, Segmentierung, unveränderbare Bereiche und getrennte Konten einplanen.'],
+          ['Bandbibliothek / LTO', 'Hohe Kapazität, Medienrotation und physisch offline lagerbare Kopien', 'Kompatible Laufwerke, Katalog, Lagerung, Transport und regelmäßige Lesetests sichern.'],
+          ['Cloud-Objektspeicher / Backupdienst', 'Externer Standort, Skalierung und mögliche Immutability-Funktionen', 'Identitäten, Datenstandort, Egresskosten, Verschlüsselung, Bandbreite und Exit-Strategie prüfen.'],
+          ['Externe HDD/SSD', 'Kleine Umgebungen, Transport und Offlinekopie', 'Nur während der Sicherung verbinden, verschlüsseln, rotieren und sicher lagern.'],
+          ['NAS', 'Dateibasiertes lokales oder zweites Sicherungsziel', 'Snapshots und Replikation allein reichen nicht; Zugriff und Löschung gesondert schützen.'],
+          ['Optische Medien', 'Kleine unveränderliche Datensätze und Spezialfälle', 'Kapazität, Alterung, Laufwerksverfügbarkeit und tatsächliche Medienqualität beachten.'],
+          ['USB-Stick', 'Transport kleiner Datenmengen oder Notfallunterlagen', 'Nicht als alleinige Unternehmenssicherung: Verlust, Verschleiß und geringe Zustandskontrolle.'],
+          ['Diskette, ZIP, JAZ, MOD', 'Historische Wechselmedien', 'Für neue Konzepte ungeeignet; bei Altdaten rechtzeitig migrieren und Lesegeräte vorhalten.'],
+        ],
+      } },
+      { heading: 'Medienbetrieb und Aufbewahrung', bullets: [
+        'Sicherungen nicht dauerhaft mit denselben beschreibbaren Rechten wie das Produktivsystem erreichbar lassen.',
+        'Transport und Lagerung gegen Verlust, Diebstahl, Feuchtigkeit, Temperatur, Magnetfelder und mechanische Schäden absichern.',
+        'Medien beschriften oder inventarisieren, aber keine vertraulichen Inhalte offen auf dem Etikett nennen.',
+        'Lebensdauer nicht nur nach Herstellerwert annehmen: Zustandskontrolle, Migration und rechtzeitigen Austausch planen.',
+        'Verschlüsselungsschlüssel und Zugangsdaten getrennt, redundant und getestet wiederherstellbar halten.',
+        'Aufbewahrungsfristen technisch erzwingen und nach Ablauf kontrolliert löschen beziehungsweise Medien sicher ausmustern.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Vollsicherungen vereinfachen die Restore-Kette, inkrementelle Sicherungen reduzieren die tägliche Datenmenge und differenzielle Sicherungen bilden einen Mittelweg. Moderne Produkte können intern synthetische Vollsicherungen, Deduplizierung und Blocktracking verwenden; die logischen Abhängigkeiten der Wiederherstellung müssen trotzdem verstanden und getestet werden.',
+        'Ein Backup ist erst belastbar, wenn Umfang, Konsistenz, Integrität, Schutz und Wiederherstellung zusammen funktionieren. Historische Medien und das Archivbit bleiben für die Einordnung relevant, bestimmen aber kein modernes plattformübergreifendes Sicherungskonzept mehr.',
+      ] },
+    ],
+    notes: [
+      'Alle Themen des Ausgangsdokuments wurden übernommen: Datenverlustursachen, Backup/Archiv/Image, Sicherungsumfang, Voll-, inkrementelle und differenzielle Sicherung, Zeitplanung, Archivbit, Validierung, Restore und Medienauswahl.',
+      'Die Datenverlust- und Medienstatistiken von 2005 wurden nicht als heutige Zahlen übernommen, sondern als nicht mehr belastbar eingeordnet.',
+      'Programme und Installationsquellen werden nicht mehr pauschal als jederzeit verfügbare CD-ROM im Safe behandelt; Pakete, Images, Lizenzen und Buildabhängigkeiten wurden ergänzt.',
+      'Image, Snapshot, Replikation, Synchronisation, Archivierung und Backup werden fachlich getrennt.',
+      'Das Archivbit wird als weiterhin vorhandenes Windows-Dateiattribut erklärt, aber nicht als allgemeiner Mechanismus moderner Backupsoftware dargestellt.',
+      'Die pauschale Bit-für-Bit-Prüfung wurde durch konkrete Ebenen aus Jobstatus, Prüfsummen, Lesetest, Katalog und praktischem Restore ersetzt.',
+      'Die Medienliste wurde um Repository, LTO, Cloud-Objektspeicher, Immutability und heutige Sicherheitsanforderungen erweitert; Diskette, ZIP, JAZ und MOD sind historisch eingeordnet.',
+      'Anwendungskonsistente Sicherungen und Windows VSS wurden ergänzt.',
+    ],
+    sources: [
+      { label: 'BSI: Umsetzungshinweise zum Baustein CON.3 Datensicherungskonzept', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/Umsetzungshinweise/Umsetzungshinweise_2022/Umsetzungshinweis_zum_Baustein_CON_3_Datensicherungskonzept.pdf?__blob=publicationFile&v=2' },
+      { label: 'Microsoft Learn: Volume Shadow Copy Service', url: 'https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service' },
+      { label: 'Microsoft Learn: Windows-Dateiattribut FILE_ATTRIBUTE_ARCHIVE', url: 'https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileattributesa' },
+      { label: 'CISA: StopRansomware Guide - offline, verschlüsselte und getestete Backups', url: 'https://www.cisa.gov/stopransomware/ransomware-guide' },
+    ],
+  },
+  '11-stromversorgung-11-1-schulung-netzteil-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Ein PC-Netzteil wandelt die Netzwechselspannung in geregelte Gleichspannungen für Mainboard, Prozessor, Grafikkarte, Laufwerke und weitere Komponenten. Für die Auswahl zählen nicht nur die aufgedruckte Gesamtleistung, sondern auch Anschlussausstattung, Belastbarkeit der 12-Volt-Ausgänge, Wirkungsgrad, Schutzschaltungen, Bauform, Geräuschentwicklung und die Fähigkeit, kurze Lastspitzen stabil zu versorgen.',
+    sections: [
+      { heading: 'Aufgabe und Sicherheitsgrenze', paragraphs: [
+        'Am Eingang liegen in Deutschland üblicherweise 230 Volt Wechselspannung mit 50 Hertz an. Im Netzteil werden daraus die vom Computer benötigten Gleichspannungen. Die Primärseite führt auch nach dem Trennen vom Stromnetz potenziell gefährliche Spannungen, weil Kondensatoren Energie speichern können. Ein PC-Netzteil wird deshalb nicht geöffnet. Fehlersuche im Unterricht und im Betrieb beschränkt sich auf Sichtprüfung von außen, Anschlüsse, Messwerte mit geeigneten Prüfmitteln und den Tausch des vollständigen Geräts.',
+        'Das Netzteil stabilisiert seine Ausgänge trotz wechselnder Last. Gleichzeitig überwacht es unter anderem Spannung, Strom und Temperatur. Bei kritischen Fehlern muss eine Schutzschaltung abschalten, statt Komponenten oder Leitungen weiter zu belasten.',
+      ] },
+      { heading: 'Von 230 Volt zu den Ausgangsspannungen', image: { src: '/images/hardware/stromversorgung/netzteil-signalfluss.svg', alt: 'Funktionsblöcke eines PC-Schaltnetzteils vom 230-Volt-Eingang bis zu den Gleichspannungsausgängen', caption: 'Vereinfachter Signalweg: Netzfilter, Gleichrichtung, Leistungsfaktorkorrektur, getaktete Wandlung und geregelte Ausgangsstufen arbeiten zusammen. Die genaue Schaltung unterscheidet sich je nach Netzteil.' }, paragraphs: [
+        'Nach Sicherung, Einschaltstrombegrenzung und EMV-Filter wird die Netzspannung gleichgerichtet. Eine aktive Leistungsfaktorkorrektur, kurz PFC, formt die Stromaufnahme günstiger. Leistungshalbleiter schalten anschließend mit hoher Frequenz. Dadurch kann ein vergleichsweise kleiner Transformator die galvanische Trennung und Spannungswandlung übernehmen. Auf der Sekundärseite entstehen geglättete und geregelte Gleichspannungen.',
+        'Die Rückkopplung misst die Ausgangsgrößen und regelt die Schaltstufe nach. Der Wirkungsgrad ist kleiner als 100 Prozent; die Differenz zwischen aufgenommener und abgegebener Leistung wird überwiegend zu Wärme und muss abgeführt werden.',
+      ] },
+      { heading: 'Spannungsschienen im heutigen ATX-PC', table: {
+        headers: ['Spannung', 'Heutige Aufgabe', 'Einordnung'],
+        rows: [
+          ['+12 V', 'CPU-Spannungswandler, Grafikkarte, Motoren und Lüfter; häufig Ausgangspunkt weiterer DC/DC-Wandlung', 'Bei modernen leistungsstarken PCs die wichtigste Leistungsschiene.'],
+          ['+5 V', 'USB-Versorgung, Laufwerke, Mainboardlogik und ältere Peripherie', 'Über den Hauptstecker sowie SATA- und Peripheral-Anschlüsse verfügbar.'],
+          ['+3,3 V', 'Mainboardlogik und bestimmte Geräteanschlüsse', 'Arbeitsspeicher wird nicht einfach direkt mit 3,3 V betrieben; benötigte niedrigere Spannungen erzeugt die Plattform.'],
+          ['+5 VSB', 'Standby-Versorgung bei angeschlossenem und eingeschaltetem Netzteil', 'Ermöglicht unter anderem Einschalten per Taster und bestimmte Weckfunktionen.'],
+          ['-12 V', 'Kompatibilität für wenige Schaltungen und Schnittstellen', 'Nur geringe Leistung; für heutige Hauptverbraucher ohne Bedeutung.'],
+          ['-5 V', 'Historisch unter anderem für ISA-Systeme', 'Seit älteren ATX-Revisionen entfallen und bei heutigen Netzteilen nicht vorhanden.'],
+        ],
+      }, paragraphs: [
+        'Das Plus- oder Minuszeichen einer Spannung beschreibt ihre Richtung relativ zu einem festgelegten Bezugspotenzial, im PC meist Masse beziehungsweise COM mit 0 Volt. +12 V liegt 12 Volt oberhalb dieses Bezugspunkts, -12 V liegt 12 Volt darunter. Zwischen +12 V und -12 V bestünde deshalb eine Spannungsdifferenz von 24 Volt. Eine negative Spannung ist weder „negativer Strom“ noch eine zweite Art elektrischer Energie.',
+        'Spannung ist immer eine Differenz zwischen zwei Punkten. Welche Stromrichtung entsteht, hängt davon ab, wie eine Schaltung angeschlossen ist. Die -12-Volt-Schiene wird in heutigen PCs nur noch mit geringer Leistung für einzelne Kompatibilitätsfunktionen bereitgestellt; sie versorgt keine modernen Hauptverbraucher.',
+        'CPU, RAM, Chipsatz und GPU arbeiten intern mit deutlich niedrigeren, dynamisch geregelten Spannungen. Spannungswandler auf Mainboard und Grafikkarte erzeugen diese aus den angelieferten Schienen. Die Bezeichnung „Rail“ kann eine elektrische Ausgangsschiene oder eine getrennte Strombegrenzung meinen. Mehrere 12-Volt-Rails bedeuten daher nicht zwangsläufig mehrere vollständig getrennte Wandler.',
+      ] },
+      { heading: 'Reale ATX-Stromstecker erkennen', gallery: [
+        { src: '/images/hardware/stromversorgung/atx-stromstecker.webp', alt: 'Reales Foto eines ATX-Hauptstromsteckers', caption: '24-Pin-ATX-Hauptstecker, häufig als teilbarer 20+4-Stecker ausgeführt.' },
+        { src: '/images/hardware/stromversorgung/eps12v-8pin.webp', alt: 'Reales Foto eines achtpoligen EPS12V-Steckers für die CPU-Stromversorgung', caption: 'CPU-Strom: achtpoliger EPS12V-Stecker; bei PC-Netzteilen häufig als 4+4 ausgeführt.' },
+        { src: '/images/hardware/stromversorgung/pcie-6-plus-2.webp', alt: 'Reales Foto eines PCIe-Stromsteckers mit sechs plus zwei Kontakten', caption: 'Grafikkarten-Strom: PCIe 6+2, wahlweise als 6- oder 8-Pin verwendbar.' },
+        { src: '/images/hardware/stromversorgung/16pin-12v-2x6-form.webp', alt: 'Reales Foto der Steckgesichtsform eines 16-poligen Hochleistungsanschlusses für Grafikkarten', caption: '16-Pin-Hochleistungsstecker mit zwölf Leistungs- und vier Sense-Kontakten. Das Foto zeigt die auch bei 12V-2x6 verwendete Steckgesichtsform.' },
+        { src: '/images/hardware/stromversorgung/sata-power.webp', alt: 'Reales Foto eines 15-poligen SATA-Stromsteckers', caption: 'SATA-Stromstecker mit breiter, L-förmig codierter Kontaktleiste.' },
+        { src: '/images/hardware/stromversorgung/peripheral-4pin.webp', alt: 'Reales Foto eines vierpoligen Peripheral-Stromsteckers', caption: 'Vierpoliger Peripheral-Stecker für ältere Laufwerke und Zubehör, häufig „Molex“ genannt.' },
+      ], table: {
+        headers: ['Stecker', 'Typische Aufgabe', 'Wichtige Unterscheidung'],
+        rows: [
+          ['24-poliger ATX-Hauptstecker', 'Hauptversorgung und Steuersignale des Mainboards', 'Oft als 20+4 ausgeführt; mechanisch gegen verdrehtes Einsetzen codiert.'],
+          ['ATX12V / EPS12V 4- oder 8-polig', 'Versorgt die Spannungswandler der CPU', 'Häufig 4+4-polig. Nicht mit dem ähnlich großen PCIe-8-Pin-Stecker verwechseln.'],
+          ['PCIe 6- oder 8-polig', 'Zusatzversorgung älterer beziehungsweise weiterhin verbreiteter Grafikkarten', 'Oft als 6+2-polig. Steckerbelegung und Codierung unterscheiden sich vom CPU-Stecker.'],
+          ['12V-2x6', 'Aktueller kompakter Hochleistungsanschluss für geeignete PCIe-Grafikkarten', 'Leistungskontakte plus Sense-Kontakte; nur passende Kabel verwenden und vollständig einstecken.'],
+          ['SATA-Strom, 15-polig', 'SATA-SSDs, Festplatten, optische Laufwerke und Zubehör', 'Führt +3,3 V, +5 V und +12 V; nicht mit dem schmaleren SATA-Datenstecker verwechseln.'],
+          ['4-poliger Peripheral-Stecker', 'Ältere Laufwerke, Lüftersteuerungen und Zubehör', 'Umgangssprachlich häufig „Molex“ genannt; führt +5 V und +12 V.'],
+        ],
+      }, paragraphs: [
+        'Stecker dürfen nicht nach Farbe oder ungefährer Form zugeordnet werden. Vor allem CPU- und PCIe-8-Pin sehen ähnlich aus, sind aber anders codiert und belegt. Bei modularen Netzteilen ist nur die Komponentenseite standardisiert: Die Buchsenbelegung am Netzteil kann herstellerspezifisch und sogar zwischen Modellserien verschieden sein. Kabel eines anderen Netzteils dürfen daher nur verwendet werden, wenn der Hersteller die Kompatibilität ausdrücklich bestätigt.',
+        '12VHPWR und 12V-2x6 besitzen dieselbe grundlegende 16-Pin-Steckgesichtsform. Die Revision lässt sich auf einem gewöhnlichen Frontfoto daher nicht zuverlässig bestimmen; entscheidend sind Spezifikation und Kennzeichnung von Netzteil, Kabel und Grafikkarte.',
+      ] },
+      { heading: 'ATX 3.1 und kurze Leistungsspitzen', paragraphs: [
+        'Der aktuelle Intel-Leitfaden für Desktop-Netzteile richtet sich nach ATX 3.1. Er berücksichtigt unter anderem kurzzeitige Leistungsspitzen von PCIe-Erweiterungskarten und beschreibt den 12V-2x6-Zusatzanschluss. Ein passender Stecker allein beweist jedoch weder die Qualität des Netzteils noch die Eignung für jede Grafikkarte.',
+        '12V-2x6 ersetzt in der aktuellen Spezifikation die frühere 12VHPWR-Ausführung. Die Kontaktgeometrie wurde so überarbeitet, dass die Sense-Kontakte erst bei weiter eingesteckten Leistungskontakten sicher schließen sollen. In der Praxis bleiben vollständig eingesteckte Stecker, geeignete Biegeradien und unveränderte Originalkabel entscheidend.',
+      ] },
+      { heading: 'Nennleistung und Typenschild lesen', paragraphs: [
+        'Die Nennleistung in Watt bezeichnet die vom Hersteller zugesicherte Ausgangsleistung unter den festgelegten Betriebsbedingungen. Sie ist nicht der dauerhafte Stromverbrauch des PCs. Ein 850-Watt-Netzteil nimmt bei einem Rechner mit 200 Watt Ausgangslast nur die für diese Last zuzüglich Verluste erforderliche Eingangsleistung auf.',
+        'Das Typenschild nennt für jede Ausgangsspannung den maximalen Strom. Mit P = U × I lässt sich die theoretische Leistung einer Schiene berechnen. Kombinierte Grenzwerte sind zusätzlich zu beachten: Die Einzelwerte verschiedener Schienen dürfen nicht einfach addiert werden, wenn der Hersteller eine kleinere gemeinsame Maximalleistung angibt.',
+      ], formulas: [
+        { label: 'Leistung einer Spannungsschiene', formula: 'P = U × I', example: ['12 V × 50 A = 600 W', 'Das Ergebnis gilt nur, wenn das Typenschild für +12 V tatsächlich 50 A beziehungsweise 600 W freigibt.'] },
+      ] },
+      { heading: 'Netzteil sinnvoll dimensionieren', timeline: [
+        { label: '1. Komponenten erfassen', text: 'CPU, Grafikkarte, Laufwerke, Erweiterungskarten, Pumpen, Lüfter und USB-Verbraucher berücksichtigen.' },
+        { label: '2. Herstelleranforderungen prüfen', text: 'Empfehlungen und erforderliche Anschlüsse von Grafikkarten-, CPU- und Systemhersteller abgleichen.' },
+        { label: '3. Lastspitzen einplanen', text: 'Nicht nur Durchschnitts- oder TDP-Werte addieren; kurzzeitige Leistungsaufnahme und Belastbarkeit der 12-Volt-Schiene beachten.' },
+        { label: '4. Reserve begründen', text: 'Alterung, leisen Betrieb, Aufrüstung und günstigen Effizienzbereich berücksichtigen, aber nicht pauschal überdimensionieren.' },
+        { label: '5. Qualität prüfen', text: 'Schutzschaltungen, Garantie, unabhängige Messungen, Anschlüsse, Bauform und Geräuschverhalten bewerten.' },
+      ], paragraphs: [
+        'Netzteilrechner von Herstellern können als Plausibilitätsprüfung dienen, ersetzen aber nicht den Blick in technische Daten. Ein zu knappes Netzteil kann bei Lastspitzen abschalten oder instabil werden. Ein extrem überdimensioniertes Modell kostet mehr und arbeitet bei sehr kleiner Last nicht zwangsläufig im günstigsten Bereich.',
+      ] },
+      { heading: 'Wirkungsgrad und Verlustleistung', paragraphs: [
+        'Der Wirkungsgrad η ist das Verhältnis von abgegebener Gleichstromleistung zur aufgenommenen Wirkleistung. Er hängt vom Netzteil, der Netzspannung und dem Lastpunkt ab. Eine Effizienzangabe gilt deshalb nie pauschal für jeden Betriebszustand.',
+      ], formulas: [
+        { label: 'Wirkungsgrad', formula: 'η = Pab / Pzu × 100 %', example: ['Der PC erhält 450 W, das Netzteil nimmt 500 W auf.', 'η = 450 W / 500 W × 100 % = 90 %', 'Verlustleistung: 500 W - 450 W = 50 W'] },
+        { label: 'Benötigte Eingangsleistung', formula: 'Pzu = Pab / η', example: ['300 W Ausgangsleistung bei 90 % Wirkungsgrad', 'Pzu = 300 W / 0,90 ≈ 333 W'] },
+      ] },
+      { heading: '80 PLUS richtig einordnen', paragraphs: [
+        '80 PLUS prüft Netzteile an festgelegten Lastpunkten und Netzspannungen. Zertifizierungsstufen wie Bronze, Silver, Gold, Platinum und Titanium kennzeichnen erreichte Effizienzgrenzen des jeweiligen Programms. Die Werte unterscheiden sich unter anderem zwischen 115-Volt- und 230-Volt-Programmen. Die alte Kurzregel „ab 20 Prozent immer mindestens 80 Prozent“ reicht deshalb nicht für alle Klassen und Prüfprogramme aus.',
+        'Das Zertifikat bewertet primär Effizienz und bestimmte elektrische Messwerte des geprüften Modells. Es ist kein vollständiges Gütesiegel für Bauteilqualität, Lautstärke, Spannungsregelung, Schutzschaltungen oder Lebensdauer. Dafür sind technische Daten und unabhängige Prüfungen zusätzlich nötig.',
+      ] },
+      { heading: 'Bauformen und Kabelmanagement', table: {
+        headers: ['Ausführung', 'Merkmal', 'Typischer Einsatz'],
+        rows: [
+          ['ATX / PS/2', 'Verbreitete Desktop-Bauform', 'Tower- und viele Workstation-Gehäuse.'],
+          ['SFX / SFX-L', 'Kompakter; SFX-L ist länger und erlaubt häufig einen größeren Lüfter', 'Kleine Formfaktor-PCs, sofern Gehäuse und Halterung passen.'],
+          ['TFX / Flex ATX', 'Schmale Spezialbauformen', 'Kompakte OEM-, Industrie- oder Small-Form-Factor-Systeme.'],
+          ['Unmodular', 'Alle Kabel fest mit dem Netzteil verbunden', 'Einfach und ohne zusätzliche Steckverbindung am Netzteil; überschüssige Kabel bleiben im Gehäuse.'],
+          ['Teilmodular', 'Wichtige Kabel fest, weitere abnehmbar', 'Kompromiss aus Kabelmanagement und fest angeschlossenen Grundkabeln.'],
+          ['Vollmodular', 'Alle Ausgangskabel abnehmbar', 'Flexibles Kabelmanagement; ausschließlich freigegebene Kabelsätze verwenden.'],
+          ['Redundant / Hot-Swap', 'Mehrere Netzteilmodule versorgen ein gemeinsames System', 'Server und Systeme mit hoher Verfügbarkeitsanforderung; Redundanz benötigt passende Backplane und Überwachung.'],
+        ],
+      }, paragraphs: [
+        'RGB-Beleuchtung ist ein optisches Zusatzmerkmal und keine eigene elektrische Netzteilklasse. Bauform, Leistung, Effizienz, Schutz und Anschlussausstattung bleiben unabhängig davon zu beurteilen.',
+      ] },
+      { heading: 'Schutzschaltungen und Qualitätsmerkmale', table: {
+        headers: ['Kürzel', 'Bedeutung', 'Schutzwirkung'],
+        rows: [
+          ['OCP', 'Over Current Protection', 'Begrenzt zu hohen Strom auf einem überwachten Ausgang.'],
+          ['OVP / UVP', 'Over / Under Voltage Protection', 'Schaltet bei zu hoher beziehungsweise zu niedriger Ausgangsspannung ab.'],
+          ['OPP', 'Over Power Protection', 'Reagiert auf zu hohe Gesamtbelastung.'],
+          ['SCP', 'Short Circuit Protection', 'Schaltet bei Kurzschluss ab.'],
+          ['OTP', 'Over Temperature Protection', 'Schützt bei unzulässiger Temperatur.'],
+        ],
+      }, bullets: [
+        'Ausreichende Anzahl passender Originalkabel und Stecker ohne Adapterketten',
+        'Stabile Spannungsregelung und geringe Restwelligkeit unter wechselnder Last',
+        'Lüfterregelung, Lagerqualität und Geräuschverhalten passend zum Arbeitsplatz',
+        'Zulässiger Temperaturbereich, Garantie und nachvollziehbare technische Dokumentation',
+        'Unabhängige Tests des exakt gleichen Modells und nicht nur derselben Produktfamilie',
+      ] },
+      { heading: 'Montage und Fehlersuche', bullets: [
+        'Vor Arbeiten ausschalten, Netzstecker ziehen und gegen unbeabsichtigtes Einschalten sichern.',
+        '24-Pin-, CPU-, GPU- und Laufwerksstecker vollständig einrasten lassen; keine Gewalt anwenden.',
+        'CPU- und PCIe-Kabel trotz ähnlicher Form nicht vertauschen.',
+        '12V-2x6 nicht direkt am Stecker scharf knicken und sichtbaren Spalt nach dem Einstecken vermeiden.',
+        'Modulare Kabel niemals ungeprüft zwischen Netzteilen austauschen.',
+        'Lüftungsöffnungen freihalten und Netzteil passend zur Gehäusebelüftung montieren.',
+        'Bei spontanen Abschaltungen zunächst Ereignis, Lastzustand, Temperaturen, Kabel und Komponentenkonfiguration dokumentieren. Ein einfacher „Paperclip-Test“ beweist weder stabile Spannungen unter Last noch eine vollständige Funktion.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Ein PC-Netzteil ist ein geregeltes Schaltnetzteil mit galvanischer Trennung, mehreren Gleichspannungsausgängen, Steuersignalen und Schutzfunktionen. Moderne PCs beziehen den Großteil ihrer Leistung aus +12 V und erzeugen niedrigere Kernspannungen nahe am Verbraucher.',
+        'Eine fachgerechte Auswahl verbindet realistischen Leistungsbedarf, Lastspitzen, richtige Anschlüsse, Bauform, Effizienz, Schutz, Lautstärke und Qualität. Die Wattzahl allein reicht ebenso wenig wie ein 80-PLUS-Logo oder ein bestimmtes Kabelmanagement.',
+      ] },
+    ],
+    notes: [
+      'Alle Themen des Ausgangsdokuments wurden übernommen: Aufgabe und Aufbau, Ausgangsspannungen, Haupt-, CPU-, PCIe-, SATA- und Peripheral-Stecker, Nennleistung, Wirkungsgrad sowie modulare, unmodulare und redundante Netzteile.',
+      'Die entfallene -5-Volt-Schiene und die nur noch schwach belastete -12-Volt-Schiene wurden historisch beziehungsweise aktuell korrekt eingeordnet.',
+      'Die unzutreffende AUX-Einordnung als allgemeine Entlastung des 24-poligen ATX-Steckers wurde entfernt; die CPU-Versorgung wird als ATX12V beziehungsweise EPS12V beschrieben.',
+      'Die pauschale Leistungsspanne von 300 bis 600 Watt wurde durch eine komponenten- und lastabhängige Dimensionierung ersetzt.',
+      'ATX 3.1, kurzzeitige PCIe-Leistungsspitzen und 12V-2x6 wurden ergänzt.',
+      'Die 80-PLUS-Aussage wurde auf lastpunkt- und programmspezifische Grenzwerte präzisiert und von einer allgemeinen Qualitätsbewertung abgegrenzt.',
+      'Modulare Netzteilkabel werden ausdrücklich als nicht automatisch untereinander kompatibel gekennzeichnet.',
+      'Sicherheitsgrenze, Schutzschaltungen und praxisgerechte Fehlersuche wurden ergänzt.',
+    ],
+    sources: [
+      { label: 'Intel: ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide', url: 'https://www.intel.com/content/www/us/en/content-details/336521/atx-version-3-multi-rail-desktop-platform-power-supply-design-guide.html' },
+      { label: '80 PLUS: Programm und zertifizierte Netzteile', url: 'https://www.clearesult.com/80plus/' },
+      { label: 'Wikimedia Commons: Reales Foto verschiedener ATX-Stromstecker (CC BY-SA 4.0)', url: 'https://commons.wikimedia.org/wiki/File:ATX_Power_connectors.jpg' },
+      { label: 'Wikimedia Commons: EPS12V-8-Pin-Stecker (CC BY-SA 4.0)', url: 'https://commons.wikimedia.org/wiki/File:ATX12V_EPS12V_(8-pin).jpg' },
+      { label: 'Wikimedia Commons: PCIe-6+2-Stromstecker (CC BY-SA 4.0)', url: 'https://commons.wikimedia.org/wiki/File:PCIe_6%2B2_connector.jpg' },
+      { label: 'Wikimedia Commons: 16-Pin-Hochleistungsstecker, Steckgesicht (CC BY-SA 4.0)', url: 'https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter,_closeup_of_pins.jpg' },
+      { label: 'Wikimedia Commons: SATA-Stromstecker (CC BY-SA 3.0)', url: 'https://commons.wikimedia.org/wiki/File:SATA_Power_Plug.jpg' },
+      { label: 'Wikimedia Commons: 4-Pin-Peripheral-Stecker (CC BY-SA 3.0)', url: 'https://commons.wikimedia.org/wiki/File:Molex.jpg' },
+      { label: 'be quiet!: Netzteilrechner als Beispiel für eine Plausibilitätsprüfung', url: 'https://www.bequiet.com/de/psucalculator' },
+    ],
+  },
+  '12-usv-12-1-unterbrechungsfreie-stromversorgung-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Eine unterbrechungsfreie Stromversorgung, kurz USV beziehungsweise englisch UPS, hält ausgewählte Verbraucher bei Störungen des Versorgungsnetzes für eine begrenzte Zeit in Betrieb. Sie soll kurze Ausfälle überbrücken, einen kontrollierten Systemabschluss ermöglichen oder die Zeit bis zum Start einer Ersatzstromversorgung abdecken. Eine USV ersetzt weder ein Datensicherungskonzept noch automatisch einen Generator für lange Ausfälle.',
+    sections: [
+      { heading: 'Welche Aufgaben eine USV übernimmt', table: {
+        headers: ['Netzereignis', 'Mögliche Wirkung', 'Beitrag einer geeigneten USV'],
+        rows: [
+          ['Stromausfall', 'Verbraucher schalten sofort ab', 'Energie aus dem Speicher bereitstellen und geordnetes Herunterfahren ermöglichen.'],
+          ['Unter- oder Überspannung', 'Instabilität, Abschaltung oder Belastung von Geräten', 'Je nach Klasse Spannung korrigieren oder den Ausgang vollständig neu erzeugen.'],
+          ['Frequenzabweichung', 'Probleme bei empfindlichen Verbrauchern', 'VFI-Systeme entkoppeln die Ausgangsfrequenz innerhalb ihrer Spezifikation vom Eingang.'],
+          ['Spannungsspitze und Störung', 'Belastung oder Beschädigung von Elektronik', 'Filter und Schutzfunktionen können bestimmte Störungen begrenzen; die konkrete Schutzklasse ist zu prüfen.'],
+          ['Längerer Netzausfall', 'Akkukapazität wird aufgebraucht', 'Automatisiertes Herunterfahren oder Übergang auf Generator beziehungsweise zweite Versorgung.'],
+        ],
+      }, paragraphs: [
+        'Die Formulierung „Schutz vor Netzstörungen“ muss immer anhand der technischen Daten konkretisiert werden. Nicht jede USV korrigiert Frequenz, Spannung und Wellenform in gleichem Umfang. Auch Blitz- und Überspannungsschutz, Netzersatz, Redundanz und USV sind unterschiedliche Schutzebenen.',
+        'USV-Anlagen reichen von kleinen Geräten für Arbeitsplatz, NAS oder Netzwerkkomponenten bis zu modularen dreiphasigen Anlagen für Rechenzentren und Industrie. Eine feste Spanne wie 300 VA bis 100 kVA beschreibt den heutigen Markt daher nicht vollständig.',
+      ] },
+      { heading: 'VFD, VI und VFI im Vergleich', image: { src: '/images/hardware/usv/usv-topologien.svg', alt: 'Vergleich der Energiepfade von VFD-, VI- und VFI-USV im Normal- und Batteriebetrieb', caption: 'Die Klassifizierung beschreibt die Abhängigkeit des Ausgangs von Eingangsspannung und Eingangsfrequenz. Die Schaltungen sind bewusst vereinfacht; konkrete Geräte können zusätzliche Bypass- und ECO-Betriebsarten besitzen.' }, paragraphs: [
+        'IEC 62040-3 klassifiziert das Verhalten einer USV im Normalbetrieb unter anderem mit VFD, VI oder VFI. Die verbreiteten Begriffe Offline, Line-Interactive und Online-Doppelwandler beschreiben typische technische Umsetzungen, sind aber nicht in jedem Produktnamen präzise verwendet. Für eine Beschaffung zählt deshalb die angegebene IEC-Klassifizierung zusammen mit den Mess- und Grenzwerten des Geräts.',
+      ] },
+      { heading: 'VFD - Voltage and Frequency Dependent', paragraphs: [
+        'Bei einer VFD-USV wird die Last im Normalbetrieb im Wesentlichen aus dem Netz versorgt. Ein Ladegerät hält den Akku geladen. Verlässt die Eingangsspannung den zulässigen Bereich oder fällt das Netz aus, schaltet die USV auf den Wechselrichter und den Energiespeicher um.',
+        'Die Ausgangsspannung und -frequenz folgen im Normalbetrieb dem Eingang. VFD-Systeme schützen daher primär gegen Versorgungsunterbrechung und besitzen meist eine messbare Umschaltzeit. Deren tatsächlicher Wert ist produktspezifisch; die alte Angabe „4 bis 10 ms“ darf nicht als allgemeine Klassengrenze verstanden werden.',
+      ], table: {
+        headers: ['Stärken', 'Grenzen', 'Typische Verwendung'],
+        rows: [
+          ['Geringer Eigenverbrauch, einfacher Aufbau, oft günstig', 'Keine kontinuierliche Spannungs- oder Frequenzentkopplung; Umschaltung bei Netzausfall', 'Einzelarbeitsplatz und einfache, unkritische Verbraucher nach Kompatibilitätsprüfung.'],
+        ],
+      } },
+      { heading: 'VI - Voltage Independent / Line-Interactive', paragraphs: [
+        'Eine VI-USV korrigiert die Ausgangsspannung innerhalb des vorgesehenen Eingangsbereichs, ohne sofort auf den Akku umzuschalten. Häufig geschieht das mit einem automatischen Spannungsregler, AVR, beispielsweise über Transformatorabgriffe oder leistungselektronische Regelung. Die Ausgangsfrequenz folgt im Normalbetrieb weiterhin der Netzfrequenz.',
+        'Bei stärkerer Störung oder Ausfall übernimmt der Wechselrichter. Auch hier ist die Umschaltzeit modellabhängig. „2 bis 4 ms“ ist ein mögliches Produktmerkmal, aber keine allgemeingültige Definition der VI-Klasse.',
+      ], table: {
+        headers: ['Stärken', 'Grenzen', 'Typische Verwendung'],
+        rows: [
+          ['Spannungskorrektur ohne häufige Akkuentladung, meist effizient', 'Frequenz bleibt abhängig vom Netz; Umschaltung und Regelbereich beachten', 'Server, NAS, Netzwerk- und Arbeitsplatztechnik in üblichen Büroumgebungen.'],
+        ],
+      } },
+      { heading: 'VFI - Voltage and Frequency Independent / Doppelwandler', paragraphs: [
+        'Im Doppelwandlerbetrieb erzeugt ein Gleichrichter einen DC-Zwischenkreis, aus dem der Wechselrichter die Ausgangsspannung fortlaufend neu bildet. Der Akku ist an diesen Zwischenkreis gekoppelt. Bei Ausfall des Eingangs liefert er Energie an den Wechselrichter, ohne dass der Hauptenergiepfad erst mechanisch auf einen zuvor inaktiven Wechselrichter umgeschaltet werden muss.',
+        'Der Akku wird im Normalbetrieb geladen beziehungsweise auf Ladezustand gehalten, speist die Last aber nicht ständig durch fortlaufende Entladung. Die Formulierung „ständig geladener Akku übernimmt“ beschreibt den Zustand besser als die Vorstellung eines permanent entladenen Akkus.',
+      ], table: {
+        headers: ['Stärken', 'Grenzen', 'Typische Verwendung'],
+        rows: [
+          ['Ausgang innerhalb der Spezifikation von Eingangs-Spannungs- und Frequenzschwankungen entkoppelt; keine Umschaltzeit des Doppelwandler-Hauptpfads', 'Höhere Kosten, mehr Wandlungsverluste und Wärme; Bypass- und ECO-Verhalten gesondert prüfen', 'Kritische Server-, Kommunikations-, Labor- und Industrieanwendungen.'],
+        ],
+      } },
+      { heading: 'Bypass und Betriebsarten verstehen', paragraphs: [
+        'Ein statischer Bypass kann die Last bei Überlast, Fehler oder Wartung direkt aus einer alternativen Eingangsquelle versorgen. Dadurch bleibt die Last möglicherweise eingeschaltet, ist aber nicht mehr in gleichem Umfang durch den Doppelwandler entkoppelt. Ein manueller Wartungsbypass ermöglicht Servicearbeiten, muss jedoch geplant und gegen Fehlbedienung gesichert werden.',
+        'ECO- oder Hocheffizienzmodi führen die Last häufig über einen Bypasspfad und aktivieren die Wandlung erst bei einer Störung. Das erhöht den Wirkungsgrad, verändert aber Schutzwirkung und Umschaltverhalten. Der Name „Online-USV“ allein beschreibt deshalb nicht jeden aktuellen Betriebszustand.',
+      ] },
+      { heading: 'USV dimensionieren', timeline: [
+        { label: '1. Schutzumfang festlegen', text: 'Nur die Verbraucher erfassen, die wirklich weiterlaufen oder geordnet herunterfahren müssen.' },
+        { label: '2. Last messen', text: 'Watt, VA, Leistungsfaktor, Spitzen- und Anlaufleistung unter realistischen Betriebszuständen bestimmen.' },
+        { label: '3. Topologie wählen', text: 'Netzqualität, Empfindlichkeit, zulässige Umschaltzeit, Effizienz und Verfügbarkeit abgleichen.' },
+        { label: '4. Laufzeit bestimmen', text: 'Zeit bis Shutdown, Generatorstart oder gewünschtem Weiterbetrieb plus Alterungsreserve festlegen.' },
+        { label: '5. Anschlüsse und Betrieb prüfen', text: 'Steckertyp, Stromkreis, Phasen, Bypass, Erweiterungsakkus, Geräusch, Kühlung und Aufstellort berücksichtigen.' },
+        { label: '6. Management planen', text: 'USB, Netzwerk, SNMP, potentialfreie Kontakte, Shutdown-Reihenfolge und Alarmierung festlegen.' },
+      ], bullets: [
+        'Die aufgedruckte VA-Zahl allein reicht nicht; auch die Wattgrenze ist verbindlich.',
+        'Laserdrucker, Heizgeräte, Motoren und andere hohe oder impulsartige Lasten gehören nur nach ausdrücklicher Herstellerfreigabe an die USV.',
+        'Redundante Netzteile erhöhen nur dann die Verfügbarkeit, wenn ihre Versorgungswege passend getrennt und dimensioniert sind.',
+        'Für längere Laufzeiten können externe Batteriemodule oder ein Generator sinnvoller sein als eine sehr große Einzel-USV.',
+      ] },
+      { heading: 'Batterietechnik und Alterung', table: {
+        headers: ['Technik', 'Eigenschaften', 'Zu beachten'],
+        rows: [
+          ['VRLA-Bleiakku', 'Bewährte, vergleichsweise günstige Technik; in vielen kleinen und großen USV verbreitet', 'Hohes Gewicht, begrenzte Zyklenzahl und starke Abhängigkeit von Temperatur und Ladezustand.'],
+          ['Lithium-Ionen-System', 'Häufig geringeres Gewicht, höhere Zyklenfestigkeit und längere vorgesehene Nutzungsdauer', 'Höhere Anschaffungskosten; Batteriemanagement, Freigaben, Transport und Brandschutzkonzept beachten.'],
+          ['Externer Batterieschrank / EBM', 'Erweitert die Laufzeit eines dafür vorgesehenen USV-Systems', 'Spannung, Chemie, Firmware, Kabel, Absicherung und maximale Modulzahl müssen kompatibel sein.'],
+        ],
+      }, paragraphs: [
+        'Auch als „wartungsfrei“ bezeichnete VRLA-Batterien benötigen Zustandskontrolle und geplanten Austausch. Hohe Umgebungstemperatur, häufige oder tiefe Entladung, lange Lagerung und ungeeignete Ladung verkürzen die Lebensdauer. Unterschiedliche Batterietypen oder alte und neue Blöcke dürfen in einem String nicht beliebig gemischt werden.',
+      ] },
+      { heading: 'Überwachung und geordnetes Herunterfahren', paragraphs: [
+        'USB oder serielle Verbindung eignen sich für ein einzelnes System. Netzwerkmanagement über SNMP oder herstellerspezifische Schnittstellen kann mehrere Hosts, Switches, Storage-Systeme und virtuelle Maschinen koordinieren. Wichtig ist nicht nur die Meldung „Netz ausgefallen“, sondern eine zeitlich geplante Reaktion auf Restlaufzeit, Akkuzustand und wiederkehrende Netzereignisse.',
+      ], timeline: [
+        { label: 'Netzstörung erkannt', text: 'USV protokolliert Ereignis und informiert Monitoring beziehungsweise Administratoren.' },
+        { label: 'Kurze Störung abwarten', text: 'Eine sinnvolle Verzögerung verhindert unnötige Shutdowns bei sehr kurzen Ausfällen.' },
+        { label: 'Abhängigkeiten beenden', text: 'Anwendungen, Datenbanken und virtuelle Maschinen in definierter Reihenfolge stoppen oder migrieren.' },
+        { label: 'Hosts herunterfahren', text: 'Betriebssysteme sauber beenden, bevor die Batterie erschöpft ist.' },
+        { label: 'USV-Ausgang abschalten', text: 'Je nach Konzept Restenergie erhalten und ein kontrolliertes Wiederanlaufen nach stabiler Netzrückkehr ermöglichen.' },
+      ] },
+      { heading: 'Prüfung und Wartung', bullets: [
+        'USV, Batteriemodule, Bypass, Verteilung und geschützte Verbraucher eindeutig dokumentieren und beschriften.',
+        'Selbsttests und Alarme überwachen; ein bestandener kurzer Selbsttest ersetzt nicht jede reale Laufzeitprüfung.',
+        'Akkualter, Temperatur, Ladezustand, Austauschdatum und erwartete Restlaufzeit dokumentieren.',
+        'Geordneten Shutdown regelmäßig kontrolliert testen, einschließlich Anwendungen, VMs, Netzwerk und Wiederanlauf.',
+        'Lüfter, Luftwege und Umgebung sauber und innerhalb der Herstellervorgaben halten.',
+        'Firmware und Managementsoftware pflegen; Standardkennwörter, unnötige Dienste und ungeschützte Managementzugänge vermeiden.',
+        'Bei fest angeschlossenen, dreiphasigen oder leistungsstarken Anlagen Elektrofachkräfte und vorgeschriebene Wartungsprozesse einbeziehen.',
+      ] },
+      { heading: 'Sicherheit und Grenzen', paragraphs: [
+        'Eine ausgeschaltete oder vom Netz getrennte USV kann durch ihren Energiespeicher weiterhin gefährliche Spannungen und hohe Kurzschlussströme bereitstellen. Gehäuse und Batteriebereiche werden nur entsprechend Herstellerangaben und Qualifikation geöffnet. Defekte, aufgeblähte, heiße oder auslaufende Akkus werden nicht weiter betrieben.',
+        'Die Schutzwirkung endet an nicht versorgten Abhängigkeiten: Ein Server mit USV bleibt nicht nutzbar, wenn Switch, Router, Storage, Klimatisierung oder Authentifizierungsdienst ausfallen. Ein belastbares Konzept betrachtet deshalb die gesamte Dienstkette und nicht nur ein einzelnes Gerät.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'VFD überbrückt primär Ausfälle, VI ergänzt eine Spannungsregelung, und VFI erzeugt den Ausgang im Doppelwandlerbetrieb unabhängig von den deklarierten Eingangs-Spannungs- und Frequenzschwankungen. Umschaltzeit, Wirkungsgrad, Bypass und konkrete Grenzwerte müssen trotzdem am Produkt geprüft werden.',
+        'Eine passende USV wird nach Watt und VA, Topologie, realer Last, Laufzeitkurve, Anschlüssen, Batteriekonzept, Management und Wartbarkeit ausgewählt. Ihr praktischer Nutzen zeigt sich erst, wenn Shutdown und Wiederanlauf regelmäßig getestet werden.',
+      ] },
+    ],
+    notes: [
+      'Alle Inhalte der Ausgangsunterlage wurden übernommen: Zweck der USV, überbrückte Netzereignisse, VFD-, VI- und VFI-Systeme sowie USB- und Ethernet-Management.',
+      'Die feste Leistungsgrößenspanne wurde entfernt, weil heutige USV-Systeme von kleinen Einzelgeräten bis zu modularen Anlagen im Megawattbereich reichen.',
+      'Die pauschalen Umschaltzeiten wurden als produktspezifische Werte statt als Klassendefinition eingeordnet.',
+      'AVR wurde als Spannungsregelung innerhalb eines deklarierten Bereichs präzisiert; die Frequenz bleibt bei VI vom Eingang abhängig.',
+      'Der VFI-Energiepfad und die Rolle des Akkus wurden korrigiert: Die Last wird im Normalbetrieb nicht durch fortlaufende Akkuentladung versorgt.',
+      'Bypass, Batterietechnik, Management, Shutdown und Wartung wurden ergänzt; die prüfungsrelevanten Berechnungen stehen gebündelt in Kapitel 12.2.',
+    ],
+    sources: [
+      { label: 'IEC 62040-3:2021 - Leistungs- und Prüfanforderungen für USV', url: 'https://webstore.iec.ch/en/publication/60140' },
+      { label: 'IEC 62040-1:2017 - Sicherheitsanforderungen für USV', url: 'https://webstore.iec.ch/en/publication/31983' },
+      { label: 'Eaton: UPS and Power Management Fundamentals Handbook', url: 'https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ups-fundamentals-handbook-en-us-2025.pdf' },
+      { label: 'Eaton: Battery Handbook - Alterung, Temperatur und Wartung', url: 'https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/services-resources/Eaton-Battery-Handbook-BAT11LTA.pdf' },
+      { label: 'Schneider Electric: USV-Management und geordnetes Herunterfahren', url: 'https://www.se.com/us/en/work/support/product-support/ups-management-software-guide/' },
+      { label: 'Schneider Electric: Umschaltzeiten als produktspezifische Eigenschaft', url: 'https://www.se.com/uk/en/faqs/FAQ000268416/' },
+    ],
+  },
+  '12-usv-12-2-usv-berechnungen': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Bei Prüfungsaufgaben zur USV geht es vor allem um die Umrechnung zwischen Wirk- und Scheinleistung, eine vorgegebene Leistungsreserve sowie die überschlägige Autonomiezeit. Entscheidend ist, die Einheiten sauber zuzuordnen und genau mit den Annahmen der jeweiligen Aufgabe zu rechnen.',
+    sections: [
+      { heading: 'Größen und Einheiten', table: {
+        headers: ['Größe', 'Einheit', 'Bedeutung'],
+        rows: [
+          ['Wirkleistung P', 'Watt (W)', 'Leistung, die vom Verbraucher tatsächlich umgesetzt wird.'],
+          ['Scheinleistung S', 'Voltampere (VA)', 'Elektrische Bemessungsgröße aus Spannung und Strom; bei einer USV ist zusätzlich immer die Wattgrenze zu beachten.'],
+          ['Spannung U', 'Volt (V)', 'Elektrische Spannung des Verbrauchers oder eines Akkus.'],
+          ['Stromstärke I', 'Ampere (A)', 'Stromaufnahme eines Verbrauchers beziehungsweise Entladestrom eines Akkus.'],
+          ['Kapazität Q', 'Amperestunden (Ah)', 'Ladungsmenge eines Akkus. 1000 mAh entsprechen 1 Ah.'],
+          ['Energie E', 'Wattstunden (Wh)', 'Gespeicherte oder verbrauchte Energie; sie verbindet Akkudaten und Leistung mit der Zeit.'],
+          ['Leistungsfaktor PF', 'ohne Einheit', 'Verhältnis von Wirkleistung zu Scheinleistung: PF = P / S.'],
+        ],
+      } },
+      { heading: 'Grundformeln für Leistung und Leistungsfaktor', formulas: [
+        { label: 'Scheinleistung', formula: 'S = U × I', example: ['230 V × 3 A = 690 VA'] },
+        { label: 'Leistungsfaktor', formula: 'PF = P / S', example: ['600 W / 750 VA = 0,8'] },
+        { label: 'Wirkleistung', formula: 'P = S × PF', example: ['750 VA × 0,8 = 600 W'] },
+        { label: 'Scheinleistung aus Wirkleistung', formula: 'S = P / PF', example: ['600 W / 0,8 = 750 VA'] },
+      ] },
+      { heading: 'Prüfungsfaktor: 1 W entspricht 1,65 VA', paragraphs: [
+        'In IHK-orientierten Aufgaben wird häufig ein fester Umrechnungsfaktor vorgegeben, zum Beispiel 1 W = 1,65 VA. Dieser Faktor ist keine allgemeingültige Eigenschaft jeder USV. Er ist eine Rechenvorgabe der Aufgabe und wird verwendet, wenn er im Aufgabentext oder in der Formelsammlung genannt ist.',
+        'Stehen in einer Aufgabe sowohl ein Leistungsfaktor als auch ein fester Umrechnungsfaktor, muss aus der Aufgabenstellung eindeutig hervorgehen, welcher Wert verwendet werden soll. Bei realen Geräten werden Watt- und VA-Grenze anhand des Datenblatts getrennt geprüft.',
+      ], formulas: [
+        { label: 'Umrechnung mit dem vorgegebenen IHK-Faktor', formula: 'S = P × 1,65', example: ['1000 W × 1,65 = 1650 VA'] },
+        { label: 'Rückrechnung', formula: 'P = S / 1,65', example: ['1650 VA / 1,65 = 1000 W'] },
+      ] },
+      { heading: 'Leistungsreserve berücksichtigen', paragraphs: [
+        'Eine Reserve wird erst nach dem Addieren aller Verbraucher aufgeschlagen. Bei 30 Prozent Reserve wird die Gesamtleistung mit 1,30 multipliziert. Anschließend erfolgt die in der Aufgabe verlangte Umrechnung zwischen Watt und VA.',
+      ], formulas: [
+        { label: 'Leistung mit Reserve', formula: 'Preserve = Pgesamt × (1 + r / 100)', example: ['2000 W × 1,30 = 2600 W'] },
+      ], bullets: [
+        'Alle gleichen Geräte zuerst mit ihrer Stückzahl multiplizieren.',
+        'Watt und VA nicht ungeprüft addieren oder gleichsetzen.',
+        'Die gewählte USV muss die geforderte Topologie sowie die notwendige Watt- und VA-Leistung erfüllen.',
+        'Bei Auswahlaufgaben wird stets auf die nächstgrößere passende Anlage aufgerundet.',
+      ] },
+      { heading: 'Beispiel 1: USV für einen Serverraum auswählen', paragraphs: [
+        'Eine VFI-USV soll einen Fileserver mit 650 W, einen Webserver mit 650 W, einen Verwaltungsserver mit 600 W, einen Router mit Firewall mit 120 W, drei Monitore mit jeweils 45 W und fünf LAN-Switches mit jeweils 35 W versorgen. Gefordert sind 30 Prozent Reserve und der Prüfungsfaktor 1 W = 1,65 VA.',
+      ], formulas: [
+        { label: '1. Wirkleistungen addieren', formula: 'Pgesamt = 650 W + 650 W + 600 W + 120 W + 3 × 45 W + 5 × 35 W', example: ['Pgesamt = 2330 W'] },
+        { label: '2. Reserve aufschlagen', formula: 'Preserve = 2330 W × 1,30', example: ['Preserve = 3029 W'] },
+        { label: '3. In Scheinleistung umrechnen und auswählen', formula: 'S = 3029 W × 1,65', example: ['S = 4997,85 VA', 'Ergebnis: Die 5000-VA-VFI-USV erfüllt die genannten Anforderungen.', 'In der Praxis muss ihre Wattgrenze zusätzlich mindestens 3029 W betragen.'] },
+      ] },
+      { heading: 'Akkukapazität und Laufzeit aus Stromstärke', paragraphs: [
+        'Wenn Kapazität und Entladestrom in derselben Einheit vorliegen, ergibt sich die ideale Laufzeit unmittelbar aus Q = I × t. Vor der Rechnung werden Milliamperestunden und Milliampere entweder beide beibehalten oder beide in Ah und A umgerechnet.',
+      ], formulas: [
+        { label: 'Ladungsmenge', formula: 'Q = I × t', example: ['2,2 Ah = 0,9 A × t'] },
+        { label: 'Ideale Laufzeit', formula: 't = Q / I', example: ['2,2 Ah / 0,9 A ≈ 2,44 h'] },
+      ] },
+      { heading: 'Beispiel 2: Laufzeit eines einzelnen Akkus', paragraphs: [
+        'Ein Akku ist mit 12 V und 2200 mAh angegeben. Die konstante Stromentnahme beträgt 900 mA. Gesucht ist die ideale Laufzeit.',
+        'Die Spannung von 12 V wird für diese Aufgabe nicht benötigt, weil Kapazität und Strom bereits direkt zueinander passen. Bei realen Akkus beeinflussen unter anderem Entladestrom, Temperatur, Alter und Abschaltspannung die erreichbare Zeit.',
+      ], formulas: [
+        { label: 'Kapazität durch Strom teilen', formula: 't = 2200 mAh / 900 mA', example: ['t ≈ 2,44 h', '0,44 h × 60 ≈ 26 min', 'Ideales Ergebnis: ungefähr 2 h 26 min.'] },
+      ] },
+      { heading: 'Autonomiezeit aus Batterieenergie berechnen', paragraphs: [
+        'Bei mehreren Akkus ist die Energie in Wattstunden die übersichtlichste Rechengröße. In einer Reihenschaltung addieren sich die Spannungen, während die Kapazität in Ah gleich bleibt. In einer Parallelschaltung bleibt die Spannung gleich und die Kapazitäten addieren sich. Die Gesamtenergie ist bei gleicher Anzahl identischer Akkus in beiden Fällen gleich.',
+      ], formulas: [
+        { label: 'Energie eines Akkus', formula: 'E = U × Q', example: ['12 V × 3,6 Ah = 43,2 Wh'] },
+        { label: 'Energie mehrerer gleicher Akkus', formula: 'Egesamt = n × U × Q', example: ['24 × 12 V × 3,6 Ah = 1036,8 Wh'] },
+        { label: 'Nutzbare Energie bis zur Restladung', formula: 'Enutzbar = Egesamt × nutzbarer Anteil', example: ['Bei 35 % Restladung sind 65 % nutzbar.', '1036,8 Wh × 0,65 = 673,92 Wh'] },
+        { label: 'Idealisierte Autonomiezeit', formula: 't = Enutzbar / P', example: ['673,92 Wh / 720 W ≈ 0,936 h'] },
+      ] },
+      { heading: 'Beispiel 3: Autonomiezeit zweier Disk-Arrays', paragraphs: [
+        'Zwei Disk-Arrays mit jeweils 360 VA werden von einer USV mit 24 Akkus versorgt. Jeder Akku besitzt 12 V und 3,6 Ah. Bei 35 Prozent Restladung soll heruntergefahren werden. Da die Aufgabe keinen abweichenden Leistungsfaktor und keinen Wirkungsgrad nennt, wird für die idealisierte Prüfungsrechnung 720 VA = 720 W angenommen.',
+      ], formulas: [
+        { label: '1. Gesamtleistung', formula: 'P = 2 × 360 W', example: ['P = 720 W'] },
+        { label: '2. Gesamte Batterieenergie', formula: 'Egesamt = 24 × 12 V × 3,6 Ah', example: ['Egesamt = 1036,8 Wh'] },
+        { label: '3. Nutzbare Energie', formula: 'Enutzbar = 1036,8 Wh × 0,65', example: ['Enutzbar = 673,92 Wh'] },
+        { label: '4. Autonomiezeit', formula: 't = 673,92 Wh / 720 W', example: ['t ≈ 0,936 h', '0,936 h × 60 ≈ 56 min', 'Ergebnis der idealisierten Aufgabe: ungefähr 56 Minuten.', 'Ein Wirkungsgrad wird nur berücksichtigt, wenn die Aufgabe ihn nennt.'] },
+      ] },
+      { heading: 'Berechnete und reale Autonomiezeit unterscheiden', paragraphs: [
+        'Die Prüfungsrechnung arbeitet mit den ausdrücklich angegebenen Werten. Die reale Laufzeit einer USV kann niedriger ausfallen, weil Wechselrichterverluste, Eigenverbrauch, Entladerate, Temperatur, Alterung und die Abschaltspannung des Batteriesystems wirken. Für eine reale Auslegung ist deshalb die Laufzeitkurve des konkreten Herstellermodells maßgeblich.',
+      ], formulas: [
+        { label: 'Abschätzung mit angegebenem Wirkungsgrad', formula: 't ≈ Enutzbar × η / P', example: ['Nur verwenden, wenn η gegeben ist oder ausdrücklich angenommen werden soll.'] },
+      ] },
+      { heading: 'Typische Fehler in Prüfungsaufgaben', bullets: [
+        'mAh und Ah beziehungsweise mA und A innerhalb einer Formel vermischen.',
+        '30 Prozent Reserve als × 0,30 statt als × 1,30 berechnen.',
+        'Den Faktor 1 W = 1,65 VA umdrehen.',
+        'Watt und VA ohne Aufgabenannahme gleichsetzen.',
+        'Bei 35 Prozent Restladung mit 35 statt mit 65 Prozent nutzbarer Energie rechnen.',
+        'Stunden nicht in Minuten umrechnen: Stundenwert × 60 ergibt Minuten.',
+        'Bei einer Auswahl nur auf VA achten und die geforderte USV-Klasse oder Wattgrenze übersehen.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Für die USV-Auswahl werden zunächst alle Wirkleistungen addiert, danach die Reserve aufgeschlagen und anschließend mit dem in der Aufgabe genannten Leistungsfaktor oder Umrechnungsfaktor in VA umgerechnet. Der häufig verwendete Prüfungswert 1 W = 1,65 VA wird nur dann eingesetzt, wenn er vorgegeben ist.',
+        'Für die Autonomiezeit werden Ladungsmenge oder Batterieenergie und die geforderte Restladung berücksichtigt. Prüfungsaufgaben liefern idealisierte Ergebnisse; reale Anlagen werden zusätzlich mit Herstellerkurven sowie Watt- und VA-Grenzen geprüft.',
+      ] },
+    ],
+    notes: [
+      'Die drei Aufgaben der Unterlage wurden vollständig übernommen und als nachvollziehbare Rechenwege mit Lösungen ausgearbeitet.',
+      'Veraltete Betriebssystemversionen wurden aus dem Serverbeispiel entfernt, weil sie für den Rechenweg keine Bedeutung besitzen.',
+      'Die widersprüchlichen pauschalen Umrechnungen der Ausgangsunterlage wurden durch die physikalischen Formeln und den vom Nutzer genannten IHK-Prüfungsfaktor 1 W = 1,65 VA ersetzt.',
+      'Die Laufzeitberechnung wurde um Energie in Wh, Restladung, Reihen- und Parallelschaltung sowie die Abgrenzung zur realen Herstellerlaufzeit ergänzt.',
+    ],
+    sources: [
+      { label: 'IEC 62040-3:2021 - Leistungs- und Prüfanforderungen für USV', url: 'https://webstore.iec.ch/en/publication/60140' },
+      { label: 'Eaton: UPS and Power Management Fundamentals Handbook', url: 'https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ups-fundamentals-handbook-en-us-2025.pdf' },
+      { label: 'Eaton: Battery Handbook - Batteriegrundlagen und Laufzeitfaktoren', url: 'https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/services-resources/Eaton-Battery-Handbook-BAT11LTA.pdf' },
+    ],
+  },
+  '13-software-06-pseudocode': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Pseudocode beschreibt einen Algorithmus unabhängig von einer konkreten Programmiersprache. Er verbindet verständliche Sprache mit klaren Kontrollstrukturen und macht dadurch sichtbar, in welcher Reihenfolge Daten eingelesen, verarbeitet, geprüft und ausgegeben werden.',
+    sections: [
+      { heading: 'Was Pseudocode ist', paragraphs: [
+        'Ein Algorithmus ist eine endliche und eindeutig beschriebene Folge von Schritten, die aus gegebenen Eingaben ein gewünschtes Ergebnis erzeugt. Pseudocode stellt diese Schritte strukturiert dar, ohne die exakte Syntax von Python, Java, C# oder einer anderen Programmiersprache vorauszusetzen.',
+        'Pseudocode ist nicht direkt ausführbar und besitzt keine weltweit verbindliche Schreibweise. Innerhalb eines Dokuments sollte die gewählte Notation jedoch konsequent verwendet werden. Ein Leser muss Bedingungen, Schleifen, Ein- und Ausgaben sowie Anfang und Ende eines Blocks eindeutig erkennen können.',
+      ], bullets: [
+        'Abstrakter als ein ausführbares Programm, aber strukturierter als eine rein umgangssprachliche Beschreibung.',
+        'Geeignet, um Algorithmen zu planen, zu prüfen, im Team zu besprechen und später in eine Programmiersprache zu übertragen.',
+        'Hilft dabei, die Programmlogik von Syntaxdetails, Bibliotheken und Entwicklungsumgebungen zu trennen.',
+        'Kann Implementierungsprobleme verdecken, wenn Datentypen, Fehlerfälle, Schnittstellen oder Randbedingungen zu ungenau beschrieben werden.',
+      ] },
+      { heading: 'Grundlegende Bausteine', table: {
+        headers: ['Baustein', 'Beispiel', 'Bedeutung'],
+        rows: [
+          ['Start und Ende', 'START ... ENDE', 'Begrenzt den gesamten Algorithmus oder einen benannten Teilalgorithmus.'],
+          ['Zuweisung', 'summe ← 0', 'Speichert einen Wert in einer Variablen. Der Pfeil vermeidet die Verwechslung mit einem Vergleich.'],
+          ['Eingabe', 'EINGABE zahl', 'Übernimmt einen Wert von einem Menschen, einer Datei, einem Sensor oder einem anderen System.'],
+          ['Ausgabe', 'AUSGABE summe', 'Gibt ein Ergebnis aus oder übergibt es an ein anderes System.'],
+          ['Bedingung', 'WENN ... DANN ... SONST', 'Führt abhängig von einer Aussage unterschiedliche Anweisungen aus.'],
+          ['Kopfgesteuerte Schleife', 'SOLANGE bedingung', 'Prüft vor jedem Durchlauf; der Schleifenrumpf kann daher auch keinmal ausgeführt werden.'],
+          ['Zählschleife', 'FÜR i ← 1 BIS 10', 'Wiederholt Anweisungen für einen festgelegten Wertebereich.'],
+          ['Teilalgorithmus', 'ALGORITHMUS name(...)', 'Kapselt eine wiederverwendbare Aufgabe mit Eingaben und gegebenenfalls einem Rückgabewert.'],
+        ],
+      } },
+      { heading: 'Lesbare Notation verwenden', bullets: [
+        'Anweisungen in der tatsächlichen Ausführungsreihenfolge notieren.',
+        'Zusammengehörige Blöcke einrücken und mit einem eindeutigen Ende kennzeichnen.',
+        'Sprechende Variablennamen wie summe, anzahl oder maximum verwenden.',
+        'Ein- und Ausgaben sowie Vorbedingungen ausdrücklich benennen.',
+        'Vergleiche und Zuweisungen optisch unterscheiden, beispielsweise = für den Vergleich und ← für die Zuweisung.',
+        'Nur so detailliert werden, wie es zum Verständnis und zur eindeutigen Umsetzung nötig ist.',
+      ] },
+      { heading: 'Beispiel 1: Summe der Zahlen von 1 bis 10', paragraphs: [
+        'Die Variable summe beginnt mit 0. Die Zählvariable i beginnt mit 1. Solange i höchstens 10 ist, wird i zur bisherigen Summe addiert und danach um 1 erhöht. Nach dem letzten Durchlauf wird das Ergebnis ausgegeben.',
+      ], codeBlocks: [
+        { label: 'Pseudocode', code: 'START\n  summe ← 0\n  i ← 1\n\n  SOLANGE i ≤ 10 DANN\n    summe ← summe + i\n    i ← i + 1\n  ENDE SOLANGE\n\n  AUSGABE summe\nENDE' },
+      ], table: {
+        headers: ['Zeitpunkt', 'i', 'summe'],
+        rows: [
+          ['Initialisierung', '1', '0'],
+          ['nach Durchlauf 1', '2', '1'],
+          ['nach Durchlauf 2', '3', '3'],
+          ['nach Durchlauf 3', '4', '6'],
+          ['...', '...', '...'],
+          ['nach Durchlauf 10', '11', '55'],
+        ],
+      } },
+      { heading: 'Warum die Schleife endet', paragraphs: [
+        'Die Schleifenbedingung lautet i ≤ 10. Innerhalb jedes Durchlaufs wird i um 1 erhöht. Nach dem zehnten Durchlauf besitzt i den Wert 11; die Bedingung ist falsch und der Ablauf wird hinter der Schleife fortgesetzt. Ohne die Anweisung i ← i + 1 würde eine Endlosschleife entstehen.',
+      ] },
+      { heading: 'Beispiel 2: Größtes Element eines Arrays finden', paragraphs: [
+        'Das erste Arrayelement dient als bisheriges Maximum. Danach werden alle weiteren Elemente nacheinander verglichen. Ist ein Wert größer, ersetzt er das bisherige Maximum. Die ursprüngliche Darstellung setzt mindestens ein Element voraus; deshalb wird der leere Eingabefall hier ausdrücklich behandelt.',
+      ], codeBlocks: [
+        { label: 'Algorithmus FindeMaximum', code: 'ALGORITHMUS FindeMaximum(A, n)\n  EINGABE Array A mit n Elementen\n\n  WENN n = 0 DANN\n    FEHLER "Array ist leer"\n  ENDE WENN\n\n  maximum ← A[0]\n\n  FÜR i ← 1 BIS n - 1\n    WENN A[i] > maximum DANN\n      maximum ← A[i]\n    ENDE WENN\n  ENDE FÜR\n\n  RÜCKGABE maximum\nENDE ALGORITHMUS' },
+      ] },
+      { heading: 'Ablauf der Maximumsuche', timeline: [
+        { label: 'Eingabe prüfen', text: 'Ein leeres Array besitzt kein größtes Element und wird als Fehlerfall behandelt.' },
+        { label: 'Startwert festlegen', text: 'maximum erhält den Wert A[0]. Dadurch funktioniert der Algorithmus auch mit ausschließlich negativen Zahlen.' },
+        { label: 'Restliche Werte vergleichen', text: 'Die Schleife beginnt bei Index 1, weil A[0] bereits als Startwert verwendet wurde.' },
+        { label: 'Maximum aktualisieren', text: 'Nur ein größerer Wert ersetzt das bisher gespeicherte Maximum.' },
+        { label: 'Ergebnis zurückgeben', text: 'Nach dem letzten Vergleich enthält maximum das größte Element.' },
+      ] },
+      { heading: 'Vom Pseudocode zum Programm', table: {
+        headers: ['Pseudocode', 'Bei der Implementierung zu klären'],
+        rows: [
+          ['EINGABE zahl', 'Eingabequelle, erlaubtes Format und Reaktion auf ungültige Werte.'],
+          ['AUSGABE ergebnis', 'Konsole, grafische Oberfläche, Datei, Netzwerkantwort oder Rückgabewert.'],
+          ['Array A', 'Datentyp der Elemente, Indexbeginn, Speicherstruktur und möglicher leerer Wert.'],
+          ['FEHLER', 'Exception, Fehlercode, Meldung oder kontrollierter Programmabbruch.'],
+          ['Zahlenoperation', 'Wertebereich, Datentyp, Rundung und möglicher Überlauf.'],
+        ],
+      }, paragraphs: [
+        'Die genaue Syntax entsteht erst bei der Übertragung in eine Programmiersprache. Der Pseudocode bleibt dabei die fachliche Beschreibung des Ablaufs. Er ist besonders nützlich, wenn mehrere Lösungswege verglichen oder Anforderungen mit Personen besprochen werden, die nicht dieselbe Programmiersprache verwenden.',
+      ] },
+      { heading: 'Pseudocode überprüfen', bullets: [
+        'Sind Eingaben, Ausgaben und das gewünschte Ergebnis benannt?',
+        'Sind alle Variablen vor ihrer ersten Verwendung initialisiert?',
+        'Sind Bedingungen eindeutig wahr oder falsch auswertbar?',
+        'Verändert jede Schleife die Werte, von denen ihre Abbruchbedingung abhängt?',
+        'Sind leere Eingaben, Grenzwerte und ungültige Werte berücksichtigt?',
+        'Lässt sich der Ablauf mit einem kleinen Beispiel Schritt für Schritt nachvollziehen?',
+        'Ist die Beschreibung unabhängig von unnötigen Syntaxdetails einer Programmiersprache?',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Pseudocode macht Algorithmen verständlich, bevor ausführbarer Quellcode entsteht. Eine gute Darstellung benennt Ein- und Ausgaben, nutzt klare Zuweisungen, Bedingungen und Schleifen und zeigt Blockgrenzen durch Einrückung und Endmarkierungen.',
+        'Die Summenbildung zeigt Initialisierung, Wiederholung und Ausgabe. Die Maximumsuche ergänzt Arrayzugriff, Vergleich, Aktualisierung und Rückgabe. Beide Beispiele lassen sich anschließend in unterschiedliche Programmiersprachen übertragen.',
+      ] },
+    ],
+    notes: [
+      'Die Definition, Einsatzmöglichkeiten und das vollständige Summenbeispiel aus 10.3 wurden übernommen.',
+      'Die kompakte Einordnung und die Maximumsuche aus 15.5 wurden vollständig eingearbeitet.',
+      'Die Notation wurde vereinheitlicht und zur besseren Lesbarkeit um Einrückungen, Blockenden und den Zuweisungspfeil ergänzt.',
+      'Für die Maximumsuche wurde der zuvor nicht behandelte Fall eines leeren Arrays ergänzt.',
+      'Veraltete oder sprachabhängige Darstellungsdetails wurden durch eine sprachunabhängige, weiterhin prüfungstaugliche Beschreibung ersetzt.',
+    ],
+    sources: [
+      { label: 'NIST Dictionary of Algorithms and Data Structures: Algorithmus', url: 'https://www.nist.gov/dads/HTML/algorithm.html' },
+    ],
+  },
+  '13-software-15-1-software-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Software umfasst Programme und die zugehörigen Bestandteile, die ein Computersystem steuern oder eine fachliche Aufgabe lösen. Sie bildet die veränderbare logische Ebene eines IT-Systems und arbeitet über Betriebssystem, Treiber und Firmware mit der Hardware zusammen.',
+    sections: [
+      { heading: 'Was Software ist', paragraphs: [
+        'Der Ausdruck Software wird häufig als Gegenbegriff zu Hardware verwendet. Hardware bezeichnet die physischen Bestandteile eines Systems; Software beschreibt unter anderem ausführbare Programme, Bibliotheken, Konfigurationen und je nach Betrachtung auch die zugehörige Dokumentation und betriebsnotwendige Daten.',
+        'ISO/IEC/IEEE 24765 stellt ein gemeinsames Vokabular für System- und Softwareentwicklung bereit. In der Praxis hängt die genaue Abgrenzung vom Kontext ab: Eine Firmware ist Software, wird wegen ihrer engen Bindung an ein Gerät aber oft gesondert betrachtet.',
+      ], table: {
+        headers: ['Bestandteil', 'Einordnung', 'Beispiel'],
+        rows: [
+          ['Programm', 'Ausführbare Anweisungen zur Verarbeitung von Eingaben und Zuständen', 'Textverarbeitung, Webserver oder Backup-Programm'],
+          ['Bibliothek oder Laufzeitumgebung', 'Stellt wiederverwendbare Funktionen für andere Programme bereit', 'Systembibliothek, .NET- oder Java-Laufzeitumgebung'],
+          ['Konfiguration', 'Legt das Verhalten einer Software fest', 'Konfigurationsdatei, Richtlinie oder Umgebungsvariable'],
+          ['Dokumentation', 'Beschreibt Installation, Bedienung, Schnittstellen und Betrieb', 'Administratorhandbuch oder API-Dokumentation'],
+          ['Daten', 'Werden von Software verarbeitet, sind aber nicht automatisch selbst Software', 'Dokument, Datenbankinhalt, Bild oder Messwert'],
+        ],
+      } },
+      { heading: 'Softwarearten im Überblick', table: {
+        headers: ['Kategorie', 'Aufgabe', 'Beispiele'],
+        rows: [
+          ['Anwendungssoftware', 'Unterstützt Menschen oder Organisationen bei einer konkreten fachlichen Aufgabe', 'Office, Browser, Warenwirtschaft, Kommunikation, Grafik und Medien'],
+          ['Betriebssystem', 'Verwaltet Hardware-Ressourcen und stellt grundlegende Dienste für Programme bereit', 'Windows, Linux-Distributionen, macOS, Android und iOS/iPadOS'],
+          ['System- und Hilfsprogramm', 'Verwaltet, schützt, diagnostiziert oder wartet ein System', 'Backup, Monitoring, Datenträgerverwaltung, Endpoint-Schutz und Archivierung'],
+          ['Entwicklungssoftware', 'Unterstützt Entwurf, Implementierung, Test und Bereitstellung', 'Editor, IDE, Compiler, Debugger, Versionsverwaltung und Build-Werkzeug'],
+          ['Schadsoftware', 'Führt unerwünschte oder schädliche Funktionen aus', 'Virus, Wurm, Trojaner, Ransomware, Spyware oder Bot'],
+        ],
+      }, paragraphs: [
+        'Die Grenzen sind nicht immer scharf. Ein Datenbankmanagementsystem kann beispielsweise Infrastruktur für Anwendungen, Serverdienst und Entwicklungsplattform zugleich sein. Entscheidend ist die Funktion im betrachteten System.',
+      ] },
+      { heading: 'Anwendungssoftware: Büro, Web und Kommunikation', table: {
+        headers: ['Einsatzgebiet', 'Heutige und weiterhin relevante Beispiele', 'Historische Einordnung'],
+        rows: [
+          ['Büroanwendungen', 'Microsoft 365 beziehungsweise Office sowie LibreOffice; Apache OpenOffice existiert ebenfalls', 'Microsoft Works und StarOffice wurden eingestellt.'],
+          ['Webbrowser', 'Microsoft Edge, Mozilla Firefox, Google Chrome, Apple Safari und Opera', 'Internet Explorer ist als eigenständige Desktop-Anwendung außer Betrieb; IE-Modus in Edge dient nur der Kompatibilität mit Altanwendungen.'],
+          ['E-Mail und Groupware', 'Microsoft Outlook, Mozilla Thunderbird, Apple Mail sowie webbasierte Dienste', 'Windows Live Mail und Opera Mail wurden eingestellt; Pegasus Mail, The Bat! und SeaMonkey sind eher spezialisierte beziehungsweise weniger verbreitete Angebote.'],
+          ['Kommunikation', 'Chat, Videokonferenz, Kollaboration und soziale Plattformen', 'Die Funktion verteilt sich heute häufig auf Web-, Desktop- und Mobilanwendungen.'],
+          ['Warenwirtschaft und Fachverfahren', 'ERP-, CRM-, Ticket-, Lern- und Branchenlösungen', 'Diese Anwendungen können lokal, als Client-Server-System oder als SaaS betrieben werden.'],
+        ],
+      } },
+      { heading: 'Anwendungssoftware: Grafik, 3D, Audio und Video', table: {
+        headers: ['Bereich', 'Beispiele und Einordnung'],
+        rows: [
+          ['Bildbearbeitung und Grafik', 'Microsoft Paint, Adobe Photoshop, CorelDRAW, GIMP und PaintShop Pro decken vom einfachen Zeichnen bis zur professionellen Pixel- und Vektorbearbeitung unterschiedliche Aufgaben ab.'],
+          ['3D-Modellierung und CAD', 'Autodesk Maya und 3ds Max, Cinema 4D, Blender sowie CAD-Systeme für Konstruktion und Bauplanung. trueSpace ist ein historisches, eingestelltes Produkt.'],
+          ['Medienwiedergabe', 'Betriebssystemeigene Medienplayer, VLC, Kodi als Nachfolger von XBMC und Winamp sind Beispiele für lokale Wiedergabe; Streaming findet oft im Browser oder in Apps statt.'],
+          ['Audio- und Videobearbeitung', 'WaveLab, Reason, Adobe Premiere Pro, Pinnacle Studio sowie MAGIX Video Pro X und Movie Studio. Windows Movie Maker ist ein historisches, eingestelltes Beispiel.'],
+        ],
+      } },
+      { heading: 'Datenbanksysteme', paragraphs: [
+        'Ein Datenbankmanagementsystem, kurz DBMS, speichert und verwaltet strukturierte Daten und stellt Abfrage-, Änderungs-, Rechte-, Sicherungs- und Transaktionsfunktionen bereit. Eine Datenbank ist der verwaltete Datenbestand; das DBMS ist die Software, die damit arbeitet.',
+      ], table: {
+        headers: ['Gruppe', 'Beispiele'],
+        rows: [
+          ['Relationale Server-DBMS', 'MySQL, Oracle Database, Microsoft SQL Server und PostgreSQL'],
+          ['Desktop- und Low-Code-nahe Systeme', 'Microsoft Access und Claris FileMaker'],
+          ['Historische Produkte', 'Lotus-Datenbankprodukte und Microsoft Visual FoxPro besitzen heute hauptsächlich Bedeutung in bestehenden Altsystemen.'],
+        ],
+      } },
+      { heading: 'Entwicklungssoftware und Webentwicklung', paragraphs: [
+        'Eine integrierte Entwicklungsumgebung, IDE, verbindet typischerweise Editor, Projektverwaltung, Build-Funktionen, Debugger und Erweiterungen. Daneben werden einzelne Werkzeuge wie Versionsverwaltung, Compiler, Paketmanager, Testframeworks und Containerwerkzeuge kombiniert.',
+      ], table: {
+        headers: ['Werkzeugart', 'Beispiele und heutige Bedeutung'],
+        rows: [
+          ['Editor und IDE', 'Visual Studio, Visual Studio Code, JetBrains-IDEs und weitere sprach- oder plattformspezifische Umgebungen'],
+          ['Webentwicklung', 'Quelltexteditor, Browser-Entwicklerwerkzeuge, Versionsverwaltung, Paketmanager, Build-Systeme und lokale Testumgebungen'],
+          ['Visuelle Webwerkzeuge', 'Adobe Dreamweaver ist weiterhin ein Beispiel; Microsoft FrontPage und Serif WebPlus sind eingestellt. „Adobe Creator“ ist keine eindeutige heutige Produktbezeichnung.'],
+        ],
+      } },
+      { heading: 'System- und Hilfsprogramme', bullets: [
+        'Datensicherung und Wiederherstellung',
+        'Monitoring, Protokollanalyse und Diagnose',
+        'Archivierung, Komprimierung und Dateiverwaltung',
+        'Datenträger-, Partitions- und Speicherverwaltung',
+        'Paketverwaltung, Aktualisierung und Softwareinventarisierung',
+        'Endpoint-Schutz, Malware-Erkennung und Host-Firewall',
+      ], paragraphs: [
+        'Bekannte Anbieter von Endpoint-Schutz sind unter anderem Microsoft, ESET, Sophos, G DATA, Avast, AVG, Norton, McAfee und Kaspersky. Eine Produktliste sagt jedoch nichts über Eignung, Datenschutz, Verwaltungsfunktionen oder aktuellen Schutz aus; diese Eigenschaften müssen anhand der jeweiligen Anforderungen geprüft werden.',
+        'Eine Personal Firewall kontrolliert Netzwerkverkehr auf einem einzelnen Endgerät. Moderne Betriebssysteme bringen eine Host-Firewall mit. Produkte wie ZoneAlarm oder Comodo sowie das eingestellte Outpost sind Beispiele aus der Entwicklung dieses Marktsegments. Eine Firewall ersetzt weder Updates noch Malware-Schutz, Rechtekonzept oder Netzsegmentierung.',
+      ] },
+      { heading: 'Schadsoftware kompakt', table: {
+        headers: ['Art', 'Kennzeichen'],
+        rows: [
+          ['Virus', 'Hängt sich an Dateien oder andere Wirte und verbreitet sich bei deren Ausführung.'],
+          ['Wurm', 'Verbreitet sich selbstständig, häufig über Netzwerke oder ausgenutzte Schwachstellen.'],
+          ['Trojaner', 'Tarnt sich als nützliche oder harmlose Software und führt unerwünschte Funktionen aus.'],
+          ['Ransomware', 'Verschlüsselt oder sperrt Daten und Systeme und verbindet dies typischerweise mit einer Erpressung.'],
+          ['Spyware', 'Sammelt Informationen über Systeme oder Benutzer ohne ausreichende Zustimmung.'],
+          ['Bot oder Backdoor', 'Ermöglicht Fernsteuerung beziehungsweise einen verdeckten Zugang zu einem kompromittierten System.'],
+        ],
+      }, paragraphs: [
+        'Schadsoftware ist Software, aber keine reguläre Schicht eines Systems. Sie kann unterschiedliche Schichten und Anwendungen angreifen. Das eigene Kapitel zur Schadsoftware behandelt Infektionswege, Schutzmaßnahmen und Vorfallsbehandlung ausführlicher.',
+      ] },
+      { heading: 'Betriebssystemfamilien', table: {
+        headers: ['Einsatzbereich', 'Beispiele', 'Einordnung'],
+        rows: [
+          ['Desktop und Notebook', 'Windows 11, macOS und Linux-Distributionen', 'Windows 10 erreichte am 14. Oktober 2025 das reguläre Supportende; Sondereditionen und kostenpflichtige Programme können abweichende Fristen besitzen.'],
+          ['Server', 'Windows Server, Linux-Distributionen, BSD- und kommerzielle UNIX-Systeme', 'Auswahl und Version richten sich nach Support, Anwendungen, Hardware, Betriebsmodell und Sicherheitsanforderungen.'],
+          ['Smartphone und Tablet', 'Android, iOS und iPadOS', 'Windows Mobile und Symbian sind historische Plattformen ohne heutige allgemeine Marktrolle.'],
+          ['Historische Windows-Clients', 'Windows NT, 2000, XP, Vista, 7, 8 und frühere Windows-10-Versionen', 'Diese Bezeichnungen sind für Altgeräte und Migrationen relevant, aber kein geeigneter Standard für neue Systeme.'],
+          ['Historische und spezielle UNIX-Namen', 'HP-UX, Solaris, SCO UNIX und FreeBSD', 'FreeBSD ist ein BSD-System und kein klassisches kommerzielles UNIX; andere Plattformen werden vor allem in spezialisierten Bestandsumgebungen eingesetzt.'],
+        ],
+      } },
+      { heading: 'Software im Schichtenmodell', image: {
+        src: '/images/hardware/software/software-schichten.svg',
+        alt: 'Schichtenmodell aus Benutzer, Anwendungssoftware, Systemdiensten, Betriebssystem, Treibern, Firmware und Hardware',
+        caption: 'Das Modell zeigt typische Abhängigkeiten. In konkreten Systemen können Schichten zusammenfallen, umgangen oder über Netzwerkgrenzen verteilt sein.',
+      }, paragraphs: [
+        'Anwendungssoftware nutzt Dienste des Betriebssystems und weiterer Laufzeit- oder Systemkomponenten. Das Betriebssystem verwaltet Prozesse, Speicher, Dateien, Benutzerrechte und Gerätezugriffe. Treiber übersetzen Betriebssystemanforderungen für konkrete Hardware; Firmware läuft besonders hardwarenah direkt auf Geräten oder eingebetteten Controllern.',
+      ] },
+      { heading: 'Nutzungsrechte und Lizenzmodelle', table: {
+        headers: ['Begriff', 'Was er aussagt', 'Was zusätzlich geprüft werden muss'],
+        rows: [
+          ['Proprietäre Software', 'Nutzung wird durch den Rechteinhaber und einen Lizenzvertrag geregelt; der Quellcode ist gewöhnlich nicht offen.', 'Lizenzumfang, Geräte oder Benutzer, Laufzeit, Übertragbarkeit und erlaubte Nutzung'],
+          ['Freeware', 'Software wird ohne Kaufpreis angeboten.', 'Kostenlos bedeutet nicht automatisch Open Source oder freie Änderung und Weitergabe.'],
+          ['Shareware oder Testversion', 'Zeitlich oder funktional eingeschränkte Erprobung vor dem Erwerb.', 'Testdauer, Funktionsgrenzen und Bedingungen nach Ablauf'],
+          ['Open Source', 'Quellcode und Nutzungsrechte werden unter einer Lizenz bereitgestellt, die die Open-Source-Kriterien erfüllt.', 'Konkrete Lizenzpflichten, Hinweise, Weitergabe, Änderungen und mögliche Copyleft-Wirkung'],
+          ['Public Domain beziehungsweise Gemeinfreiheit', 'Soweit rechtlich wirksam, bestehen keine ausschließlichen urheberrechtlichen Nutzungsbeschränkungen.', 'Rechtsordnung, Marken, Patente, Haftung und Herkunft'],
+          ['Abonnement oder SaaS', 'Nutzungsrecht und Dienst werden regelmäßig bezahlt beziehungsweise online bereitgestellt.', 'Datenstandort, Export, Verfügbarkeit, Vertragsende, Konten und Abhängigkeit vom Anbieter'],
+        ],
+      }, paragraphs: [
+        '„Kommerziell“ und „Open Source“ sind keine Gegensätze: Open-Source-Software darf verkauft und kommerziell eingesetzt werden, sofern die jeweilige Lizenz eingehalten wird. Maßgeblich ist stets der konkrete Lizenztext. SPDX-Kennungen helfen, Softwarelizenzen eindeutig zu benennen.',
+      ] },
+      { heading: 'Technische und betriebliche Merkmale', table: {
+        headers: ['Prüffrage', 'Heutige Einordnung'],
+        rows: [
+          ['Ist eine Installation erforderlich?', 'Möglich sind klassische Installation, portable Anwendung, App-Store, Webanwendung, Container oder zentral bereitgestellte virtuelle Anwendung.'],
+          ['An welches Betriebssystem ist die Software gebunden?', 'Native Programme können plattformspezifisch sein; Web- und Laufzeitumgebungen können Portabilität erhöhen, beseitigen Abhängigkeiten aber nicht vollständig.'],
+          ['Einzelplatz oder Netzwerk?', 'Zusätzlich sind Client-Server, Mehrbenutzerbetrieb, Cloud/SaaS, Offlinefähigkeit und Synchronisation zu betrachten.'],
+          ['Ein- oder Mehrkernprozessor?', 'Moderne Betriebssysteme verteilen Prozesse und Threads. Eine Anwendung profitiert nur dann stark von mehreren Kernen, wenn ihre Arbeit parallelisiert werden kann.'],
+          ['32 oder 64 Bit?', 'Anwendung, Betriebssystem, Prozessorarchitektur, Treiber und Erweiterungen müssen kompatibel sein. 64-Bit-Systeme sind heute üblich; 32-Bit-Software bleibt teilweise in Altsystemen relevant.'],
+          ['Wie wird die Software betrieben?', 'Supportzeitraum, Updates, Identitäten, Berechtigungen, Protokollierung, Backup, Datenschutz und Abhängigkeiten gehören zur Bewertung.'],
+        ],
+      } },
+      { heading: 'Software kontrolliert installieren', timeline: [
+        { label: '1. Bedarf und Freigabe prüfen', text: 'Zweck, Lizenz, Systemanforderungen, Abhängigkeiten und betriebliche Freigabe klären.' },
+        { label: '2. Vertrauenswürdige Quelle wählen', text: 'Herstellerseite, freigegebenes Repository, Paketmanager oder verwalteten App-Store verwenden.' },
+        { label: '3. Paket prüfen', text: 'Herausgeber, digitale Signatur, Version und falls vorgesehen Prüfsumme kontrollieren.' },
+        { label: '4. Installation planen', text: 'Testsystem, Sicherung oder Snapshot, Wartungsfenster, Benutzer- oder Systeminstallation und benötigte Rechte festlegen.' },
+        { label: '5. Optionen bewusst wählen', text: 'Zielpfad, Komponenten, Dienste, Autostart, Dateizuordnungen und zusätzliche Angebote prüfen.' },
+        { label: '6. Funktion und Sicherheit testen', text: 'Start, Kernfunktionen, Updates, Protokolle, Netzwerkzugriffe und Zusammenspiel mit Schutzsystemen kontrollieren.' },
+        { label: '7. Dokumentieren', text: 'Version, Lizenz, Installationsquelle, Verantwortlichkeit, Konfiguration und Wiederherstellungsweg erfassen.' },
+      ] },
+      { heading: 'Software sauber deinstallieren', paragraphs: [
+        'Software wird über den vorgesehenen Paketmanager, App-Store, die Betriebssystemverwaltung oder den Hersteller-Deinstaller entfernt. Das bloße Löschen des Programmordners kann Dienste, Treiber, Registry-Einträge, Paketinformationen, gemeinsam genutzte Bibliotheken und Benutzerdaten zurücklassen.',
+      ], bullets: [
+        'Vorher klären, ob Konfigurationen, Schlüssel oder Nutzdaten gesichert beziehungsweise exportiert werden müssen.',
+        'Abhängige Dienste und Benutzer informieren oder kontrolliert stoppen.',
+        'Vorgesehenen Deinstallationsweg verwenden und erforderlichen Neustart durchführen.',
+        'Verbliebene Daten nur nach Prüfung von Zweck, Aufbewahrung und Zuständigkeit entfernen.',
+        'Inventar, Lizenzen, Dokumentation und Monitoring anschließend aktualisieren.',
+      ] },
+      { heading: 'Praxisbeispiel in einer Test-VM', paragraphs: [
+        'Eine Installation wie Notepad++ kann in einer virtuellen Testmaschine nachvollzogen werden: Snapshot erstellen, Installationsquelle und Signatur prüfen, Optionen dokumentieren, Anwendung starten und aktualisieren, anschließend über die Betriebssystemverwaltung deinstallieren und den Zustand kontrollieren. Die VM verhindert nicht automatisch Schadwirkungen, erleichtert aber eine reproduzierbare und rücksetzbare Übungsumgebung.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Software reicht von Anwendungen über Betriebssysteme, Treiber, Firmware und Hilfsprogramme bis zu Entwicklungswerkzeugen. Daten gehören zum Betrieb, sind aber nicht automatisch selbst Programme. Kategorien überschneiden sich und werden deshalb nach ihrer Funktion im konkreten System beurteilt.',
+        'Bei Auswahl und Betrieb zählen Lizenz, Support, Updates, Sicherheit, Datenhaltung und Abhängigkeiten. Installation und Entfernung erfolgen kontrolliert.',
+      ] },
+    ],
+    notes: [
+      'Alle Kategorien, Funktionsmerkmale, Produktgruppen, das Schichtenmodell sowie Installation und Deinstallation wurden übernommen.',
+      'Eingestellte Produkte wurden nicht entfernt, sondern als historische Beispiele gekennzeichnet und um heutige Alternativen ergänzt.',
+      'Die veraltete Betriebssystemübersicht wurde um aktuelle Familien, Supportstatus und die Trennung von Linux, BSD und kommerziellem UNIX ergänzt.',
+      'Freeware, Shareware, Open Source, proprietäre Software, SaaS und Lizenzpflichten wurden voneinander abgegrenzt.',
+      'Das Schichtenmodell wurde fachlich erweitert; Schadsoftware wird nicht mehr fälschlich als reguläre Systemschicht dargestellt.',
+      'Installation und Deinstallation berücksichtigen nun Paketmanager, Signaturen, Testsysteme, Dokumentation, Updates und zurückbleibende Daten.',
+    ],
+    sources: [
+      { label: 'ISO/IEC/IEEE 24765:2017 - Systems and software engineering vocabulary', url: 'https://www.iso.org/standard/71952.html' },
+      { label: 'Open Source Initiative: The Open Source Definition', url: 'https://opensource.org/osd' },
+      { label: 'SPDX: Standardisierte Kennungen für Softwarelizenzen', url: 'https://spdx.org/licenses/' },
+      { label: 'Microsoft: Windows 10 erreichte am 14. Oktober 2025 das Supportende', url: 'https://learn.microsoft.com/en-gb/lifecycle/announcements/windows-10-end-of-support' },
+      { label: 'Microsoft: Supportende der Internet-Explorer-11-Desktopanwendung', url: 'https://learn.microsoft.com/en-us/lifecycle/announcements/internet-explorer-11-end-of-support-windows-10' },
+      { label: 'Microsoft: Anwendungen und Programme ordnungsgemäß deinstallieren', url: 'https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98' },
+    ],
+  },
+  '13-software-15-2-schulung-betriebssysteme-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Ein Betriebssystem vermittelt zwischen Anwendungen, Benutzern und Hardware. Es verwaltet Prozessorzeit, Arbeitsspeicher, Geräte, Dateien, Identitäten und Zugriffsrechte und stellt dafür einheitliche Dienste und Schnittstellen bereit.',
+    sections: [
+      { heading: 'Betriebssystem als Vermittler und Ressourcenmanager', paragraphs: [
+        'Hardware stellt Rechenleistung, Speicher und Ein-/Ausgabefunktionen bereit. Anwendungen sollen diese Komponenten nicht jeweils auf eigene Weise direkt steuern müssen. Das Betriebssystem abstrahiert die konkrete Hardware und bietet beispielsweise Prozesse, Dateien, Netzwerkverbindungen und grafische Ausgaben als nutzbare Konzepte an.',
+        'Gleichzeitig verteilt und schützt das Betriebssystem gemeinsam genutzte Ressourcen. Es entscheidet unter anderem, welcher Thread Prozessorzeit erhält, welche Speicherbereiche ein Prozess verwenden darf und welcher Benutzer auf eine Datei zugreifen kann. Damit ist es sowohl erweiterte Maschine als auch Ressourcenmanager.',
+      ], table: {
+        headers: ['Aufgabenbereich', 'Typische Leistungen'],
+        rows: [
+          ['Prozesse und Threads', 'Programme starten und beenden, Ausführung planen, Zustände verwalten und Kommunikation ermöglichen'],
+          ['Speicher', 'Virtuelle Adressräume, Seitentabellen, Schutz, Zuteilung, Freigabe und Auslagerung verwalten'],
+          ['Geräte und Ein-/Ausgabe', 'Treiber ansprechen, Interrupts behandeln, Zugriffe puffern und Geräte gemeinsam nutzbar machen'],
+          ['Dateien und Datenträger', 'Dateisysteme, Verzeichnisse, Metadaten, Berechtigungen, Cache und Mounts verwalten'],
+          ['Identitäten und Schutz', 'Benutzer, Gruppen, Rechte, Isolation, Authentisierung und Sicherheitsrichtlinien umsetzen'],
+          ['Netzwerk und Dienste', 'Protokollstacks, Sockets, Namensauflösung und Systemdienste bereitstellen'],
+          ['Fehler und Betrieb', 'Ereignisse protokollieren, Fehler behandeln, Zeit verwalten und Systemzustände überwachen'],
+        ],
+      } },
+      { heading: 'Kernel, Systemdienste und Benutzeroberfläche', paragraphs: [
+        'Der Kernel ist der privilegierte Kern des Betriebssystems. Er verwaltet grundlegende Ressourcen und kontrolliert den Zugang zur Hardware. Darüber laufen Systemdienste, Bibliotheken, Kommandozeilen und grafische Oberflächen. Die genaue Grenze hängt vom betrachteten Produkt ab.',
+        'Eine Shell oder grafische Oberfläche ist daher nicht pauschal „kein Bestandteil des Betriebssystems“. Sie läuft zwar üblicherweise nicht im Kernelmodus, kann aber zur ausgelieferten Betriebssystemumgebung gehören und deren Bedienoberfläche bilden. Kernel und vollständige Betriebssystemdistribution sind unterschiedliche Betrachtungsebenen.',
+      ] },
+      { heading: 'Benutzermodus und Kernelmodus', paragraphs: [
+        'Anwendungen laufen normalerweise im Benutzermodus mit eingeschränkten Rechten und voneinander getrennten virtuellen Adressräumen. Für privilegierte Aufgaben rufen sie über definierte Systemaufrufe Dienste des Kernels auf. Ein fehlerhaftes Benutzerprogramm soll dadurch nicht beliebig auf fremden Speicher oder Hardware zugreifen können.',
+        'Kernelcode besitzt weitreichende Rechte. Ein Fehler in einem Kernelmodul oder Treiber kann deshalb das gesamte System beeinträchtigen. Der Wechsel zwischen Benutzer- und Kernelmodus erfolgt kontrolliert, etwa durch einen Systemaufruf, einen Interrupt oder eine Ausnahme.',
+      ], table: {
+        headers: ['x86-Privilegstufe', 'Heutige typische Nutzung'],
+        rows: [
+          ['Ring 0', 'Kernel und besonders privilegierte Kernelkomponenten'],
+          ['Ring 1 und Ring 2', 'Von verbreiteten Desktop- und Serverbetriebssystemen meist nicht für die normale Trennung genutzt'],
+          ['Ring 3', 'Anwendungen und viele Systemdienste im Benutzermodus'],
+          ['Virtualisierung', 'Verwendet zusätzliche Prozessorfunktionen und Betriebsarten; die vereinfachte Bezeichnung „Ring -1“ ist kein regulärer x86-Schutzring.'],
+        ],
+      } },
+      { heading: 'Prozesse, Threads, Scheduler und Dispatcher', paragraphs: [
+        'Ein Prozess umfasst einen laufenden Programmkontext mit eigenem virtuellen Adressraum und zugeordneten Ressourcen. Ein Thread ist ein ausführbarer Ablauf innerhalb eines Prozesses. Mehrere Threads desselben Prozesses teilen typischerweise Code und Daten, besitzen aber unter anderem eigene Registerzustände und Stacks.',
+        'Der Scheduler wählt anhand einer Strategie den nächsten ausführbaren Thread aus. Der Dispatcher setzt die Auswahl technisch um, indem er den Ausführungskontext wechselt. Bei präemptivem Multitasking kann das Betriebssystem einen laufenden Thread unterbrechen; kooperatives Multitasking ist auf freiwillige Abgabe angewiesen. Nebenläufigkeit bedeutet überlappende Fortschritte, Parallelität die tatsächlich gleichzeitige Ausführung auf mehreren Recheneinheiten.',
+      ] },
+      { heading: 'Kommunikation zwischen Prozessen', paragraphs: [
+        'Getrennte Prozesse benötigen kontrollierte Mechanismen zur Interprozesskommunikation, kurz IPC. Welcher Mechanismus passt, hängt unter anderem von Datenmenge, Richtung, Lebensdauer, Sicherheitsgrenze und der Frage ab, ob die Kommunikation lokal oder über ein Netzwerk erfolgt.',
+      ], table: {
+        headers: ['IPC-Mechanismus', 'Typischer Einsatz'],
+        rows: [
+          ['Pipe', 'Gerichteter Datenstrom zwischen Prozessen, häufig in Kommandozeilenketten'],
+          ['Socket', 'Lokale oder netzwerkfähige Kommunikation mit klaren Endpunkten'],
+          ['Shared Memory', 'Hoher Datendurchsatz über gemeinsam abgebildeten Speicher; Synchronisation ist zusätzlich nötig'],
+          ['Message Queue', 'Strukturierte Nachrichten mit Entkopplung von Sender und Empfänger'],
+          ['Signal oder Ereignis', 'Kompakte Benachrichtigung über einen Zustandswechsel'],
+        ],
+      } },
+      { heading: 'Virtueller Speicher', paragraphs: [
+        'Virtueller Speicher gibt jedem Prozess einen eigenen logischen Adressraum. Seitentabellen ordnen virtuelle Seiten physischen Speicherrahmen oder anderen Zuständen zu. Das ermöglicht Isolation, Schutzrechte, gemeinsam genutzte Bibliotheken, speicherabgebildete Dateien und bedarfsgesteuertes Laden.',
+        'Ist Arbeitsspeicher knapp, kann das Betriebssystem wenig benötigte Seiten verwerfen oder in einen Swap-Bereich auslagern. Bei erneutem Zugriff werden sie wieder eingelesen. Dabei werden nicht pauschal vollständige Prozesse verschoben. Intensive Auslagerung verursacht hohe Latenz und ersetzt keine angemessene RAM-Ausstattung.',
+      ] },
+      { heading: 'Kernelarchitekturen im Vergleich', image: {
+        src: '/images/hardware/software/kernelarchitekturen.svg',
+        alt: 'Vergleich von Mikrokernel, modular-monolithischem Kernel und Hybridkernel mit Benutzer- und Kernelmodus',
+        caption: 'Die Begriffe beschreiben Architekturprinzipien. Reale Betriebssysteme kombinieren diese Bausteine und lassen sich nicht immer eindeutig einer einzigen Klasse zuordnen.',
+      }, table: {
+        headers: ['Architektur', 'Grundidee', 'Stärken', 'Grenzen'],
+        rows: [
+          ['Mikrokernel', 'Nur grundlegende Mechanismen verbleiben im Kernel; viele Dienste laufen als getrennte Prozesse.', 'Kleine privilegierte Basis, Isolation, Austauschbarkeit und klare Zuständigkeiten', 'Zusätzliche Nachrichtenwechsel und Kontextwechsel können Entwurf und Leistung beeinflussen.'],
+          ['Monolithischer Kernel', 'Viele Betriebssystemdienste wie Dateisysteme, Netzwerk und Treiber laufen im gemeinsamen Kerneladressraum.', 'Direkte Zusammenarbeit und häufig geringe Kommunikationskosten', 'Fehler in privilegierten Komponenten können das Gesamtsystem treffen.'],
+          ['Modular-monolithischer Kernel', 'Monolithischer Kern mit dynamisch ladbaren beziehungsweise entladbaren Modulen.', 'Flexibel erweiterbar, ohne alle Komponenten dauerhaft einzubinden', 'Geladene Module bleiben privilegierter Kernelcode und sind keine vollständige Fehlerisolation.'],
+          ['Hybridkernel', 'Praktische Mischung aus monolithischen und mikrokernelartigen Ideen.', 'Produktbezogene Balance aus Leistung, Kompatibilität und Struktur', 'Begriff und Grenze sind nicht einheitlich definiert.'],
+        ],
+      } },
+      { heading: 'Der Mikrokernel genauer betrachtet', paragraphs: [
+        'Ein Mikrokernel beschränkt den privilegierten Kern auf grundlegende Mechanismen wie Scheduling, Interprozesskommunikation, Interruptbehandlung und Teile der Adressraumverwaltung. Dateisysteme, Gerätetreiber oder Netzwerkdienste können als getrennte Prozesse im Benutzermodus ausgeführt werden.',
+        'Stürzt ein ausgelagerter Dienst ab, kann er unter geeigneten Bedingungen neu gestartet werden, ohne zwangsläufig den gesamten Kernel zu beenden. Diese Trennung verbessert die Analyse und kann die Vertrauensbasis verkleinern. Sie garantiert jedoch keine Fehlerfreiheit: Abhängigkeiten, IPC, Synchronisation und Wiederherstellung müssen sorgfältig entworfen werden.',
+      ] },
+      { heading: 'Monolithische und modulare Kernel', paragraphs: [
+        'Bei einem monolithischen Kernel arbeiten zentrale Dienste im selben privilegierten Adressraum. Linux ist ein modular-monolithischer Kernel: Funktionen und Treiber können als Kernelmodule organisiert und häufig zur Laufzeit geladen werden. Dadurch muss nicht jede unterstützte Komponente fest in das Kernelabbild eingebaut sein.',
+        'Module verbessern Erweiterbarkeit und Wartbarkeit, stellen aber keine Schutzgrenze wie ein separater Benutzerprozess dar. Fehlerhafter Modulcode kann weiterhin Kernelzustand beschädigen oder einen Systemabsturz auslösen. Linux kann ausgewählte Dateisysteme über FUSE im Benutzermodus betreiben; dies ergänzt die Kernelarchitektur, macht den Kernel aber nicht zum Mikrokernel.',
+      ] },
+      { heading: 'Hybridkernel richtig einordnen', paragraphs: [
+        'Windows-NT-basierte Systeme und Apples XNU-Kernel werden häufig als Hybridkernel bezeichnet. Sie verbinden unterschiedliche Architekturideen und behalten aus Leistungs-, Kompatibilitäts- oder Produktgründen zahlreiche Dienste im Kernelmodus. Die Einordnung ist eine vereinfachte Beschreibung und kein normiertes Gütesiegel.',
+      ] },
+      { heading: 'Linux: VFS, Dateisysteme und Speicherpfad', image: {
+        src: '/images/hardware/software/linux-vfs-speicherpfad.svg',
+        alt: 'Linux-Dateizugriff vom Prozess über Systemaufrufe und VFS zu lokalen, virtuellen und Netzwerkdateisystemen',
+        caption: 'Das Virtual File System stellt gemeinsame Objekte und Operationen bereit. Die jeweilige Dateisystemimplementierung setzt diese für lokale Geräte, virtuelle Daten oder entfernte Server um.',
+      }, paragraphs: [
+        'Das Virtual File System, kurz VFS, bildet im Linux-Kernel eine gemeinsame Schnittstelle für unterschiedliche Dateisysteme. Ein konkreter Dateisystemtreiber muss die passenden Operationen implementieren. VFS bedeutet daher nicht, dass jedes beliebige Format ohne Unterstützung automatisch gelesen werden kann.',
+      ], table: {
+        headers: ['Gruppe', 'Beispiele und Zweck'],
+        rows: [
+          ['Lokale Dateisysteme', 'ext4, XFS und Btrfs speichern Dateien und Metadaten auf lokalen oder blockbasiert bereitgestellten Datenträgern.'],
+          ['Historische ext-Varianten', 'ext2 besitzt kein Journal; ext3 ergänzte Journaling und wurde weitgehend von ext4 abgelöst.'],
+          ['Pseudo-Dateisysteme', 'procfs, sysfs und tmpfs stellen Prozess-, Geräte-, Kernel- oder flüchtige Speicherinformationen über das Dateisystemmodell bereit.'],
+          ['Netzwerkdateisysteme', 'NFS und SMB-Clients binden entfernte Freigaben ein; der Datentransport läuft über den Netzwerkstack.'],
+          ['Swap', 'Swap-Partitionen oder Swap-Dateien stellen Auslagerungsraum für Speicherseiten bereit und sind kein normales Verzeichnisdateisystem.'],
+        ],
+      } },
+      { heading: 'Windows: I/O-Manager, Dateisysteme und Speicherpfad', image: {
+        src: '/images/hardware/software/windows-io-speicherpfad.svg',
+        alt: 'Windows-Dateizugriff von einer Anwendung über Win32-API, I/O-Manager und Treiber zu lokalem Speicher oder einem SMB-Dateiserver',
+        caption: 'Der Windows-I/O-Manager stellt den Kernelkomponenten ein gemeinsames I/O-Modell bereit. Anforderungen laufen als geschichtete Vorgänge durch die jeweils beteiligten Datei-, Filter-, Volume-, Speicher- oder Netzwerktreiber.',
+      }, paragraphs: [
+        'Eine Windows-Anwendung verwendet normalerweise eine dokumentierte Programmierschnittstelle wie die Win32-API. Beim Öffnen einer Datei entsteht ein Handle auf ein vom Kernel verwaltetes Dateiobjekt. Nach dem Übergang in den Kernelmodus koordiniert der I/O-Manager die Anforderung und leitet sie an die zuständigen Treiber weiter.',
+        'Windows verwendet dafür gestapelte Treiber. Ein I/O Request Packet, kurz IRP, enthält die Anforderung und passende Stackpositionen für die beteiligten Treiber. Die Grafik zeigt das Grundprinzip; Cache-Manager, Speicherverwaltung, Sicherheitsprüfung und weitere Komponenten können ebenfalls beteiligt sein.',
+      ], table: {
+        headers: ['Windows-Komponente', 'Aufgabe im vereinfachten Dateipfad'],
+        rows: [
+          ['Win32-API und Systembibliotheken', 'Stellen Anwendungen Funktionen für Dateien und Geräte bereit und führen zur passenden Systemdienstschnittstelle.'],
+          ['I/O-Manager', 'Erzeugt beziehungsweise verwaltet Dateiobjekte und I/O-Anforderungen und leitet sie durch den passenden Treiberstapel.'],
+          ['Dateisystemtreiber', 'Setzt Datei- und Verzeichnisoperationen für ein Format wie NTFS, ReFS, FAT oder exFAT um.'],
+          ['Dateisystem-Minifilter', 'Kann Dateioperationen beobachten, prüfen oder verändern, beispielsweise für Malware-Schutz oder Verschlüsselung.'],
+          ['Volume- und Speichertreiber', 'Führen lokale Anforderungen über logische Volumes, Geräteklassen, Controller und Busse zum Datenträger.'],
+          ['SMB-Redirector und Netzwerkstack', 'Leiten den Zugriff auf eine entfernte Windows-Freigabe über das Netzwerk zu einem SMB-Dateiserver.'],
+        ],
+      } },
+      { heading: 'Linux: Ein gemeinsamer Verzeichnisbaum', paragraphs: [
+        'Linux ordnet erreichbare Dateisysteme in einen einzigen Verzeichnisbaum mit dem Wurzelverzeichnis / ein. Weitere lokale Datenträger, Netzwerkfreigaben oder virtuelle Dateisysteme werden an Mountpoints eingehängt. Laufwerksbuchstaben wie unter Windows sind dafür nicht erforderlich.',
+        'Ein absoluter Pfad beginnt bei /, beispielsweise /home/azubi/notizen.txt. Ein relativer Pfad wird vom aktuellen Arbeitsverzeichnis aus ausgewertet. Dateinamen benötigen unter Linux keine Erweiterung; Erweiterungen bleiben dennoch nützliche Konventionen für Menschen und Anwendungen. Groß- und Kleinschreibung wird von verbreiteten Linux-Dateisystemen unterschieden.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Das Betriebssystem abstrahiert Hardware, verwaltet Ressourcen und schützt Prozesse gegeneinander. Systemaufrufe verbinden Anwendungen im Benutzermodus mit privilegierten Kernelaufgaben. Scheduler, Speicherverwaltung, Treiber, IPC und Dateisysteme bilden zentrale Bausteine.',
+        'Mikrokernel, monolithische, modulare und hybride Kernel setzen unterschiedliche Schwerpunkte. Linux verbindet einen modular-monolithischen Kernel mit VFS und einem durch Mounts aufgebauten Verzeichnisbaum. Windows koordiniert Datei- und Gerätezugriffe über den I/O-Manager und geschichtete Treiberstapel; lokale Dateisysteme und SMB-Zugriffe folgen dabei unterschiedlichen Pfaden.',
+      ] },
+    ],
+    notes: [
+      'Die Definition des Betriebssystems als erweiterte Maschine und Ressourcenmanager sowie alle behandelten Kernelarchitekturen wurden übernommen und ausformuliert.',
+      'Die pauschale Aussage, Benutzeroberflächen seien kein Bestandteil eines Betriebssystems, wurde durch die Trennung von Kernel und vollständiger Betriebssystemumgebung ersetzt.',
+      'Die vier x86-Ringe wurden modern eingeordnet: Verbreitete Systeme nutzen hauptsächlich Ring 0 und Ring 3; Virtualisierung wurde nicht als regulärer „Ring -1“ dargestellt.',
+      'Scheduler und Dispatcher wurden fachlich getrennt; Interprozesskommunikation wurde über Pipes hinaus um Sockets, Shared Memory, Nachrichten und Ereignisse ergänzt.',
+      'Virtueller Speicher und Swap wurden seitenorientiert erklärt. Die missverständliche Darstellung als einfache RAM-Erweiterung beziehungsweise Verschieben vollständiger Prozesse wurde korrigiert.',
+      'Linux-Module wurden nicht als Schutz vor Kernelabstürzen dargestellt. VFS, lokale Dateisysteme, Pseudo-Dateisysteme, NFS, Swap und der Mountbaum wurden voneinander abgegrenzt.',
+      'Als Gegenstück zum Linux-VFS-Pfad wurde der Windows-Dateizugriff über Win32-API, I/O-Manager, IRPs, gestapelte Treiber, lokale Dateisysteme und SMB ergänzt.',
+    ],
+    sources: [
+      { label: 'Microsoft Learn: User Mode und Kernel Mode', url: 'https://learn.microsoft.com/en-nz/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode' },
+      { label: 'Microsoft Learn: Was ist ein Treiber?', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-' },
+      { label: 'Linux Kernel Documentation: Virtual File System', url: 'https://www.kernel.org/doc/html/latest/filesystems/vfs.html' },
+      { label: 'Microsoft Learn: Überblick über das Windows-I/O-Modell', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/overview-of-the-windows-i-o-model' },
+      { label: 'Microsoft Learn: I/O Stack Locations und geschichtete Treiber', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/i-o-stack-locations' },
+      { label: 'Microsoft Learn: Dateisystem-Minifilter', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-filter-drivers' },
+    ],
+  },
+  '13-software-15-3-schulung-virtualisierung-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Virtualisierung trennt die logische Nutzung einer Ressource von ihrer physischen Ausführung. Je nach Ebene werden Datenträgerbereiche, Netze, vollständige Computersysteme oder einzelne Anwendungsumgebungen logisch voneinander getrennt und kontrolliert bereitgestellt.',
+    sections: [
+      { heading: 'Virtualisierung ist ein Sammelbegriff', paragraphs: [
+        'Der Begriff bezeichnet verschiedene Techniken mit einer gemeinsamen Grundidee: Eine physische Ressource wird abstrahiert, aufgeteilt, zusammengefasst oder in einer standardisierten Form bereitgestellt. Die technischen Eigenschaften unterscheiden sich jedoch stark. Eine Partition ist keine virtuelle Maschine, ein VLAN kein Hypervisor und ein Container kein vollständiges Gastbetriebssystem.',
+      ], image: {
+        src: '/images/hardware/software/virtualisierung-ressourcen.svg',
+        alt: 'Vergleich logischer Ressourcentrennung durch Partitionierung, VLAN sowie virtuelle Maschinen und Container',
+        caption: 'Speicher-, Netzwerk- und Rechenvirtualisierung arbeiten auf unterschiedlichen Ebenen. Aus einer ähnlichen Grundidee folgt nicht dieselbe Isolation oder Verwaltungstechnik.',
+      } },
+      { heading: 'Partitionierung als logische Speicheraufteilung', paragraphs: [
+        'Eine Partition beschreibt einen zusammenhängend adressierbaren Bereich eines Datenträgers. Betriebssysteme können darin ein Dateisystem, Auslagerungsraum, Startdaten oder Wiederherstellungsdaten ablegen. Partitionierung strukturiert Speicher, erzeugt aber keine Fehler- oder Sicherheitsisolation wie eine eigenständige virtuelle Maschine.',
+        'Die Begriffe primär, erweitert und logisch gehören zum MBR-Partitionsschema. MBR stellt vier Einträge in seiner primären Partitionstabelle bereit. Einer davon kann auf eine erweiterte Partition verweisen, in der weitere logische Laufwerke beschrieben werden. GPT verwendet dieses Konstrukt nicht und ist auf heutigen UEFI-Systemen der übliche Ansatz.',
+      ], table: {
+        headers: ['Aspekt', 'Heutige Einordnung'],
+        rows: [
+          ['Windows', 'Volumes können Laufwerksbuchstaben oder NTFS-Verzeichnissen als Bereitstellungspunkte zugeordnet werden. Nicht jede Partition benötigt einen Buchstaben.'],
+          ['Linux', 'Gerätenamen hängen von Gerätetyp und Treiber ab, etwa /dev/sda1 oder /dev/nvme0n1p1. Partitionen werden an Verzeichnissen eingehängt.'],
+          ['Bootfähigkeit', 'Nicht die Bezeichnung „primär“ allein entscheidet. Firmwaremodus, Partitionsschema, EFI-Systempartition beziehungsweise Bootcode und Bootkonfiguration müssen zusammenpassen.'],
+          ['Gründe', 'Betriebssystemstart, Wiederherstellung, getrennte Dateisysteme, Verschlüsselungsgrenzen, Dual Boot und vereinfachte Verwaltung.'],
+        ],
+      } },
+      { heading: 'Dateisysteme, Cluster und Partitionsgrößen', paragraphs: [
+        'Ein Dateisystem ordnet Dateien, Verzeichnisse, Metadaten und freie Bereiche innerhalb eines Volumes. Die Zuordnungseinheit wird häufig Cluster oder Allocation Unit genannt. Eine Datei belegt mindestens eine solche Einheit; bei vielen kleinen Dateien kann dadurch ungenutzter Platz innerhalb der jeweils letzten Einheit entstehen.',
+        'FAT16 und FAT32 besitzen historische Größen- und Funktionsgrenzen. Die konkrete Maximalgröße hängt von Sektor- und Clustergröße sowie Implementierung ab. Windows-Werkzeuge formatieren FAT32-Volumes standardmäßig nur bis 32 GB, obwohl das Format größere Volumes beschreiben kann. NTFS, ReFS, ext4, XFS und Btrfs sind Beispiele modernerer Dateisysteme für andere Einsatzbereiche. Partitionierung bleibt daher sinnvoll, aber nicht mehr primär als Umgehung alter FAT- oder Controllergrenzen.',
+      ] },
+      { heading: 'VLAN: logische Netze auf gemeinsamer Infrastruktur', paragraphs: [
+        'Ein VLAN bildet eine eigene Layer-2-Broadcast-Domäne. Endgeräte in unterschiedlichen VLANs können dieselben physischen Switches und Leitungen verwenden, sind auf der Sicherungsschicht aber logisch getrennt. Kommunikation zwischen VLANs benötigt eine Routingfunktion, beispielsweise einen Router oder Layer-3-Switch.',
+        'IEEE 802.1Q ergänzt bei getaggten Ethernet-Frames ein vier Byte großes Tag. Darin kennzeichnet die zwölf Bit große VLAN-ID das VLAN. Drei PCP-Bits können eine Verkehrsklasse beziehungsweise Priorität markieren; das ist nicht das IP-ToS-Feld. Ein Drop-Eligible-Bit kann die Verwerfungspräferenz signalisieren. Priorisierung kennzeichnet Verkehr, garantiert allein aber weder Bandbreite noch feste Verzögerung.',
+      ], table: {
+        headers: ['802.1Q-Feld', 'Breite', 'Bedeutung'],
+        rows: [
+          ['TPID', '16 Bit', 'Kennzeichnet das nachfolgende VLAN-Tag, häufig mit dem Wert 0x8100.'],
+          ['PCP', '3 Bit', 'Ordnet Frames einer von acht Prioritätsklassen zu.'],
+          ['DEI', '1 Bit', 'Kann eine erhöhte Verwerfungswahrscheinlichkeit bei Überlastung markieren.'],
+          ['VLAN-ID', '12 Bit', 'Kennzeichnet die logische Broadcast-Domäne; nicht alle Werte sind für normale VLANs nutzbar.'],
+        ],
+      } },
+      { heading: 'Beispiel: mehrere VLANs auf mehreren Switches', paragraphs: [
+        'Endgeräte desselben VLANs können an unterschiedlichen Switches angeschlossen sein, wenn die Verbindung zwischen den Switches die benötigten VLANs transportiert. Access-Ports ordnen Endgeräte typischerweise einem VLAN zu; getaggte Verbindungen können mehrere VLANs führen.',
+        'IP-Subnetze werden in der Praxis meist eindeutig VLANs zugeordnet. Switches leiten Frames innerhalb eines VLANs weiter. Soll ein Paket ein anderes IP-Subnetz beziehungsweise VLAN erreichen, übernimmt ein Router oder eine Layer-3-Funktion das Inter-VLAN-Routing. VLANs und Subnetze sind dennoch unterschiedliche Konzepte der Schichten 2 und 3.',
+      ] },
+      { heading: 'Virtuelle Maschinen', paragraphs: [
+        'Eine virtuelle Maschine stellt einem Gastbetriebssystem virtuelle Prozessoren, Arbeitsspeicher, Firmware, Datenträger, Netzwerkkarten und weitere Geräte bereit. Der Hypervisor ordnet diese virtuellen Ressourcen physischen Ressourcen zu und kontrolliert privilegierte Zugriffe.',
+        'Geräte können vollständig emuliert, paravirtualisiert oder direkt durchgereicht werden. Moderne paravirtualisierte Treiber und GPU-Virtualisierung beziehungsweise Passthrough ermöglichen deutlich mehr Leistung als frühere rein emulierte Geräte. Die Aussage, 3D- oder Videobearbeitung sei in VMs grundsätzlich zu langsam, ist deshalb nicht mehr allgemeingültig.',
+      ] },
+      { heading: 'Container und virtuelle Maschinen im Vergleich', image: {
+        src: '/images/hardware/software/vm-container-vergleich.svg',
+        alt: 'Schichtenvergleich einer virtuellen Maschine mit eigenem Gastkernel und eines Containers mit gemeinsamem Hostkernel',
+        caption: 'Virtuelle Maschinen besitzen eigene Gastkernel. Container isolieren Prozesse und teilen sich grundsätzlich den Kernel der jeweiligen Containerplattform.',
+      }, table: {
+        headers: ['Merkmal', 'Virtuelle Maschine', 'Container'],
+        rows: [
+          ['Betriebssystemkern', 'Eigener Gastkernel je VM', 'Gemeinsamer Kernel der Containerplattform'],
+          ['Start und Ressourcenbedarf', 'Meist höher, da ein vollständiges Gastbetriebssystem startet', 'Meist geringer und schneller, weil isolierte Prozesse gestartet werden'],
+          ['Isolation', 'Hypervisorgrenze zwischen Gast und Host', 'Prozess-, Namespace-, Rechte- und Ressourcengrenzen innerhalb eines Kernels'],
+          ['Betriebssystemwahl', 'Gastkernel kann sich vom Host unterscheiden, sofern Plattform und Hypervisor ihn unterstützen', 'Container benötigt einen zum gemeinsamen Kernel passenden Benutzerraum'],
+          ['Typischer Einsatz', 'Altsysteme, unterschiedliche Betriebssysteme, starke Mandantentrennung, vollständige Server', 'Anwendungsbereitstellung, Microservices, CI/CD, skalierbare kurzlebige Workloads'],
+        ],
+      }, paragraphs: [
+        'Container-Images sind schichtweise aufgebaute, unveränderliche Vorlagen; ein laufender Container erhält zusätzlich einen beschreibbaren Zustand. Konfigurationen, Volumes und Secrets werden getrennt verwaltet. Container sind keine automatisch sichere Sandbox: Kernel, Laufzeit, Rechte, Images, Netzwerke und eingebundene Hostpfade müssen geschützt werden.',
+      ] },
+      { heading: 'Hypervisor und Virtual Machine Monitor', paragraphs: [
+        'Hypervisor und Virtual Machine Monitor, kurz VMM, werden häufig synonym verwendet. Der Hypervisor erstellt und verwaltet VMs, plant virtuelle CPUs ein, ordnet Speicher zu, virtualisiert Interrupts und Geräte und hält die Zustände der Gäste voneinander getrennt.',
+        'Isolation verringert die gegenseitige Beeinflussung, garantiert aber keine Ausfallsicherheit. Ein Hostausfall, gemeinsamer Storagefehler, Konfigurationsfehler oder eine Schwachstelle im Hypervisor kann mehrere VMs betreffen. Hochverfügbarkeit erfordert zusätzliche Hosts, redundante Infrastruktur, Überwachung, Neustartmechanismen und getestete Wiederherstellung.',
+      ] },
+      { heading: 'Typ-1- und Typ-2-Hypervisor', image: {
+        src: '/images/hardware/software/hypervisor-typen.svg',
+        alt: 'Schichtenmodelle eines Typ-1-Hypervisors direkt auf Hardware und eines Typ-2-Hypervisors auf einem Hostbetriebssystem',
+        caption: 'Typ 1 läuft direkt auf der Plattform; Typ 2 nutzt ein Hostbetriebssystem. Produktarchitekturen können intern komplexer sein als dieses Grundmodell.',
+      }, table: {
+        headers: ['Klasse', 'Typische Produkte und Einordnung'],
+        rows: [
+          ['Typ 1', 'Microsoft Hyper-V, VMware ESXi, Xen/Citrix Hypervisor und IBM PowerVM. KVM macht den Linux-Kernel zur Virtualisierungsbasis; Plattformen wie Proxmox VE kombinieren KVM mit Verwaltung und weiteren Diensten.'],
+          ['Typ 2', 'Oracle VirtualBox, VMware Workstation, Parallels Desktop und ähnliche Arbeitsplatzlösungen laufen auf einem vorhandenen Hostbetriebssystem.'],
+          ['Emulation und Beschleunigung', 'QEMU kann Hardware emulieren und wird unter Linux häufig mit KVM zur hardwarebeschleunigten Ausführung kombiniert. Es ist deshalb nicht pauschal nur einer Produktklasse zuzuordnen.'],
+        ],
+      } },
+      { heading: 'Hardwareunterstützung', paragraphs: [
+        'Intel VT-x beziehungsweise VMX und AMD-V beziehungsweise SVM stellen Prozessorbetriebsarten für die kontrollierte Ausführung von Gästen bereit. Der Hypervisor kann dadurch sensible Ereignisse gezielt behandeln, ohne Gastcode grundsätzlich vor jeder Ausführung umzuschreiben.',
+        'Second Level Address Translation übersetzt Gastadressen effizient über eine zweite Tabellenebene. Intel nennt seine Umsetzung Extended Page Tables, AMD verwendet Nested Page Tables. Moderne Hypervisoren setzen diese Funktionen für zahlreiche Szenarien voraus. 64 Bit und mehrere Kerne sind nützlich, bilden aber nicht selbst die Virtualisierungsfunktion.',
+      ], table: {
+        headers: ['Funktion', 'Intel', 'AMD', 'Zweck'],
+        rows: [
+          ['CPU-Virtualisierung', 'VT-x / VMX', 'AMD-V / SVM', 'Kontrollierte Ausführung privilegierter Gastoperationen'],
+          ['Zweite Adressübersetzung', 'EPT', 'NPT', 'Effiziente Übersetzung von Gastadressen in Hostspeicher'],
+          ['I/O-Virtualisierung', 'VT-d', 'AMD-Vi / IOMMU', 'DMA-Remapping, Geräteisolation und Grundlage für Passthrough'],
+        ],
+      } },
+      { heading: 'Virtuelle Geräte und Passthrough', paragraphs: [
+        'Virtuelle Standardgeräte bieten hohe Kompatibilität, verursachen aber je nach Implementierung Zusatzaufwand. Paravirtualisierte Geräte teilen dem Gast mit, dass er virtualisiert läuft, und verwenden dafür optimierte Schnittstellen. Beispiele sind Virtio-Geräte in KVM/QEMU-Umgebungen.',
+        'Beim PCIe-Passthrough wird ein physisches Gerät einer VM direkt zugeordnet. Eine IOMMU begrenzt dabei Speicherzugriffe des Geräts. Für teilbare Geräte existieren hersteller- und gerätespezifische Verfahren. Passthrough kann Leistung und Funktionsumfang verbessern, schränkt aber häufig Migration, Snapshots oder die gemeinsame Nutzung ein.',
+      ] },
+      { heading: 'Warum virtualisieren?', table: {
+        headers: ['Ziel', 'Nutzen und notwendige Einschränkung'],
+        rows: [
+          ['Konsolidierung', 'Mehrere Systeme teilen Hardware; Überbelegung muss überwacht werden, damit CPU, RAM, Storage und Netzwerk nicht zum Engpass werden.'],
+          ['Isolation', 'Unverträgliche oder unterschiedlich vertrauenswürdige Anwendungen werden getrennt; die Trennung ersetzt kein Patch- und Rechtekonzept.'],
+          ['Entwicklung und Test', 'Reproduzierbare Umgebungen, Snapshots und mehrere Betriebssysteme erleichtern Tests. Snapshots sind kein vollständiges Backup.'],
+          ['Altsysteme', 'Ältere Anwendungen können in einer kontrollierten Gastumgebung weiterlaufen; fehlender Herstellersupport und Sicherheitsrisiken bleiben bestehen.'],
+          ['Bereitstellung', 'Vorlagen und Automatisierung beschleunigen neue Systeme und ermöglichen einheitliche Konfigurationen.'],
+          ['Energie und Fläche', 'Konsolidierung kann Hardware, Strom und Platz sparen; zusätzliche Redundanz und Storage beeinflussen die Gesamtbilanz.'],
+        ],
+      } },
+      { heading: 'Virtualisierung in Server- und Desktopumgebungen', paragraphs: [
+        'Auf Servern gehören virtuelle Maschinen heute zum Standard. Sie bilden Cluster, private Clouds und viele Hostingangebote. Am Arbeitsplatz unterstützen sie Schulung, Softwaretests, isolierte Laborumgebungen, Betriebssystementwicklung und den kontrollierten Weiterbetrieb einzelner Altanwendungen.',
+        'Eine VM schützt den Host nicht automatisch vor jeder Schadsoftware. Gemeinsame Zwischenablage, Ordnerfreigaben, Netzwerke, USB-Durchreichung, Managementschnittstellen und Hypervisorschwachstellen verbinden Gast und Umgebung. Für riskante Tests sind minimale Freigaben, getrennte Netze, aktuelle Software und ein definierter Rücksetzweg erforderlich.',
+      ] },
+      { heading: 'Betrieb im größeren Maßstab', timeline: [
+        { label: 'Ressourcen planen', text: 'CPU, RAM, Storage-IOPS, Kapazität, Netzwerk und Reserven passend zur Last dimensionieren.' },
+        { label: 'Vorlagen und Konfigurationen pflegen', text: 'Images, Baselines und automatisierte Bereitstellung versionieren und regelmäßig aktualisieren.' },
+        { label: 'Überwachen', text: 'Auslastung, Latenz, Fehler, Kapazität, Zeitabweichung und Zustand der Gäste und Hosts beobachten.' },
+        { label: 'Patchen', text: 'Hypervisor, Firmware, Management, Gastbetriebssysteme, Container-Images und Anwendungen kontrolliert aktualisieren.' },
+        { label: 'Verfügbarkeit organisieren', text: 'Cluster, Live-Migration, redundante Netze und Storage sowie automatische Neustarts nach Anforderungen einsetzen.' },
+        { label: 'Sichern und testen', text: 'Applikationskonsistente Backups, getrennte Kopien und regelmäßige Wiederherstellungstests vorsehen.' },
+      ], paragraphs: [
+        'Live-Migration kann eine laufende VM zwischen geeigneten Hosts verschieben und erleichtert Wartung und Lastverteilung. Sie ersetzt weder Hochverfügbarkeitsplanung noch Backup. Bei vielen VMs oder Containern werden Inventar, Identitäten, Netzsegmentierung, Protokollierung, Kostenkontrolle und Lebenszyklusmanagement zu zentralen Aufgaben.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Partitionen, VLANs, virtuelle Maschinen und Container abstrahieren Ressourcen auf unterschiedlichen Ebenen. MBR-Begriffe und 802.1Q-Tagging bleiben wichtig, müssen aber korrekt von moderner GPT-Partitionierung, IP-Routing und Prozessorvirtualisierung abgegrenzt werden.',
+        'VMs besitzen eigene Gastkernel und werden durch einen Hypervisor verwaltet. Container teilen einen Kernel und starten meist schneller. Hardwareunterstützung, optimierte Treiber und IOMMUs ermöglichen heute leistungsfähige und flexible Systeme; Verfügbarkeit, Sicherheit, Backup und Betrieb entstehen trotzdem erst durch die gesamte Architektur.',
+      ] },
+    ],
+    notes: [
+      'Partitionierung, FAT- und Clusterbezug, VLAN, virtuelle Maschinen, Container, Hypervisor-Typen, Hardwareunterstützung und Anwendungsszenarien wurden vollständig übernommen.',
+      'Die feste Zuordnung von sda1 bis sda4 zu primären, sda5 zur erweiterten und weiteren Nummern zu logischen Partitionen wurde entfernt; sie ist weder allgemein noch für GPT und NVMe zutreffend.',
+      'VLAN wurde als Layer-2-Broadcast-Domäne eingeordnet. Routing zwischen VLANs und die PCP-Priorität im 802.1Q-Tag wurden von Switching und dem IP-ToS-Feld getrennt.',
+      'Virtualisierung wird nicht mehr als Garantie für Ausfallsicherheit dargestellt. Host, Storage und Management bleiben gemeinsame Fehlerdomänen.',
+      'Die pauschal geringe Grafik- und Medienleistung virtueller Maschinen wurde durch Emulation, paravirtualisierte Treiber, GPU-Virtualisierung und Passthrough differenziert.',
+      'Historische Produktlisten wurden erhalten, wo sie das Prinzip erklären, aber um heutige Plattformen, Container-Images, KVM/QEMU, EPT/NPT und IOMMU ergänzt beziehungsweise als veraltet eingeordnet.',
+      'Die frühere Prognose, virtuelle Computer seien selten, wurde ersetzt: VMs und Container sind heute reguläre Bausteine in Rechenzentren, Cloud-, Entwicklungs- und Schulungsumgebungen.',
+    ],
+    sources: [
+      { label: 'Linux Kernel Documentation: KVM', url: 'https://www.kernel.org/doc/html/latest/virt/kvm/index.html' },
+      { label: 'Docker Docs: Container und virtuelle Maschinen', url: 'https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/' },
+      { label: 'Microsoft Learn: Hyper-V Funktionen und Begriffe', url: 'https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/features-terminology' },
+      { label: 'Intel: Software Developer Manuals mit VMX und Intel VT', url: 'https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html' },
+      { label: 'AMD: I/O Virtualization Technology Specification', url: 'https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/specifications/48882_IOMMU.pdf' },
+    ],
+  },
+  '13-software-15-4-schadsoftware-pdf': {
+    reviewedOn: '28. Juli 2026',
+    intro: 'Schadsoftware oder Malware ist Software, die Systeme, Anwendungen oder Daten gezielt beeinträchtigt, ausspäht, manipuliert oder unbefugt nutzbar macht. Die Bezeichnungen beschreiben unterschiedliche Verbreitungswege, Tarnungen und Schadfunktionen; eine konkrete Malware kann mehrere Kategorien gleichzeitig erfüllen.',
+    sections: [
+      { heading: 'Malware als Sammelbegriff', paragraphs: [
+        'Malware umfasst unter anderem Viren, Würmer, Trojaner, Ransomware, Spyware, Rootkits, Backdoors, Bots und unerwünschte Kryptominer. Phishing, Pharming, Hoaxes und andere Täuschungen sind dagegen Methoden oder Inhalte, die Malware verbreiten beziehungsweise Menschen zu schädlichen Handlungen bewegen können.',
+        '„Antivirus“ ist ein historisch gewachsener Produktbegriff. Moderne Endpoint-Schutzlösungen kombinieren Signaturen, Verhaltensanalyse, Cloud-Reputation, Exploit-Schutz und häufig Endpoint Detection and Response, kurz EDR. Keine einzelne Technik erkennt jeden Angriff.',
+      ] },
+      { heading: 'Virus, Wurm und Trojaner unterscheiden', table: {
+        headers: ['Kategorie', 'Kennzeichen', 'Typische Verbreitung'],
+        rows: [
+          ['Virus', 'Hängt sich an einen Wirt wie eine Datei, ein Dokument oder einen Bootbereich und wird bei dessen Ausführung aktiv.', 'Weitergabe infizierter Dateien, Wechselmedien, Downloads oder Dokumente'],
+          ['Wurm', 'Kann sich selbstständig oder weitgehend automatisiert auf weitere Systeme kopieren.', 'Ausgenutzte Netzwerkdienste, E-Mail, Nachrichtenplattformen, Freigaben oder Zugangsdaten'],
+          ['Trojaner', 'Tarnt sich als nützliche oder erwartete Software beziehungsweise wird zusammen mit ihr ausgeliefert.', 'Manipulierte Downloads, gefälschte Updates, Anhänge, Raubkopien oder Social Engineering'],
+        ],
+      }, paragraphs: [
+        'Dateiviren verändern oder ergänzen ausführbare Dateien. Bootviren und Bootkits manipulieren startrelevante Bereiche. Makro- und Skriptviren bestehen nicht zwingend aus direkt ausführbarem Maschinencode: Sie nutzen die Makro- oder Skriptumgebung einer Anwendung.',
+        'Historische E-Mail-Würmer wie ILOVEYOU benötigten eine Benutzeraktion am Anhang und verbreiteten sich anschließend über Adressbücher. Peer-to-Peer-, IRC- und Instant-Messaging-Würmer zeigen frühere Verbreitungswege. Heute stehen zusätzlich kompromittierte Konten, Cloudfreigaben, Lieferketten und ungepatchte internetfähige Dienste im Mittelpunkt.',
+      ] },
+      { heading: 'Rootkit und Bootkit', paragraphs: [
+        'Ein Rootkit dient vor allem dazu, privilegierten Zugriff und andere Schadkomponenten zu verbergen oder dauerhaft verfügbar zu halten. Es kann Funktionen des Betriebssystems, Treiber, Kernelstrukturen oder Firmware beeinflussen. Rootkits treten deshalb häufig als Bestandteil eines größeren Angriffs auf.',
+        'Ein Bootkit startet vor oder während des Betriebssystemstarts. Historische Varianten manipulierten den Master Boot Record; moderne Varianten können Bootloader, UEFI-Komponenten oder Firmware angreifen. Secure Boot und eine vertrauenswürdige Startkette erschweren solche Manipulationen, ersetzen aber keine Firmwareupdates und Überwachung.',
+      ] },
+      { heading: 'Ransomware und Datenerpressung', paragraphs: [
+        'Ransomware verschlüsselt oder sperrt Daten und Systeme, um Lösegeld zu erpressen. Moderne Angriffe beginnen häufig lange vor der sichtbaren Verschlüsselung: Angreifer beschaffen Zugang, erweitern Rechte, erkunden das Netzwerk, stehlen Daten und beeinträchtigen Backups.',
+        'Bei Double Extortion werden Daten zusätzlich entwendet und mit Veröffentlichung gedroht. Weitere Varianten setzen allein auf Datendiebstahl, Sabotage oder die Kontaktaufnahme mit Kunden und Partnern. Eine Bildschirmsperre wie bei historischen „BKA-“ oder „GEMA-Trojanern“ ist deshalb nur eine mögliche Erscheinungsform. Eine Zahlung garantiert weder Entschlüsselung noch Löschung gestohlener Daten.',
+      ] },
+      { heading: 'Spyware, Adware und Keylogger', table: {
+        headers: ['Begriff', 'Einordnung'],
+        rows: [
+          ['Spyware', 'Sammelt ohne ausreichende Kenntnis oder Zustimmung Informationen über Benutzer, Geräte, Kommunikation oder Verhalten.'],
+          ['Adware', 'Blendet Werbung ein oder verändert Browser- und Suchverhalten; nicht jede werbefinanzierte Software ist automatisch Schadsoftware.'],
+          ['Keylogger', 'Zeichnet Tastatureingaben oder Eingabeereignisse auf, beispielsweise zum Diebstahl von Zugangsdaten.'],
+          ['Stalkerware', 'Überwacht Personen verdeckt über Standort, Kommunikation oder Gerätezugriff und kann erheblichen persönlichen Schaden verursachen.'],
+        ],
+      }, paragraphs: [
+        'Überwachungssoftware für Eltern, Unternehmen oder Administration ist nicht pauschal „legale Spyware“. Rechtmäßigkeit und Zulässigkeit hängen von Zweck, Transparenz, Einwilligung, Arbeitsrecht, Datenschutz, Mitbestimmung und Verhältnismäßigkeit ab. Verdeckte Überwachung kann rechtswidrig sein.',
+      ] },
+      { heading: 'Bots, Botnets und Backdoors', paragraphs: [
+        'Ein Bot führt automatisiert Befehle aus. Wird ein kompromittiertes Gerät durch Angreifer kontrolliert, kann es Teil eines Botnets werden. Die Steuerung erfolgt über Command-and-Control-Infrastruktur, die zentral, verteilt oder über legitime Dienste verborgen sein kann.',
+      ], table: {
+        headers: ['Funktion', 'Mögliche Folgen'],
+        rows: [
+          ['DDoS', 'Viele Geräte erzeugen gleichzeitig Verkehr gegen ein Ziel und beeinträchtigen dessen Verfügbarkeit.'],
+          ['Spam und Phishing', 'Kompromittierte Systeme oder Konten versenden massenhaft Nachrichten.'],
+          ['Datendiebstahl', 'Module sammeln Dateien, Zugangsdaten, Browserdaten oder andere Informationen.'],
+          ['Proxy und Weiterverkauf', 'Angreifer nutzen fremde IP-Adressen, vermieten Botnetzleistung oder verkaufen den Systemzugang.'],
+          ['Backdoor', 'Ein verdeckter Zugangsmechanismus umgeht den vorgesehenen Anmelde- oder Administrationsweg.'],
+        ],
+      } },
+      { heading: 'Phishing und Pharming', paragraphs: [
+        'Phishing versucht Menschen über gefälschte oder missbräuchlich verwendete E-Mails, Nachrichten, Webseiten, QR-Codes oder Anrufe zur Preisgabe von Daten, Freigabe einer Anmeldung oder Ausführung schädlicher Inhalte zu bewegen. Spear-Phishing richtet sich gezielt gegen ausgewählte Personen oder Organisationen.',
+        'Pharming leitet Benutzer trotz eingegebener oder erwarteter Adresse auf eine manipulierte Zielseite um, beispielsweise durch veränderte DNS-Antworten, Routerkonfigurationen oder lokale Namensauflösung. Transportverschlüsselung, Zertifikatsprüfung, sichere DNS- und Routerkonfiguration sowie phishingresistente Mehrfaktorverfahren erschweren solche Angriffe.',
+      ] },
+      { heading: 'Kryptominer und Ressourcenmissbrauch', paragraphs: [
+        'Ein unerwünschter Kryptominer verwendet CPU-, GPU-, Arbeitsspeicher- oder Cloudressourcen ohne Berechtigung zum Berechnen kryptografischer Aufgaben. Hinweise können dauerhaft hohe Auslastung, ungewöhnlicher Energieverbrauch, Lüfteraktivität, Kostenanstieg oder unbekannte Prozesse und Container sein.',
+        'Auch legitime Mining-Software wird zur Schadsoftware, wenn sie heimlich installiert, über kompromittierte Konten betrieben oder gegen vereinbarte Nutzungsregeln eingesetzt wird. In Cloudumgebungen können gestohlene Zugangsdaten innerhalb kurzer Zeit hohe Kosten verursachen.',
+      ] },
+      { heading: 'Fileless Malware und Living off the Land', paragraphs: [
+        '„Fileless“ bedeutet nicht, dass ein Angriff niemals Dateien verwendet oder nach einem Neustart keine Spuren hinterlässt. Gemeint ist meist, dass wesentliche Teile im Arbeitsspeicher laufen oder vorhandene Systemwerkzeuge, Skriptumgebungen, Registrybereiche, Verwaltungsfunktionen und legitime Cloud-Dienste missbraucht werden.',
+        'Signaturbasierte Dateiprüfung allein reicht dafür nicht. Verhaltensanalyse, Skript- und Speicherprüfung, AMSI, EDR, zentrale Protokolle sowie die Überwachung ungewöhnlicher Prozessketten und Netzwerkverbindungen können solche Angriffe sichtbar machen. Persistenz und Command-and-Control hinterlassen häufig weiterhin auswertbare Artefakte.',
+      ] },
+      { heading: 'Hoax, Scareware und Rogueware', table: {
+        headers: ['Begriff', 'Wirkungsweise', 'Richtige Reaktion'],
+        rows: [
+          ['Hoax', 'Falschmeldung, die häufig zum Weiterleiten, Warnen oder zu schädlichen Handlungen auffordert.', 'Nicht weiterleiten; Quelle, Datum und Behauptung über vertrauenswürdige Stellen prüfen.'],
+          ['Scareware', 'Erzeugt mit alarmierenden Meldungen Angst und drängt zu Download, Anruf oder Zahlung.', 'Fenster nicht bedienen; Anwendung oder Browser kontrolliert schließen und System prüfen.'],
+          ['Rogueware', 'Gibt sich als Schutz- oder Reparaturprogramm aus und verlangt Geld oder installiert weitere Schadsoftware.', 'Keine Zahlung oder Installation; nur freigegebene Werkzeuge und vertrauenswürdige Bezugsquellen verwenden.'],
+        ],
+      }, paragraphs: [
+        'Ein Hoax ist normalerweise kein ausführbares Schadprogramm, kann aber reale Schäden verursachen, wenn Menschen Anweisungen befolgen, Dateien löschen, Zugangsdaten preisgeben oder Warnmeldungen massenhaft verbreiten.',
+      ] },
+      { heading: 'Angriffskette und Schutzpunkte', image: {
+        src: '/images/hardware/software/malware-angriffskette.svg',
+        alt: 'Vereinfachte Malware-Angriffskette von Zugang und Ausführung bis zu Ausbreitung, Steuerung und Auswirkung mit Schutzmaßnahmen',
+        caption: 'Angriffe verlaufen nicht immer linear. Schutzmaßnahmen an mehreren Stellen können den Zugang verhindern, Ausführung erkennen, Ausbreitung begrenzen und die Wiederherstellung ermöglichen.',
+      } },
+      { heading: 'Technische und organisatorische Schutzmaßnahmen', bullets: [
+        'Betriebssysteme, Anwendungen, Browser, Firmware und öffentlich erreichbare Dienste zeitnah aktualisieren.',
+        'Phishingresistente Mehrfaktor-Authentisierung einsetzen und administrative Konten von normalen Benutzerkonten trennen.',
+        'Nur notwendige Rechte vergeben; Makros, Skripte, Anwendungssteuerung und lokale Administratorrechte nach Bedarf begrenzen.',
+        'E-Mail-, Web-, DNS- und Dateifilter mit Endpoint-Schutz und EDR kombinieren.',
+        'Netze segmentieren, unnötige Dienste abschalten und Verwaltungszugänge besonders schützen.',
+        'Zentrale, manipulationsgeschützte Protokolle und Warnungen für Konten, Endpunkte, Netzwerk und Cloud einrichten.',
+        'Backups getrennt, unveränderlich oder offline aufbewahren und die Wiederherstellung regelmäßig testen.',
+        'Beschäftigte darin schulen, verdächtige Vorgänge früh und ohne Angst vor Schuldzuweisung zu melden.',
+      ] },
+      { heading: 'Verdacht auf Malware: richtig reagieren', timeline: [
+        { label: '1. Melden und koordinieren', text: 'Vorgesehenen Meldeweg und Incident-Response-Plan nutzen; nicht unkoordiniert experimentieren.' },
+        { label: '2. Ausbreitung eindämmen', text: 'Betroffene Systeme kontrolliert vom Netzwerk isolieren und kritische Dienste priorisieren.' },
+        { label: '3. Beweise erhalten', text: 'Protokolle, Speicherinhalte, Systemabbilder und flüchtige Informationen nach Zuständigkeit sichern. Ausschalten kann Beweise vernichten.' },
+        { label: '4. Umfang bestimmen', text: 'Betroffene Geräte, Konten, Daten, Zugangsweg, Persistenz und mögliche Seitwärtsbewegung untersuchen.' },
+        { label: '5. Ursache beseitigen', text: 'Schwachstellen schließen, kompromittierte Konten sperren, Persistenz entfernen und erforderliche Schlüssel oder Kennwörter erneuern.' },
+        { label: '6. Sicher wiederherstellen', text: 'Systeme bevorzugt aus vertrauenswürdigen Abbildern neu aufbauen und geprüfte Daten auf einem sauberen Netz zurückspielen.' },
+        { label: '7. Nachbereiten', text: 'Überwachung fortsetzen, Meldepflichten prüfen, Erkenntnisse dokumentieren und Schutzmaßnahmen verbessern.' },
+      ], paragraphs: [
+        'Bei Ransomware sollten betroffene Systeme zuerst isoliert werden. Ein sofortiges Ausschalten ist nur dann die beste Notmaßnahme, wenn eine Trennung vom Netzwerk nicht möglich ist und weiterer Schaden droht; andernfalls können wichtige flüchtige Spuren verloren gehen. Wiederherstellung beginnt erst, wenn Zugangsweg und Persistenz ausreichend verstanden und beseitigt sind.',
+      ] },
+      { heading: 'Zusammenfassung', paragraphs: [
+        'Malwarekategorien überschneiden sich: Ein Trojaner kann eine Backdoor installieren, ein Rootkit kann sie verbergen und das kompromittierte System kann anschließend als Bot, Kryptominer oder Ausgangspunkt für Ransomware dienen. Phishing, Pharming und Täuschungsmeldungen unterstützen Angriffe, sind aber nicht automatisch selbst Malware.',
+        'Wirksamer Schutz entsteht aus mehreren Ebenen: sichere Konfiguration, Updates, Identitätsschutz, minimale Rechte, Filter, EDR, Segmentierung, Protokollierung, getrennte Backups und eine geübte Vorfallsreaktion. Entscheidend ist nicht nur das Verhindern, sondern auch das frühe Erkennen, Begrenzen und sichere Wiederherstellen.',
+      ] },
+    ],
+    notes: [
+      'Alle behandelten Kategorien - Viren, Würmer, Trojaner, Rootkits, Ransomware, Spyware, Adware, Bots, Botnets, Backdoors, Phishing, Pharming, Kryptominer, fileless Malware, Hoax, Scareware und Rogueware - wurden übernommen.',
+      'Makro- und Skriptviren werden nicht mehr fälschlich grundsätzlich als direkt ausführbarer Maschinencode beschrieben.',
+      'Rootkits wurden von Bootkits abgegrenzt und MBR-Manipulation um moderne UEFI-, Firmware- und Secure-Boot-Bezüge ergänzt.',
+      'Ransomware wurde um Datendiebstahl, Mehrfacherpressung, beeinträchtigte Backups und eine fachgerechte Reaktion erweitert.',
+      'Überwachungssoftware wird nicht pauschal als „legale Spyware“ bezeichnet; Transparenz, Datenschutz, Arbeitsrecht und Verhältnismäßigkeit wurden berücksichtigt.',
+      'Fileless Malware wird nicht als spurlos oder ausschließlich im RAM dargestellt; Living-off-the-Land-Techniken und verhaltensbasierte Erkennung wurden ergänzt.',
+      'Historische Verbreitungswege und Beispiele bleiben erhalten, werden aber um heutige Konten-, Cloud-, Lieferketten- und Schwachstellenangriffe ergänzt.',
+    ],
+    sources: [
+      { label: 'NIST SP 800-83 Rev. 1: Malware Incident Prevention and Handling', url: 'https://www.nist.gov/publications/guide-malware-incident-prevention-and-handling-desktops-and-laptops' },
+      { label: 'CISA: StopRansomware Guide', url: 'https://www.cisa.gov/stopransomware/ransomware-guide' },
+      { label: 'NIST: Ransomware Risk Management nach CSF 2.0', url: 'https://www.nist.gov/news-events/news/2026/06/now-available-practical-guidelines-preventing-and-mitigating-ransomware' },
+      { label: 'Microsoft Learn: Windows-Startprozess und Schutz vor Bootkits', url: 'https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process' },
+      { label: 'Microsoft Security: Erkennung fileless Malware', url: 'https://www.microsoft.com/en-us/security/blog/2018/09/27/out-of-sight-but-not-invisible-defeating-fileless-malware-with-behavior-monitoring-amsi-and-next-gen-av/' },
     ],
   },
 }

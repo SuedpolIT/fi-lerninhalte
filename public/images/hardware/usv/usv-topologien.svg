@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1160" viewBox="0 0 820 1160" role="img" aria-labelledby="title desc">
+  <title id="title">Vergleich der USV-Klassen VFD, VI und VFI</title>
+  <desc id="desc">Drei untereinander angeordnete Blockschaltbilder zeigen jeweils Netz, die eingerahmte USV und das versorgte System.</desc>
+  <defs>
+    <style>
+      .panel{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.ups{fill:#edf8f6;stroke:#169d83;stroke-width:2.5}.box{fill:#fff;stroke:#1686a8;stroke-width:2}.battery{fill:#fff4e8;stroke:#ef8b70;stroke-width:2}.system{fill:#169d83}.h{font:700 22px Arial,sans-serif;fill:#183846}.t{font:600 16px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#4e6670}.label{font:700 13px Arial,sans-serif;fill:#137d6c;letter-spacing:1.5px}.w{font:700 16px Arial,sans-serif;fill:#fff}.normal{stroke:#169d83;stroke-width:5;fill:none}.reserve{stroke:#ef8b70;stroke-width:4;fill:none;stroke-dasharray:9 7}.bypass{stroke:#6f7d84;stroke-width:3;fill:none;stroke-dasharray:5 6}
+    </style>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#169d83"/></marker>
+    <marker id="orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ef8b70"/></marker>
+    <marker id="grey" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6f7d84"/></marker>
+  </defs>
+
+  <rect class="panel" x="1" y="1" width="818" height="1158" rx="22"/>
+  <text class="h" x="36" y="46">Drei USV-Klassen im Energiefluss</text>
+  <text class="s" x="36" y="70">Vereinfachte Funktionsmodelle der Energiepfade</text>
+
+  <rect class="panel" x="28" y="98" width="764" height="280" rx="16"/>
+  <text class="h" x="50" y="132">VFD – passiver Bereitschaftsbetrieb</text>
+  <text class="s" x="50" y="155">Das System folgt im Normalbetrieb Spannung und Frequenz des Netzes.</text>
+  <rect class="ups" x="174" y="178" width="466" height="164" rx="14"/>
+  <text class="label" x="194" y="199">USV</text>
+  <rect class="box" x="50" y="216" width="105" height="56" rx="10"/><text class="t" x="102" y="250" text-anchor="middle">Netz</text>
+  <rect class="box" x="248" y="216" width="120" height="56" rx="10"/><text class="t" x="308" y="250" text-anchor="middle">Filter</text>
+  <rect class="system" x="660" y="216" width="105" height="56" rx="10"/><text class="w" x="712" y="250" text-anchor="middle">System</text>
+  <path class="normal" d="M155 244 H248 M368 244 H660" marker-end="url(#green)"/>
+  <rect class="box" x="188" y="290" width="120" height="50" rx="10"/><text class="t" x="248" y="321" text-anchor="middle">Ladegerät</text>
+  <rect class="battery" x="344" y="290" width="105" height="50" rx="10"/><text class="t" x="396" y="321" text-anchor="middle">Akku</text>
+  <rect class="box" x="485" y="290" width="135" height="50" rx="10"/><text class="t" x="552" y="321" text-anchor="middle">Wechselrichter</text>
+  <path class="reserve" d="M102 272 V315 H188 M308 315 H344 M449 315 H485 M620 315 H712 V272" marker-end="url(#orange)"/>
+
+  <rect class="panel" x="28" y="398" width="764" height="280" rx="16"/>
+  <text class="h" x="50" y="432">VI – Line-Interactive</text>
+  <text class="s" x="50" y="455">Die Ausgangsspannung wird innerhalb eines Bereichs korrigiert; die Frequenz folgt dem Netz.</text>
+  <rect class="ups" x="174" y="478" width="466" height="164" rx="14"/>
+  <text class="label" x="194" y="499">USV</text>
+  <rect class="box" x="50" y="516" width="105" height="56" rx="10"/><text class="t" x="102" y="550" text-anchor="middle">Netz</text>
+  <rect class="box" x="232" y="516" width="160" height="56" rx="10"/><text class="t" x="312" y="540" text-anchor="middle">Spannungsregler</text><text class="s" x="312" y="560" text-anchor="middle">AVR</text>
+  <rect class="system" x="660" y="516" width="105" height="56" rx="10"/><text class="w" x="712" y="550" text-anchor="middle">System</text>
+  <path class="normal" d="M155 544 H232 M392 544 H660" marker-end="url(#green)"/>
+  <rect class="box" x="188" y="590" width="120" height="50" rx="10"/><text class="t" x="248" y="621" text-anchor="middle">Ladegerät</text>
+  <rect class="battery" x="344" y="590" width="105" height="50" rx="10"/><text class="t" x="396" y="621" text-anchor="middle">Akku</text>
+  <rect class="box" x="485" y="590" width="135" height="50" rx="10"/><text class="t" x="552" y="621" text-anchor="middle">Wechselrichter</text>
+  <path class="reserve" d="M102 572 V615 H188 M308 615 H344 M449 615 H485 M620 615 H712 V572" marker-end="url(#orange)"/>
+
+  <rect class="panel" x="28" y="698" width="764" height="330" rx="16"/>
+  <text class="h" x="50" y="732">VFI – Doppelwandlerbetrieb</text>
+  <text class="s" x="50" y="755">Das System wird im Normalbetrieb über Gleichrichter und Wechselrichter versorgt.</text>
+  <rect class="ups" x="164" y="778" width="476" height="214" rx="14"/>
+  <text class="label" x="184" y="799">USV</text>
+  <rect class="box" x="50" y="836" width="95" height="56" rx="10"/><text class="t" x="97" y="870" text-anchor="middle">Netz</text>
+  <rect class="box" x="190" y="836" width="130" height="56" rx="10"/><text class="t" x="255" y="870" text-anchor="middle">Gleichrichter</text>
+  <rect class="box" x="455" y="836" width="135" height="56" rx="10"/><text class="t" x="522" y="870" text-anchor="middle">Wechselrichter</text>
+  <rect class="system" x="660" y="836" width="105" height="56" rx="10"/><text class="w" x="712" y="870" text-anchor="middle">System</text>
+  <path class="normal" d="M145 864 H190 M320 864 H455 M590 864 H660" marker-end="url(#green)"/>
+  <rect class="battery" x="344" y="918" width="105" height="50" rx="10"/><text class="t" x="396" y="949" text-anchor="middle">Akku</text>
+  <path class="reserve" d="M396 918 V892 M396 892 H455" marker-end="url(#orange)"/>
+  <path class="bypass" d="M97 836 V808 H620 V864" marker-end="url(#grey)"/>
+
+  <text class="label" x="50" y="1063">LEGENDE</text>
+  <path class="normal" d="M144 1058 H206" marker-end="url(#green)"/>
+  <text class="s" x="220" y="1063">Normalbetrieb</text>
+  <path class="reserve" d="M345 1058 H407" marker-end="url(#orange)"/>
+  <text class="s" x="421" y="1063">Batteriebetrieb</text>
+  <path class="bypass" d="M565 1058 H627" marker-end="url(#grey)"/>
+  <text class="s" x="641" y="1063">Bypass</text>
+  <text class="s" x="410" y="1124" text-anchor="middle">Konkrete Geräte können zusätzliche Schalter und Betriebsarten besitzen.</text>
+</svg>

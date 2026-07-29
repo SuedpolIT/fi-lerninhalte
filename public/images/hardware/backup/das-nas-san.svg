@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1995" viewBox="0 0 1536 1995" role="img" aria-labelledby="title desc">
+  <title id="title">DAS, NAS und SAN im Vergleich</title>
+  <desc id="desc">DAS zeigt eine externe Festplatte am PC, NAS ein Heimnetz mit Router und NAS, SAN ein Speichernetz mit Servern, redundanten Switches und Storage-System.</desc>
+  <style>.title{font:700 46px Arial,sans-serif;fill:#555e63}.subtitle{font:24px Arial,sans-serif;fill:#687176}.abbr{font:700 35px Arial,sans-serif;fill:#fff}.badge{font:700 17px Arial,sans-serif;fill:#fff;letter-spacing:1px}.head{font:700 29px Arial,sans-serif;fill:#555e63}.label{font:700 21px Arial,sans-serif;fill:#555e63}.text{font:21px Arial,sans-serif;fill:#4f595e}.protocol{font:700 19px Arial,sans-serif;fill:#0088b5}.line{fill:none;stroke:#687176;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.network{fill:none;stroke:#0088b5;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.device{fill:#fff;stroke:#687176;stroke-width:4}.storage{fill:#e7f6f8;stroke:#0088b5;stroke-width:4}</style>
+  <rect width="1536" height="1995" rx="26" fill="#f7fafb"/>
+  <rect x="64" y="48" width="10" height="85" rx="5" fill="#39b9c4"/>
+  <text x="104" y="82" class="title">DAS, NAS und SAN</text>
+  <text x="104" y="122" class="subtitle">Drei typische Formen der Speicherbereitstellung</text>
+
+  <!-- DAS: externe HDD direkt am PC -->
+  <g transform="translate(72 175)">
+    <rect width="1392" height="550" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="170" height="550" rx="20" fill="#0088b5"/><path d="M150 0h20v550h-20z" fill="#0088b5"/>
+    <text x="85" y="86" text-anchor="middle" class="abbr">DAS</text>
+    <text x="85" y="128" text-anchor="middle" class="badge">DIRECT</text><text x="85" y="155" text-anchor="middle" class="badge">ATTACHED</text><text x="85" y="182" text-anchor="middle" class="badge">STORAGE</text>
+    <text x="215" y="58" class="head">Externe Festplatte direkt am Computer</text>
+
+    <!-- PC -->
+    <g transform="translate(245 120)"><rect width="300" height="205" rx="18" class="device"/><rect x="42" y="35" width="216" height="118" rx="9" fill="#f1f6f7" stroke="#687176" stroke-width="4"/><path d="M115 178h70M150 153v25" class="line"/><text x="150" y="250" text-anchor="middle" class="label">Computer</text></g>
+    <!-- USB-Kabel -->
+    <path d="M545 223H690Q725 223 725 258V277" class="network"/><rect x="620" y="211" width="36" height="24" rx="4" fill="#fff" stroke="#0088b5" stroke-width="4"/><text x="635" y="194" text-anchor="middle" class="protocol">USB</text>
+    <!-- externe HDD -->
+    <g transform="translate(690 105)"><rect width="225" height="250" rx="25" class="storage"/><circle cx="112" cy="104" r="66" fill="#fff" stroke="#0088b5" stroke-width="5"/><circle cx="112" cy="104" r="17" fill="#0088b5"/><path d="M112 104l48-30" stroke="#687176" stroke-width="5" stroke-linecap="round"/><circle cx="181" cy="210" r="7" fill="#39b9c4"/><rect x="38" y="196" width="92" height="27" rx="6" fill="#fff"/><text x="112" y="290" text-anchor="middle" class="label">Externe HDD</text></g>
+    <text x="215" y="435" class="text"><tspan x="215">Die Festplatte ist unmittelbar mit einem einzelnen Computer verbunden.</tspan><tspan x="215" dy="30">Der Computer erkennt sie als lokal angeschlossenes Blockgerät.</tspan></text>
+    <text x="215" y="520" class="text">Typischer Einsatz: lokale Sicherung auf ein anschließend getrennt gelagertes Laufwerk.</text>
+  </g>
+
+  <!-- NAS: Heimnetz am Router -->
+  <g transform="translate(72 765)">
+    <rect width="1392" height="550" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="170" height="550" rx="20" fill="#39b9c4"/><path d="M150 0h20v550h-20z" fill="#39b9c4"/>
+    <text x="85" y="86" text-anchor="middle" class="abbr">NAS</text>
+    <text x="85" y="128" text-anchor="middle" class="badge">NETWORK</text><text x="85" y="155" text-anchor="middle" class="badge">ATTACHED</text><text x="85" y="182" text-anchor="middle" class="badge">STORAGE</text>
+    <text x="215" y="58" class="head">NAS im typischen Heim- oder kleinen Büronetz</text>
+
+    <!-- Endgeräte -->
+    <g transform="translate(220 115)"><rect width="180" height="115" rx="15" class="device"/><rect x="28" y="23" width="124" height="58" rx="7" fill="#f1f6f7" stroke="#687176" stroke-width="4"/><text x="90" y="150" text-anchor="middle" class="label">PC</text></g>
+    <g transform="translate(220 285)"><rect width="180" height="90" rx="15" class="device"/><rect x="37" y="18" width="106" height="52" rx="8" fill="#f1f6f7" stroke="#687176" stroke-width="4"/><text x="90" y="122" text-anchor="middle" class="label">Notebook</text></g>
+    <!-- Router -->
+    <g transform="translate(520 180)"><rect width="240" height="125" rx="20" fill="#fff" stroke="#0088b5" stroke-width="5"/><path d="M55 42q65-55 130 0M82 60q38-32 76 0" fill="none" stroke="#0088b5" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="79" r="7" fill="#0088b5"/><circle cx="55" cy="104" r="6" fill="#39b9c4"/><circle cx="85" cy="104" r="6" fill="#39b9c4"/><text x="120" y="165" text-anchor="middle" class="label">Router / Switch</text></g>
+    <path d="M400 172H475Q520 172 520 217M400 330H475Q520 330 520 270" class="network"/>
+    <!-- NAS -->
+    <g transform="translate(875 155)"><rect width="250" height="180" rx="20" class="storage"/><rect x="35" y="32" width="180" height="43" rx="8" fill="#fff"/><rect x="35" y="91" width="180" height="43" rx="8" fill="#fff"/><circle cx="190" cy="53" r="7" fill="#39b9c4"/><circle cx="190" cy="112" r="7" fill="#39b9c4"/><text x="125" y="220" text-anchor="middle" class="label">NAS mit Dateifreigaben</text></g>
+    <path d="M760 242H875" class="network"/><text x="817" y="225" text-anchor="middle" class="protocol">LAN · SMB / NFS</text>
+    <text x="215" y="445" class="text"><tspan x="215">Alle Geräte erreichen das NAS über den Router beziehungsweise Switch.</tspan><tspan x="215" dy="30">Das NAS verwaltet das Dateisystem und stellt Dateien sowie Ordner im Netzwerk bereit.</tspan></text>
+    <text x="215" y="520" class="text">Typischer Einsatz: gemeinsame Dateien, Medien, Benutzerverzeichnisse und zentrale Sicherungsziele.</text>
+  </g>
+
+  <!-- SAN: separates Speichernetz -->
+  <g transform="translate(72 1355)">
+    <rect width="1392" height="550" rx="20" fill="#fff" stroke="#dce4e6" stroke-width="3"/>
+    <rect width="170" height="550" rx="20" fill="#ef7d62"/><path d="M150 0h20v550h-20z" fill="#ef7d62"/>
+    <text x="85" y="86" text-anchor="middle" class="abbr">SAN</text>
+    <text x="85" y="128" text-anchor="middle" class="badge">STORAGE</text><text x="85" y="155" text-anchor="middle" class="badge">AREA</text><text x="85" y="182" text-anchor="middle" class="badge">NETWORK</text>
+    <text x="215" y="58" class="head">Eigenes Speichernetz für Server und zentrale Storage-Systeme</text>
+
+    <!-- Server -->
+    <g transform="translate(220 105)"><rect width="190" height="105" rx="15" class="device"/><rect x="28" y="22" width="134" height="23" rx="5" fill="#eef4f5"/><rect x="28" y="57" width="134" height="23" rx="5" fill="#eef4f5"/><text x="95" y="138" text-anchor="middle" class="label">Server A</text></g>
+    <g transform="translate(220 275)"><rect width="190" height="105" rx="15" class="device"/><rect x="28" y="22" width="134" height="23" rx="5" fill="#eef4f5"/><rect x="28" y="57" width="134" height="23" rx="5" fill="#eef4f5"/><text x="95" y="138" text-anchor="middle" class="label">Server B</text></g>
+    <!-- redundante Fabric-Switches -->
+    <g transform="translate(570 105)"><rect width="220" height="95" rx="16" fill="#687176"/><circle cx="45" cy="48" r="7" fill="#fff"/><circle cx="80" cy="48" r="7" fill="#fff"/><circle cx="115" cy="48" r="7" fill="#fff"/><circle cx="150" cy="48" r="7" fill="#fff"/><text x="110" y="130" text-anchor="middle" class="label">SAN-Switch A</text></g>
+    <g transform="translate(570 275)"><rect width="220" height="95" rx="16" fill="#687176"/><circle cx="45" cy="48" r="7" fill="#fff"/><circle cx="80" cy="48" r="7" fill="#fff"/><circle cx="115" cy="48" r="7" fill="#fff"/><circle cx="150" cy="48" r="7" fill="#fff"/><text x="110" y="130" text-anchor="middle" class="label">SAN-Switch B</text></g>
+    <path d="M410 157H570M410 157L570 322M410 327L570 152M410 327H570" class="network"/>
+    <!-- Storage-System -->
+    <g transform="translate(980 145)"><rect width="270" height="190" rx="20" class="storage"/><rect x="32" y="32" width="206" height="42" rx="7" fill="#fff"/><rect x="32" y="90" width="206" height="42" rx="7" fill="#fff"/><circle cx="210" cy="53" r="7" fill="#39b9c4"/><circle cx="210" cy="111" r="7" fill="#39b9c4"/><text x="135" y="174" text-anchor="middle" class="label">Storage-Array / LUNs</text></g>
+    <path d="M790 152L980 205M790 322L980 275" class="network"/><text x="885" y="147" text-anchor="middle" class="protocol">Fabric A</text><text x="885" y="337" text-anchor="middle" class="protocol">Fabric B</text>
+    <text x="215" y="450" class="text"><tspan x="215">Redundante Pfade verbinden die Server mit dem zentralen Storage-System.</tspan><tspan x="215" dy="30">Die Server erhalten bereitgestellte LUNs und verwenden sie wie Blockgeräte.</tspan></text>
+    <text x="215" y="520" class="text">Typischer Einsatz: virtualisierte Server, Datenbanken und Cluster mit zentralem Blockspeicher.</text>
+  </g>
+  <text x="768" y="1965" text-anchor="middle" class="subtitle">Die Architektur beschreibt den Zugriff auf Speicher - ein separates Backup bleibt trotzdem notwendig.</text>
+</svg>

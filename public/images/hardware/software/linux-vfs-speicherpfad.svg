@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="790" viewBox="0 0 820 790" role="img" aria-labelledby="title desc">
+  <title id="title">Linux-Pfad vom Prozess über VFS zu lokalen und entfernten Dateisystemen</title>
+  <desc id="desc">Ein Schichtenmodell zeigt Prozess, Systemaufrufe, VFS, Dateisysteme, Blockschicht, Treiber, Speicher und Netzwerk.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7faf9;stroke:#d5e4e0;stroke-width:2}.box{fill:#fff;stroke:#1686a8;stroke-width:2}.vfs{fill:#e8f6f3;stroke:#169d83;stroke-width:2.5}.kernel{fill:#fff0ea;stroke:#ef8b70;stroke-width:2}.hw{fill:#183846}.h{font:700 24px Arial,sans-serif;fill:#183846}.t{font:700 16px Arial,sans-serif;fill:#183846}.s{font:14px Arial,sans-serif;fill:#4e6670}.w{font:700 16px Arial,sans-serif;fill:#fff}.arrow{stroke:#6f7d84;stroke-width:3;fill:none}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6f7d84"/></marker>
+  </defs>
+  <rect class="bg" x="1" y="1" width="818" height="788" rx="22"/>
+  <text class="h" x="38" y="48">Linux: ein Dateizugriff durch die Schichten</text>
+  <text class="s" x="38" y="74">VFS stellt eine gemeinsame Schnittstelle bereit; konkrete Dateisystemtreiber setzen die Operation um.</text>
+  <rect class="box" x="220" y="105" width="380" height="58" rx="10"/><text class="t" x="410" y="140" text-anchor="middle">Prozess im Benutzermodus</text>
+  <path class="arrow" d="M410 163 V202" marker-end="url(#a)"/><text class="s" x="428" y="187">open · read · write · stat</text>
+  <rect class="kernel" x="220" y="210" width="380" height="58" rx="10"/><text class="t" x="410" y="245" text-anchor="middle">Systemaufruf-Schnittstelle</text>
+  <path class="arrow" d="M410 268 V307" marker-end="url(#a)"/>
+  <rect class="vfs" x="160" y="315" width="500" height="66" rx="10"/><text class="t" x="410" y="343" text-anchor="middle">Virtual File System (VFS)</text><text class="s" x="410" y="365" text-anchor="middle">gemeinsame Objekte und Operationen für unterschiedliche Dateisysteme</text>
+  <path class="arrow" d="M410 381 V417 M410 417 H180 V449 M410 417 H410 V449 M410 417 H640 V449" marker-end="url(#a)"/>
+  <rect class="box" x="70" y="457" width="220" height="64" rx="10"/><text class="t" x="180" y="484" text-anchor="middle">lokales Dateisystem</text><text class="s" x="180" y="505" text-anchor="middle">ext4 · XFS · Btrfs · weitere</text>
+  <rect class="box" x="300" y="457" width="220" height="64" rx="10"/><text class="t" x="410" y="484" text-anchor="middle">Pseudo-Dateisystem</text><text class="s" x="410" y="505" text-anchor="middle">procfs · sysfs · tmpfs</text>
+  <rect class="box" x="530" y="457" width="220" height="64" rx="10"/><text class="t" x="640" y="484" text-anchor="middle">Netzwerkdateisystem</text><text class="s" x="640" y="505" text-anchor="middle">NFS · SMB-Client · weitere</text>
+  <path class="arrow" d="M180 521 V566" marker-end="url(#a)"/><path class="arrow" d="M640 521 V566" marker-end="url(#a)"/>
+  <rect class="kernel" x="70" y="574" width="220" height="62" rx="10"/><text class="t" x="180" y="600" text-anchor="middle">Blockschicht und Treiber</text><text class="s" x="180" y="621" text-anchor="middle">I/O planen und Gerät ansprechen</text>
+  <rect class="kernel" x="530" y="574" width="220" height="62" rx="10"/><text class="t" x="640" y="600" text-anchor="middle">Netzwerkstack und Treiber</text><text class="s" x="640" y="621" text-anchor="middle">Anfragen zum Server übertragen</text>
+  <path class="arrow" d="M180 636 V681" marker-end="url(#a)"/><path class="arrow" d="M640 636 V681" marker-end="url(#a)"/>
+  <rect class="hw" x="70" y="689" width="220" height="58" rx="10"/><text class="w" x="180" y="724" text-anchor="middle">SSD · HDD · anderes Gerät</text>
+  <rect class="hw" x="530" y="689" width="220" height="58" rx="10"/><text class="w" x="640" y="724" text-anchor="middle">Netzwerk und Dateiserver</text>
+  <text class="s" x="410" y="770" text-anchor="middle">Ein Mount bindet ein Dateisystem an einem Verzeichnis in den gemeinsamen Verzeichnisbaum ein.</text>
+</svg>

@@ -9,5 +9,6 @@ media/*.pdf
 payload-types.ts
 server.log
 server-error.log
+.dev*.log
 tmp/
 *.tsbuildinfo
