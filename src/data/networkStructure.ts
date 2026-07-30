@@ -14,10 +14,9 @@ export const networkChapters: NetworkChapter[] = [
     lesson('2-2-netzwerkarchitekturen', '2.2 Netzwerkarchitekturen', '2. OSI Layer 1/2.2 Netzwerkarchitekturen.pdf'),
     lesson('2-3-netzwerkmedien', '2.3 Netzwerkmedien', '2. OSI Layer 1/2.3 Netzwerkmedien.pdf'),
     lesson('2-4-kabelfehler', '2.4 Kabelfehler', '2. OSI Layer 1/2.4 Kabelfehler.pdf'),
-    lesson('2-5-csma-cd-ca-ausfuehrlich', '2.5 CSMA/CD und CSMA/CA – ausführlich', '2. OSI Layer 1/2.5 CSMA CD-CA lang.pdf'),
-    lesson('2-6-csma-cd-ca-kompakt', '2.6 CSMA/CD und CSMA/CA – kompakt', '2. OSI Layer 1/2.6 CSMA CD-CA einfach erklärt.pdf'),
-    lesson('2-7-wlan', '2.7 WLAN', '2. OSI Layer 1/2.7 WLAN.pdf'),
-    lesson('2-8-strukturierte-verkabelung', '2.8 Strukturierte Verkabelung', '2. OSI Layer 1/2.8 Strukturierte Verkabelung.pdf'),
+    lesson('2-5-csma-cd-ca', '2.5 CSMA/CD und CSMA/CA', '2. OSI Layer 1/2.5 CSMA CD-CA lang.pdf'),
+    lesson('2-6-wlan', '2.6 WLAN', '2. OSI Layer 1/2.7 WLAN.pdf'),
+    lesson('2-7-strukturierte-verkabelung', '2.7 Strukturierte Verkabelung', '2. OSI Layer 1/2.8 Strukturierte Verkabelung.pdf'),
   ]},
   { slug: '3-osi-layer-2', title: 'OSI Layer 2 – Sicherungsschicht', order: 3, lessons: [
     lesson('3-1-uebersicht-data-link-layer', '3.1 Übersicht Data Link Layer', '3. OSI Layer 2/3.1 Übersicht DataLink_layer.pdf'),

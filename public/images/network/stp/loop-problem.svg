@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">Broadcast in einer Layer-2-Schleife</title><desc id="desc">Drei Switches sind im Dreieck verbunden. Mehrere schmale Pfeile zeigen, wie ein Broadcast im Kreis läuft und vervielfältigt wird.</desc>
+  <rect width="1400" height="720" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Ohne Spanning Tree: Frames laufen im Kreis</text>
+    <g fill="#173d4d"><rect x="565" y="120" width="270" height="105" rx="17"/><rect x="180" y="475" width="270" height="105" rx="17"/><rect x="950" y="475" width="270" height="105" rx="17"/></g>
+    <g fill="#fff" font-size="24" font-weight="700" text-anchor="middle"><text x="700" y="183">SWITCH A</text><text x="315" y="538">SWITCH B</text><text x="1085" y="538">SWITCH C</text></g>
+    <g stroke="#c8d7dc" stroke-width="10" stroke-linecap="round"><path d="M590 225 L390 475"/><path d="M810 225 L1010 475"/><path d="M450 527 H950"/></g>
+    <g fill="#ef8b73">
+      <path d="M560 248 L568 254 L425 433 L436 437 L409 452 L417 422 L421 431 Z"/>
+      <path d="M840 248 L832 254 L975 433 L964 437 L991 452 L983 422 L979 431 Z"/>
+      <path d="M470 518 H873 V507 L900 523 L873 539 V528 H470 Z"/>
+    </g>
+    <rect x="505" y="315" width="390" height="94" rx="16" fill="#fff0ec"/>
+    <text x="700" y="353" text-anchor="middle" font-size="23" font-weight="700" fill="#ef8b73">Broadcast wird erneut geflutet</text>
+    <text x="700" y="385" text-anchor="middle" font-size="19" fill="#526673">kein TTL · kein natürlicher Abbruch</text>
+    <g><rect x="80" y="285" width="210" height="95" rx="15" fill="#fff" stroke="#17a98c" stroke-width="3"/><text x="185" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#263746">Endgerät</text><text x="185" y="356" text-anchor="middle" font-size="18" fill="#526673">sendet Broadcast</text><path d="M290 331 H458 V320 L485 336 L458 352 V341 H290 Z" fill="#17a98c"/></g>
+    <rect x="315" y="625" width="770" height="52" rx="12" fill="#e6f3f5"/><text x="700" y="658" text-anchor="middle" font-size="20" font-weight="700" fill="#263746">Mögliche Folgen: Broadcast-Sturm · Mehrfachzustellung · MAC-Flapping</text>
+  </g>
+</svg>

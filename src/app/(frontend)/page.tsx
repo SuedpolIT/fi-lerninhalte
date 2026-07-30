@@ -2,8 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { getHeiseNews } from '@/lib/heiseNews'
 import { Brand } from '@/components/Brand'
-import { headers } from 'next/headers'
-import { getLabUser } from '@/lib/labs/auth'
+import { SiteHeader } from '@/components/SiteHeader'
 
 type Material = { id: number | string; title?: string | null; filename?: string | null; url?: string | null }
 type Module = { id?: string | null; title: string; description?: string | null; materials?: (number | string | Material)[] | null }
@@ -32,7 +31,6 @@ const formatDate = (value: string) => {
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const user = await getLabUser(await headers())
   const payload = await getPayload({ config })
   const [result, news] = await Promise.all([
     payload.find({ collection: 'learning-paths', sort: 'order', limit: 10, depth: 2 }),
@@ -41,13 +39,7 @@ export default async function HomePage() {
   const paths = (result.docs.length ? result.docs : fallbackPaths) as LearningPath[]
 
   return <>
-    <div className="utility-bar"><div className="container"><span>Lernportal für angehende Fachinformatiker</span><a href="/admin">Administration</a></div></div>
-    <header className="site-header">
-      <div className="container header-inner">
-        <Brand href="#start" />
-        <nav className="nav" aria-label="Hauptnavigation"><a href="#lernpfade">Lernpfade</a><a href="/labs">Labs</a><a href="#news">IT-News</a><a className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</a><a className="nav-cta" href={user ? '/konto' : '/login'}>{user ? 'Mein Bereich' : 'Anmelden'}</a></nav>
-      </div>
-    </header>
+    <SiteHeader />
 
     <main>
       <section className="hero" id="start">

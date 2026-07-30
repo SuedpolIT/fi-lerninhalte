@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">STP, RSTP und MSTP im Vergleich</title><desc id="desc">Drei große Karten vergleichen klassischen Spanning Tree, Rapid Spanning Tree und Multiple Spanning Tree.</desc>
+  <rect width="1400" height="700" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Von STP zu schneller und skalierbarer Rekonvergenz</text>
+    <g transform="translate(55 120)">
+      <rect width="405" height="500" rx="20" fill="#fff" stroke="#c8d7dc" stroke-width="3"/>
+      <circle cx="202" cy="105" r="62" fill="#526673"/><text x="202" y="116" text-anchor="middle" font-size="29" font-weight="700" fill="#fff">STP</text>
+      <text x="202" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#263746">klassische Basis</text>
+      <text x="40" y="255" font-size="20" fill="#526673">• stark timerbasierte Übergänge</text><text x="40" y="300" font-size="20" fill="#526673">• Blocking, Listening, Learning</text><text x="40" y="345" font-size="20" fill="#526673">• langsamere Rekonvergenz</text>
+      <rect x="45" y="405" width="315" height="58" rx="12" fill="#eef2f3"/><text x="202" y="441" text-anchor="middle" font-size="19" font-weight="700" fill="#526673">Historie und Kompatibilität</text>
+    </g>
+    <g transform="translate(498 120)">
+      <rect width="405" height="500" rx="20" fill="#fff" stroke="#17a98c" stroke-width="3"/>
+      <circle cx="202" cy="105" r="62" fill="#17a98c"/><text x="202" y="116" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">RSTP</text>
+      <text x="202" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#263746">schnelle Reaktion</text>
+      <text x="40" y="255" font-size="20" fill="#526673">• explizite Portrollen</text><text x="40" y="300" font-size="20" fill="#526673">• Proposal und Agreement</text><text x="40" y="345" font-size="20" fill="#526673">• drei Portzustände</text>
+      <rect x="45" y="405" width="315" height="58" rx="12" fill="#e6f8f4"/><text x="202" y="441" text-anchor="middle" font-size="19" font-weight="700" fill="#158b75">Moderne einfache Topologien</text>
+    </g>
+    <g transform="translate(940 120)">
+      <rect width="405" height="500" rx="20" fill="#fff" stroke="#0d91b8" stroke-width="3"/>
+      <circle cx="202" cy="105" r="62" fill="#0d91b8"/><text x="202" y="116" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">MSTP</text>
+      <text x="202" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#263746">mehrere Instanzen</text>
+      <text x="40" y="255" font-size="20" fill="#526673">• VLANs zu Instanzen bündeln</text><text x="40" y="300" font-size="20" fill="#526673">• mehrere aktive Bäume</text><text x="40" y="345" font-size="20" fill="#526673">• konsistente MST-Region nötig</text>
+      <rect x="45" y="405" width="315" height="58" rx="12" fill="#e6f3f5"/><text x="202" y="441" text-anchor="middle" font-size="19" font-weight="700" fill="#0d91b8">Skalierbare VLAN-Topologien</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Kollisionsvermeidung mit CSMA/CA</title>
+  <desc id="desc">Eine Zeitachse zeigt belegtes Medium, DIFS beziehungsweise AIFS, zufälligen Backoff, Datenübertragung, SIFS und ACK.</desc>
+  <rect width="1200" height="720" rx="28" fill="#f4f8f8"/>
+  <style>.h{font:700 30px Arial;fill:#183746}.t{font:700 21px Arial;fill:#183746}.n{font:18px Arial;fill:#52656e}.card{fill:#fff;stroke:#cad8d9;stroke-width:3}.small{font:700 17px Arial;fill:#183746}</style>
+  <text class="h" x="600" y="52" text-anchor="middle">CSMA/CA: Kollisionen vermeiden statt nachträglich erkennen</text>
+  <rect class="card" x="55" y="90" width="1090" height="470" rx="22"/>
+  <text class="t" x="90" y="145">Zeitachse einer erfolgreichen Übertragung</text>
+  <line x1="110" y1="330" x2="1090" y2="330" stroke="#82969d" stroke-width="4"/>
+  <rect x="120" y="245" width="190" height="85" rx="12" fill="#82969d"/><text class="small" x="215" y="292" text-anchor="middle" fill="#fff">Medium belegt</text>
+  <rect x="310" y="270" width="115" height="60" rx="10" fill="#d9f1f7" stroke="#108db5" stroke-width="3"/><text class="small" x="367" y="307" text-anchor="middle">Wartezeit</text>
+  <g fill="#fff3ce" stroke="#f4c542" stroke-width="2"><rect x="425" y="285" width="45" height="45"/><rect x="470" y="285" width="45" height="45"/><rect x="515" y="285" width="45" height="45"/><rect x="560" y="285" width="45" height="45"/></g>
+  <text class="small" x="515" y="250" text-anchor="middle">zufälliger Backoff</text><text class="n" x="447" y="315" text-anchor="middle">3</text><text class="n" x="492" y="315" text-anchor="middle">2</text><text class="n" x="537" y="315" text-anchor="middle">1</text><text class="n" x="582" y="315" text-anchor="middle">0</text>
+  <rect x="605" y="215" width="245" height="115" rx="12" fill="#108db5"/><text x="727" y="280" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Datenframe</text>
+  <rect x="850" y="270" width="90" height="60" rx="10" fill="#d9f1f7" stroke="#108db5" stroke-width="3"/><text class="small" x="895" y="307" text-anchor="middle">SIFS</text>
+  <rect x="940" y="245" width="115" height="85" rx="12" fill="#1aa37a"/><text x="997" y="294" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">ACK</text>
+  <text class="n" x="515" y="385" text-anchor="middle">Der Zähler sinkt nur, solange der Kanal frei bleibt.</text>
+  <path d="M470 430H585M635 430H760" stroke="#e76f51" stroke-width="7" stroke-linecap="round"/><path d="M598 410V450M622 410V450" stroke="#e76f51" stroke-width="9" stroke-linecap="round"/>
+  <text class="n" x="622" y="472" text-anchor="middle">Wird das Medium belegt, friert der Backoff ein und läuft später weiter.</text>
+  <rect class="card" x="55" y="595" width="1090" height="80" rx="20"/>
+  <text class="n" x="90" y="628">Bleibt die erwartete Bestätigung aus, nimmt der Sender einen fehlgeschlagenen Austausch an und plant eine Wiederholung.</text>
+  <text class="n" x="90" y="657">Eine Geräteadresse bestimmt dabei nicht die Priorität. QoS nutzt stattdessen unterschiedliche EDCA-Zugriffsparameter.</text>
+</svg>

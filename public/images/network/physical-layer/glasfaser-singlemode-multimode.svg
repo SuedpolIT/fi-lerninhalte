@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Aufbau und Lichtwege in Singlemode- und Multimodefasern</title>
+  <desc id="desc">Die Grafik zeigt Kern, Mantel und Schutzschichten einer Glasfaser sowie einen geradlinigen Lichtweg in Singlemode und mehrere Lichtwege in Multimode.</desc>
+  <rect width="1200" height="760" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#24313a">
+    <text x="60" y="65" font-size="34" font-weight="700">Lichtwellenleiter: Aufbau und Moden</text>
+    <g transform="translate(60 120)">
+      <rect width="1080" height="190" rx="20" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="30" y="45" font-size="24" font-weight="700">Faseraufbau</text>
+      <g transform="translate(280 40)"><circle cx="95" cy="55" r="70" fill="#39b9c4"/><circle cx="95" cy="55" r="48" fill="#e9f5dc"/><circle cx="95" cy="55" r="18" fill="#f5bf3c"/></g>
+      <g font-size="19"><text x="505" y="70"><tspan font-weight="700">Kern:</tspan> führt das Licht</text><text x="505" y="105"><tspan font-weight="700">Mantel (Cladding):</tspan> kleinerer Brechungsindex</text><text x="505" y="140"><tspan font-weight="700">Beschichtung und Kabelmantel:</tspan> mechanischer Schutz</text></g>
+    </g>
+    <g transform="translate(60 350)">
+      <rect width="510" height="330" rx="20" fill="#fff" stroke="#39b9c4" stroke-width="3"/>
+      <text x="30" y="45" font-size="24" font-weight="700">Singlemode (OS2)</text>
+      <rect x="35" y="90" width="440" height="95" rx="45" fill="#39b9c4"/><rect x="35" y="118" width="440" height="39" rx="19" fill="#e9f5dc"/>
+      <path d="M55 137 H455" stroke="#ef7d62" stroke-width="7"/>
+      <text x="35" y="225" font-size="18">• sehr kleiner Kern, typ. 9/125 µm</text><text x="35" y="258" font-size="18">• große Reichweiten und hohe Skalierbarkeit</text><text x="35" y="291" font-size="18">• typische Quelle: Laser</text>
+    </g>
+    <g transform="translate(630 350)">
+      <rect width="510" height="330" rx="20" fill="#fff" stroke="#f5bf3c" stroke-width="3"/>
+      <text x="30" y="45" font-size="24" font-weight="700">Multimode (OM3 / OM4 / OM5)</text>
+      <rect x="35" y="90" width="440" height="95" rx="45" fill="#39b9c4"/><rect x="35" y="104" width="440" height="67" rx="32" fill="#e9f5dc"/>
+      <path d="M55 137 L135 110 L215 162 L295 112 L375 160 L455 137" fill="none" stroke="#ef7d62" stroke-width="6"/>
+      <path d="M55 137 L165 155 L275 120 L385 150 L455 137" fill="none" stroke="#f5bf3c" stroke-width="5"/>
+      <text x="35" y="225" font-size="18">• größerer Kern, typ. 50/125 µm</text><text x="35" y="258" font-size="18">• mehrere Moden und modale Laufzeitunterschiede</text><text x="35" y="291" font-size="18">• kurze bis mittlere Strecken, häufig 850-nm-VCSEL</text>
+    </g>
+  </g>
+</svg>

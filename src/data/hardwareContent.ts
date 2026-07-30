@@ -219,7 +219,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       { heading: '„3D-“ und „4D-Barcodes“ richtig einordnen', paragraphs: ['Die Begriffe werden uneinheitlich verwendet und bezeichnen keine allgemeine Fortsetzung von 1D und 2D nach einer einzigen Norm. „3D-Barcode“ kann beispielsweise eine dauerhaft in ein Bauteil eingebrachte Markierung, eine farb- oder höhenbasierte Codierung oder eine überlagerte Darstellung meinen. „4D-Code“ wird teils für zeitlich veränderliche beziehungsweise animierte Codes verwendet. Für konkrete Anwendungen ist deshalb immer die tatsächlich verwendete Symbologie und Spezifikation anzugeben.'] },
       { heading: 'Barcodequalität und Normen', paragraphs: ['ISO/IEC 15416:2025 beschreibt die Prüfung linearer Barcodes. Die Qualitätsstufen werden numerisch von 4 bis 0 angegeben und häufig zusätzlich den Buchstaben A bis F zugeordnet: 4/A ist sehr gut, 0/F nicht bestanden. Für zweidimensionale Symbole gelten andere Prüfverfahren, beispielsweise ISO/IEC 15415.'] },
     ],
-    notes: ['Der vollständige Scanneraufbau, Ablauf, OCR, Auflösung und alle Scannerarten wurden übernommen und erweitert.', 'CCD wurde um heute verbreitete CIS-Technik ergänzt.', 'Die pauschale Aussage „auf jedem Produkt“ wurde korrigiert.', 'GS1-Präfixe wurden korrekt eingeordnet; sie geben nicht zuverlässig das Herstellungsland an.', '1D-, Matrix- und gestapelte Codes bleiben vollständig enthalten.', '„3D-“ und „4D-Codes“ wurden als uneinheitliche Begriffe statt als allgemein normierte Folgestufen erklärt.', 'Die Barcode-Prüfnorm wurde auf ISO/IEC 15416:2025 aktualisiert.'],
+    notes: ['Scanneraufbau, Arbeitsablauf, OCR, Auflösung und unterschiedliche Scannerarten werden zusammenhängend behandelt.', 'Neben CCD wird die heute verbreitete CIS-Technik erklärt.', 'Barcodes befinden sich nicht pauschal auf jedem Produkt.', 'GS1-Präfixe geben nicht zuverlässig das Herstellungsland an.', '1D-, Matrix- und gestapelte Codes werden voneinander unterschieden.', '„3D-“ und „4D-Codes“ sind uneinheitliche Begriffe und keine allgemein normierten Folgestufen.', 'Die Barcode-Prüfung orientiert sich an ISO/IEC 15416:2025.'],
     sources: [
       { label: 'GS1: GTIN, EAN, UPC und Barcode', url: 'https://support.gs1.org/support/solutions/articles/43000734124-what-is-the-difference-between-a-gs1-gtin-a-barcode-an-ean-and-a-upc-' },
       { label: 'GS1: Aufbau einer GTIN im Barcode', url: 'https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification-' },
@@ -273,7 +273,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
         'Mögliche Schutzmaßnahmen sind kurze erforderliche Lesereichweiten, Authentisierung und Verschlüsselung, Zugriffskontrollen, Pseudonymisierung, Deaktivierungs- oder Kill-Funktionen, sichtbare Kennzeichnung von RFID-Anwendungen und das Löschen nicht mehr benötigter Zuordnungsdaten.',
       ] },
     ],
-    notes: ['Funktionsprinzip, Industrie- und Alltagsbeispiele, EAS und Datenschutz wurden vollständig übernommen.', 'Die pauschale Beschreibung der Antwort durch Feldmodulation wurde nach LF/HF und UHF differenziert.', 'Passive, aktive und semi-passive Tags sowie aktuelle Frequenzbereiche wurden ergänzt.', 'Die veraltete pauschale Speicherangabe von 128 Bit wurde korrigiert.', 'Elektronische Preisschilder wurden von RFID-Tags abgegrenzt.', 'Personen und Unternehmensbeispiele aus der alten Datenschutzdebatte wurden als historischer Kontext ersetzt und der Abschnitt auf heutige Datenschutzgrundsätze aktualisiert.'],
+    notes: ['Funktionsprinzip, Industrie- und Alltagsbeispiele, EAS und Datenschutz werden gemeinsam behandelt.', 'Die Antwort durch Feldmodulation wird nach LF/HF und UHF differenziert.', 'Passive, aktive und semi-passive Tags sowie aktuelle Frequenzbereiche werden unterschieden.', 'Die Speicherkapazität eines RFID-Tags lässt sich nicht pauschal mit 128 Bit angeben.', 'Elektronische Preisschilder sind nicht automatisch RFID-Tags.', 'Die Datenschutzbewertung richtet sich nach heutigen Grundsätzen und dem konkreten Verarbeitungsvorgang.'],
     sources: [
       { label: 'GS1: RFID-Standards und EPC', url: 'https://www.gs1.org/standards/rfid' },
       { label: 'GS1: Aktive und passive Tags', url: 'https://support.gs1.org/support/solutions/articles/43000733398-what-is-the-difference-between-passive-and-active-tags-' },
@@ -931,7 +931,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       } },
     ],
     notes: [
-      'Aktuelle und historische Anschlussfamilien wurden vollständig nach ihrer heutigen Verwendung geordnet.',
+      'Aktuelle und historische Anschlussfamilien werden nach ihrer heutigen Verwendung geordnet.',
       'Reale, lokal eingebundene Anschlussfotos werden durch fachlich getrennte Tabellen ergänzt.',
       'RJ45 wurde als gebräuchliche, aber für den Ethernetstecker mechanisch ungenaue Bezeichnung erklärt; die Bauform ist 8P8C.',
       'DE-9, DB-25, DA-15 und DE-15 werden korrekt unterschieden, da diese D-Sub-Bezeichnungen im Alltag häufig vermischt werden.',
@@ -1277,7 +1277,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       'Nyquist-Shannon wurde um Bandbegrenzung, Phasenproblem bei exakt zwei Samples und Übergangsband realer Filter ergänzt.',
       'Veraltete Medienbeispiele wurden durch aktuelle IT-, Sensor-, Audio-, Video- und Netzwerkanwendungen erweitert.',
       'Der Schwerpunkt wurde auf physikalische Netzwerkübertragung, Leitungscodierung, Modulation, Symbolrate und Übertragungsmedien erweitert.',
-      'Die vollständige Klassifizierung nach Zeit- und Wertdiskretheit sowie Zero-Order Hold und Sinc-Frequenzgang wurden aus dem bisherigen Vertiefungsdokument übernommen.',
+      'Die Klassifizierung nach Zeit- und Wertdiskretheit wird durch Zero-Order Hold und den Sinc-Frequenzgang vertieft.',
     ],
     sources: [
       { label: 'Analog Devices: Analog-Digital-Wandlung, Abtastung und Quantisierung', url: 'https://wiki.analog.com/university/courses/electronics/text/chapter-20' },
@@ -1466,7 +1466,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       'Die PCIe-Übersicht wurde bis PCIe 7.0 erweitert und unterscheidet GT/s, theoretische Bandbreite, Lane-Zahl und praktische Nutzdatenrate.',
       'Desktop- und Workstation-Grafikkarten, KI-Beschleuniger und HPC-Beschleuniger werden nach Rechenformaten, Speicher, Skalierung, Zuverlässigkeit, Software und Bildausgabe unterschieden; ihre heutigen Überschneidungen sind ausdrücklich erklärt.',
       'Die leere und schnell veraltende Preis-/Leistungsklassentabelle wurde durch belastbare Auswahlkriterien nach Arbeitslast ersetzt.',
-      'Auflösungen, moderne APIs, Medienverarbeitung, Bauform, Stromversorgung, Kühlung und Fehlersuche wurden vollständig ergänzt.',
+      'Auflösungen, moderne APIs, Medienverarbeitung, Bauform, Stromversorgung, Kühlung und Fehlersuche werden gemeinsam betrachtet.',
     ],
     sources: [
       { label: 'PCI-SIG: PCI Express 7.0 mit 128 GT/s', url: 'https://pcisig.com/specifications/pcie-70-specification-version-03-now-available-members' },
@@ -1813,7 +1813,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
     notes: [
       'Die getrennte Seite „Präfixe Bit Byte“ wurde vollständig in die Formelsammlung integriert und aus dem Lernpfad entfernt.',
       'Die bisherige Paint-/Textdarstellung wurde durch eine skalierbare, lokal eingebundene SVG-Übersicht mit eindeutiger Trennung von Bit, Byte, Dezimal- und Binärpräfixen ersetzt.',
-      'Alle vorhandenen Beispiele für Bild, Scan, Audio, Video, Übertragungsdauer, RAID und USV wurden übernommen, überprüft und schrittweise ausformuliert.',
+      'Beispiele für Bild, Scan, Audio, Video, Übertragungsdauer, RAID und USV zeigen die Rechenwege schrittweise.',
       'Komprimiertes Audio und Video werden zusätzlich mit der technisch belastbaren Bitratenmethode berechnet; pauschale Kompressionsfaktoren sind als Aufgabenmodell gekennzeichnet.',
       'Die RAID-Kapazitätsberechnung wurde um RAID 0, 1 und 10 sowie Hot-Spare-, Metadaten- und Dateisystemhinweise ergänzt.',
       'USV-Rechnungen trennen nun W und VA. Die vereinfachte Prüfungsformel bleibt erhalten, wird aber klar von realer Laufzeitplanung mit Wirkungsgrad und Herstellerlastkurve abgegrenzt.',
@@ -1948,7 +1948,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Bestandteile der Ausgangsunterlagen wurden übernommen und in aktuelle Funktionsgruppen eingeordnet.',
+      'Mainboard-Bestandteile werden in aktuelle Funktionsgruppen eingeordnet.',
       'Das ältere Beispielmainboard wurde durch ein beschriftetes reales Foto eines modernen Z690-ATX-Mainboards mit PCI Express, M.2/NVMe und heutigen internen Headern ersetzt.',
       'ATX, Micro-ATX, FlexATX und Mini-ITX bleiben enthalten; Maße, Gehäusebezug und die uneinheitliche Vermarktung von E-ATX wurden präzisiert.',
       'SATA Express, PCI, LPT, RS-232, PS/2 und FireWire wurden nicht entfernt, sondern als Legacy-Techniken erkennbar eingeordnet.',
@@ -2054,7 +2054,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       } },
     ],
     notes: [
-      'Die vollständige Entwicklung vom TTL-Grab über Bridge- und Hub-Architektur bis zur erweiterten Hub-Architektur wurde übernommen und in eine durchgängige Zeitleiste eingeordnet.',
+      'Die Entwicklung vom TTL-Grab über Bridge- und Hub-Architektur bis zur heutigen Plattformarchitektur wird als Zeitleiste eingeordnet.',
       'Die pauschale Aussage, jeder Datenverkehr laufe über den Chipsatz, wurde korrigiert. Moderne CPUs enthalten Speichercontroller und wichtige PCIe-Verbindungen selbst.',
       'Northbridge, Southbridge, MCH, GMCH, ICH, FSB, Hub Interface, LPC, SMBus und Super-I/O bleiben enthalten, sind aber eindeutig als historische beziehungsweise ergänzende Begriffe gekennzeichnet.',
       'Das überholte feste Modell einzelner DMA- und Interrupt-Controller wird nicht erneut verallgemeinert; diese Funktionen wurden bereits in 5.1 modern eingeordnet.',
@@ -2202,7 +2202,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen der Ausgangsunterlage wurden übernommen: Grundbegriffe, Hersteller, Takt, Multiplikator, Stepping, Hardwarebeschleunigung, Virtualisierung, Parallelisierung, Multicore, Fertigung, MIPS/FLOPS, Leckstrom, NX, Pipeline, In-/Out-of-Order, Sockel, Steuerwerk, ALU, Register, Cache, MMU, FPU, Befehlsausführung und Programmierung.',
+      'Die Prozessorgrundlagen umfassen Hersteller, Takt, Multiplikator, Stepping, Beschleuniger, Virtualisierung, Parallelisierung, Multicore, Fertigung, Leistungsangaben, Leckstrom, NX, Pipeline, Ausführungsreihenfolge, Sockel, Steuerwerk, ALU, Register, Cache, MMU, FPU und Befehlsausführung.',
       'Die Aussage, mehr als zwei Kerne hätten bei normaler Nutzung kaum Bedeutung, wurde durch eine heutige Einordnung von Mehrkernsoftware, SMT und hybriden Kernen ersetzt.',
       'Hardwarebeschleunigung wird nicht mehr als Ausnahme dargestellt, sondern mit GPU-, Medien-, Kryptografie-, NPU- und Virtualisierungsbeispielen erklärt.',
       'Die pauschale Aussage, Speichercontroller und Grafikausgabe seien Bestandteil jedes Desktopprozessors, wurde korrigiert; die konkrete Ausstattung ist modellabhängig.',
@@ -2353,7 +2353,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen der ODT-Vorlage wurden übernommen: 32/64 Bit, IA-32, IA-64/Itanium, AMD64, EPIC, CISC, RISC, Arm, SoCs und RISC-V.',
+      'Die Architekturübersicht behandelt 32/64 Bit, IA-32, IA-64/Itanium, AMD64, EPIC, CISC, RISC, Arm, SoCs und RISC-V.',
       '64 Bit wird nicht mehr ausschließlich mit physisch adressierbarem RAM gleichgesetzt; Register-, virtuelle und physische Adressbreite sowie Vektorbreite sind getrennt.',
       'IA-64 wird als eingestellte historische Architektur eingeordnet. Die letzte reguläre Auslieferung der Itanium-9700-Serie erfolgte laut Intel-Abkündigung 2021.',
       'Die pauschalen Taktangaben und das „Nanoprozessor“-Modell der alten CISC-Grafik wurden durch eine moderne Erklärung von Decodierung und Mikrooperationen ersetzt.',
@@ -2517,7 +2517,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen der Vorlage wurden übernommen: Speicherarchitektur, Primär- und Sekundärspeicher, Cache-Ebenen, Inklusiv/Exklusiv, Schreibstrategien, RAM, virtueller Speicher, Module, Speichercontroller, 32-Bit-Grenze, Halbleiterspeicher und Massenspeicher.',
+      'Die Speicherarchitektur umfasst Primär- und Sekundärspeicher, Cache-Ebenen, Inklusiv/Exklusiv, Schreibstrategien, RAM, virtuellen Speicher, Module, Speichercontroller, 32-Bit-Grenze, Halbleiter- und Massenspeicher.',
       'Die zweistufige Architektur wurde zu einer modernen mehrstufigen Hierarchie aus Registern, Caches, DRAM, optionalen Zwischenebenen, lokalem Massenspeicher und Archiv erweitert.',
       'Die Aussage, Speicheranbindung habe kaum Einfluss auf die Gesamtleistung, wurde korrigiert und nach Latenz, Bandbreite, Lokalität und Arbeitslast differenziert.',
       'L3 wurde als echter Last-Level-Cache und Kohärenzbestandteil eingeordnet. Inklusiv und exklusiv beschreiben nun korrekt die Mengenbeziehung zwischen Cache-Ebenen.',
@@ -2629,7 +2629,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Die Begriffe der Ausgangsgrafik - Magnetplatte, Plattenarme, Schreib-/Lesekopf, Spur, Sektoren und Zylinder - wurden vollständig übernommen und erklärt.',
+      'Magnetplatte, Plattenarme, Schreib-/Lesekopf, Spur, Sektoren und Zylinder werden räumlich und funktional erklärt.',
       'Die unscharfe historische Zeichnung wurde durch eine lokale skalierbare SVG mit Aktuator, Spindel, Kopf, Platter, Controller und Detailansicht der Datenspuren ersetzt.',
       'CHS und Zylinder sind als historische Geometrie eingeordnet; heutige Laufwerke verwenden LBA und eine interne, nicht direkt sichtbare Zuordnung.',
       '512n, 512e, 4Kn, Advanced Format und korrekte Partitionsausrichtung wurden ergänzt.',
@@ -2781,7 +2781,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Inhalte des Ausgangsdokuments wurden übernommen: HDD, Bandlaufwerke, SAS, NAND- und NOR-Flash, SATA- und NVMe-SSD, M.2, U.2, PCIe-Karten, SSHD, optische Medien, Cache, RAM, SRAM, DRAM, SDRAM, DDR, GDDR, ECC sowie Registered und Unbuffered RAM.',
+      'Die Medienübersicht umfasst HDD, Bandlaufwerke, SAS, NAND- und NOR-Flash, SATA- und NVMe-SSD, M.2, U.2, PCIe-Karten, SSHD, optische Medien, Cache, RAM, SRAM, DRAM, SDRAM, DDR, GDDR, ECC sowie Registered und Unbuffered RAM.',
       'Veraltete feste Obergrenzen für HDD, SSD und Band wurden entfernt beziehungsweise anhand aktueller LTO-10-Daten ersetzt.',
       'SAS-Festplatten werden korrekt als HDDs mit SAS-Anbindung eingeordnet und nicht mehr als eigenständiges Speichermedium dargestellt.',
       'M.2, U.2/U.3 und AIC werden als Bauformen beziehungsweise Anschlussausführungen von NVMe als Protokoll und PCIe als Transport getrennt.',
@@ -2997,7 +2997,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen des Ausgangsdokuments wurden übernommen: Installation, BIOS, UEFI, Secure Boot, MBR, CHS/LBA, primäre/erweiterte/logische Partitionen, EBR, GPT, PMBR, GUIDs, Volumes, Alignment, Werkzeuge, Loopback-Labor, Dateisystemblöcke, Superblock und Journaling.',
+      'Behandelt werden Installation, BIOS, UEFI, Secure Boot, MBR, CHS/LBA, primäre, erweiterte und logische Partitionen, EBR, GPT, PMBR, GUIDs, Volumes, Alignment, Werkzeuge, Loopback-Labor, Dateisystemblöcke, Superblock und Journaling.',
       'Die Real-Mode-Aussage wurde korrigiert: BIOS startet x86 zunächst im 16-Bit-kompatiblen Modus, begrenzt das spätere Betriebssystem aber nicht auf 1 MiB RAM.',
       'Die Aussage, nach einem UEFI-Start seien keine weiteren UEFI- oder Rettungssysteme möglich, wurde entfernt. Mehrere UEFI-Bootloader und Rescue-Medien sind regulär möglich.',
       'Secure Boot wird nicht mehr als pauschales Hindernis für freie Betriebssysteme dargestellt; signierte Linux-Bootketten und eigene Schlüssel wurden eingeordnet.',
@@ -3077,7 +3077,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
           ['DDR4-2133, CL15, PC4-17000', '2.133 × 8 ≈ 17.064 MB/s', '2.000 × 15 ÷ 2.133 ≈ 14,1 ns'],
         ],
       }, paragraphs: [
-        'Die Beispiele aus den beiden Unterrichtsunterlagen wurden zu einer einheitlichen Rechenweise zusammengeführt. Frühere konkrete Verkaufspreise wurden nicht übernommen, weil sie keine technische Moduleigenschaft sind und schnell veralten. Für eine Kaufentscheidung kommen Kapazität, Kompatibilität, Bestückung, Stabilität, Garantie und der aktuelle Preis hinzu.',
+        'Die Beispiele verwenden eine einheitliche Rechenweise für die technischen Kennwerte. Konkrete Verkaufspreise sind keine Moduleigenschaft und veralten schnell. Für eine Kaufentscheidung kommen Kapazität, Kompatibilität, Bestückung, Stabilität, Garantie und der aktuelle Preis hinzu.',
       ] },
       { heading: 'Kennwerte richtig vergleichen', bullets: [
         'Zuerst Kompatibilität prüfen: DDR-Generation, Bauform, Modulart, Kapazitätsgrenzen, unterstützte Datenraten und Bestückungsregeln von CPU und Mainboard.',
@@ -3089,10 +3089,10 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Die Inhalte aus Beispiele_ramberechnung.docx und RAM-Berechnungen_Beispiele.odt wurden vollständig zu einer Seite zusammengeführt.',
+      'Die RAM-Berechnungen sind als gemeinsame Übersicht der Kennwerte und Rechenwege aufgebaut.',
       'Die als MHz bezeichneten DDR-Werte wurden fachlich korrekt als Datenraten in MT/s eingeordnet; der physikalische I/O-Takt wird separat erklärt.',
       'Die Bandbreitenformel wurde um Busbreite, Bit-Byte-Umrechnung und mehrere CPU-Speicherkanäle ergänzt. DDR5-Subchannels werden von CPU-Speicherkanälen unterschieden.',
-      'Die Latenzformel wurde vereinheitlicht und alle Rechenbeispiele aus beiden Quellen wurden übernommen beziehungsweise rundungsbedingt präzisiert.',
+      'Die Latenzformel wird einheitlich verwendet; Rundungen werden in den Rechenbeispielen nachvollziehbar ausgewiesen.',
       'Zeitabhängige Beispielpreise wurden entfernt; technische Modulkennwerte und Rechenwege bleiben erhalten.',
     ],
     sources: [
@@ -3222,7 +3222,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
       { heading: 'Linux-Verwaltung kompakt', paragraphs: [
         'Unter Linux stehen für Software-RAID vor allem der Kernel-MD-Treiber mit mdadm sowie Device Mapper RAID zur Verfügung. Hardware-Controller werden mit dem jeweiligen Herstellerwerkzeug, einer Weboberfläche, Redfish/IPMI-Integration oder der UEFI-Konfiguration verwaltet. Für aktuelle Broadcom/LSI-Controller ist StorCLI beziehungsweise StorCLI2 üblich; MegaCLI ist ein Legacy-Werkzeug. Adaptec/Microchip stellt ARCCONF bereit.',
-        'Im Unterricht reicht die sichere Statuskontrolle. Kommandos zum Löschen, Erstellen, Offline-Schalten oder erzwungenen Zusammenbauen eines Arrays sind produktverändernd und gehören in ein vorbereitetes Labor sowie in die zum konkreten Controller passende Dokumentation. Die alten vollständigen MegaCLI-/ARCCONF-Konfigurationen und historischen dd-Messreihen werden deshalb nicht als allgemeine Anleitung übernommen.',
+        'Im Unterricht reicht die sichere Statuskontrolle. Kommandos zum Löschen, Erstellen, Offline-Schalten oder erzwungenen Zusammenbauen eines Arrays sind produktverändernd und gehören in ein vorbereitetes Labor sowie in die zum konkreten Controller passende Dokumentation. Vollständige MegaCLI-/ARCCONF-Konfigurationen und unkontrollierte dd-Messreihen eignen sich nicht als allgemeine Anleitung.',
       ], table: {
         headers: ['Aufgabe', 'Typische Möglichkeit', 'Beispiel zur lesenden Kontrolle'],
         rows: [
@@ -3259,7 +3259,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle fachlichen Kernthemen wurden übernommen: Software-, Hardware- und Firmware-RAID, Controllerfunktionen, Grundbegriffe, Striping, Spiegelung, XOR-Parität, RAID-Level 0 bis 6, JBOD, verschachtelte Level, Auswahlkriterien, Cache-Policies, Hot Spare, Ausfall und Rebuild.',
+      'Die RAID-Grundlagen umfassen Software-, Hardware- und Firmware-RAID, Controllerfunktionen, Striping, Spiegelung, XOR-Parität, RAID-Level 0 bis 6, JBOD, verschachtelte Level, Auswahlkriterien, Cache-Policies, Hot Spare, Ausfall und Rebuild.',
       'Die Definition von Strip/Chunk, Full Stripe und Stripe Width wurde korrigiert; Hersteller verwenden „Stripe Size“ nicht einheitlich.',
       'Die fehlerhafte XOR-Rekonstruktion wurde berichtigt und enthält nun alle für die Wiederherstellung erforderlichen Datenblöcke.',
       'Software-RAID wird nicht mehr pauschal als CPU-belastet und Hardware-RAID nicht mehr pauschal als schneller dargestellt.',
@@ -3408,7 +3408,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Der Inhalt wurde als eigenständige Fortsetzung der RAID-Grundlagen erstellt und behandelt keine konkrete Dokumentenvorlage.',
+      'Moderne Speicherarchitekturen werden als eigenständige Fortsetzung der RAID-Grundlagen behandelt.',
       'RAID wird als weiterhin relevante lokale Basistechnik eingeordnet, aber klar von Hochverfügbarkeit, Replikation und Backup getrennt.',
       'Cluster-Dateisystem, verteiltes Dateisystem und verteiltes Block- beziehungsweise Object Storage werden fachlich getrennt.',
       'Die Darstellung berücksichtigt sowohl Administration und Betrieb als auch die Sicht von Entwicklung, Datenverarbeitung und vernetzten Systemen.',
@@ -3536,7 +3536,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen des Ausgangsdokuments wurden übernommen: BIOS/UEFI-Grundlagen, POST, Bootmanager, Protected Mode, Secure Boot, Turbo/Boost, Virtualisierung, SMT, SATA-Modi, redundante Firmware, XMP, PXE, MBR/GPT und ACPI.',
+      'Die Firmwaregrundlagen umfassen BIOS/UEFI, POST, Bootmanager, Protected Mode, Secure Boot, Turbo/Boost, Virtualisierung, SMT, SATA-Modi, redundante Firmware, XMP, PXE, MBR/GPT und ACPI.',
       'Die Knopfzelle wurde korrekt von Flash-Speicher und nichtflüchtigen Firmwarevariablen abgegrenzt.',
       'Die unzutreffenden Kopplungen IDE = MBR und AHCI = GPT wurden entfernt; Controller-Modus und Partitionstabelle sind unabhängig.',
       'UEFI wurde nicht mehr pauschal als ausschließlich 64-Bit beschrieben. Firmware- und Bootloaderarchitektur müssen zueinander passen.',
@@ -3702,7 +3702,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Inhalte des Ausgangsdokuments wurden übernommen: sieben Konzeptschritte, W-Fragen, Sicherungsmedien, DAS/NAS/SAN und Datenkategorien.',
+      'Das Datensicherungskonzept behandelt sieben Konzeptschritte, W-Fragen, Sicherungsmedien, DAS/NAS/SAN und Datenkategorien.',
       'RPO, RTO, Aufbewahrung, Wiederanlaufreihenfolge und Anwendungskonsistenz wurden als aktuelle Planungsgrundlagen ergänzt.',
       'RAID, Replikation, Snapshot, Backup und Archivierung werden fachlich getrennt.',
       'Die Speicherziele wurden um heutige Sicherheitsanforderungen wie getrennte Identitäten, Verschlüsselung, Offline- beziehungsweise unveränderbare Kopien und Ransomware-Schutz erweitert.',
@@ -3887,7 +3887,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen des Ausgangsdokuments wurden übernommen: Datenverlustursachen, Backup/Archiv/Image, Sicherungsumfang, Voll-, inkrementelle und differenzielle Sicherung, Zeitplanung, Archivbit, Validierung, Restore und Medienauswahl.',
+      'Die Datensicherung umfasst Datenverlustursachen, Backup, Archiv und Image, Sicherungsumfang, Voll-, inkrementelle und differenzielle Sicherung, Zeitplanung, Archivbit, Validierung, Restore und Medienauswahl.',
       'Die Datenverlust- und Medienstatistiken von 2005 wurden nicht als heutige Zahlen übernommen, sondern als nicht mehr belastbar eingeordnet.',
       'Programme und Installationsquellen werden nicht mehr pauschal als jederzeit verfügbare CD-ROM im Safe behandelt; Pakete, Images, Lizenzen und Buildabhängigkeiten wurden ergänzt.',
       'Image, Snapshot, Replikation, Synchronisation, Archivierung und Backup werden fachlich getrennt.',
@@ -4025,7 +4025,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Themen des Ausgangsdokuments wurden übernommen: Aufgabe und Aufbau, Ausgangsspannungen, Haupt-, CPU-, PCIe-, SATA- und Peripheral-Stecker, Nennleistung, Wirkungsgrad sowie modulare, unmodulare und redundante Netzteile.',
+      'Die Netzteilseite behandelt Aufgabe und Aufbau, Ausgangsspannungen, Haupt-, CPU-, PCIe-, SATA- und Peripheral-Stecker, Nennleistung, Wirkungsgrad sowie modulare, unmodulare und redundante Netzteile.',
       'Die entfallene -5-Volt-Schiene und die nur noch schwach belastete -12-Volt-Schiene wurden historisch beziehungsweise aktuell korrekt eingeordnet.',
       'Die unzutreffende AUX-Einordnung als allgemeine Entlastung des 24-poligen ATX-Steckers wurde entfernt; die CPU-Versorgung wird als ATX12V beziehungsweise EPS12V beschrieben.',
       'Die pauschale Leistungsspanne von 300 bis 600 Watt wurde durch eine komponenten- und lastabhängige Dimensionierung ersetzt.',
@@ -4148,7 +4148,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Inhalte der Ausgangsunterlage wurden übernommen: Zweck der USV, überbrückte Netzereignisse, VFD-, VI- und VFI-Systeme sowie USB- und Ethernet-Management.',
+      'Die USV-Grundlagen umfassen Einsatzzweck, überbrückte Netzereignisse, VFD-, VI- und VFI-Systeme sowie USB- und Ethernet-Management.',
       'Die feste Leistungsgrößenspanne wurde entfernt, weil heutige USV-Systeme von kleinen Einzelgeräten bis zu modularen Anlagen im Megawattbereich reichen.',
       'Die pauschalen Umschaltzeiten wurden als produktspezifische Werte statt als Klassendefinition eingeordnet.',
       'AVR wurde als Spannungsregelung innerhalb eines deklarierten Bereichs präzisiert; die Frequenz bleibt bei VI vom Eingang abhängig.',
@@ -4258,9 +4258,9 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Die drei Aufgaben der Unterlage wurden vollständig übernommen und als nachvollziehbare Rechenwege mit Lösungen ausgearbeitet.',
+      'Drei prüfungsnahe Aufgaben zeigen die Rechenwege und Lösungen nachvollziehbar.',
       'Veraltete Betriebssystemversionen wurden aus dem Serverbeispiel entfernt, weil sie für den Rechenweg keine Bedeutung besitzen.',
-      'Die widersprüchlichen pauschalen Umrechnungen der Ausgangsunterlage wurden durch die physikalischen Formeln und den vom Nutzer genannten IHK-Prüfungsfaktor 1 W = 1,65 VA ersetzt.',
+      'Neben den physikalischen Formeln wird der in IHK-Prüfungsaufgaben häufig vorgegebene Faktor 1 W = 1,65 VA als gesonderte Rechenvorgabe verwendet.',
       'Die Laufzeitberechnung wurde um Energie in Wh, Restladung, Reihen- und Parallelschaltung sowie die Abgrenzung zur realen Herstellerlaufzeit ergänzt.',
     ],
     sources: [
@@ -4360,8 +4360,8 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Die Definition, Einsatzmöglichkeiten und das vollständige Summenbeispiel aus 10.3 wurden übernommen.',
-      'Die kompakte Einordnung und die Maximumsuche aus 15.5 wurden vollständig eingearbeitet.',
+      'Definition, Einsatzmöglichkeiten und ein vollständiges Summenbeispiel erklären die Pseudocode-Grundlagen.',
+      'Eine kompakte Einordnung und die Maximumsuche ergänzen die Anwendungsbeispiele.',
       'Die Notation wurde vereinheitlicht und zur besseren Lesbarkeit um Einrückungen, Blockenden und den Zuweisungspfeil ergänzt.',
       'Für die Maximumsuche wurde der zuvor nicht behandelte Fall eines leeren Arrays ergänzt.',
       'Veraltete oder sprachabhängige Darstellungsdetails wurden durch eine sprachunabhängige, weiterhin prüfungstaugliche Beschreibung ersetzt.',
@@ -4530,7 +4530,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle Kategorien, Funktionsmerkmale, Produktgruppen, das Schichtenmodell sowie Installation und Deinstallation wurden übernommen.',
+      'Softwarekategorien, Funktionsmerkmale, Produktgruppen, Schichtenmodell sowie Installation und Deinstallation werden gemeinsam eingeordnet.',
       'Eingestellte Produkte wurden nicht entfernt, sondern als historische Beispiele gekennzeichnet und um heutige Alternativen ergänzt.',
       'Die veraltete Betriebssystemübersicht wurde um aktuelle Familien, Supportstatus und die Trennung von Linux, BSD und kommerziellem UNIX ergänzt.',
       'Freeware, Shareware, Open Source, proprietäre Software, SaaS und Lizenzpflichten wurden voneinander abgegrenzt.',
@@ -4669,7 +4669,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Die Definition des Betriebssystems als erweiterte Maschine und Ressourcenmanager sowie alle behandelten Kernelarchitekturen wurden übernommen und ausformuliert.',
+      'Das Betriebssystem wird als erweiterte Maschine und Ressourcenmanager erklärt; die Kernelarchitekturen werden vergleichend ausformuliert.',
       'Die pauschale Aussage, Benutzeroberflächen seien kein Bestandteil eines Betriebssystems, wurde durch die Trennung von Kernel und vollständiger Betriebssystemumgebung ersetzt.',
       'Die vier x86-Ringe wurden modern eingeordnet: Verbreitete Systeme nutzen hauptsächlich Ring 0 und Ring 3; Virtualisierung wurde nicht als regulärer „Ring -1“ dargestellt.',
       'Scheduler und Dispatcher wurden fachlich getrennt; Interprozesskommunikation wurde über Pipes hinaus um Sockets, Shared Memory, Nachrichten und Ereignisse ergänzt.',
@@ -4811,7 +4811,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Partitionierung, FAT- und Clusterbezug, VLAN, virtuelle Maschinen, Container, Hypervisor-Typen, Hardwareunterstützung und Anwendungsszenarien wurden vollständig übernommen.',
+      'Die Virtualisierungsgrundlagen umfassen Partitionierung, FAT- und Clusterbezug, VLAN, virtuelle Maschinen, Container, Hypervisor-Typen, Hardwareunterstützung und Anwendungsszenarien.',
       'Die feste Zuordnung von sda1 bis sda4 zu primären, sda5 zur erweiterten und weiteren Nummern zu logischen Partitionen wurde entfernt; sie ist weder allgemein noch für GPT und NVMe zutreffend.',
       'VLAN wurde als Layer-2-Broadcast-Domäne eingeordnet. Routing zwischen VLANs und die PCP-Priorität im 802.1Q-Tag wurden von Switching und dem IP-ToS-Feld getrennt.',
       'Virtualisierung wird nicht mehr als Garantie für Ausfallsicherheit dargestellt. Host, Storage und Management bleiben gemeinsame Fehlerdomänen.',
@@ -4931,7 +4931,7 @@ export const hardwareContent: Record<string, ReviewedLessonContent> = {
       ] },
     ],
     notes: [
-      'Alle behandelten Kategorien - Viren, Würmer, Trojaner, Rootkits, Ransomware, Spyware, Adware, Bots, Botnets, Backdoors, Phishing, Pharming, Kryptominer, fileless Malware, Hoax, Scareware und Rogueware - wurden übernommen.',
+      'Die Schadsoftwareübersicht unterscheidet Viren, Würmer, Trojaner, Rootkits, Ransomware, Spyware, Adware, Bots, Botnets, Backdoors, Phishing, Pharming, Kryptominer, fileless Malware, Hoax, Scareware und Rogueware.',
       'Makro- und Skriptviren werden nicht mehr fälschlich grundsätzlich als direkt ausführbarer Maschinencode beschrieben.',
       'Rootkits wurden von Bootkits abgegrenzt und MBR-Manipulation um moderne UEFI-, Firmware- und Secure-Boot-Bezüge ergänzt.',
       'Ransomware wurde um Datendiebstahl, Mehrfacherpressung, beeinträchtigte Backups und eine fachgerechte Reaktion erweitert.',

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Auswahl einer Ethernet-Technik</title><desc id="desc">Entscheidungsübersicht nach Datenrate, Strecke, Medium und Kompatibilität.</desc>
+  <rect width="1400" height="760" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Von der Anforderung zur passenden PHY</text>
+    <g text-anchor="middle">
+      <rect x="470" y="105" width="460" height="82" rx="17" fill="#173d4d"/><text x="700" y="156" font-size="25" font-weight="700" fill="#fff">1 · Datenrate und Strecke bestimmen</text>
+      <path d="M700 187 V238" stroke="#0d91b8" stroke-width="7"/><path d="M700 238 l-13 -20 h26 z" fill="#0d91b8"/>
+      <rect x="470" y="238" width="460" height="82" rx="17" fill="#0d91b8"/><text x="700" y="289" font-size="25" font-weight="700" fill="#fff">2 · Vorhandenes Medium prüfen</text>
+    </g>
+    <path d="M700 320 V370 M170 370 H1230 M170 370 V420 M520 370 V420 M880 370 V420 M1230 370 V420" fill="none" stroke="#0d91b8" stroke-width="6" stroke-linecap="round"/>
+    <g text-anchor="middle">
+      <rect x="55" y="420" width="230" height="130" rx="17" fill="#fff" stroke="#17a98c" stroke-width="3"/><text x="170" y="464" font-size="23" font-weight="700" fill="#263746">Twisted Pair</text><text x="170" y="500" font-size="18" fill="#526673">BASE-T · Gebäude</text><text x="170" y="529" font-size="18" fill="#526673">PoE möglich</text>
+      <rect x="405" y="420" width="230" height="130" rx="17" fill="#fff" stroke="#ef8b73" stroke-width="3"/><text x="520" y="464" font-size="23" font-weight="700" fill="#263746">Direct Attach</text><text x="520" y="500" font-size="18" fill="#526673">Twinax · kurze Links</text><text x="520" y="529" font-size="18" fill="#526673">Rack-Verbindungen</text>
+      <rect x="765" y="420" width="230" height="130" rx="17" fill="#fff" stroke="#f4bd35" stroke-width="3"/><text x="880" y="464" font-size="23" font-weight="700" fill="#263746">Multimode</text><text x="880" y="500" font-size="18" fill="#526673">SR · kurze Optik</text><text x="880" y="529" font-size="18" fill="#526673">OM-Klasse beachten</text>
+      <rect x="1115" y="420" width="230" height="130" rx="17" fill="#fff" stroke="#0d91b8" stroke-width="3"/><text x="1230" y="464" font-size="23" font-weight="700" fill="#263746">Singlemode</text><text x="1230" y="500" font-size="18" fill="#526673">DR / FR / LR</text><text x="1230" y="529" font-size="18" fill="#526673">große Reichweiten</text>
+    </g>
+    <path d="M170 550 V600 M1230 550 V600 M170 600 H1230" fill="none" stroke="#0d91b8" stroke-width="6"/>
+    <path d="M700 600 V625" stroke="#0d91b8" stroke-width="6"/><path d="M700 625 l-13 -20 h26 z" fill="#0d91b8"/>
+    <rect x="250" y="625" width="900" height="82" rx="17" fill="#17a98c"/>
+    <text x="700" y="660" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">3 · Beide Linkenden und den ganzen Kanal abgleichen</text>
+    <text x="700" y="691" text-anchor="middle" font-size="18" fill="#e9fffa">PHY · Transceiver · Wellenlänge · FEC · Stecksystem · Messwerte</text>
+  </g>
+</svg>

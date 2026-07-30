@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">RSTP-Reaktion auf einen Linkausfall</title><desc id="desc">Links ist der primäre Weg aktiv und der alternative Link blockiert. Rechts ist der primäre Link ausgefallen und der Alternate Port übernimmt den aktiven Weg.</desc>
+  <rect width="1400" height="700" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Ein Alternate Port übernimmt nach dem Ausfall</text>
+    <g transform="translate(55 120)">
+      <rect width="610" height="500" rx="20" fill="#fff" stroke="#c8d7dc" stroke-width="3"/><text x="305" y="48" text-anchor="middle" font-size="25" font-weight="700" fill="#263746">Normalbetrieb</text>
+      <rect x="220" y="80" width="170" height="75" rx="13" fill="#17a98c"/><text x="305" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ROOT</text>
+      <rect x="70" y="335" width="170" height="75" rx="13" fill="#173d4d"/><rect x="370" y="335" width="170" height="75" rx="13" fill="#173d4d"/><g fill="#fff" text-anchor="middle" font-size="20" font-weight="700"><text x="155" y="381">SWITCH B</text><text x="455" y="381">SWITCH C</text></g>
+      <path d="M245 155 L175 335 M365 155 L435 335" stroke="#17a98c" stroke-width="8" stroke-linecap="round"/><path d="M240 373 H370" stroke="#c8d7dc" stroke-width="8" stroke-dasharray="16 12"/><path d="M350 355 L370 375 M370 355 L350 375" stroke="#ef8b73" stroke-width="6"/>
+      <text x="305" y="465" text-anchor="middle" font-size="19" fill="#526673">Alternate Port: Discarding</text>
+    </g>
+    <g transform="translate(735 120)">
+      <rect width="610" height="500" rx="20" fill="#fff" stroke="#17a98c" stroke-width="3"/><text x="305" y="48" text-anchor="middle" font-size="25" font-weight="700" fill="#263746">Nach Ausfall und Neuberechnung</text>
+      <rect x="220" y="80" width="170" height="75" rx="13" fill="#17a98c"/><text x="305" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ROOT</text>
+      <rect x="70" y="335" width="170" height="75" rx="13" fill="#173d4d"/><rect x="370" y="335" width="170" height="75" rx="13" fill="#173d4d"/><g fill="#fff" text-anchor="middle" font-size="20" font-weight="700"><text x="155" y="381">SWITCH B</text><text x="455" y="381">SWITCH C</text></g>
+      <path d="M365 155 L435 335 M240 373 H370" stroke="#17a98c" stroke-width="8" stroke-linecap="round"/><path d="M245 155 L175 335" stroke="#c8d7dc" stroke-width="8" stroke-dasharray="16 12"/><path d="M196 250 L216 270 M216 250 L196 270" stroke="#ef8b73" stroke-width="7"/>
+      <text x="305" y="465" text-anchor="middle" font-size="19" font-weight="700" fill="#158b75">Alternate wird neuer aktiver Pfad</text>
+    </g>
+  </g>
+</svg>

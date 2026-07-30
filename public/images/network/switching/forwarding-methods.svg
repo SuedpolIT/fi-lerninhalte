@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">Weiterleitungsverfahren eines Switches</title><desc id="desc">Zeitlicher Vergleich von Store-and-Forward, Cut-Through und Fragment-Free.</desc>
+  <rect width="1400" height="720" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Wann beginnt der Ausgang zu senden?</text>
+    <g transform="translate(70 125)">
+      <text x="0" y="48" font-size="24" font-weight="700" fill="#263746">Frame am Eingang</text>
+      <rect x="245" y="10" width="150" height="65" rx="10" fill="#0d91b8"/><rect x="395" y="10" width="640" height="65" fill="#17a98c"/><rect x="1035" y="10" width="130" height="65" rx="10" fill="#ef8b73"/>
+      <text x="320" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Header</text><text x="715" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Nutzdaten</text><text x="1100" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">FCS</text>
+      <path d="M245 97 H1148 V90 L1166 100 L1148 110 V103 H245 Z" fill="#c8d7dc"/><text x="1185" y="108" font-size="18" fill="#526673">Zeit</text>
+    </g>
+    <g transform="translate(70 270)">
+      <rect width="1260" height="110" rx="17" fill="#fff" stroke="#17a98c" stroke-width="3"/>
+      <text x="30" y="46" font-size="24" font-weight="700" fill="#263746">Store-and-Forward</text><text x="30" y="78" font-size="18" fill="#526673">vollständig empfangen, Länge und FCS prüfen</text>
+      <path d="M597 24 H603 V73 H610 L600 91 L590 73 H597 Z" fill="#17a98c"/>
+      <text x="645" y="52" font-size="19" font-weight="700" fill="#17a98c">Ausgabe nach vollständigem</text><text x="645" y="78" font-size="19" font-weight="700" fill="#17a98c">Empfang und Prüfung</text>
+    </g>
+    <g transform="translate(70 405)">
+      <rect width="1260" height="110" rx="17" fill="#fff" stroke="#0d91b8" stroke-width="3"/>
+      <text x="30" y="46" font-size="24" font-weight="700" fill="#263746">Cut-Through</text><text x="30" y="78" font-size="18" fill="#526673">nach ausreichenden Headerinformationen beginnen</text>
+      <path d="M597 24 H603 V73 H610 L600 91 L590 73 H597 Z" fill="#0d91b8"/>
+      <text x="645" y="52" font-size="19" font-weight="700" fill="#0d91b8">Früher Beginn;</text><text x="645" y="78" font-size="19" font-weight="700" fill="#0d91b8">FCS noch nicht empfangen</text>
+    </g>
+    <g transform="translate(70 540)">
+      <rect width="1260" height="110" rx="17" fill="#fff" stroke="#ef8b73" stroke-width="3"/>
+      <text x="30" y="46" font-size="24" font-weight="700" fill="#263746">Fragment-Free</text><text x="30" y="78" font-size="18" fill="#526673">historisch mindestens die ersten 64 Byte abwarten</text>
+      <path d="M597 24 H603 V73 H610 L600 91 L590 73 H597 Z" fill="#ef8b73"/>
+      <text x="645" y="52" font-size="19" font-weight="700" fill="#ef8b73">Historische Kollisionsfragmente</text><text x="645" y="78" font-size="19" font-weight="700" fill="#ef8b73">nicht weiterleiten</text>
+    </g>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { Brand } from '@/components/Brand'
+import { SiteHeader } from '@/components/SiteHeader'
 import { LessonProgressControl } from '@/components/LessonProgressControl'
 import { networkChapters, networkLessons } from '@/data/networkStructure'
 import { networkContent } from '@/data/networkContent'
@@ -16,8 +16,7 @@ export default async function NetworkLessonPage({ params }: Props) {
   if (index < 0) notFound()
   const item = networkLessons[index]; const previous = networkLessons[index - 1]; const next = networkLessons[index + 1]; const content = networkContent[item.slug]
   return <>
-    <div className="utility-bar"><div className="container"><span>Lernportal für angehende Fachinformatiker</span><a href="/admin">Administration</a></div></div>
-    <header className="site-header"><div className="container header-inner"><Brand /><nav className="nav"><Link href="/lernpfade/netzwerkgrundlagen">Alle Kapitel</Link><Link className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</Link><Link className="nav-cta" href="/admin">CMS öffnen</Link></nav></div></header>
+    <SiteHeader />
     <main className="lesson-layout container"><aside className="lesson-sidebar"><Link className="sidebar-back" href="/lernpfade/netzwerkgrundlagen">← Netzwerkgrundlagen</Link><nav aria-label="Kapitelnavigation">{networkChapters.map((chapter) => <Link href={`/lernpfade/netzwerkgrundlagen#${chapter.slug}`} key={chapter.slug}>{String(chapter.order).padStart(2, '0')} · {chapter.title}</Link>)}</nav></aside>
       <article className="lesson-content"><nav className="breadcrumbs"><Link href="/">Startseite</Link><span>/</span><Link href="/lernpfade/netzwerkgrundlagen">Netzwerkgrundlagen</Link><span>/</span><span>{item.chapter.title}</span></nav><span className="section-kicker">Kapitel {String(item.chapter.order).padStart(2, '0')}</span><h1>{item.title}</h1><LessonProgressControl learningPath="netzwerkgrundlagen" slug={item.slug} title={item.title} />
         {content ? <div className="reviewed-content"><div className="reviewed-status"><strong>Fachlich geprüft</strong><span>Stand: {content.reviewedOn}</span></div><p className="lesson-lead">{content.intro}</p>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Weiterleitungsfälle eines Switches</title><desc id="desc">Vergleich von bekanntem Unicast, unbekanntem Unicast und Broadcast innerhalb eines VLANs.</desc>
+  <rect width="1400" height="760" rx="24" fill="#f5f9f8"/>
+  <text x="70" y="70" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#263746">Drei grundlegende Weiterleitungsfälle</text>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(50 115)">
+      <rect width="410" height="565" rx="20" fill="#fff" stroke="#17a98c" stroke-width="3"/>
+      <text x="30" y="48" font-size="25" font-weight="700" fill="#263746">Bekannter Unicast</text><text x="30" y="78" font-size="18" fill="#526673">Ziel B steht in der Tabelle.</text>
+      <rect x="135" y="215" width="140" height="75" rx="12" fill="#173d4d"/><text x="205" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">SWITCH</text>
+      <g fill="#e6f3f5" stroke="#0d91b8" stroke-width="3"><rect x="25" y="150" width="80" height="55" rx="8"/><rect x="305" y="150" width="80" height="55" rx="8"/><rect x="165" y="380" width="80" height="55" rx="8"/></g>
+      <g text-anchor="middle" font-size="18" font-weight="700" fill="#263746"><text x="65" y="185">A</text><text x="345" y="185">B</text><text x="205" y="415">C</text></g>
+      <path d="M103 179 L108 176 L130 216 L136 211 L136 237 L116 221 L123 219 Z" fill="#17a98c"/>
+      <path d="M273 230 L297 188 L290 186 L307 168 L306 193 L302 188 L278 233 Z" fill="#17a98c"/>
+      <path d="M205 290 V380" stroke="#c8d7dc" stroke-width="5"/>
+      <rect x="55" y="475" width="300" height="55" rx="12" fill="#e6f3f5"/><text x="205" y="509" text-anchor="middle" font-size="19" font-weight="700" fill="#17a98c">nur Port zu B</text>
+    </g>
+    <g transform="translate(495 115)">
+      <rect width="410" height="565" rx="20" fill="#fff" stroke="#ef8b73" stroke-width="3"/>
+      <text x="30" y="48" font-size="25" font-weight="700" fill="#263746">Unbekannter Unicast</text><text x="30" y="78" font-size="18" fill="#526673">Ziel X fehlt in der Tabelle.</text>
+      <rect x="135" y="215" width="140" height="75" rx="12" fill="#173d4d"/><text x="205" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">SWITCH</text>
+      <g fill="#e6f3f5" stroke="#0d91b8" stroke-width="3"><rect x="25" y="150" width="80" height="55" rx="8"/><rect x="305" y="150" width="80" height="55" rx="8"/><rect x="165" y="380" width="80" height="55" rx="8"/></g>
+      <g text-anchor="middle" font-size="18" font-weight="700" fill="#263746"><text x="65" y="185">A</text><text x="345" y="185">B</text><text x="205" y="415">C</text></g>
+      <path d="M103 179 L108 176 L130 216 L136 211 L136 237 L116 221 L123 219 Z" fill="#17a98c"/>
+      <path d="M273 230 L297 188 L290 186 L307 168 L306 193 L302 188 L278 233 Z" fill="#ef8b73"/>
+      <path d="M202 290 H208 V365 H216 L205 383 L194 365 H202 Z" fill="#ef8b73"/>
+      <rect x="45" y="475" width="320" height="55" rx="12" fill="#fff0ec"/><text x="205" y="509" text-anchor="middle" font-size="19" font-weight="700" fill="#ef8b73">Flooding außer Eingang</text>
+    </g>
+    <g transform="translate(940 115)">
+      <rect width="410" height="565" rx="20" fill="#fff" stroke="#f4bd35" stroke-width="3"/>
+      <text x="30" y="48" font-size="25" font-weight="700" fill="#263746">Broadcast</text><text x="30" y="78" font-size="18" fill="#526673">Ziel FF:FF:FF:FF:FF:FF</text>
+      <rect x="135" y="215" width="140" height="75" rx="12" fill="#173d4d"/><text x="205" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">SWITCH</text>
+      <g fill="#e6f3f5" stroke="#0d91b8" stroke-width="3"><rect x="25" y="150" width="80" height="55" rx="8"/><rect x="305" y="150" width="80" height="55" rx="8"/><rect x="165" y="380" width="80" height="55" rx="8"/></g>
+      <g text-anchor="middle" font-size="18" font-weight="700" fill="#263746"><text x="65" y="185">A</text><text x="345" y="185">B</text><text x="205" y="415">C</text></g>
+      <path d="M103 179 L108 176 L130 216 L136 211 L136 237 L116 221 L123 219 Z" fill="#17a98c"/>
+      <path d="M273 230 L297 188 L290 186 L307 168 L306 193 L302 188 L278 233 Z" fill="#f4bd35"/>
+      <path d="M202 290 H208 V365 H216 L205 383 L194 365 H202 Z" fill="#f4bd35"/>
+      <rect x="45" y="475" width="320" height="55" rx="12" fill="#fff7de"/><text x="205" y="509" text-anchor="middle" font-size="19" font-weight="700" fill="#9a7212">Flooding im VLAN</text>
+    </g>
+  </g>
+</svg>

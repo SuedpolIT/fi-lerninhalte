@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" rx="28" fill="#f7faf9"/>
+<style>text{font-family:Arial,sans-serif;fill:#19394a}.h{font-size:28px;font-weight:700}.t{font-size:18px}.s{font-size:15px;font-weight:700}.w{fill:#fff;font-size:18px;font-weight:700}</style>
+<text x="55" y="58" class="h">Lokale Zustellung und Routergrenze</text>
+<rect x="55" y="100" width="700" height="520" rx="24" fill="#e3f3ef" stroke="#109d8b" stroke-width="4"/>
+<text x="80" y="140" class="t">VLAN 10 · eine Broadcast-Domäne</text>
+<g fill="#fff" stroke="#1987ad" stroke-width="4"><rect x="90" y="205" width="165" height="105" rx="15"/><rect x="90" y="435" width="165" height="105" rx="15"/><rect x="545" y="435" width="165" height="105" rx="15"/></g>
+<text x="172" y="245" text-anchor="middle" class="s">Client A</text><text x="172" y="275" text-anchor="middle" class="t">MAC A</text>
+<text x="172" y="475" text-anchor="middle" class="s">Client B</text><text x="172" y="505" text-anchor="middle" class="t">MAC B</text>
+<text x="627" y="475" text-anchor="middle" class="s">Client C</text><text x="627" y="505" text-anchor="middle" class="t">MAC C</text>
+<rect x="315" y="285" width="190" height="105" rx="15" fill="#19394a"/>
+<text x="410" y="337" text-anchor="middle" class="w">Switch</text><text x="410" y="365" text-anchor="middle" style="font:15px Arial;fill:white">lernt Quell-MACs</text>
+<g fill="none" stroke="#1987ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M255 258 H280 V315 H307 M297 305 L315 315 L297 325"/>
+<path d="M255 487 H280 V360 H307 M297 350 L315 360 L297 370"/>
+<path d="M505 360 H525 V465 H537 M527 455 L545 465 L527 475"/>
+</g>
+<rect x="800" y="285" width="170" height="105" rx="15" fill="#f4bb2f"/>
+<text x="885" y="330" text-anchor="middle" class="s">Router</text><text x="885" y="360" text-anchor="middle" class="t">Default Gateway</text>
+<path d="M505 315 H782 M768 305 L790 315 L768 325" fill="none" stroke="#d99b00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1010" y="205" width="145" height="105" rx="15" fill="#fff" stroke="#9d5b9e" stroke-width="4"/>
+<text x="1082" y="245" text-anchor="middle" class="s">entferntes</text><text x="1082" y="275" text-anchor="middle" class="t">IP-Netz</text>
+<path d="M970 315 L1002 279 M995 282 L1010 270 L1005 289" fill="none" stroke="#9d5b9e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="790" y="435" width="365" height="105" rx="15" fill="#fff3da"/>
+<text x="972" y="470" text-anchor="middle" class="s">Am Router endet der lokale Frame.</text><text x="972" y="500" text-anchor="middle" class="t">Für den nächsten Link entstehen</text><text x="972" y="528" text-anchor="middle" class="t">neue Layer-2-Adressen.</text>
+<rect x="120" y="650" width="960" height="40" rx="10" fill="#e9f3f2"/>
+<text x="600" y="677" text-anchor="middle" class="t">Switch: lokale MAC-Weiterleitung · Router: Übergang zwischen IP-Netzen</text>
+</svg>

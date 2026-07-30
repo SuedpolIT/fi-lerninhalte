@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Aderbelegung nach T568A und T568B</title>
+  <desc id="desc">Die acht Kontakte und Aderfarben der Belegungen T568A und T568B werden gegenübergestellt.</desc>
+  <rect width="1200" height="520" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#24313a">
+    <text x="60" y="65" font-size="34" font-weight="700">T568A und T568B im Vergleich</text>
+    <text x="60" y="102" font-size="19" fill="#65737c">Beide Belegungen verwenden dieselben vier Adernpaare. Orange und Grün tauschen ihre Positionen.</text>
+    <g transform="translate(60 145)">
+      <rect width="520" height="290" rx="20" fill="#fff" stroke="#39b9c4" stroke-width="3"/>
+      <text x="30" y="48" font-size="25" font-weight="700">T568A</text>
+      <g transform="translate(30 80)" font-size="16">
+        <rect width="460" height="170" rx="12" fill="#edf2f4"/>
+        <g transform="translate(20 20)"><rect width="50" height="105" fill="#fff" stroke="#2e9b55" stroke-width="8"/><rect x="55" width="50" height="105" fill="#2e9b55"/><rect x="110" width="50" height="105" fill="#fff" stroke="#f28c28" stroke-width="8"/><rect x="165" width="50" height="105" fill="#2767b2"/><rect x="220" width="50" height="105" fill="#fff" stroke="#2767b2" stroke-width="8"/><rect x="275" width="50" height="105" fill="#f28c28"/><rect x="330" width="50" height="105" fill="#fff" stroke="#7a4a25" stroke-width="8"/><rect x="385" width="50" height="105" fill="#7a4a25"/></g>
+        <g text-anchor="middle" font-weight="700"><text x="45" y="153">1</text><text x="100" y="153">2</text><text x="155" y="153">3</text><text x="210" y="153">4</text><text x="265" y="153">5</text><text x="320" y="153">6</text><text x="375" y="153">7</text><text x="430" y="153">8</text></g>
+      </g>
+    </g>
+    <g transform="translate(620 145)">
+      <rect width="520" height="290" rx="20" fill="#fff" stroke="#39b9c4" stroke-width="3"/>
+      <text x="30" y="48" font-size="25" font-weight="700">T568B</text>
+      <g transform="translate(30 80)" font-size="16">
+        <rect width="460" height="170" rx="12" fill="#edf2f4"/>
+        <g transform="translate(20 20)"><rect width="50" height="105" fill="#fff" stroke="#f28c28" stroke-width="8"/><rect x="55" width="50" height="105" fill="#f28c28"/><rect x="110" width="50" height="105" fill="#fff" stroke="#2e9b55" stroke-width="8"/><rect x="165" width="50" height="105" fill="#2767b2"/><rect x="220" width="50" height="105" fill="#fff" stroke="#2767b2" stroke-width="8"/><rect x="275" width="50" height="105" fill="#2e9b55"/><rect x="330" width="50" height="105" fill="#fff" stroke="#7a4a25" stroke-width="8"/><rect x="385" width="50" height="105" fill="#7a4a25"/></g>
+        <g text-anchor="middle" font-weight="700"><text x="45" y="153">1</text><text x="100" y="153">2</text><text x="155" y="153">3</text><text x="210" y="153">4</text><text x="265" y="153">5</text><text x="320" y="153">6</text><text x="375" y="153">7</text><text x="430" y="153">8</text></g>
+      </g>
+    </g>
+    <text x="600" y="485" text-anchor="middle" font-size="18" fill="#65737c">Innerhalb einer festen Verkabelungsstrecke wird ein Schema an beiden Enden durchgängig verwendet.</text>
+  </g>
+</svg>

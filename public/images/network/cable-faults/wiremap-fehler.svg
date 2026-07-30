@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Typische Wiremap-Fehler</title>
+  <desc id="desc">Vergleich einer korrekten Belegung mit Unterbrechung, Kurzschluss, vertauschten Adern und Split Pair.</desc>
+  <rect width="1200" height="780" rx="28" fill="#f4f8f8"/>
+  <style>.h{font:700 30px Arial;fill:#183746}.t{font:700 21px Arial;fill:#183746}.n{font:18px Arial;fill:#52656e}.card{fill:#fff;stroke:#cad8d9;stroke-width:3}.pin{font:700 16px Arial;fill:#183746}.good{stroke:#1aa37a}.bad{stroke:#e76f51}.wire{fill:none;stroke-width:7;stroke-linecap:round}</style>
+  <text class="h" x="600" y="52" text-anchor="middle">Typische Fehler im Wiremap-Test</text>
+  <g transform="translate(45 85)">
+    <rect class="card" width="535" height="285" rx="20"/><text class="t" x="267" y="40" text-anchor="middle">Korrekte Belegung</text>
+    <g class="pin"><text x="55" y="90">1</text><text x="55" y="135">2</text><text x="55" y="180">3</text><text x="55" y="225">6</text><text x="465" y="90">1</text><text x="465" y="135">2</text><text x="465" y="180">3</text><text x="465" y="225">6</text></g>
+    <path class="wire good" d="M85 84H450M85 129H450M85 174H450M85 219H450"/>
+    <text class="n" x="267" y="263" text-anchor="middle">Jede Ader erreicht den vorgesehenen Pin.</text>
+  </g>
+  <g transform="translate(620 85)">
+    <rect class="card" width="535" height="285" rx="20"/><text class="t" x="267" y="40" text-anchor="middle">Unterbrechung und Kurzschluss</text>
+    <path class="wire bad" d="M85 100H245M300 100H450M85 165H245M245 165C275 165 275 215 305 215H450M85 215H245M245 215C275 215 275 165 305 165H450"/>
+    <circle cx="272" cy="100" r="8" fill="#e76f51"/><text class="n" x="267" y="260" text-anchor="middle">Offene Ader oder leitende Verbindung zwischen Adern.</text>
+  </g>
+  <g transform="translate(45 410)">
+    <rect class="card" width="535" height="285" rx="20"/><text class="t" x="267" y="40" text-anchor="middle">Vertauschte Adern oder Paare</text>
+    <path class="wire bad" d="M85 95C220 95 315 185 450 185M85 185C220 185 315 95 450 95M85 140H450M85 230H450"/>
+    <text class="n" x="267" y="263" text-anchor="middle">Pins kommen am falschen Anschluss an.</text>
+  </g>
+  <g transform="translate(620 410)">
+    <rect class="card" width="535" height="285" rx="20"/><text class="t" x="267" y="40" text-anchor="middle">Split Pair</text>
+    <path class="wire good" d="M85 95H450M85 140H450M85 185H450M85 230H450"/>
+    <path d="M105 82C145 55 185 55 225 82M105 153C145 180 185 180 225 153M310 82C350 55 390 55 430 82M310 153C350 180 390 180 430 153" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/>
+    <text class="n" x="267" y="263" text-anchor="middle">Durchgang stimmt, aber die Leiter bilden falsche Paare.</text>
+  </g>
+</svg>

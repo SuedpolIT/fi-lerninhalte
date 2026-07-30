@@ -9,7 +9,7 @@ type LearningPath = keyof typeof catalogs
 async function currentUser(request: Request) {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: request.headers })
-  return { payload, user }
+  return { payload, user: user?.collection === 'users' ? user : null }
 }
 
 export async function GET(request: Request) {

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { hardwareChapters, hardwareLessons } from '@/data/hardwareStructure'
 import { hardwareContent } from '@/data/hardwareContent'
-import { Brand } from '@/components/Brand'
+import { SiteHeader } from '@/components/SiteHeader'
 import { LessonProgressControl } from '@/components/LessonProgressControl'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -28,8 +28,7 @@ export default async function HardwareLessonPage({ params }: Props) {
   const content = hardwareContent[lesson.slug]
 
   return <>
-    <div className="utility-bar"><div className="container"><span>Lernportal für angehende Fachinformatiker</span><a href="/admin">Administration</a></div></div>
-    <header className="site-header"><div className="container header-inner"><Brand /><nav className="nav"><Link href="/lernpfade/hardwaregrundlagen">Alle Kapitel</Link><Link className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</Link><Link className="nav-cta" href="/admin">CMS öffnen</Link></nav></div></header>
+    <SiteHeader />
     <main className="lesson-layout container">
       <aside className="lesson-sidebar"><Link className="sidebar-back" href="/lernpfade/hardwaregrundlagen">← Hardwaregrundlagen</Link><nav aria-label="Kapitelnavigation">{hardwareChapters.map((chapter) => <Link href={`/lernpfade/hardwaregrundlagen#${chapter.slug}`} key={chapter.slug}>{String(chapter.order).padStart(2, '0')} · {chapter.title}</Link>)}</nav></aside>
       <article className="lesson-content">

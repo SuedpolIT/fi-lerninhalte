@@ -1,9 +1,23 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, PayloadRequest } from 'payload'
+
+const isCMSUser = ({ req }: { req: PayloadRequest }) => req.user?.collection === 'cms-users'
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  admin: { useAsTitle: 'email' },
+  labels: { singular: 'Lernportal-Konto', plural: 'Lernportal-Konten' },
+  admin: {
+    useAsTitle: 'email',
+    group: 'Lernportal',
+    description: 'Konten für Lernende und Dozenten im Lernportal. Sie besitzen keinen Zugang zum CMS.',
+  },
   auth: true,
+  access: {
+    admin: isCMSUser,
+    create: isCMSUser,
+    read: isCMSUser,
+    update: isCMSUser,
+    delete: isCMSUser,
+  },
   fields: [
     {
       name: 'role',
@@ -14,7 +28,6 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Auszubildende', value: 'learner' },
         { label: 'Dozent', value: 'instructor' },
-        { label: 'Administration', value: 'admin' },
       ],
     },
     {
