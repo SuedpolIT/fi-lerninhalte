@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Historischer Ablauf von CSMA/CD</title>
+  <desc id="desc">Zwei Stationen teilen sich ein Halbduplex-Medium, erkennen eine Kollision, senden ein Jam-Signal und warten unterschiedlich lange.</desc>
+  <rect width="1200" height="720" rx="28" fill="#f4f8f8"/>
+  <style>.h{font:700 30px Arial;fill:#183746}.t{font:700 22px Arial;fill:#183746}.n{font:18px Arial;fill:#52656e}.card{fill:#fff;stroke:#cad8d9;stroke-width:3}.step{font:700 19px Arial;fill:#fff}</style>
+  <text class="h" x="600" y="52" text-anchor="middle">CSMA/CD auf einem gemeinsam genutzten Halbduplex-Medium</text>
+  <rect class="card" x="55" y="90" width="1090" height="540" rx="22"/>
+  <line x1="160" y1="340" x2="1040" y2="340" stroke="#183746" stroke-width="16" stroke-linecap="round"/>
+  <g><circle cx="240" cy="190" r="58" fill="#108db5"/><text x="240" y="198" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">A</text><line x1="240" y1="248" x2="240" y2="332" stroke="#108db5" stroke-width="8"/></g>
+  <g><circle cx="960" cy="190" r="58" fill="#f4a261"/><text x="960" y="198" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">B</text><line x1="960" y1="248" x2="960" y2="332" stroke="#f4a261" stroke-width="8"/></g>
+  <path d="M250 300H560" stroke="#108db5" stroke-width="10"/><polygon points="575,300 553,287 553,313" fill="#108db5"/>
+  <path d="M950 380H640" stroke="#f4a261" stroke-width="10"/><polygon points="625,380 647,367 647,393" fill="#f4a261"/>
+  <circle cx="600" cy="340" r="44" fill="#e76f51"/><path d="M575 315L625 365M625 315L575 365" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(95 455)"><circle cx="30" cy="30" r="30" fill="#108db5"/><text class="step" x="30" y="37" text-anchor="middle">1</text><text class="t" x="80" y="25">Träger prüfen und senden</text><text class="n" x="80" y="54">Beide Stationen halten das Medium zunächst für frei.</text></g>
+  <g transform="translate(595 455)"><circle cx="30" cy="30" r="30" fill="#e76f51"/><text class="step" x="30" y="37" text-anchor="middle">2</text><text class="t" x="80" y="25">Kollision erkennen und abbrechen</text><text class="n" x="80" y="54">Jam-Signal informiert die Kollisionsdomäne.</text></g>
+  <g transform="translate(95 555)"><circle cx="30" cy="30" r="30" fill="#1aa37a"/><text class="step" x="30" y="37" text-anchor="middle">3</text><text class="t" x="80" y="25">Zufälligen Backoff wählen</text><text class="n" x="80" y="54">Nach wachsendem Zeitfenster wird ein neuer Versuch gestartet.</text></g>
+  <rect x="760" y="550" width="315" height="62" rx="15" fill="#e9f8f3" stroke="#1aa37a" stroke-width="3"/><text class="t" x="917" y="588" text-anchor="middle">Heute: Switch + Full Duplex</text>
+  <text class="n" x="600" y="670" text-anchor="middle">CSMA/CD erklärt ältere Ethernet-Segmente.</text>
+  <text class="n" x="600" y="698" text-anchor="middle">Im modernen geswitchten Full-Duplex-LAN ist das Verfahren nicht aktiv.</text>
+</svg>

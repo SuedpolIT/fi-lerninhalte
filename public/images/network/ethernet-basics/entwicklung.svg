@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">Entwicklung der Ethernet-Topologie</title>
+  <desc id="desc">Drei Stufen von gemeinsamem Koaxialkabel über einen Hub bis zu geswitchten Vollduplex-Punkt-zu-Punkt-Verbindungen.</desc>
+  <rect width="1400" height="720" rx="24" fill="#f5f9f8"/>
+  <text x="70" y="70" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#263746">Vom gemeinsamen Medium zum geswitchten LAN</text>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(55 115)">
+      <rect width="405" height="520" rx="20" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <text x="28" y="48" font-size="25" font-weight="700" fill="#263746">1 · Koaxial-Bus</text>
+      <text x="28" y="80" font-size="19" fill="#526673">ein gemeinsames Medium</text>
+      <path d="M55 255 H350" stroke="#0d91b8" stroke-width="12" stroke-linecap="round"/>
+      <g fill="#17a98c" stroke="#fff" stroke-width="4">
+        <circle cx="90" cy="255" r="19"/><circle cx="202" cy="255" r="19"/><circle cx="315" cy="255" r="19"/>
+      </g>
+      <g fill="#e8f4f3" stroke="#17a98c" stroke-width="3">
+        <rect x="44" y="135" width="92" height="62" rx="8"/><rect x="156" y="330" width="92" height="62" rx="8"/><rect x="269" y="135" width="92" height="62" rx="8"/>
+      </g>
+      <path d="M90 197 V232 M202 278 V330 M315 197 V232" stroke="#17a98c" stroke-width="5"/>
+      <text x="202" y="440" text-anchor="middle" font-size="21" font-weight="700" fill="#ef8b73">eine Kollisionsdomäne</text>
+      <text x="202" y="475" text-anchor="middle" font-size="18" fill="#526673">Halbduplex · CSMA/CD</text>
+    </g>
+    <g transform="translate(498 115)">
+      <rect width="405" height="520" rx="20" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <text x="28" y="48" font-size="25" font-weight="700" fill="#263746">2 · Stern mit Hub</text>
+      <text x="28" y="80" font-size="19" fill="#526673">physischer Stern, logisch geteilt</text>
+      <rect x="140" y="225" width="125" height="76" rx="12" fill="#ef8b73"/>
+      <text x="202" y="272" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">HUB</text>
+      <g fill="#e8f4f3" stroke="#17a98c" stroke-width="3">
+        <rect x="35" y="125" width="92" height="62" rx="8"/><rect x="278" y="125" width="92" height="62" rx="8"/><rect x="35" y="340" width="92" height="62" rx="8"/><rect x="278" y="340" width="92" height="62" rx="8"/>
+      </g>
+      <path d="M127 156 L164 225 M278 156 L241 225 M127 371 L164 301 M278 371 L241 301" stroke="#0d91b8" stroke-width="6" stroke-linecap="round"/>
+      <text x="202" y="440" text-anchor="middle" font-size="21" font-weight="700" fill="#ef8b73">weiterhin eine Kollisionsdomäne</text>
+      <text x="202" y="475" text-anchor="middle" font-size="18" fill="#526673">Hub wiederholt Signale</text>
+    </g>
+    <g transform="translate(940 115)">
+      <rect width="405" height="520" rx="20" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <text x="28" y="48" font-size="25" font-weight="700" fill="#263746">3 · Switch</text>
+      <text x="28" y="80" font-size="19" fill="#526673">dedizierte Punkt-zu-Punkt-Links</text>
+      <rect x="128" y="220" width="150" height="86" rx="14" fill="#17a98c"/>
+      <text x="203" y="272" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">SWITCH</text>
+      <g fill="#e8f4f3" stroke="#0d91b8" stroke-width="3">
+        <rect x="32" y="120" width="92" height="62" rx="8"/><rect x="281" y="120" width="92" height="62" rx="8"/><rect x="32" y="345" width="92" height="62" rx="8"/><rect x="281" y="345" width="92" height="62" rx="8"/>
+      </g>
+      <path d="M124 151 L158 220 M281 151 L248 220 M124 376 L158 306 M281 376 L248 306" stroke="#0d91b8" stroke-width="6" stroke-linecap="round"/>
+      <text x="203" y="440" text-anchor="middle" font-size="21" font-weight="700" fill="#17a98c">ein Link je Switch-Port</text>
+      <text x="203" y="475" text-anchor="middle" font-size="18" fill="#526673">Vollduplex · keine Kollisionen</text>
+    </g>
+  </g>
+</svg>

@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { headers } from 'next/headers'
-import { Brand } from '@/components/Brand'
+import { SiteHeader } from '@/components/SiteHeader'
 import { labCatalog } from '@/lib/labs/catalog'
 import { getLabUser } from '@/lib/labs/auth'
-import { LogoutButton } from './LogoutButton'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Interaktive Labs | Lernraum' }
@@ -22,8 +21,7 @@ export default async function LabsPage() {
   const prototypeLab = labCatalog[0]
 
   return <>
-    <div className="utility-bar"><div className="container"><span>Praktischer Lernbereich</span>{user ? <LogoutButton /> : <Link href="/login?next=/labs">Anmelden</Link>}</div></div>
-    <header className="site-header"><div className="container header-inner"><Brand /><nav className="nav" aria-label="Hauptnavigation"><Link href="/#lernpfade">Lernpfade</Link><Link href="/labs">Labs</Link><Link href="/#news">IT-News</Link><Link className="nav-search" href="/suche"><span aria-hidden="true">⌕</span> Suche</Link><Link className="nav-cta" href={user ? '/konto' : '/login'}>{user ? 'Mein Bereich' : 'Anmelden'}</Link></nav></div></header>
+    <SiteHeader />
     <main>
       <section className="lab-hero"><div className="container lab-hero-grid"><div><span className="section-kicker">Theorie praktisch anwenden</span><h1>Labs</h1><p>Die Labs sollen Lerninhalte durch praktische Übungen ergänzen. Angehende Fachinformatiker können dadurch theoretisches Wissen aufarbeiten, praktisch erproben und beide Bereiche miteinander verknüpfen.</p><div className="lab-hero-actions">{user ? <Link className="button button-primary" href="#verfuegbare-labs">Zu den Labs</Link> : <Link className="button button-primary" href="/login?next=/labs">Für die Labs anmelden</Link>}<Link className="button button-secondary" href="#geplante-bereiche">Geplante Bereiche</Link></div></div><div className="lab-purpose-card"><span>Das Ziel</span><strong>Verstehen durch Anwenden</strong><p>Die Lernseiten vermitteln die theoretischen Zusammenhänge. Die Labs sollen passende praktische Aufgaben bereitstellen, mit denen das Wissen nachvollzogen und gefestigt werden kann.</p></div></div></section>
 

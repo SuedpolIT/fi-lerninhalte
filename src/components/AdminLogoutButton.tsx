@@ -14,15 +14,21 @@ export function AdminLogoutButton() {
   async function logout() {
     setPending(true)
     try {
-      const response = await fetch('/api/users/logout?allSessions=false', {
+      const options = {
         method: 'POST',
-        credentials: 'include',
+        credentials: 'include' as const,
         headers: { 'Content-Type': 'application/json' },
-      })
-      if (!response.ok) throw new Error('Logout fehlgeschlagen')
+      }
+
+      // Auf /admin/unauthorized kann statt eines CMS-Tokens ein Token des
+      // Lernportals vorhanden sein. Die jeweils passende Route entfernt es.
+      await fetch('/api/cms-users/logout?allSessions=false', options)
+      await fetch('/api/users/logout?allSessions=false', options)
       window.location.assign('/admin/login')
     } catch {
-      setPending(false)
+      // Auch bei einem Netzwerkfehler zurück zur Anmeldung. Ein noch
+      // vorhandenes Token wird dort erneut anhand seiner Collection geprüft.
+      window.location.assign('/admin/login')
     }
   }
 

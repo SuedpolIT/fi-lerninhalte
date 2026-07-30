@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
-import { Brand } from '@/components/Brand'
+import { SiteHeader } from '@/components/SiteHeader'
 import { labCatalog } from '@/lib/labs/catalog'
 import { getLabUser } from '@/lib/labs/auth'
 import { LabTerminal } from './LabTerminal'
@@ -16,7 +16,7 @@ export default async function LabPage({ params }: Props) {
   const user = await getLabUser(await headers())
   if (!user) redirect(`/login?next=/labs/${slug}`)
   return <>
-    <header className="site-header"><div className="container header-inner"><Brand /><nav className="nav"><Link href="/labs">← Alle Labs</Link></nav></div></header>
+    <SiteHeader />
     <main className="lab-workspace container">
       <div className="breadcrumbs"><Link href="/">Startseite</Link><span>/</span><Link href="/labs">Labs</Link><span>/</span><span>{lab.title}</span></div>
       <span className="section-kicker">Lokaler Prototyp · keine Container-Ausführung</span><h1>{lab.title}</h1>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Primär-, Sekundär- und Tertiärbereich einer strukturierten Verkabelung</title>
+  <desc id="desc">Ein Campusverteiler verbindet über Primärverkabelung zwei Gebäudeverteiler. Sekundärverkabelungen führen zu Etagenverteilern, von denen die Tertiärverkabelung sternförmig zu Anschlussdosen verläuft.</desc>
+  <rect width="1200" height="820" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#24313a">
+    <text x="60" y="65" font-size="34" font-weight="700">Strukturierte Verkabelung: drei Bereiche</text>
+    <text x="60" y="102" font-size="19" fill="#65737c">Hierarchie der passiven Infrastruktur - unabhängig von der später darauf betriebenen Anwendung</text>
+    <rect x="490" y="135" width="220" height="90" rx="16" fill="#24313a"/><text x="600" y="173" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Campusverteiler</text><text x="600" y="202" text-anchor="middle" font-size="17" fill="#fff">CD</text>
+    <g stroke="#ef7d62" stroke-width="12" stroke-linecap="round"><path d="M520 225 L300 335"/><path d="M680 225 L900 335"/></g>
+    <text x="365" y="270" font-size="18" font-weight="700" fill="#ef7d62">Primär</text><text x="780" y="270" font-size="18" font-weight="700" fill="#ef7d62">Primär</text>
+    <g><rect x="190" y="335" width="220" height="80" rx="15" fill="#078bb5"/><rect x="790" y="335" width="220" height="80" rx="15" fill="#078bb5"/><g text-anchor="middle" font-size="20" font-weight="700" fill="#fff"><text x="300" y="372">Gebäudeverteiler</text><text x="300" y="397">BD</text><text x="900" y="372">Gebäudeverteiler</text><text x="900" y="397">BD</text></g></g>
+    <g stroke="#f5bf3c" stroke-width="10" stroke-linecap="round"><path d="M250 415 L180 525"/><path d="M350 415 L420 525"/><path d="M850 415 L780 525"/><path d="M950 415 L1020 525"/></g>
+    <g font-size="17" font-weight="700" fill="#9a6f00"><text x="165" y="475">Sekundär</text><text x="365" y="475">Sekundär</text><text x="765" y="475">Sekundär</text><text x="965" y="475">Sekundär</text></g>
+    <g fill="#39b9c4"><rect x="105" y="525" width="150" height="65" rx="12"/><rect x="345" y="525" width="150" height="65" rx="12"/><rect x="705" y="525" width="150" height="65" rx="12"/><rect x="945" y="525" width="150" height="65" rx="12"/></g>
+    <g text-anchor="middle" font-size="18" font-weight="700"><text x="180" y="565">Etagenverteiler</text><text x="420" y="565">Etagenverteiler</text><text x="780" y="565">Etagenverteiler</text><text x="1020" y="565">Etagenverteiler</text></g>
+    <g fill="none" stroke="#39b9c4" stroke-width="7"><path d="M180 590 V665 H115 M180 665 H245"/><path d="M420 590 V665 H355 M420 665 H485"/><path d="M780 590 V665 H715 M780 665 H845"/><path d="M1020 590 V665 H955 M1020 665 H1085"/></g>
+    <g fill="#fff" stroke="#65737c" stroke-width="3"><rect x="75" y="665" width="80" height="60" rx="10"/><rect x="205" y="665" width="80" height="60" rx="10"/><rect x="315" y="665" width="80" height="60" rx="10"/><rect x="445" y="665" width="80" height="60" rx="10"/><rect x="675" y="665" width="80" height="60" rx="10"/><rect x="805" y="665" width="80" height="60" rx="10"/><rect x="915" y="665" width="80" height="60" rx="10"/><rect x="1045" y="665" width="80" height="60" rx="10"/></g>
+    <text x="600" y="785" text-anchor="middle" font-size="18" fill="#65737c">Tertiär: Etagenverteiler → Anschlussdosen / Arbeitsbereiche, normalerweise sternförmig</text>
+  </g>
+</svg>

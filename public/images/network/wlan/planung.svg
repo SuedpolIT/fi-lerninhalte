@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" rx="28" fill="#f7faf9"/><style>text{font-family:Arial,sans-serif;fill:#19394a}.h{font-size:28px;font-weight:700}.t{font-size:20px}.s{font-size:17px}</style><text x="55" y="58" class="h">Planung: Abdeckung, Kapazität und kabelgebundener Backhaul</text>
+<rect x="65" y="100" width="1070" height="510" fill="#fff" stroke="#19394a" stroke-width="4"/><path d="M430 100 V610 M790 100 V610 M65 355 H1135" stroke="#9aabad" stroke-width="5"/>
+<text x="90" y="140" class="t">Unterrichtsraum</text><text x="455" y="140" class="t">Flur / Arbeitsplätze</text><text x="815" y="140" class="t">Werkstatt</text><text x="90" y="395" class="t">Büro</text><text x="455" y="395" class="t">Besprechung</text><text x="815" y="395" class="t">Lager</text>
+<g opacity=".22"><circle cx="250" cy="265" r="330" fill="#109d8b"/><circle cx="610" cy="450" r="255" fill="#f4bb2f"/><circle cx="955" cy="265" r="330" fill="#1987ad"/></g>
+<g fill="#fff" stroke-width="5"><circle cx="250" cy="265" r="34" stroke="#109d8b"/><circle cx="610" cy="450" r="34" stroke="#f4bb2f"/><circle cx="955" cy="265" r="34" stroke="#1987ad"/></g><g class="s" text-anchor="middle"><text x="250" y="272">AP 1</text><text x="610" y="457">AP 2</text><text x="955" y="272">AP 3</text></g>
+<rect x="500" y="635" width="200" height="65" rx="14" fill="#19394a"/><text x="600" y="675" text-anchor="middle" style="font:700 20px Arial;fill:white">PoE-Switch</text>
+<path d="M250 299 V667 H490 M610 484 V625 M955 299 V667 H710" fill="none" stroke="#19394a" stroke-width="5"/>
+<g fill="#ef7a62"><circle cx="145" cy="210" r="10"/><circle cx="360" cy="310" r="10"/><circle cx="560" cy="220" r="10"/><circle cx="700" cy="505" r="10"/><circle cx="865" cy="170" r="10"/><circle cx="1060" cy="355" r="10"/></g>
+<path d="M560 234 V285" stroke="#ef7a62" stroke-width="3"/><rect x="470" y="285" width="180" height="48" rx="10" fill="#fff" stroke="#ef7a62" stroke-width="2"/><text x="560" y="306" text-anchor="middle" class="s">Messpunkt im Flur</text><text x="560" y="326" text-anchor="middle" class="s">mit Zellüberlappung</text>
+<text x="65" y="730" class="t">Farbflächen: geplante Versorgung (keine harte Grenze) · Rote Punkte: Messorte · Linien: Ethernet/PoE</text>
+</svg>

@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Brand } from '@/components/Brand'
+import { SiteHeader } from '@/components/SiteHeader'
 import { LoginForm } from './LoginForm'
 
 export const metadata = { title: 'Anmeldung | Lernraum' }
 
 export default function LoginPage() {
-  return <main className="lab-auth-page">
+  return <><SiteHeader /><main className="lab-auth-page">
     <section className="lab-auth-card">
       <Brand />
       <span className="section-kicker">Persönlicher Lernbereich</span>
@@ -16,5 +17,5 @@ export default function LoginPage() {
       <p className="lab-account-note">Benutzerkonten werden durch den Dozenten bereitgestellt. Eine öffentliche Registrierung ist nicht vorgesehen.</p>
       <Link className="lab-back-link" href="/">← Zurück zur Startseite</Link>
     </section>
-  </main>
+  </main></>
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" rx="28" fill="#f7faf9"/>
+<style>text{font-family:Arial,sans-serif;fill:#19394a}.h{font-size:28px;font-weight:700}.t{font-size:19px}.s{font-size:16px;font-weight:700}</style>
+<text x="55" y="58" class="h">Mehrwegeausbreitung durch Reflexionen</text>
+<path d="M60 105 H1140 M60 610 H1140" stroke="#9aabad" stroke-width="5"/>
+<text x="75" y="95" class="t">Decke</text><text x="75" y="650" class="t">Boden</text>
+<rect x="555" y="145" width="55" height="125" fill="#cfd7d9" stroke="#75858b" stroke-width="3"/>
+<text x="525" y="300" class="t">Metallfläche</text>
+<g transform="translate(70 275)"><rect width="190" height="135" rx="18" fill="#fff" stroke="#109d8b" stroke-width="4"/><rect x="38" y="33" width="114" height="48" rx="11" fill="#e3f3ef" stroke="#109d8b" stroke-width="3"/><path d="M95 33V12 M125 33V12" stroke="#19394a" stroke-width="4"/><text x="37" y="113" class="t">Access Point</text></g>
+<g transform="translate(940 275)"><rect width="190" height="135" rx="18" fill="#fff" stroke="#1987ad" stroke-width="4"/><rect x="48" y="30" width="95" height="55" rx="5" fill="#dceff4" stroke="#1987ad" stroke-width="3"/><text x="55" y="113" class="t">Endgerät</text></g>
+<path d="M260 340 H930" stroke="#109d8b" stroke-width="6"/><path d="M905 327L930 340 905 353" fill="none" stroke="#109d8b" stroke-width="6"/><text x="635" y="325" class="s">direkter Anteil</text>
+<path d="M260 315 L520 105 L780 105 L930 315" fill="none" stroke="#f4bb2f" stroke-width="6" stroke-linejoin="round"/><path d="M904 300L930 315 903 328" fill="none" stroke="#f4bb2f" stroke-width="6"/><text x="620" y="137" class="s">Reflexion an der Decke – längerer Weg</text>
+<path d="M260 370 L520 610 L790 610 L930 365" fill="none" stroke="#ef7a62" stroke-width="6" stroke-linejoin="round"/><path d="M904 378L930 365 915 390" fill="none" stroke="#ef7a62" stroke-width="6"/><text x="600" y="592" class="s">Reflexion am Boden – längerer Weg</text>
+<path d="M260 350 L555 250 L330 160" fill="none" stroke="#9d5b9e" stroke-width="5" stroke-dasharray="12 10"/><path d="M350 158L330 160 342 179" fill="none" stroke="#9d5b9e" stroke-width="5"/>
+<rect x="270" y="120" width="270" height="38" rx="9" fill="#f3eaf4"/><text x="405" y="146" text-anchor="middle" class="s">Reflexion erreicht das Ziel nicht</text>
+<rect x="300" y="665" width="600" height="36" rx="10" fill="#e9f3f2"/><text x="600" y="690" text-anchor="middle" class="t">Am Ziel treffen mehrere Kopien desselben Signals zeitversetzt ein.</text>
+</svg>

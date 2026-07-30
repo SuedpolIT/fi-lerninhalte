@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">Ethernet als MAC- und PHY-Familie</title><desc id="desc">Ein gemeinsamer Ethernet-MAC verzweigt zu PHYs für Twisted Pair, Direct Attach, Multimode- und Singlemodefaser.</desc>
+  <rect width="1400" height="700" rx="24" fill="#f5f9f8"/>
+  <g font-family="Arial,sans-serif">
+    <text x="70" y="70" font-size="32" font-weight="700" fill="#263746">Ein MAC – viele physische Varianten</text>
+    <rect x="390" y="110" width="620" height="112" rx="18" fill="#173d4d"/>
+    <text x="700" y="158" text-anchor="middle" font-size="29" font-weight="700" fill="#fff">Ethernet-MAC</text>
+    <text x="700" y="192" text-anchor="middle" font-size="20" fill="#d8ebef">MAC-Adressen · Frameformat · FCS</text>
+    <path d="M700 222 V292 M180 292 H1220" fill="none" stroke="#0d91b8" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#0d91b8" stroke-width="7"><path d="M180 292 V345"/><path d="M520 292 V345"/><path d="M880 292 V345"/><path d="M1220 292 V345"/></g>
+    <g>
+      <rect x="55" y="345" width="250" height="205" rx="18" fill="#fff" stroke="#17a98c" stroke-width="3"/>
+      <rect x="395" y="345" width="250" height="205" rx="18" fill="#fff" stroke="#ef8b73" stroke-width="3"/>
+      <rect x="755" y="345" width="250" height="205" rx="18" fill="#fff" stroke="#f4bd35" stroke-width="3"/>
+      <rect x="1095" y="345" width="250" height="205" rx="18" fill="#fff" stroke="#0d91b8" stroke-width="3"/>
+    </g>
+    <g text-anchor="middle" fill="#263746">
+      <text x="180" y="395" font-size="25" font-weight="700">Twisted Pair</text><text x="180" y="435" font-size="19">BASE-T</text><text x="180" y="472" font-size="18">Gebäudeverkabelung</text><text x="180" y="505" font-size="18">optional mit PoE</text>
+      <text x="520" y="395" font-size="25" font-weight="700">Direct Attach</text><text x="520" y="435" font-size="19">BASE-CR / DAC</text><text x="520" y="472" font-size="18">kurze Twinax-Strecken</text><text x="520" y="505" font-size="18">häufig im Rack</text>
+      <text x="880" y="395" font-size="25" font-weight="700">Multimode</text><text x="880" y="435" font-size="19">SR-Varianten</text><text x="880" y="472" font-size="18">kurze bis mittlere</text><text x="880" y="505" font-size="18">optische Strecken</text>
+      <text x="1220" y="395" font-size="25" font-weight="700">Singlemode</text><text x="1220" y="435" font-size="19">DR / FR / LR</text><text x="1220" y="472" font-size="18">mittlere bis große</text><text x="1220" y="505" font-size="18">optische Reichweiten</text>
+    </g>
+    <rect x="130" y="590" width="1140" height="64" rx="14" fill="#e6f3f5"/>
+    <text x="700" y="630" text-anchor="middle" font-size="21" font-weight="700" fill="#263746">Kompatibel sind nur passende PHYs, Medien, Lane-Anzahlen und Wellenlängen.</text>
+  </g>
+</svg>

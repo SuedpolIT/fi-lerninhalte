@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">NEXT, FEXT und Power-Sum-Nebensprechen</title>
+  <desc id="desc">Eine Kupferstrecke zeigt, an welchem Ende Nah- und Fernnebensprechen gemessen werden und wie mehrere störende Paare zusammenwirken.</desc>
+  <rect width="1200" height="720" rx="28" fill="#f4f8f8"/>
+  <style>.h{font:700 30px Arial;fill:#183746}.t{font:700 22px Arial;fill:#183746}.n{font:18px Arial;fill:#52656e}.card{fill:#fff;stroke:#cad8d9;stroke-width:3}.pair{fill:none;stroke-width:7;stroke-linecap:round}</style>
+  <text class="h" x="600" y="52" text-anchor="middle">Wo Nebensprechen gemessen wird</text>
+  <rect class="card" x="55" y="90" width="1090" height="380" rx="22"/>
+  <rect x="95" y="145" width="150" height="250" rx="18" fill="#183746"/><text x="170" y="230" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Lokales</text><text x="170" y="262" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Messende</text>
+  <rect x="955" y="145" width="150" height="250" rx="18" fill="#183746"/><text x="1030" y="230" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Fernes</text><text x="1030" y="262" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Messende</text>
+  <path class="pair" stroke="#108db5" d="M245 190C360 150 480 230 600 190S840 230 955 190"/>
+  <path class="pair" stroke="#f4a261" d="M245 255C360 215 480 295 600 255S840 295 955 255"/>
+  <path class="pair" stroke="#1aa37a" d="M245 320C360 280 480 360 600 320S840 360 955 320"/>
+  <path d="M315 255C285 235 275 215 245 200" fill="none" stroke="#e76f51" stroke-width="6"/><polygon points="243,200 265,197 253,218" fill="#e76f51"/>
+  <path d="M885 255C915 235 925 215 955 200" fill="none" stroke="#e76f51" stroke-width="6"/><polygon points="957,200 935,197 947,218" fill="#e76f51"/>
+  <text class="t" x="320" y="130">NEXT</text><text class="n" x="320" y="420" text-anchor="middle">Störung am gleichen Ende wie das Sendesignal</text>
+  <text class="t" x="825" y="130">FEXT</text><text class="n" x="825" y="420" text-anchor="middle">Störung am gegenüberliegenden Ende</text>
+  <rect class="card" x="55" y="505" width="1090" height="155" rx="22"/>
+  <text class="t" x="90" y="548">Power Sum</text>
+  <text class="n" x="90" y="585">PSNEXT und PSACR-F berücksichtigen die kombinierte Störwirkung der übrigen sendenden Paare</text>
+  <text class="n" x="90" y="620">auf das betrachtete Paar. Das ist bei paralleler Nutzung mehrerer Paare besonders relevant.</text>
+</svg>

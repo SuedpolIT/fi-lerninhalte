@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Entwicklung von gemeinsamem zu geswitchtem Ethernet</title>
+  <desc id="desc">Oben ist historisches Bus-Ethernet mit gemeinsamem Koaxialkabel dargestellt, unten modernes geswitchtes Ethernet mit eigenen Vollduplex-Verbindungen.</desc>
+  <rect width="1200" height="760" rx="28" fill="#f2f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#24313a">
+    <text x="60" y="65" font-size="34" font-weight="700">Ethernet: Medium und Topologie haben sich verändert</text>
+    <g transform="translate(60 120)">
+      <rect width="1080" height="250" rx="20" fill="#fff" stroke="#cbd8dd" stroke-width="3"/>
+      <text x="30" y="45" font-size="25" font-weight="700">Historisch: 10BASE5 / 10BASE2</text>
+      <text x="30" y="78" font-size="18" fill="#65737c">Ein gemeinsames Koaxialkabel, Halbduplex und eine Kollisionsdomäne</text>
+      <path d="M150 155 H930" stroke="#ef7d62" stroke-width="14" stroke-linecap="round"/>
+      <path d="M150 130 V180 M930 130 V180" stroke="#24313a" stroke-width="8"/>
+      <g fill="#078bb5"><rect x="235" y="125" width="16" height="60" rx="5"/><rect x="445" y="125" width="16" height="60" rx="5"/><rect x="655" y="125" width="16" height="60" rx="5"/><rect x="835" y="125" width="16" height="60" rx="5"/></g>
+      <g font-size="17" text-anchor="middle"><text x="243" y="220">Station</text><text x="453" y="220">Station</text><text x="663" y="220">Station</text><text x="843" y="220">Station</text></g>
+    </g>
+    <g transform="translate(60 410)">
+      <rect width="1080" height="290" rx="20" fill="#fff" stroke="#39b9c4" stroke-width="4"/>
+      <text x="30" y="45" font-size="25" font-weight="700">Heute: Switch und Punkt-zu-Punkt-Verbindungen</text>
+      <text x="30" y="78" font-size="18" fill="#65737c">Physisch sternförmig, je Port ein eigener Link, normalerweise Vollduplex</text>
+      <rect x="440" y="105" width="200" height="140" rx="16" fill="#078bb5"/>
+      <text x="540" y="183" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Switch</text>
+      <g stroke="#39b9c4" stroke-width="10" stroke-linecap="round"><path d="M440 150 H250"/><path d="M440 230 H250"/><path d="M640 150 H830"/><path d="M640 230 H830"/></g>
+      <g fill="#e6eef2" stroke="#65737c" stroke-width="3"><rect x="100" y="115" width="150" height="70" rx="12"/><rect x="100" y="195" width="150" height="70" rx="12"/><rect x="830" y="115" width="150" height="70" rx="12"/><rect x="830" y="195" width="150" height="70" rx="12"/></g>
+      <g font-size="18" text-anchor="middle"><text x="175" y="157">Endgerät A</text><text x="175" y="237">Endgerät B</text><text x="905" y="157">Server</text><text x="905" y="237">Access Point</text></g>
+    </g>
+  </g>
+</svg>

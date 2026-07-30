@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 export async function PATCH(request: Request) {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: request.headers })
-  if (!user) return Response.json({ error: 'Nicht angemeldet.' }, { status: 401 })
+  if (!user || user.collection !== 'users') return Response.json({ error: 'Nicht angemeldet.' }, { status: 401 })
 
   const body = await request.json().catch(() => null) as {
     email?: string

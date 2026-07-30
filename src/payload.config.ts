@@ -6,13 +6,14 @@ import { LearningPaths } from './collections/LearningPaths'
 import { Materials } from './collections/Materials'
 import { Users } from './collections/Users'
 import { LessonProgress } from './collections/LessonProgress'
+import { CMSUsers } from './collections/CMSUsers'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
-    user: Users.slug,
+    user: CMSUsers.slug,
     importMap: { baseDir: path.resolve(dirname) },
     components: {
       logout: {
@@ -21,7 +22,7 @@ export default buildConfig({
     },
     meta: { titleSuffix: '– Lernraum CMS' },
   },
-  collections: [Users, Materials, LearningPaths, LessonProgress],
+  collections: [CMSUsers, Users, Materials, LearningPaths, LessonProgress],
   onInit: async (payload) => {
     const existing = await payload.count({ collection: 'learning-paths' })
     if (existing.totalDocs > 0) return

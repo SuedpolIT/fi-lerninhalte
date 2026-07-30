@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">Namensschema von Ethernet-Varianten</title>
+  <desc id="desc">Zerlegung der Beispiele 1000BASE-T, 10GBASE-SR und 1000BASE-LX in Datenrate, Basisband und PHY-Kennung.</desc>
+  <rect width="1400" height="620" rx="24" fill="#f5f9f8"/>
+  <text x="70" y="76" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#263746">Ethernet-Bezeichnungen lesen</text>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(70 125)">
+      <rect width="1260" height="120" rx="18" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <rect x="30" y="25" width="270" height="70" rx="12" fill="#0d91b8"/>
+      <rect x="315" y="25" width="310" height="70" rx="12" fill="#17a98c"/>
+      <rect x="640" y="25" width="180" height="70" rx="12" fill="#ef8b73"/>
+      <text x="165" y="71" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">1000</text>
+      <text x="470" y="71" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">BASE</text>
+      <text x="730" y="71" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">T</text>
+      <text x="860" y="57" font-size="23" font-weight="700" fill="#263746">1 Gbit/s · Basisband · Twisted Pair</text>
+      <text x="860" y="85" font-size="19" fill="#526673">vollständige Variante: 1000BASE-T</text>
+    </g>
+    <g transform="translate(70 265)">
+      <rect width="610" height="115" rx="18" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <text x="32" y="48" font-size="29" font-weight="700" fill="#263746"><tspan fill="#0d91b8">10G</tspan><tspan fill="#17a98c">BASE</tspan><tspan fill="#ef8b73">-SR</tspan></text>
+      <text x="32" y="82" font-size="21" fill="#526673">10 Gbit/s · optische Kurzstreckenvariante</text>
+    </g>
+    <g transform="translate(720 265)">
+      <rect width="610" height="115" rx="18" fill="#fff" stroke="#c8d7dc" stroke-width="2"/>
+      <text x="32" y="48" font-size="29" font-weight="700" fill="#263746"><tspan fill="#0d91b8">1000</tspan><tspan fill="#17a98c">BASE</tspan><tspan fill="#ef8b73">-LX</tspan></text>
+      <text x="32" y="82" font-size="21" fill="#526673">1 Gbit/s · optische Langwellenvariante</text>
+    </g>
+    <g transform="translate(70 410)">
+      <rect width="1260" height="145" rx="18" fill="#e8f4f3"/>
+      <circle cx="55" cy="48" r="16" fill="#0d91b8"/><text x="88" y="56" font-size="23" font-weight="700" fill="#263746">Datenrate</text>
+      <circle cx="315" cy="48" r="16" fill="#17a98c"/><text x="348" y="56" font-size="23" font-weight="700" fill="#263746">BASE = Basisband</text>
+      <circle cx="680" cy="48" r="16" fill="#ef8b73"/><text x="713" y="56" font-size="23" font-weight="700" fill="#263746">PHY-Kennung</text>
+      <text x="55" y="105" font-size="21" fill="#526673">Die genaue Bedeutung ergibt sich aus der vollständigen Bezeichnung und dem Standard – nicht aus einem einzelnen Buchstaben.</text>
+    </g>
+  </g>
+</svg>

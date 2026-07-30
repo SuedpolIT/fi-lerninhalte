@@ -4,14 +4,16 @@ import type { ReadonlyHeaders } from 'next/dist/server/web/spec-extension/adapte
 
 export type LabUser = {
   id: number | string
+  collection: 'users'
   email?: string | null
-  role?: 'learner' | 'instructor' | 'admin' | null
+  role?: 'learner' | 'instructor' | null
   labsEnabled?: boolean | null
 }
 
 export async function getLabUser(requestHeaders: Headers | ReadonlyHeaders) {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: requestHeaders as Headers })
+  if (!user || user.collection !== 'users') return null
   return user as LabUser | null
 }
 
