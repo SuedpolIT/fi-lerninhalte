@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sitzungsfunktionen im OSI-Modell und in heutigen Anwendungen</title>
+  <desc id="desc">Klassische Aufgaben der Sitzungsschicht werden in modernen TCP-IP-Systemen häufig von Anwendungen, Anwendungsprotokollen, Sicherheitsprotokollen und Laufzeitumgebungen übernommen.</desc>
+  <rect width="1200" height="800" rx="24" fill="#f4f8fa"/>
+  <g font-family="Segoe UI,Arial">
+    <text x="60" y="68" font-size="32" font-weight="700" fill="#263f4d">Wo Sitzungsfunktionen heute liegen</text>
+    <text x="60" y="108" font-size="19" fill="#647780">OSI trennt die Aufgaben als Schicht 5. Praktische TCP/IP-Systeme verteilen sie auf mehrere Bausteine.</text>
+    <rect x="60" y="155" width="420" height="570" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="90" y="205" font-size="25" font-weight="700" fill="#0075aa">Klassische Sitzungsschicht</text>
+    <g font-size="19" font-weight="700" fill="#263f4d">
+      <rect x="90" y="240" width="360" height="66" rx="12" fill="#e7f2f5"/><text x="120" y="281">Sitzung auf- und abbauen</text>
+      <rect x="90" y="325" width="360" height="66" rx="12" fill="#e7f2f5"/><text x="120" y="366">Dialog und Senderecht steuern</text>
+      <rect x="90" y="410" width="360" height="66" rx="12" fill="#e7f2f5"/><text x="120" y="451">Synchronisationspunkte setzen</text>
+      <rect x="90" y="495" width="360" height="66" rx="12" fill="#e7f2f5"/><text x="120" y="536">Unterbrechung fortsetzen</text>
+      <rect x="90" y="580" width="360" height="66" rx="12" fill="#e7f2f5"/><text x="120" y="621">Dialogfehler melden</text>
+    </g>
+    <g fill="#d56b43">
+      <path d="M500 285H610V275L632 292L610 309V299H500Z"/>
+      <path d="M500 370H610V360L632 377L610 394V384H500Z"/>
+      <path d="M500 455H610V445L632 462L610 479V469H500Z"/>
+      <path d="M500 540H610V530L632 547L610 564V554H500Z"/>
+      <path d="M500 625H610V615L632 632L610 649V639H500Z"/>
+    </g>
+    <rect x="650" y="155" width="490" height="570" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="680" y="205" font-size="25" font-weight="700" fill="#d56b43">Typische heutige Umsetzung</text>
+    <g font-size="18" fill="#263f4d">
+      <rect x="680" y="240" width="430" height="66" rx="12" fill="#fff1e9"/><text x="705" y="269" font-weight="700">Anwendungsprotokoll und Serverzustand</text><text x="705" y="292" font-size="15" fill="#647780">z. B. Anmeldung, Token oder Sitzungs-ID</text>
+      <rect x="680" y="325" width="430" height="66" rx="12" fill="#fff1e9"/><text x="705" y="354" font-weight="700">Anwendungslogik</text><text x="705" y="377" font-size="15" fill="#647780">z. B. Sprecherrolle oder Transaktionsablauf</text>
+      <rect x="680" y="410" width="430" height="66" rx="12" fill="#fff1e9"/><text x="705" y="439" font-weight="700">Anwendung und Datenformat</text><text x="705" y="462" font-size="15" fill="#647780">z. B. Checkpoint oder bestätigter Offset</text>
+      <rect x="680" y="495" width="430" height="66" rx="12" fill="#fff1e9"/><text x="705" y="524" font-weight="700">Protokoll- oder Laufzeitfunktion</text><text x="705" y="547" font-size="15" fill="#647780">z. B. Wiederaufnahme nach Verbindungsabbruch</text>
+      <rect x="680" y="580" width="430" height="66" rx="12" fill="#fff1e9"/><text x="705" y="609" font-weight="700">Anwendungsfehler und Statuscodes</text><text x="705" y="632" font-size="15" fill="#647780">z. B. RPC-Fehler oder HTTP-Antwortstatus</text>
+    </g>
+    <rect x="265" y="748" width="670" height="34" rx="17" fill="#dce8ec"/>
+    <text x="600" y="771" font-size="16" font-weight="700" text-anchor="middle" fill="#315665">Die Aufgabe bleibt - nur die Zuordnung zu einer eigenen Schicht ist in der Praxis selten sichtbar.</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Access-Port, Trunk und 802.1Q-Tag</title>
+  <desc id="desc">Endgeräte senden ungetaggte Frames an Access-Ports. Ein Trunk transportiert mehrere VLANs anhand eines 802.1Q-Tags zwischen Switches.</desc>
+  <rect width="1200" height="820" rx="28" fill="#f4f8fa"/>
+  <text x="60" y="66" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#263f4d">Access-Port und 802.1Q-Trunk</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="70" y="135" width="215" height="100" rx="20" fill="#0b83ad"/>
+    <text x="178" y="177" font-size="23" font-weight="700" fill="#fff">Endgerät A</text><text x="178" y="207" font-size="17" fill="#dff5fb">VLAN 10</text>
+    <rect x="70" y="315" width="215" height="100" rx="20" fill="#df7048"/>
+    <text x="178" y="357" font-size="23" font-weight="700" fill="#fff">Endgerät B</text><text x="178" y="387" font-size="17" fill="#fff2eb">VLAN 20</text>
+    <rect x="400" y="160" width="190" height="230" rx="24" fill="#345e6e"/>
+    <text x="495" y="210" font-size="25" font-weight="700" fill="#fff">Switch 1</text>
+    <text x="495" y="247" font-size="17" fill="#d9e8ed">Access-Ports</text>
+    <text x="495" y="277" font-size="17" fill="#d9e8ed">ordnen VLAN zu</text>
+    <rect x="850" y="160" width="190" height="230" rx="24" fill="#345e6e"/>
+    <text x="945" y="210" font-size="25" font-weight="700" fill="#fff">Switch 2</text>
+    <text x="945" y="247" font-size="17" fill="#d9e8ed">Tag auswerten</text>
+    <text x="945" y="277" font-size="17" fill="#d9e8ed">und weiterleiten</text>
+  </g>
+  <path d="M285 185H400" stroke="#0b83ad" stroke-width="8" stroke-linecap="round"/>
+  <path d="M285 365H400" stroke="#df7048" stroke-width="8" stroke-linecap="round"/>
+  <path d="M590 275H850" stroke="#179f7a" stroke-width="14" stroke-linecap="round"/>
+  <text x="720" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#147f63">Trunk: VLAN 10 und 20</text>
+  <rect x="90" y="480" width="1020" height="265" rx="24" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+  <text x="125" y="528" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#315260">802.1Q fügt vier Byte zwischen Quell-MAC und EtherType/Länge ein</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">
+    <rect x="125" y="575" width="170" height="74" rx="10" fill="#dbe9ee"/><text x="210" y="620" font-size="18" fill="#284654">Ziel-MAC</text>
+    <rect x="300" y="575" width="170" height="74" rx="10" fill="#dbe9ee"/><text x="385" y="620" font-size="18" fill="#284654">Quell-MAC</text>
+    <rect x="475" y="575" width="125" height="74" rx="10" fill="#f4b544"/><text x="538" y="607" font-size="17" fill="#3c3423">TPID</text><text x="538" y="631" font-size="15" fill="#3c3423">0x8100</text>
+    <rect x="605" y="575" width="190" height="74" rx="10" fill="#179f7a"/><text x="700" y="607" font-size="17" fill="#fff">TCI</text><text x="700" y="631" font-size="15" fill="#e6fff7">PCP · DEI · VID</text>
+    <rect x="800" y="575" width="150" height="74" rx="10" fill="#dbe9ee"/><text x="875" y="607" font-size="16" fill="#284654">EtherType</text><text x="875" y="631" font-size="15" fill="#284654">/ Länge</text>
+    <rect x="955" y="575" width="120" height="74" rx="10" fill="#dbe9ee"/><text x="1015" y="620" font-size="18" fill="#284654">Daten</text>
+  </g>
+  <text x="700" y="692" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4f6874">VID: 12 Bit · Werte 1 bis 4094 nutzbar · 0 und 4095 reserviert</text>
+  <text x="600" y="785" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#315260">Am Access-Port ist der normale Endgeräteverkehr typischerweise ungetaggt.</text>
+</svg>

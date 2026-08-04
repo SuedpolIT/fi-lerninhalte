@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Entscheidungsweg einer zustandsbehafteten Firewall</title>
+  <desc id="desc">Ein Paket wird anhand von Zone, Zustand, Regelparametern und optionalen Anwendungsprüfungen bewertet, protokolliert und erlaubt oder verworfen.</desc>
+  <rect width="1200" height="900" rx="28" fill="#f4f8fa"/>
+  <text x="58" y="68" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#263f4d">Vom Paket zur Firewall-Entscheidung</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="425" y="112" width="350" height="82" rx="20" fill="#0b83ad"/>
+    <text x="600" y="147" font-size="22" font-weight="700" fill="#fff">Paket trifft an der Firewall ein</text><text x="600" y="175" font-size="16" fill="#dff5fb">Eingangszone und Schnittstelle</text>
+    <rect x="340" y="242" width="520" height="100" rx="20" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+    <text x="600" y="278" font-size="22" font-weight="700" fill="#315260">Verbindungszustand prüfen</text><text x="600" y="309" font-size="17" fill="#526b77">neu · aufgebaut · zugehörig · ungültig</text>
+    <rect x="240" y="390" width="720" height="118" rx="20" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+    <text x="600" y="427" font-size="22" font-weight="700" fill="#315260">Regelwerk von oben nach unten auswerten</text>
+    <text x="600" y="462" font-size="17" fill="#526b77">Quelle · Ziel · Dienst/Protokoll · Benutzer/Anwendung · Zeit · Richtung</text>
+    <text x="600" y="488" font-size="16" fill="#526b77">Die erste passende Regel bestimmt die Aktion.</text>
+    <rect x="340" y="556" width="520" height="100" rx="20" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+    <text x="600" y="592" font-size="22" font-weight="700" fill="#315260">Optionale vertiefte Prüfung</text><text x="600" y="623" font-size="17" fill="#526b77">Anwendung · IDS/IPS · Malware · URL · DLP</text>
+    <rect x="130" y="735" width="310" height="90" rx="20" fill="#179f7a"/>
+    <text x="285" y="773" font-size="23" font-weight="700" fill="#fff">Erlauben</text><text x="285" y="802" font-size="16" fill="#e5fff7">Sitzungszustand anlegen</text>
+    <rect x="760" y="735" width="310" height="90" rx="20" fill="#df7048"/>
+    <text x="915" y="773" font-size="23" font-weight="700" fill="#fff">Verwerfen / Zurückweisen</text><text x="915" y="802" font-size="16" fill="#fff2eb">gemäß Regel und Richtlinie</text>
+  </g>
+  <g fill="none" stroke="#315260" stroke-width="6" stroke-linecap="round">
+    <path d="M600 194V242"/><path d="M600 342V390"/><path d="M600 508V556"/><path d="M600 656V690H285V735"/><path d="M600 690H915V735"/>
+  </g>
+  <text x="600" y="865" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#315260">Entscheidung, Regelkennung und relevante Metadaten werden nachvollziehbar protokolliert.</text>
+</svg>

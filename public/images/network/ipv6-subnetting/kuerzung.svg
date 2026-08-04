@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d"><title id="t">IPv6-Adresse kürzen</title><desc id="d">Die vollständige Adresse wird in zwei eindeutigen Schritten gekürzt.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#17384a}.h{font-size:29px;font-weight:700}.l{font-size:22px;font-weight:700}.v{font-size:25px;font-family:Consolas,monospace}.box{fill:#f4faf9;stroke:#159f82;stroke-width:3}</style><rect width="1200" height="520" rx="22" fill="#fff"/><text x="55" y="58" class="h">IPv6-Adressen eindeutig kürzen</text>
+<rect class="box" x="55" y="95" width="1090" height="100" rx="12"/><text x="85" y="130" class="l">1 · Vollständige Schreibweise</text><text x="600" y="174" text-anchor="middle" class="v">2001:0db8:0000:0000:0000:8a2e:0070:7344</text>
+<path d="M594 202h12v40h14l-20 25-20-25h14z" fill="#0d84a5"/>
+<rect class="box" x="55" y="274" width="1090" height="90" rx="12"/><text x="85" y="309" class="l">2 · Führende Nullen je Hextet entfernen</text><text x="600" y="349" text-anchor="middle" class="v">2001:db8:0:0:0:8a2e:70:7344</text>
+<path d="M594 371h12v40h14l-20 25-20-25h14z" fill="#0d84a5"/>
+<rect x="250" y="443" width="700" height="58" rx="12" fill="#17384a"/><text x="600" y="481" text-anchor="middle" style="font:700 27px Consolas,monospace;fill:#fff">2001:db8::8a2e:70:7344</text>
+</svg>

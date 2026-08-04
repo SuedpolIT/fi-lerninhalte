@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">DHCPv4 DORA-Ablauf</title><desc id="desc">Client und DHCP-Server tauschen Discover, Offer, Request und Acknowledgement aus. Ein Relay kann Broadcast-Domänen überbrücken.</desc>
+  <rect width="1200" height="820" rx="24" fill="#f4f8fa"/>
+  <g font-family="Segoe UI,Arial">
+    <text x="60" y="68" font-size="32" font-weight="700" fill="#263f4d">DHCPv4: vom unkonfigurierten Client zum Lease</text>
+    <rect x="90" y="125" width="260" height="76" rx="14" fill="#0075aa"/><text x="220" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Client · UDP 68</text>
+    <rect x="850" y="125" width="260" height="76" rx="14" fill="#315665"/><text x="980" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Server · UDP 67</text>
+    <line x1="220" y1="201" x2="220" y2="730" stroke="#8ea5ae" stroke-width="4"/><line x1="980" y1="201" x2="980" y2="730" stroke="#8ea5ae" stroke-width="4"/>
+    <g fill="#d56b43"><path d="M240 260H940V250L965 270L940 290V280H240Z"/><path d="M960 370H260V360L235 380L260 400V390H960Z"/><path d="M240 480H940V470L965 490L940 510V500H240Z"/><path d="M960 590H260V580L235 600L260 620V610H960Z"/></g>
+    <g text-anchor="middle" fill="#263f4d"><text x="600" y="246" font-size="20" font-weight="700">1. DHCPDISCOVER</text><text x="600" y="335" font-size="16" fill="#647780">Client sucht verfügbare DHCP-Server</text><text x="600" y="356" font-size="20" font-weight="700">2. DHCPOFFER</text><text x="600" y="445" font-size="16" fill="#647780">Server bietet Adresse, Lease und Optionen an</text><text x="600" y="466" font-size="20" font-weight="700">3. DHCPREQUEST</text><text x="600" y="555" font-size="16" fill="#647780">Client wählt ein Angebot und nennt den Server</text><text x="600" y="576" font-size="20" font-weight="700">4. DHCPACK</text></g>
+    <rect x="330" y="660" width="540" height="94" rx="18" fill="#e7f2f5"/><text x="600" y="697" text-anchor="middle" font-size="20" font-weight="700" fill="#159a75">Lease aktiv</text><text x="600" y="726" text-anchor="middle" font-size="16" fill="#647780">Adresse, Präfix, Gateway, DNS und weitere Optionen anwenden</text>
+    <text x="600" y="790" text-anchor="middle" font-size="16" font-weight="700" fill="#315665">Ein DHCP-Relay leitet Nachrichten zwischen Clientnetz und entferntem Server weiter.</text>
+  </g>
+</svg>

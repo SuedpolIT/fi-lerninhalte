@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react'
 
 type Props = { learningPath: 'hardwaregrundlagen' | 'netzwerkgrundlagen'; slug: string; title: string }
 
+export const lessonProgressEvent = 'lesson-progress-updated'
+
 export function LessonProgressControl({ learningPath, slug, title }: Props) {
   const pathname = usePathname()
   const [authenticated, setAuthenticated] = useState<boolean | null>(null)
@@ -21,10 +23,24 @@ export function LessonProgressControl({ learningPath, slug, title }: Props) {
     return () => { active = false }
   }, [learningPath, slug])
 
+  useEffect(() => {
+    function updateFromPage(event: Event) {
+      const detail = (event as CustomEvent<{ learningPath: Props['learningPath']; slug: string; completed: boolean }>).detail
+      if (detail?.learningPath === learningPath && detail.slug === slug) setCompleted(detail.completed)
+    }
+    window.addEventListener(lessonProgressEvent, updateFromPage)
+    return () => window.removeEventListener(lessonProgressEvent, updateFromPage)
+  }, [learningPath, slug])
+
   async function toggle() {
     setPending(true)
     const response = await fetch('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: learningPath, slug, completed: !completed }) })
-    if (response.ok) { const data = await response.json(); setCompleted(Boolean(data.record?.completed)) }
+    if (response.ok) {
+      const data = await response.json()
+      const nextCompleted = Boolean(data.record?.completed)
+      setCompleted(nextCompleted)
+      window.dispatchEvent(new CustomEvent(lessonProgressEvent, { detail: { learningPath, slug, completed: nextCompleted } }))
+    }
     setPending(false)
   }
 

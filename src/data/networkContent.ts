@@ -2118,4 +2118,2507 @@ export const networkContent: Record<string, ReviewedLessonContent> = {
       { label: 'IEEE 802.1: Spanning-Tree-MIB und aktuelle Verwaltungsobjekte', url: 'https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-202211080000Z.mib' },
     ],
   },
+  '4-1-uebersicht-network-layer': {
+    reviewedOn: '3. August 2026',
+    intro: 'Die Vermittlungsschicht verbindet unterschiedliche IP-Netze zu einem gemeinsamen Kommunikationsweg. Sie verwendet logische Adressen, wählt für jedes Paket einen nächsten Übertragungsschritt und begrenzt seine Lebensdauer im Netz. Router arbeiten dabei abschnittsweise: Sie entfernen den empfangenen Layer-2-Frame, prüfen das IP-Paket und kapseln es für den nächsten Link neu. IP stellt grundsätzlich einen verbindungslosen Best-Effort-Dienst bereit; zuverlässige Ende-zu-Ende-Übertragung ist Aufgabe höherer Schichten.',
+    sections: [
+      { heading: 'Schicht 3 zwischen lokalem Link und Ende-zu-Ende-Transport', image: { src: '/images/network/network-layer/schicht-3-position.svg', alt: 'Vermittlungsschicht zwischen Transportschicht und Sicherungsschicht mit Segment, IP-Paket und Frame', caption: 'Die Transportschicht liefert ihre Daten an IP. Für jeden einzelnen Link wird das IP-Paket in einen passenden Layer-2-Frame gekapselt.' }, paragraphs: [
+        'Die Protokolldateneinheit der Vermittlungsschicht wird Paket beziehungsweise bei IP auch Datagramm genannt. Sie enthält unter anderem logische Quell- und Zieladressen. Anders als eine MAC-Adresse gilt eine IP-Adresse nicht nur auf einem einzelnen Ethernet-Link, sondern ermöglicht die hierarchische Einordnung in Netze und Präfixe.',
+        'Ein Endsystem erzeugt und empfängt IP-Pakete. Ein Router leitet Pakete zwischen Netzen weiter. Dabei bleibt das eigentliche IP-Ziel grundsätzlich gleich, während sich die lokale Layer-2-Kapselung an jedem Link ändert. Transportprotokolle wie TCP und UDP liegen oberhalb von IP und werden in Kapitel 5 behandelt.',
+      ], table: {
+        headers: ['Ebene', 'Dateneinheit', 'Adressierung und Aufgabe'],
+        rows: [
+          ['Schicht 4 - Transport', 'TCP-Segment / UDP-Datagramm', 'Ports und Kommunikation zwischen Anwendungen'],
+          ['Schicht 3 - Vermittlung', 'IP-Paket / IP-Datagramm', 'Logische Adressen und Weiterleitung zwischen Netzen'],
+          ['Schicht 2 - Sicherung', 'Frame', 'Lokale Zustellung auf dem jeweiligen Link'],
+          ['Schicht 1 - Bitübertragung', 'Bits / Symbole', 'Übertragung als elektrisches, optisches oder Funksignal'],
+        ],
+      } },
+      { heading: 'Kernaufgaben der Vermittlungsschicht', paragraphs: [
+        'Schicht 3 schafft eine gemeinsame, medienunabhängige Adressierungs- und Weiterleitungsebene. Ein IP-Paket kann nacheinander über Ethernet, WLAN, Glasfaser- oder Provider-Links transportiert werden, ohne dass IP jedes physische Medium selbst beschreiben muss.',
+      ], table: {
+        headers: ['Aufgabe', 'Bedeutung in der Praxis'],
+        rows: [
+          ['Logische Adressierung', 'Quell- und Zielsystem über IPv4- oder IPv6-Adresse sowie Netzpräfix einordnen'],
+          ['Lokale oder entfernte Zustellung', 'Entscheiden, ob das Ziel direkt erreichbar ist oder ein Router als Next Hop benötigt wird'],
+          ['Forwarding', 'Ein einzelnes Paket anhand der Weiterleitungstabelle zum passenden Ausgang weitergeben'],
+          ['Routing', 'Wege und Präfixe statisch oder mit Routingprotokollen ermitteln und in Tabellen bereitstellen'],
+          ['Lebensdauer begrenzen', 'TTL bei IPv4 beziehungsweise Hop Limit bei IPv6 an jedem Router vermindern'],
+          ['Paketgröße behandeln', 'MTU des nächsten Links beachten und zu große Pakete abhängig von IP-Version und Kennzeichnung behandeln'],
+          ['Steuer- und Fehlermeldungen', 'Mit ICMP beispielsweise Nichterreichbarkeit, Zeitüberschreitung oder Paketgrößenprobleme melden'],
+          ['Verkehrskennzeichnung', 'Felder wie DSCP und ECN für priorisierte Behandlung beziehungsweise Überlastungssignale bereitstellen'],
+        ],
+      } },
+      { heading: 'Ein IP-Paket über mehrere Netze', image: { src: '/images/network/network-layer/paketweg-router.svg', alt: 'Ein IP-Paket läuft von Client A über zwei Router zu Server B; die IP-Adressen bleiben erhalten und die Link-Layer-Adressen wechseln an jedem Abschnitt', caption: 'Jeder Router erzeugt für den nächsten Link einen neuen Frame. Quell- und Ziel-IP bleiben ohne Adressumsetzung gleich; TTL beziehungsweise Hop Limit sinkt an jedem Router.' }, paragraphs: [
+        'Der sendende Host vergleicht die Zieladresse mit seinem eigenen Netzpräfix. Befindet sich das Ziel nicht im direkt angeschlossenen Netz, sendet er den Frame an den auf diesem Link erreichbaren Next Hop - gewöhnlich das Default Gateway. Das IP-Paket bleibt als Nutzlast im Frame erhalten.',
+        'Der Router entfernt die empfangene Link-Layer-Kapselung, prüft den IP-Header und sucht den nächsten Weg. Vor dem Weiterleiten vermindert er TTL beziehungsweise Hop Limit. Danach ermittelt er die für den Ausgangslink benötigte lokale Zieladresse und erzeugt einen neuen Frame. Ein Router übersetzt dabei nicht allgemein ein Protokoll in ein anderes; Funktionen wie NAT oder Tunnel sind zusätzliche, getrennt zu betrachtende Mechanismen.',
+      ], bullets: [
+        'IP-Quell- und Zieladresse beschreiben die Ende-zu-Ende-Kommunikation und bleiben bei normalem Routing erhalten.',
+        'MAC- oder andere Link-Layer-Adressen gelten nur für den jeweiligen Übertragungsabschnitt.',
+        'TTL beziehungsweise Hop Limit verhindert, dass ein Paket bei einer Routing-Schleife unbegrenzt weiterläuft.',
+        'Jeder Link kann eine andere MTU und eine andere Sicherungsschicht verwenden.',
+      ] },
+      { heading: 'Forwarding und Routing sind nicht dasselbe', image: { src: '/images/network/network-layer/forwarding-routing.svg', alt: 'Routing stellt Präfixwege bereit, während Forwarding für ein Zielpräfix den spezifischsten passenden Eintrag und den nächsten Hop auswählt', caption: 'Routing füllt die Wissensbasis. Forwarding nutzt sie für jedes Paket und bevorzugt den längsten passenden Präfixeintrag.' }, paragraphs: [
+        'Forwarding bezeichnet die unmittelbare Entscheidung für ein empfangenes Paket. Der Router vergleicht die Zieladresse mit seinen Präfixeinträgen und verwendet normalerweise den spezifischsten passenden Eintrag - den Longest Prefix Match. Fehlt ein genauerer Weg, kann eine Default Route verwendet werden. Ohne passenden Eintrag wird das Paket verworfen und gegebenenfalls eine ICMP-Meldung erzeugt.',
+        'Routing bezeichnet dagegen das Ermitteln und Verwalten von Wegen. Direkt angeschlossene Netze entstehen durch die Interface-Konfiguration. Statische Routen werden administrativ festgelegt. Dynamische Routingprotokolle tauschen Erreichbarkeitsinformationen aus und können auf Topologieänderungen reagieren. Die Auswahl zwischen mehreren angebotenen Wegen hängt von Protokoll, Metrik und administrativer Richtlinie ab; eine ausführliche Behandlung folgt in 4.7.',
+      ], table: {
+        headers: ['Begriff', 'Zeitpunkt', 'Ergebnis'],
+        rows: [
+          ['Routing', 'Beim Aufbau und bei Änderungen der Netzsicht', 'Geeignete Präfixwege werden ermittelt und in die Routinginformation übernommen.'],
+          ['Forwarding', 'Für jedes zu verarbeitende Paket', 'Ausgang, Next Hop und weitere Behandlung werden festgelegt.'],
+          ['Statische Route', 'Nach administrativer Konfiguration', 'Vorhersehbarer Weg; reagiert nicht selbstständig auf jede Topologieänderung.'],
+          ['Dynamische Route', 'Nach Austausch durch ein Routingprotokoll', 'Kann nach Neuberechnung an eine geänderte Erreichbarkeit angepasst werden.'],
+        ],
+      } },
+      { heading: 'IP arbeitet verbindungslos und nach dem Best-Effort-Prinzip', paragraphs: [
+        'IPv4 und IPv6 bauen vor dem Senden gewöhnlicher Pakete keine virtuelle Verbindung durch alle Router auf. Jedes Paket wird anhand des aktuell verfügbaren Zustands weitergeleitet. Aufeinanderfolgende Pakete können deshalb grundsätzlich unterschiedliche Wege nehmen.',
+        'Best Effort bedeutet, dass IP keine Garantie für Zustellung, Reihenfolge, Verzögerung oder Bandbreite gibt. Pakete können bei Fehlern, fehlenden Routen, abgelaufener Lebensdauer, Filterregeln oder Überlastung verworfen werden. Zuverlässigkeit, Wiederholung und Ende-zu-Ende-Flusskontrolle werden bei Bedarf von höheren Schichten oder der Anwendung bereitgestellt.',
+      ], table: {
+        headers: ['Funktion', 'Schicht 3 stellt sie bereit?', 'Einordnung'],
+        rows: [
+          ['Adressierung und Weiterleitung zwischen Netzen', 'Ja', 'Kernaufgabe von IPv4 und IPv6'],
+          ['Garantierte Zustellung und Reihenfolge', 'Nein', 'Kann beispielsweise TCP oberhalb von IP bereitstellen.'],
+          ['Ende-zu-Ende-Flusskontrolle', 'Nein', 'Nicht mit DSCP, ECN, Queuing oder lokaler Link-Flusskontrolle verwechseln.'],
+          ['Allgemeine Protokollübersetzung', 'Nein', 'NAT, Proxy, Gateway oder Tunnel sind zusätzliche Funktionen mit eigenem Zweck.'],
+          ['Abrechnung von Verbindungsdauer oder Tarifen', 'Nein', 'Provider können Verkehr messen und abrechnen; dies ist keine Grundfunktion des IP-Forwardings.'],
+        ],
+      } },
+      { heading: 'MTU, Fragmentierung und Path MTU Discovery', image: { src: '/images/network/network-layer/mtu-fragmentierung.svg', alt: 'Vergleich: Ein zu großes IPv4-Paket kann abhängig vom DF-Bit fragmentiert werden, bei IPv6 meldet der Router Packet Too Big und nur der Sender passt die Paketgröße an', caption: 'IPv4 und IPv6 behandeln zu große Pakete unterschiedlich. Heute sollte der Sender eine für den gesamten Pfad geeignete Paketgröße ermitteln.' }, paragraphs: [
+        'Die Maximum Transmission Unit, MTU, begrenzt die Größe des IP-Pakets, das ein Link ohne Zerlegung transportieren kann. Ist ein Paket für den nächsten Link zu groß, muss es kleiner gesendet, fragmentiert oder verworfen werden. Fragmentierung erhöht Aufwand und Fehleranfälligkeit, weil der Verlust eines Fragments das gesamte ursprüngliche Paket unbrauchbar machen kann.',
+        'Bei IPv4 kann ein Router ein Paket fragmentieren, sofern das Don\'t-Fragment-Bit dies nicht verbietet. Ist DF gesetzt, verwirft der Router das Paket und sollte eine passende ICMP-Meldung senden. Bei IPv6 fragmentieren Router grundsätzlich nicht; sie senden ICMPv6 Packet Too Big zurück. Nur der IPv6-Quellknoten darf bei Bedarf einen Fragment-Header verwenden. Path MTU Discovery beziehungsweise Packetization Layer PMTUD hilft dem Sender, eine geeignete Größe zu bestimmen.',
+      ], table: {
+        headers: ['Eigenschaft', 'IPv4', 'IPv6'],
+        rows: [
+          ['Fragmentierung durch Router', 'Möglich, wenn DF nicht gesetzt ist', 'Nicht zulässig'],
+          ['Rückmeldung bei zu großem Paket', 'ICMP Destination Unreachable - Fragmentation Needed', 'ICMPv6 Packet Too Big'],
+          ['Fragmentierung durch Sender', 'Möglich', 'Möglich über Fragment Extension Header'],
+          ['Empfohlene Praxis', 'Passende Path MTU ermitteln und Routerfragmentierung vermeiden', 'Path MTU ermitteln; Paketgröße am Sender anpassen'],
+        ],
+      } },
+      { heading: 'Protokolle und Hilfsfunktionen einordnen', table: {
+        headers: ['Protokoll / Funktion', 'Aufgabe', 'Heutige Einordnung'],
+        rows: [
+          ['IPv4', 'Verbindungslose Paketübertragung mit 32-Bit-Adressen', 'Weiterhin sehr verbreitet; Adressaufbau und Subnetting folgen in 4.2.'],
+          ['IPv6', 'Verbindungslose Paketübertragung mit 128-Bit-Adressen', 'Aktueller Internetstandard neben IPv4; Details folgen in 4.3.'],
+          ['ICMP / ICMPv6', 'Steuer-, Fehler- und Diagnosemeldungen', 'Für korrekten Betrieb wichtig; nicht pauschal vollständig blockieren.'],
+          ['ARP', 'IPv4-Adresse auf lokale Link-Layer-Adresse abbilden', 'Wirkt an der Grenze zwischen Schicht 2 und 3; ausführlich in 4.5.'],
+          ['Neighbor Discovery', 'IPv6-Nachbarschaft, Routererkennung und weitere lokale Funktionen', 'Basiert auf ICMPv6 und übernimmt unter anderem die Rolle von ARP.'],
+          ['IPsec', 'Authentisierung und/oder Verschlüsselung von IP-Verkehr', 'Optionaler Sicherheitsmechanismus auf der Internetebene; Einsatz und Betriebsart müssen geplant werden.'],
+          ['IPX', 'Historische verbindungslose Paketvermittlung in Novell-NetWare-Netzen', 'Legacy-Protokoll; für neue IP-Netze nicht mehr relevant.'],
+        ],
+      } },
+      { heading: 'Fehlersuche auf Schicht 3', paragraphs: [
+        'Die Prüfung beginnt beim betroffenen Host und folgt dem tatsächlichen Paketweg. Ein erfolgreicher Linktest beweist nur die lokale physische Verbindung. Umgekehrt ist ein fehlgeschlagener Ping kein eindeutiger Beweis für fehlende Erreichbarkeit, weil ICMP gefiltert oder am Ziel deaktiviert sein kann.',
+      ], table: {
+        headers: ['Prüfschritt', 'Leitfrage'],
+        rows: [
+          ['1. Lokale Konfiguration', 'Sind IP-Adresse, Präfixlänge, Default Gateway und gegebenenfalls DNS plausibel?'],
+          ['2. Direktes Netz', 'Ist ein Ziel im eigenen Präfix direkt erreichbar und funktioniert die lokale Nachbarschaftsauflösung?'],
+          ['3. Gateway', 'Ist der konfigurierte Router auf dem lokalen Link erreichbar?'],
+          ['4. Routingtabelle', 'Existiert ein passender, aktiver Präfixeintrag und welcher Next Hop wird gewählt?'],
+          ['5. Paketweg', 'An welchem Hop endet die Weiterleitung und gibt es ICMP-Fehlermeldungen?'],
+          ['6. MTU', 'Scheitern nur große Pakete oder Protokolle wegen unterdrückter Packet-Too-Big-Meldungen?'],
+          ['7. Richtlinien', 'Verwirft eine Firewall, ACL, NAT-Regel oder Sicherheitsrichtlinie den Verkehr?'],
+          ['8. Rückweg', 'Existiert auch für die Antwort ein gültiger Weg zum ursprünglichen Sender?'],
+        ],
+      }, bullets: ['Hilfsmittel abhängig vom Betriebssystem: Adress- und Routentabelle anzeigen, Nachbartabelle prüfen, ping, traceroute beziehungsweise tracert sowie Paketmitschnitt.', 'Messpunkt und Richtung dokumentieren: Ein Paket kann den Hinweg passieren und am Rückweg scheitern.', 'ICMP-Meldungen, Interface-Zähler und Routingzustand gemeinsam auswerten.'] },
+    ],
+    notes: [
+      'IP wird als verbindungsloser Best-Effort-Dienst ohne virtuelle Ende-zu-Ende-Verbindung eingeordnet.',
+      'Forwarding eines einzelnen Pakets und Routing als Aufbau der Wegkenntnis werden klar getrennt.',
+      'Die Layer-2-Kapselung wechselt pro Link, während die IP-Endpunkte bei normalem Routing erhalten bleiben.',
+      'Ende-zu-Ende-Flusskontrolle, garantierte Zustellung und Abrechnung werden nicht als Kernfunktionen der Vermittlungsschicht dargestellt.',
+      'IPv4- und IPv6-Fragmentierung werden nach ihren unterschiedlichen heutigen Regeln erklärt.',
+      'IPv4, IPv6, ICMP, Neighbor Discovery und IPsec ergänzen die historische Einordnung von IPX.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 791 - Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791.html' },
+      { label: 'RFC Editor: RFC 1812 - Requirements for IPv4 Routers', url: 'https://www.rfc-editor.org/rfc/rfc1812.html' },
+      { label: 'RFC Editor: RFC 8200 - Internet Protocol, Version 6', url: 'https://www.rfc-editor.org/rfc/rfc8200.html' },
+      { label: 'RFC Editor: RFC 8201 - Path MTU Discovery for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc8201.html' },
+      { label: 'RFC Editor: RFC 4443 - ICMPv6', url: 'https://www.rfc-editor.org/rfc/rfc4443.html' },
+      { label: 'RFC Editor: RFC 8900 - IP Fragmentation Considered Fragile', url: 'https://www.rfc-editor.org/rfc/rfc8900.html' },
+    ],
+  },
+  '4-2-ipv4-aufbau-subnetting': {
+    reviewedOn: '3. August 2026',
+    intro: 'Eine IPv4-Adresse besteht aus 32 Bit und wird üblicherweise als vier dezimale Oktette geschrieben. Erst die Präfixlänge legt fest, welche Bits das Netz und welche Bits die Adressen innerhalb dieses Netzes beschreiben. Subnetting teilt einen zusammenhängenden Adressblock in kleinere, präzise planbare Präfixe. Diese Lernseite führt von der Binärdarstellung über CIDR und Subnetzmasken bis zur vollständigen Berechnung von Netzadresse, Broadcast und nutzbarem Adressbereich.',
+    sections: [
+      { heading: 'Eine IPv4-Adresse besteht aus 32 Bit', image: { src: '/images/network/ipv4-subnetting/ipv4-binaer.svg', alt: 'Die IPv4-Adresse 192.168.178.1 wird in vier Oktette und ihre 32 Binärstellen zerlegt', caption: 'Jedes Oktett enthält acht Bit mit den Stellenwerten 128 bis 1. Die Punkte gehören nur zur lesbaren Dezimalschreibweise.' }, paragraphs: [
+        'IPv4 verwendet einen 32 Bit großen Adressraum. Die gebräuchliche Dotted-Decimal-Schreibweise teilt diese 32 Bit in vier Oktette zu je acht Bit. Ein Oktett kann binär Werte von 00000000 bis 11111111 und damit dezimal Werte von 0 bis 255 darstellen.',
+        'Die Adresse allein verrät noch nicht zuverlässig, wo der Netzanteil endet. Dafür wird eine Präfixlänge von /0 bis /32 beziehungsweise eine gleichwertige Subnetzmaske benötigt. 192.168.178.1/24 und 192.168.178.1/27 enthalten dieselbe Adresse, gehören aber zu unterschiedlich großen Netzen.',
+      ], table: {
+        headers: ['Oktett', 'Binär', 'Dezimal'],
+        rows: [
+          ['1', '11000000', '192'],
+          ['2', '10101000', '168'],
+          ['3', '10110010', '178'],
+          ['4', '00000001', '1'],
+        ],
+      } },
+      { heading: 'Binär und dezimal sicher umrechnen', paragraphs: [
+        'In einem Oktett besitzen die Bitstellen von links nach rechts die Werte 128, 64, 32, 16, 8, 4, 2 und 1. Ein gesetztes Bit trägt seinen Stellenwert zur Summe bei. Für 11000000 werden 128 und 64 addiert; das Ergebnis ist 192. Für 10110010 ergeben 128 + 32 + 16 + 2 den Wert 178.',
+        'Für die Rückrichtung wird eine Dezimalzahl in passende Stellenwerte zerlegt. Bei 137 wird zunächst 128 verwendet, Rest 9. Danach passen 8 und 1. Das Binärmuster lautet deshalb 10001001. Führende Nullen müssen innerhalb eines Oktetts mitgeschrieben werden.',
+      ], table: {
+        headers: ['Stellenwert', '128', '64', '32', '16', '8', '4', '2', '1'],
+        rows: [
+          ['Bitmuster für 137', '1', '0', '0', '0', '1', '0', '0', '1'],
+          ['Beitrag', '128', '0', '0', '0', '8', '0', '0', '1'],
+        ],
+      }, bullets: ['Kontrolle: Die Summe aller acht Stellenwerte ist 255.', 'Jedes Oktett immer mit acht Bit darstellen.', 'Binärgruppen und Dezimaloktette in derselben Reihenfolge von links nach rechts lesen.'] },
+      { heading: 'Präfix, Netzanteil und Hostanteil', image: { src: '/images/network/ipv4-subnetting/praefix-hostanteil.svg', alt: 'Die Adresse 10.213.137.24 mit Präfix /27 wird in 27 Netzbits und 5 Hostbits aufgeteilt', caption: 'Bei /27 gehören 27 Bit zum Präfix. Die verbleibenden fünf Hostbits ergeben 32 Adressen pro Subnetz.' }, paragraphs: [
+        'Die Zahl hinter dem Schrägstrich gibt die Anzahl der von links beginnenden Netzbits an. Bei /27 sind die ersten 27 Bit Netzanteil und die letzten 5 Bit Hostanteil. Die entsprechende Subnetzmaske enthält deshalb 27 Einsen gefolgt von 5 Nullen: 255.255.255.224.',
+        'Eine gültige Subnetzmaske besteht aus einem zusammenhängenden Block von Einsen und danach einem zusammenhängenden Block von Nullen. Eine Maske wie 255.0.255.0 ist keine gewöhnliche CIDR-Subnetzmaske, weil ihre gesetzten Bits nicht zusammenhängend sind.',
+      ], table: {
+        headers: ['Größe', 'Berechnung bei /27', 'Ergebnis'],
+        rows: [
+          ['Netzbits', 'Präfixlänge', '27'],
+          ['Hostbits', '32 - 27', '5'],
+          ['Adressen pro Block', '2 hoch 5', '32'],
+          ['Maske', '27 Einsen, danach 5 Nullen', '255.255.255.224'],
+        ],
+      } },
+      { heading: 'Netzklassen sind historische Orientierung', paragraphs: [
+        'Frühe IPv4-Netze wurden anhand führender Bits in feste Klassen eingeteilt. Klasse A verwendete standardmäßig /8, Klasse B /16 und Klasse C /24. Das führte besonders bei mittelgroßen Organisationen zu großer Verschwendung: Ein Klasse-C-Netz war mit 254 nutzbaren Adressen oft zu klein, ein Klasse-B-Netz mit 65.534 nutzbaren Adressen viel zu groß.',
+        'CIDR ersetzte diese starre Zuteilung in den 1990er-Jahren. Heute muss eine Präfixlänge ausdrücklich angegeben werden; aus dem ersten Oktett darf keine aktuelle Subnetzmaske abgeleitet werden. Die Klassen bleiben für historische Dokumentation und ältere Prüfungsbegriffe relevant.',
+      ], table: {
+        headers: ['Historische Klasse', 'Adressbereich nach führenden Bits', 'Standardmaske', 'Heutige Einordnung'],
+        rows: [
+          ['A', '0.0.0.0 bis 127.255.255.255', '/8 - 255.0.0.0', 'Historisch; 0.0.0.0/8 und 127.0.0.0/8 besitzen Sonderrollen.'],
+          ['B', '128.0.0.0 bis 191.255.255.255', '/16 - 255.255.0.0', 'Historisch; keine heutige automatische Maskenableitung.'],
+          ['C', '192.0.0.0 bis 223.255.255.255', '/24 - 255.255.255.0', 'Historisch; /24 ist nur eine mögliche Präfixlänge.'],
+          ['D', '224.0.0.0 bis 239.255.255.255', 'keine Hostnetzklasse', 'IPv4-Multicast; Vertiefung in 4.4.'],
+          ['E', '240.0.0.0 bis 255.255.255.255', 'keine Hostnetzklasse', 'Sonder- beziehungsweise reservierter Bereich; einzelne Werte besitzen eigene Bedeutung.'],
+        ],
+      } },
+      { heading: 'CIDR-Größen und nutzbare Adressen', paragraphs: [
+        'Ein Präfix /n enthält 32 - n Hostbits und damit insgesamt 2 hoch (32 - n) Adressen. In einem üblichen IPv4-Subnetz mit Broadcast werden die vollständig auf null gesetzten Hostbits als Netzadresse und die vollständig auf eins gesetzten Hostbits als Broadcastadresse reserviert. Für Präfixe bis /30 ergibt sich deshalb gewöhnlich: nutzbare Hostadressen = Gesamtadressen - 2.',
+        'Die pauschale Subtraktion von zwei gilt nicht für jeden Präfix. Ein /31 kann nach RFC 3021 zwei Endpunkte einer Punkt-zu-Punkt-Verbindung adressieren, ohne Netz- und Broadcastadresse zu verschwenden. Ein /32 bezeichnet genau eine einzelne Adresse beziehungsweise Hostroute.',
+      ], table: {
+        headers: ['Präfix', 'Subnetzmaske', 'Adressen', 'Typisch nutzbar'],
+        rows: [
+          ['/16', '255.255.0.0', '65.536', '65.534'],
+          ['/20', '255.255.240.0', '4.096', '4.094'],
+          ['/22', '255.255.252.0', '1.024', '1.022'],
+          ['/23', '255.255.254.0', '512', '510'],
+          ['/24', '255.255.255.0', '256', '254'],
+          ['/25', '255.255.255.128', '128', '126'],
+          ['/26', '255.255.255.192', '64', '62'],
+          ['/27', '255.255.255.224', '32', '30'],
+          ['/28', '255.255.255.240', '16', '14'],
+          ['/29', '255.255.255.248', '8', '6'],
+          ['/30', '255.255.255.252', '4', '2'],
+          ['/31', '255.255.255.254', '2', '2 auf geeigneter Punkt-zu-Punkt-Verbindung'],
+          ['/32', '255.255.255.255', '1', '1 einzelne Adresse / Hostroute'],
+        ],
+      } },
+      { heading: 'Private und besondere IPv4-Bereiche', paragraphs: [
+        'Nicht jede syntaktisch gültige IPv4-Adresse ist eine weltweit routbare Unicastadresse. RFC 1918 reserviert drei Bereiche für private Netze. Darüber hinaus führt IANA weitere Sonderbereiche mit jeweils genau festgelegtem Zweck. Eine private Adresse ist nicht automatisch sicher; Filterung, Segmentierung und Zugriffskontrolle bleiben erforderlich.',
+      ], table: {
+        headers: ['Präfix', 'Zweck', 'Wichtige Einordnung'],
+        rows: [
+          ['10.0.0.0/8', 'Private Netze', 'Nicht im öffentlichen Internet geroutet'],
+          ['172.16.0.0/12', 'Private Netze', 'Umfasst 172.16.0.0 bis 172.31.255.255'],
+          ['192.168.0.0/16', 'Private Netze', 'Häufig in Heim- und Unternehmensnetzen'],
+          ['127.0.0.0/8', 'Loopback', 'Bezeichnet das lokale System; 127.0.0.1 ist das bekannteste Beispiel.'],
+          ['169.254.0.0/16', 'Link Local', 'Automatische lokale Adressierung; nicht durch Router weiterleiten'],
+          ['100.64.0.0/10', 'Shared Address Space', 'Für Carrier-Grade NAT zwischen Provider und Teilnehmer'],
+          ['192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24', 'Dokumentation', 'Für Beispiele und Dokumentation statt realer fremder Adressen'],
+          ['224.0.0.0/4', 'Multicast', 'Keine gewöhnlichen Unicast-Hostadressen'],
+          ['255.255.255.255/32', 'Limited Broadcast', 'Broadcast im lokalen Netz; nicht weiterleiten'],
+        ],
+      } },
+      { heading: 'Subnetting in fünf Schritten', paragraphs: [
+        'Eine zuverlässige Berechnung arbeitet mit Präfix und Blockgröße statt mit geratenen Netzklassen. Die Blockgröße im interessanten Oktett ergibt sich aus 256 minus dem Maskenwert dieses Oktetts. Bei /27 lautet das letzte Maskenoktett 224, also beträgt die Blockgröße 32. Die Netze beginnen bei 0, 32, 64, 96 und so weiter.',
+      ], table: {
+        headers: ['Schritt', 'Vorgehen'],
+        rows: [
+          ['1. Maske bestimmen', 'Präfix in 32 zusammenhängende Maskenbits und anschließend in Dezimaloktette umwandeln.'],
+          ['2. Blockgröße bestimmen', 'Im ersten Maskenoktett ungleich 255 und 0: 256 - Maskenwert.'],
+          ['3. Netzadresse finden', 'Den zur IP gehörenden Blockanfang bestimmen oder IP bitweise mit der Maske UND-verknüpfen.'],
+          ['4. Broadcast bestimmen', 'Letzte Adresse unmittelbar vor dem nächsten Block; alle Hostbits auf 1 setzen.'],
+          ['5. Hostbereich prüfen', 'Bei gewöhnlichen Broadcastnetzen erste Adresse = Netz + 1, letzte = Broadcast - 1.'],
+        ],
+      }, bullets: ['Netzadresse: IP-Adresse bitweise UND Subnetzmaske', 'Broadcast: Netzadresse mit allen Hostbits auf 1', 'Anzahl gleich großer Subnetze: 2 hoch zusätzlich verwendete Netzbits', 'Adressen je Subnetz: 2 hoch verbleibende Hostbits'] },
+      { heading: 'Beispiel 1: 10.213.137.24/27', image: { src: '/images/network/ipv4-subnetting/subnetz-27.svg', alt: 'Der Adressblock 10.213.137.0 bis 10.213.137.31 mit Netzadresse, nutzbarem Hostbereich und Broadcast', caption: 'Die Adresse .24 liegt im ersten /27-Block von .0 bis .31. Netzadresse und Broadcast begrenzen den nutzbaren Bereich.' }, paragraphs: [
+        'Ein /27 besitzt fünf Hostbits, 32 Adressen und die Maske 255.255.255.224. Die Blockgröße im vierten Oktett beträgt 256 - 224 = 32. Mögliche Blockanfänge sind 0, 32, 64, 96, 128, 160, 192 und 224. Der Wert 24 liegt im Block 0 bis 31.',
+      ], table: {
+        headers: ['Gesuchte Größe', 'Binär im letzten Oktett', 'Ergebnis'],
+        rows: [
+          ['IP-Adresse', '00011000', '10.213.137.24'],
+          ['Subnetzmaske', '11100000', '255.255.255.224'],
+          ['Netzadresse', '00000000', '10.213.137.0'],
+          ['Erste nutzbare Adresse', '00000001', '10.213.137.1'],
+          ['Letzte nutzbare Adresse', '00011110', '10.213.137.30'],
+          ['Broadcast', '00011111', '10.213.137.31'],
+        ],
+      } },
+      { heading: 'Beispiel 2: 193.122.199.55/17', paragraphs: [
+        'Ein /17 besitzt 15 Hostbits, 32.768 Adressen und die Maske 255.255.128.0. Das interessante Oktett ist das dritte. Seine Blockgröße beträgt 256 - 128 = 128; mögliche Blöcke beginnen dort bei 0 und 128. Das dritte IP-Oktett 199 liegt im Block 128 bis 255.',
+      ], table: {
+        headers: ['Gesuchte Größe', 'Ergebnis'],
+        rows: [
+          ['IP-Adresse', '193.122.199.55/17'],
+          ['Subnetzmaske', '255.255.128.0'],
+          ['Netzadresse', '193.122.128.0'],
+          ['Erste nutzbare Adresse', '193.122.128.1'],
+          ['Letzte nutzbare Adresse', '193.122.255.254'],
+          ['Broadcast', '193.122.255.255'],
+          ['Gesamtadressen / typisch nutzbar', '32.768 / 32.766'],
+        ],
+      }, bullets: ['Netz- und Broadcastadresse sind nicht allgemein anhand „gerade“ oder „ungerade“ erkennbar.', 'Entscheidend sind ausschließlich Präfixgrenze und die Werte der Hostbits.', 'Bei /31 und /32 gelten andere Nutzungsregeln als bei einem gewöhnlichen Broadcastsubnetz.'] },
+      { heading: 'Adressbedarf und Präfix auswählen', paragraphs: [
+        'Für mindestens 300 nutzbare Adressen reicht ein /24 mit 254 Hosts nicht. Ein /23 besitzt 512 Gesamtadressen und typischerweise 510 nutzbare Hostadressen. Im früheren klassenbasierten Modell hätte eine Organisation dafür möglicherweise einen wesentlich größeren /16-Block erhalten. CIDR passt den Block näher an den tatsächlichen Bedarf an.',
+      ], table: {
+        headers: ['Schritt', 'Berechnung'],
+        rows: [
+          ['Benötigte Hostadressen', '300'],
+          ['Kleinste passende Zweierpotenz', '512 Gesamtadressen'],
+          ['Hostbits', '2 hoch 9 = 512'],
+          ['Präfix', '32 - 9 = /23'],
+          ['Typisch nutzbar', '512 - 2 = 510'],
+          ['Ersparnis gegenüber /16', '65.536 - 512 = 65.024 Adressen'],
+        ],
+      } },
+      { heading: 'Einen Adressblock in kleinere Präfixe teilen', image: { src: '/images/network/ipv4-subnetting/praefix-hierarchie.svg', alt: 'Ein /8-Netz wird in 16 /12-Netze und eines dieser /12-Netze in 4096 /24-Netze unterteilt', caption: 'Jedes zusätzlich verwendete Netzbit verdoppelt die Zahl gleich großer Subnetze. Gleichzeitig halbiert sich deren Adressanzahl.' }, paragraphs: [
+        'Werden aus einem Ausgangspräfix gleich große kleinere Netze gebildet, bestimmt die Differenz der Präfixlängen die Anzahl der Teilnetze. Von /8 zu /12 kommen vier Netzbits hinzu: 2 hoch 4 ergibt 16 Teilnetze. Jedes /12 besitzt 20 Hostbits und damit 1.048.576 Adressen.',
+        'Von /12 zu /24 kommen zwölf weitere Netzbits hinzu: 2 hoch 12 ergibt 4096 Teilnetze. Jedes /24 besitzt acht Hostbits und damit 256 Adressen, in einem üblichen Broadcastnetz davon 254 nutzbar.',
+      ], table: {
+        headers: ['Aufteilung', 'Anzahl Teilnetze', 'Adressen je Teilnetz'],
+        rows: [
+          ['/8 in /12', '2 hoch (12 - 8) = 16', '2 hoch (32 - 12) = 1.048.576'],
+          ['/12 in /24', '2 hoch (24 - 12) = 4096', '2 hoch (32 - 24) = 256'],
+          ['/16 in /20', '2 hoch (20 - 16) = 16', '2 hoch (32 - 20) = 4096'],
+        ],
+      } },
+      { heading: 'VLSM: unterschiedlich große Subnetze planen', paragraphs: [
+        'Variable Length Subnet Masking verwendet innerhalb eines zugeteilten Blocks unterschiedlich lange Präfixe. Dadurch erhält ein Bereich mit 100 Geräten beispielsweise ein /25, während eine Punkt-zu-Punkt-Verbindung nur ein geeignetes /31 benötigt. Die Teilnetze müssen sich an korrekten Blockgrenzen befinden und dürfen sich nicht überlappen.',
+        'Für eine saubere Planung werden Anforderungen absteigend nach Größe sortiert. Zuerst wird das größte Teilnetz vergeben, anschließend werden die kleineren Netze lückenfrei an den nächsten gültigen Grenzen platziert. Reserven, Infrastrukturadressen, Hochverfügbarkeit und Wachstum müssen vor der endgültigen Zuteilung berücksichtigt werden.',
+      ], table: {
+        headers: ['Bedarf', 'Kleinster typischer Präfix', 'Kapazität'],
+        rows: [
+          ['100 Hosts', '/25', '126 nutzbare Adressen'],
+          ['50 Hosts', '/26', '62 nutzbare Adressen'],
+          ['20 Hosts', '/27', '30 nutzbare Adressen'],
+          ['10 Hosts', '/28', '14 nutzbare Adressen'],
+          ['2 Hosts im Broadcastnetz', '/30', '2 nutzbare Adressen'],
+          ['Punkt-zu-Punkt-Link mit Unterstützung', '/31', '2 adressierbare Endpunkte'],
+        ],
+      } },
+      { heading: 'Von IANA bis zum lokalen Adressplan', paragraphs: [
+        'IANA koordiniert den globalen IP-Adressraum und delegiert große Blöcke an die fünf Regional Internet Registries. RIPE NCC ist für Europa, den Nahen Osten und Teile Zentralasiens zuständig. RIRs vergeben Ressourcen nach ihren Richtlinien an Mitglieder und Provider, die daraus wiederum Adressblöcke zuweisen können.',
+        'Die technische Subnetzberechnung entscheidet nicht allein, ob eine Adresse öffentlich verwendet werden darf. Öffentliche Präfixe müssen rechtmäßig zugeteilt und geroutet werden. Für interne Dokumentation sollten die dafür reservierten Beispielnetze verwendet werden, nicht beliebige reale öffentliche Adressen.',
+      ], table: {
+        headers: ['Ebene', 'Aufgabe'],
+        rows: [
+          ['IANA', 'Globale Koordination des Adressraums und Delegation an RIRs'],
+          ['RIR', 'Regionale Verwaltung und Vergabe nach gemeinschaftlichen Richtlinien'],
+          ['LIR / Provider', 'Zuteilung oder Zuweisung kleinerer Präfixe an eigene Infrastruktur und Kunden'],
+          ['Organisation', 'Interner Adressplan, Subnetze, Dokumentation und Betrieb'],
+        ],
+      } },
+      { heading: 'Subnetting-Ergebnisse kontrollieren', table: {
+        headers: ['Kontrolle', 'Frage'],
+        rows: [
+          ['Präfix und Maske', 'Besitzt die Maske genau so viele zusammenhängende Einsen wie die Präfixlänge angibt?'],
+          ['Blockgrenze', 'Ist die Netzadresse ein gültiges Vielfaches der Blockgröße im interessanten Oktett?'],
+          ['Adressbereich', 'Liegt die gegebene IP zwischen Netzadresse und Broadcast des berechneten Blocks?'],
+          ['Größe', 'Entspricht die Gesamtzahl 2 hoch (32 - Präfixlänge)?'],
+          ['Hostbereich', 'Wurden /31 und /32 korrekt statt pauschal mit minus zwei behandelt?'],
+          ['Überlappung', 'Überschneiden sich geplante Subnetze oder liegen sie außerhalb des Ausgangspräfixes?'],
+          ['Gateway und Reserven', 'Sind Infrastruktur, DHCP, statische Adressen, Hochverfügbarkeit und Wachstum berücksichtigt?'],
+        ],
+      } },
+    ],
+    notes: [
+      'Netzklassen werden als historische Zuteilung erklärt; heutige Netze benötigen eine ausdrückliche CIDR-Präfixlänge.',
+      '/31 wird als gültiger Punkt-zu-Punkt-Präfix und /32 als einzelne Adresse beziehungsweise Hostroute eingeordnet.',
+      'Die Formel Gesamtadressen minus zwei wird nur auf gewöhnliche IPv4-Broadcastsubnetze angewendet.',
+      'Netzadresse und Broadcast werden aus Hostbits und Blockgrenze statt mit gerade/ungerade-Merksätzen bestimmt.',
+      'Private, Link-Local-, Loopback-, CGN-, Dokumentations- und Multicastbereiche werden klar unterschieden.',
+      'Beide vollständigen Rechenbeispiele, die Auswahl für 300 Hosts und die hierarchische Präfixaufteilung bleiben erhalten.',
+      'VLSM und ein kontrollierbarer Planungsablauf ergänzen die prüfungsrelevante Subnetzberechnung.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 791 - Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791.html' },
+      { label: 'RFC Editor: RFC 4632 - Classless Inter-domain Routing', url: 'https://www.rfc-editor.org/rfc/rfc4632.html' },
+      { label: 'RFC Editor: RFC 1918 - Address Allocation for Private Internets', url: 'https://www.rfc-editor.org/rfc/rfc1918.html' },
+      { label: 'RFC Editor: RFC 3021 - Using 31-Bit Prefixes on IPv4 Point-to-Point Links', url: 'https://www.rfc-editor.org/rfc/rfc3021.html' },
+      { label: 'IANA: IPv4 Special-Purpose Address Space', url: 'https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml' },
+      { label: 'IANA: Number Resources und Regional Internet Registries', url: 'https://www.iana.org/numbers' },
+    ],
+  },
+  '4-3-ipv6-aufbau-subnetting': {
+    reviewedOn: '3. August 2026',
+    intro: 'IPv6 verwendet 128 Bit große Adressen und schreibt sie hexadezimal in acht Blöcken zu je 16 Bit. Der große Adressraum ermöglicht eine hierarchische Vergabe mit ausreichend vielen Subnetzen, ersetzt aber nicht die Notwendigkeit eines durchdachten Adressplans. Diese Lernseite erklärt die vollständige und gekürzte Schreibweise, wichtige Adresstypen, moderne Interface-Identifier, Neighbor Discovery und die praktische Aufteilung zugeteilter Präfixe in übliche /64-Subnetze.',
+    sections: [
+      { heading: '128 Bit in acht hexadezimalen Blöcken', image: { src: '/images/network/ipv6-subnetting/ipv6-aufbau.svg', alt: 'Eine vollständige IPv6-Adresse wird in acht Hextets mit je 16 Bit und insgesamt 128 Bit zerlegt', caption: 'Jedes Hextet enthält vier Hexadezimalstellen beziehungsweise 16 Bit. Acht Hextets ergeben zusammen 128 Bit.' }, paragraphs: [
+        'Eine IPv6-Adresse besteht aus acht durch Doppelpunkte getrennten Blöcken. Ein solcher Block wird häufig Hextet genannt und enthält vier Hexadezimalstellen. Jede Hexadezimalstelle stellt vier Bit dar; ein Hextet besitzt damit 16 Bit. Acht Hextets ergeben 128 Bit.',
+        'Das Hexadezimalsystem verwendet die Zeichen 0 bis 9 sowie a bis f. Dabei steht a für dezimal 10, b für 11 bis f für 15. Die Groß- und Kleinschreibung ist technisch gleichwertig; für eine einheitliche Darstellung empfiehlt RFC 5952 Kleinbuchstaben.',
+      ], table: {
+        headers: ['Hexadezimal', 'Binär', 'Dezimal'],
+        rows: [
+          ['0', '0000', '0'], ['7', '0111', '7'], ['8', '1000', '8'], ['9', '1001', '9'],
+          ['a', '1010', '10'], ['b', '1011', '11'], ['c', '1100', '12'], ['d', '1101', '13'], ['e', '1110', '14'], ['f', '1111', '15'],
+        ],
+      } },
+      { heading: 'IPv6-Adressen eindeutig kürzen', image: { src: '/images/network/ipv6-subnetting/kuerzung.svg', alt: 'Eine vollständige IPv6-Adresse wird in zwei Schritten durch Entfernen führender Nullen und Komprimieren der längsten Nullfolge gekürzt', caption: 'Führende Nullen werden je Hextet entfernt. Die längste zusammenhängende Folge aus Null-Hextets wird genau einmal durch :: ersetzt.' }, paragraphs: [
+        'Innerhalb jedes Hextets dürfen führende Nullen entfernt werden. Aus 0db8 wird db8 und aus 0070 wird 70. Ein vollständig aus Nullen bestehendes Hextet wird zunächst als 0 geschrieben. Nachgestellte Nullen innerhalb eines Hextets dürfen dagegen nicht entfernt werden: 1200 darf nicht zu 12 werden.',
+        'Eine zusammenhängende Folge aus einem oder mehreren Null-Hextets darf einmal pro Adresse durch :: ersetzt werden. Für eine kanonische Darstellung wird die längste Nullfolge gekürzt; bei gleich langen Folgen die erste. Zwei Vorkommen von :: wären mehrdeutig und sind deshalb unzulässig.',
+      ], table: {
+        headers: ['Schritt', 'Darstellung'],
+        rows: [
+          ['Vollständig', '2001:0db8:0000:0000:0000:8a2e:0070:7344'],
+          ['Führende Nullen entfernen', '2001:db8:0:0:0:8a2e:70:7344'],
+          ['Längste Nullfolge komprimieren', '2001:db8::8a2e:70:7344'],
+          ['Wieder ausschreiben', 'Fehlende Hextets bis insgesamt acht mit 0000 ergänzen'],
+        ],
+      }, bullets: [':: darf in einer Adresse höchstens einmal vorkommen.', 'Ein einzelnes Hextet muss mindestens eine Hexadezimalstelle enthalten.', 'Zum Prüfen einer gekürzten Adresse zunächst alle vorhandenen Hextets zählen und anschließend die fehlenden Nullblöcke ergänzen.'] },
+      { heading: 'IPv4-mapped-Adressen richtig einordnen', paragraphs: [
+        'Bestimmte IPv6-Darstellungen enthalten in den niedrigsten 32 Bit eine IPv4-Adresse. Ein wichtiges Beispiel ist die IPv4-mapped IPv6 Address ::ffff:192.0.2.1. Betriebssystem- und Programmierschnittstellen können damit einen IPv4-Kommunikationspartner in einer IPv6-kompatiblen Adressstruktur darstellen.',
+        'Das bedeutet nicht, dass jede beliebige IPv6-Adresse einfach eine IPv4-Adresse einbettet oder dass daraus automatisch ein Übergangsverfahren entsteht. Der konkrete Präfix und die jeweilige Spezifikation bestimmen die Bedeutung. Veraltete IPv4-compatible IPv6 Addresses dürfen nicht mit aktuellen IPv4-mapped-Adressen verwechselt werden.',
+      ], table: {
+        headers: ['Darstellung', 'Bedeutung'],
+        rows: [
+          ['::ffff:192.0.2.1', 'IPv4-mapped IPv6 Address mit lesbarer IPv4-Dezimalschreibweise'],
+          ['::ffff:c000:0201', 'Dieselbe Bitfolge vollständig hexadezimal im unteren 32-Bit-Teil'],
+          ['::ffff:127.0.0.1', 'Darstellung des IPv4-Loopbackpartners 127.0.0.1 in diesem Format'],
+        ],
+      } },
+      { heading: 'Präfix, Subnet ID und Interface-Identifier', image: { src: '/images/network/ipv6-subnetting/praefix-interface-id.svg', alt: 'Eine typische globale IPv6-Adresse wird in Global Routing Prefix, Subnet ID und 64 Bit Interface-Identifier aufgeteilt', caption: 'Bei einem üblichen /64-Link bilden die ersten 64 Bit das Subnetzpräfix und die letzten 64 Bit den Interface-Identifier.' }, paragraphs: [
+        'Wie bei IPv4 gibt die Zahl hinter dem Schrägstrich die Anzahl der von links beginnenden Präfixbits an. Bei einem üblichen /64-Subnetz gehören die ersten 64 Bit zum Subnetzpräfix und die verbleibenden 64 Bit zum Interface-Identifier. Ein Interface kann gleichzeitig mehrere IPv6-Adressen unterschiedlicher Art und Gültigkeitsdauer besitzen.',
+        'Ein Standort kann beispielsweise ein /48 erhalten und die folgenden 16 Bit als Subnet ID verwenden. Daraus entstehen 65.536 mögliche /64-Subnetze. Ein /56 bietet acht Bit Subnet ID bis /64 und damit 256 /64-Subnetze. Welche Größe tatsächlich delegiert wird, hängt von Richtlinie, Provider und Bedarf ab; /48 oder /56 sind häufige Planungsgrößen, aber keine universelle feste Zuteilung.',
+      ], table: {
+        headers: ['Beispielpräfix', 'Bits bis /64 verfügbar', 'Mögliche /64-Subnetze'],
+        rows: [
+          ['/48', '16 Bit Subnet ID', '2 hoch 16 = 65.536'],
+          ['/52', '12 Bit Subnet ID', '2 hoch 12 = 4.096'],
+          ['/56', '8 Bit Subnet ID', '2 hoch 8 = 256'],
+          ['/60', '4 Bit Subnet ID', '2 hoch 4 = 16'],
+          ['/64', 'keine weiteren Subnetzbits bis /64', '1'],
+        ],
+      } },
+      { heading: '/64 ist der Regelfall für Endgeräte - nicht das kleinste IPv6-Netz', paragraphs: [
+        'Viele IPv6-Funktionen für normale LANs gehen von einem 64 Bit langen Interface-Identifier und damit einem /64-Präfix aus. Das gilt insbesondere für klassische Stateless Address Autoconfiguration. Ein /64 enthält 2 hoch 64 Interface-Identifier und wird nicht deshalb so groß gewählt, damit alle Adressen einzeln verbraucht werden, sondern wegen der IPv6-Architektur und ihrer Verfahren.',
+        'Kürzere oder längere Präfixe haben dennoch gültige Aufgaben. Ein /127 kann auf geeigneten Router-zu-Router-Punkt-zu-Punkt-Links verwendet werden. Ein /128 bezeichnet genau eine Adresse beziehungsweise Hostroute. Solche Präfixe sind keine normalen SLAAC-Endgerätenetze und müssen passend zur Technik geplant werden.',
+      ], table: {
+        headers: ['Präfix', 'Typischer Einsatz', 'Einordnung'],
+        rows: [
+          ['/48 oder /56', 'Delegation an Standort oder Kunde', 'Planungsblock, aus dem meist mehrere /64 entstehen'],
+          ['/64', 'Gewöhnliches LAN, WLAN oder Servernetz', 'Regelfall für SLAAC und 64-Bit-Interface-Identifier'],
+          ['/127', 'Router-Punkt-zu-Punkt-Link', 'Nach RFC 6164 möglich; Unterstützung und Design prüfen'],
+          ['/128', 'Einzelne Adresse / Hostroute', 'Kein Mehrteilnehmer-Subnetz'],
+        ],
+      } },
+      { heading: 'Wichtige IPv6-Adressarten und Gültigkeitsbereiche', image: { src: '/images/network/ipv6-subnetting/adresstypen.svg', alt: 'Übersicht über Global Unicast, Unique Local, Link Local, Multicast, Loopback und die nicht spezifizierte IPv6-Adresse', caption: 'Der Präfix und der Scope bestimmen, wo eine Adresse gültig ist. IPv6 verwendet Multicast anstelle eines Broadcastadressraums.' }, table: {
+        headers: ['Präfix / Adresse', 'Bezeichnung', 'Verwendung'],
+        rows: [
+          ['2000::/3', 'Aktuell global zugewiesener Unicastbereich', 'Global routbare Adressen aus zugeteilten Präfixen'],
+          ['fc00::/7', 'Unique Local Address', 'Lokale Kommunikation; lokal erzeugte ULAs verwenden praktisch fd00::/8 mit zufälliger Global ID.'],
+          ['fe80::/10', 'Link Local Unicast', 'Nur auf dem lokalen Link; Router leiten diese Adressen nicht weiter.'],
+          ['ff00::/8', 'Multicast', 'Zustellung an eine Gruppe unter Beachtung des Scopes'],
+          ['::1/128', 'Loopback', 'Kommunikation des Systems mit sich selbst'],
+          ['::/128', 'Unspecified Address', 'Fehlende beziehungsweise noch nicht bekannte Quelladresse; nie einem Interface zuweisen'],
+          ['2001:db8::/32', 'Dokumentation', 'Für Beispiele und Schulungsunterlagen statt realer fremder Präfixe'],
+        ],
+      }, paragraphs: [
+        'Unicast adressiert eine Schnittstelle. Multicast adressiert eine Gruppe. Anycast verwendet eine Unicastadresse auf mehreren Knoten; das Routing führt ein Paket zu einem nach seiner Metrik geeigneten, meist nahen Ziel. Anycast ist nicht an einem eigenen sichtbaren Präfix erkennbar.',
+        'IPv6 besitzt keine Broadcastadresse. Aufgaben, die bei IPv4 Broadcast verwenden, werden abhängig vom Protokoll durch Multicast oder gezielte Unicastkommunikation gelöst. ff02::1 bezeichnet beispielsweise alle IPv6-Knoten auf dem lokalen Link; diese Gruppe ist dennoch kein beliebig weiterleitbarer Broadcast.',
+      ] },
+      { heading: 'Link Local gehört zum normalen IPv6-Betrieb', paragraphs: [
+        'Eine IPv6-fähige Schnittstelle besitzt im normalen Betrieb mindestens eine Link-Local-Adresse. Sie wird unter anderem für Neighbor Discovery und die Kommunikation mit Routern auf demselben Link verwendet. Weil fe80::/10 auf jedem Link erneut vorkommen kann, wird bei mehrdeutigen Zielen zusätzlich eine Zone beziehungsweise Interface-Angabe benötigt, beispielsweise fe80::1%12 unter Windows oder fe80::1%eth0 unter Linux.',
+        'Link Local ist nicht einfach nur ein Fehlerersatz wie eine automatisch vergebene IPv4-Link-Local-Adresse. Ein System kann gleichzeitig Link-Local-, Global-Unicast- und gegebenenfalls ULA-Adressen besitzen. Welche Quelladresse verwendet wird, entscheidet die IPv6-Adressauswahl.',
+      ], bullets: ['Link-Local-Adressen werden nicht durch Router weitergeleitet.', 'Das Default Gateway wird bei IPv6 häufig mit seiner Link-Local-Adresse angegeben.', 'Mehrere Adressen auf demselben Interface sind normal und besitzen jeweils Scope sowie Gültigkeitsdauer.'] },
+      { heading: 'Interface-Identifier ohne pauschale MAC-Abbildung', paragraphs: [
+        'Ein Interface-Identifier muss innerhalb des betreffenden Subnetzes passend eindeutig sein. Historisch wurde er häufig per Modified EUI-64 aus einer MAC-Adresse abgeleitet. Dadurch konnte ein stabiler hardwarebezogener Wert entstehen. Moderne Empfehlungen bevorzugen jedoch undurchsichtige, semantisch bedeutungslose Interface-Identifier statt einer direkt erkennbaren MAC-Abbildung.',
+        'Betriebssysteme können stabile, pro Netz unterschiedliche Adressen sowie zusätzliche temporäre Adressen für ausgehende Verbindungen erzeugen. Privacy Extensions erschweren die langfristige Wiedererkennung über einen unveränderten Interface-Identifier, gewährleisten aber keine Anonymität: Konten, Cookies, Browsermerkmale, DNS und andere Metadaten können weiterhin korrelieren.',
+      ], table: {
+        headers: ['Verfahren', 'Eigenschaft', 'Einordnung'],
+        rows: [
+          ['Modified EUI-64', 'Kann aus MAC-Adresse gebildet werden', 'Historisch verbreitet; nicht als heutiger allgemeiner Standard voraussetzen'],
+          ['Stabiler undurchsichtiger IID', 'Stabil innerhalb eines Präfixes, ohne MAC offenzulegen', 'Für dauerhafte Adressen moderner Systeme geeignet'],
+          ['Temporärer IID', 'Wechselt nach einer Gültigkeitsdauer', 'Zusätzliche Quelladresse für ausgehende Kommunikation'],
+          ['Manuell / DHCPv6', 'Administrativ beziehungsweise dienstgesteuert', 'Für Server und verwaltete Umgebungen abhängig vom Konzept'],
+        ],
+      } },
+      { heading: 'Neighbor Discovery, SLAAC und DHCPv6', image: { src: '/images/network/ipv6-subnetting/ndp-autokonfiguration.svg', alt: 'Ein IPv6-Client nutzt Router Solicitation und Router Advertisement, bildet eine Adresse und prüft sie mit Neighbor Discovery', caption: 'Router Advertisements liefern Präfix- und Betriebsinformationen. Der Host kann daraus per SLAAC eine Adresse bilden; DHCPv6 kann je nach Netz weitere oder zustandsbehaftete Angaben liefern.' }, paragraphs: [
+        'Neighbor Discovery Protocol basiert auf ICMPv6 und übernimmt mehrere lokale Aufgaben: Nachbarn auflösen, Router entdecken, Erreichbarkeit prüfen, Parameter bekanntgeben und doppelte Adressen erkennen. Es ersetzt damit nicht nur ARP, sondern deckt einen größeren Funktionsumfang ab.',
+        'Bei SLAAC empfängt ein Host Router Advertisements und bildet zu einem angekündigten Präfix selbst eine Adresse. DHCPv6 kann zusätzliche Parameter oder zustandsbehaftete Adressen bereitstellen. Das Router Advertisement bleibt für wichtige IPv6-Informationen wie den Default Router relevant; DHCPv6 ersetzt es nicht vollständig.',
+      ], table: {
+        headers: ['Nachricht / Verfahren', 'Aufgabe'],
+        rows: [
+          ['Router Solicitation / Advertisement', 'Router und Präfixinformationen anfragen beziehungsweise ankündigen'],
+          ['Neighbor Solicitation / Advertisement', 'Nachbaradresse auflösen und Erreichbarkeit bestätigen'],
+          ['Duplicate Address Detection', 'Vor Nutzung prüfen, ob die gebildete Adresse bereits auf dem Link verwendet wird'],
+          ['SLAAC', 'Adresse selbst aus angekündigtem Präfix und Interface-Identifier bilden'],
+          ['DHCPv6', 'Adressen und/oder weitere Parameter nach administrativem Konzept bereitstellen'],
+        ],
+      } },
+      { heading: 'IPv6-Subnetting arbeitet bevorzugt an Hexadezimalgrenzen', image: { src: '/images/network/ipv6-subnetting/subnetting-hierarchie.svg', alt: 'Ein Dokumentationspräfix /48 wird über eine 16-Bit-Subnet-ID in 65536 /64-Netze unterteilt; ein /56 ergibt 256 /64-Netze', caption: 'Vier zusätzliche Präfixbits entsprechen einer Hexadezimalstelle. Saubere Nibble-Grenzen erleichtern Planung und Dokumentation.' }, paragraphs: [
+        'Eine Hexadezimalstelle entspricht vier Bit. Präfixlängen auf Nibble-Grenzen - also /48, /52, /56, /60 oder /64 - lassen sich deshalb besonders gut lesen und dokumentieren. Aus 2001:db8:1234::/48 stehen die 16 Bit des vierten Hextets als Subnet ID zur Verfügung. Die /64-Subnetze reichen von 2001:db8:1234:0000::/64 bis 2001:db8:1234:ffff::/64.',
+        'Bei 2001:db8:1234:ab00::/56 sind die ersten zwei Hexadezimalstellen des vierten Hextets bereits Teil des Standortpräfixes. Für /64 bleiben die letzten zwei Stellen als acht Bit Subnet ID. Damit entstehen 256 /64-Netze von ab00 bis abff.',
+      ], table: {
+        headers: ['Ausgangspräfix', 'Zielpräfix', 'Zusätzliche Subnetzbits', 'Anzahl Teilnetze'],
+        rows: [
+          ['/48', '/64', '16', '2 hoch 16 = 65.536'],
+          ['/52', '/64', '12', '2 hoch 12 = 4.096'],
+          ['/56', '/64', '8', '2 hoch 8 = 256'],
+          ['/60', '/64', '4', '2 hoch 4 = 16'],
+        ],
+      } },
+      { heading: 'Beispiel: Ein /56 in /64-Netze aufteilen', table: {
+        headers: ['Gesuchte Größe', 'Ergebnis'],
+        rows: [
+          ['Ausgangspräfix', '2001:db8:1234:ab00::/56'],
+          ['Subnetzbits bis /64', '64 - 56 = 8 Bit'],
+          ['Anzahl /64-Netze', '2 hoch 8 = 256'],
+          ['Erstes /64', '2001:db8:1234:ab00::/64'],
+          ['Zweites /64', '2001:db8:1234:ab01::/64'],
+          ['Beispiel in der Mitte', '2001:db8:1234:ab80::/64'],
+          ['Letztes /64', '2001:db8:1234:abff::/64'],
+        ],
+      }, bullets: ['Jedes /64 erhält eine eigene Link- beziehungsweise VLAN-Zuordnung.', 'Subnetz-IDs fachlich dokumentieren, beispielsweise getrennt nach Standort, Zone oder Funktion.', 'Nicht einzelne Endgeräte durch unnötig lange Präfixe „platzsparend“ adressieren; die IPv6-Verfahren und Betriebsanforderungen bestimmen die Präfixwahl.', 'Für Beispiele das Dokumentationspräfix 2001:db8::/32 verwenden.'] },
+      { heading: 'IPv6-Konfiguration systematisch prüfen', table: {
+        headers: ['Prüfschritt', 'Leitfrage'],
+        rows: [
+          ['1. Schreibweise', 'Lässt sich die Adresse eindeutig auf acht Hextets erweitern und steht :: höchstens einmal?'],
+          ['2. Präfix', 'Sind Präfixlänge, Subnetzgrenze und zugewiesener Standortblock korrekt?'],
+          ['3. Adresstyp und Scope', 'Ist die Adresse Global, ULA, Link Local, Multicast, Loopback oder Unspecified?'],
+          ['4. Interface', 'Besitzt die Schnittstelle eine Link-Local-Adresse und gegebenenfalls mehrere gültige Unicastadressen?'],
+          ['5. Router Advertisement', 'Werden Präfix, Default Router, Flags und Lebensdauern wie geplant angekündigt?'],
+          ['6. Neighbor Discovery', 'Funktionieren NS/NA, Duplicate Address Detection und Nachbarerreichbarkeit?'],
+          ['7. Routing', 'Existieren Hin- und Rückweg für das konkrete Präfix?'],
+          ['8. Sicherheit', 'Werden ICMPv6 und NDP kontrolliert statt pauschal blockiert und sind unerwünschte Router Advertisements geschützt?'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die IPv6-Schreibweise folgt eindeutigen Kürzungsregeln mit Kleinbuchstaben, entfernten führenden Nullen und genau einem ::.',
+      '/64 wird als üblicher Endgerätepräfix statt als kleinstmögliches IPv6-Netz eingeordnet; /127 und /128 erhalten ihre passenden Einsatzfälle.',
+      'Zuteilungen wie /48 oder /56 werden als häufige Planungsgrößen und nicht als starre Providerregel beschrieben.',
+      'Interface-Identifier müssen nicht aus einer MAC-Adresse entstehen; stabile und temporäre moderne Verfahren werden unterschieden.',
+      'Privacy Extensions erschweren Adresskorrelation, stellen aber keine vollständige Anonymität her.',
+      'IPv6-Multicast ersetzt ausgewählte Broadcastfunktionen; IPv6 besitzt keine Broadcastadresse.',
+      'Neighbor Discovery wird mit Router Discovery, Adressauflösung, Erreichbarkeitsprüfung und Duplicate Address Detection vollständig eingeordnet.',
+      'Die Subnetzberechnung für /48 und /56 wird an Hexadezimalgrenzen nachvollziehbar durchgeführt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 4291 - IPv6 Addressing Architecture', url: 'https://www.rfc-editor.org/rfc/rfc4291.html' },
+      { label: 'RFC Editor: RFC 5952 - A Recommendation for IPv6 Address Text Representation', url: 'https://www.rfc-editor.org/rfc/rfc5952.html' },
+      { label: 'RFC Editor: RFC 4861 - Neighbor Discovery for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc4861.html' },
+      { label: 'RFC Editor: RFC 4862 - IPv6 Stateless Address Autoconfiguration', url: 'https://www.rfc-editor.org/rfc/rfc4862.html' },
+      { label: 'RFC Editor: RFC 4193 - Unique Local IPv6 Unicast Addresses', url: 'https://www.rfc-editor.org/rfc/rfc4193.html' },
+      { label: 'RFC Editor: RFC 6164 - Using 127-Bit IPv6 Prefixes on Inter-Router Links', url: 'https://www.rfc-editor.org/rfc/rfc6164.html' },
+      { label: 'RFC Editor: RFC 6177 - IPv6 Address Assignment to End Sites', url: 'https://www.rfc-editor.org/rfc/rfc6177.html' },
+      { label: 'RFC Editor: RFC 8064 - Recommendation on Stable IPv6 Interface Identifiers', url: 'https://www.rfc-editor.org/rfc/rfc8064.html' },
+      { label: 'RFC Editor: RFC 8981 - Temporary Address Extensions for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc8981.html' },
+    ],
+  },
+  '4-4-multicast-flag-scope': {
+    reviewedOn: '3. August 2026',
+    intro: 'Multicast überträgt ein Paket gezielt an eine Gruppe interessierter Empfänger. Dadurch muss ein Sender denselben Datenstrom nicht für jedes Ziel einzeln erzeugen. Bei IPv6 kennzeichnet ff00::/8 den Multicast-Adressraum; Flag- und Scope-Felder beschreiben die Art der Gruppe und ihren räumlichen Gültigkeitsbereich. Diese Lernseite erläutert den Adressaufbau, die wichtigsten Scope-Werte und die Herleitung von ff02::1.',
+    sections: [
+      { heading: 'Ein Datenstrom für eine Empfängergruppe', image: { src: '/images/network/multicast/multicast-prinzip.svg', alt: 'Vergleich von Unicast mit einzelnen Übertragungen und Multicast mit einer gezielten Übertragung an eine Empfängergruppe', caption: 'Unicast adressiert jeweils ein Ziel. Multicast adressiert eine Gruppe; nur beigetretene beziehungsweise durch das Protokoll angesprochene Teilnehmer sollen die Daten verarbeiten.' }, paragraphs: [
+        'Bei Unicast besitzt jeder Datenstrom genau ein Ziel. Soll derselbe Inhalt viele Empfänger erreichen, muss der Sender mehrere Unicast-Datenströme erzeugen. Multicast verwendet stattdessen eine Gruppenadresse. Das Netz kann den Datenstrom nur dort vervielfältigen, wo sich die Wege zu den Empfängern trennen.',
+        'Multicast bedeutet nicht automatisch, dass jedes Gerät im Netz die Nutzdaten verarbeitet. Empfänger treten einer Gruppe protokollabhängig bei oder gehören zu einer vordefinierten Gruppe. Switches und Router können Gruppenmitgliedschaften berücksichtigen. Ohne passende Steuerung kann Multicast innerhalb eines Layer-2-Bereichs dennoch ähnlich wie Broadcast an mehrere Ports verteilt werden.',
+      ], table: {
+        headers: ['Übertragungsart', 'Adressiertes Ziel', 'Typisches Verhalten'],
+        rows: [
+          ['Unicast', 'genau ein Interface', 'separate Übertragung pro Kommunikationspartner'],
+          ['Multicast', 'eine Gruppe von Interfaces', 'ein Datenstrom kann entlang des Verteilwegs vervielfältigt werden'],
+          ['Broadcast', 'alle Teilnehmer eines IPv4-Broadcastbereichs', 'IPv6 besitzt keine Broadcastadresse'],
+          ['Anycast', 'mehrere Interfaces mit derselben Unicastadresse', 'Routing führt zum nach Metrik geeigneten Ziel; keine Gruppenverteilung'],
+        ],
+      } },
+      { heading: 'IPv6-Multicast beginnt mit ff', image: { src: '/images/network/multicast/ipv6-multicast-aufbau.svg', alt: 'Aktuelle Bitaufteilung einer IPv6-Multicastadresse in acht Bit FF, vier Bit Flagfeld 1, vier Bit Scope, vier Bit Flagfeld 2 und 108 Bit Group ID', caption: 'Das erste Byte ff identifiziert IPv6-Multicast. RFC 7371 bezeichnet die beiden vier Bit großen Flagfelder als ff1 und ff2; dazwischen liegt der vier Bit große Scope.' }, paragraphs: [
+        'Alle IPv6-Multicastadressen liegen in ff00::/8. Die ersten acht Bit sind daher immer 1111 1111 beziehungsweise hexadezimal ff. Danach folgen das vier Bit große Flagfeld ff1 und der vier Bit große Scope. RFC 7371 verwendet die nächsten vier Bit als zusätzliches Flagfeld ff2; für die allgemeine Darstellung verbleiben anschließend 108 Bit Group ID.',
+        'Die bekannte Kurzform ff02::1 lässt sich deshalb nicht allein als gewöhnliches Netzpräfix lesen. ff markiert Multicast, 0 ist das Flag-Nibble, 2 ist der Link-Local-Scope und die abschließende 1 ist die Group ID der vordefinierten Gruppe „All Nodes“.',
+      ], table: {
+        headers: ['Feld', 'Länge', 'Aufgabe bei ff02::1'],
+        rows: [
+          ['ff', '8 Bit', 'kennzeichnet den IPv6-Multicast-Adressraum'],
+          ['Flagfeld ff1 = 0', '4 Bit', 'vordefinierte, dauerhaft zugewiesene Gruppenkennung ohne gesetzte Zusatzflags'],
+          ['Scope = 2', '4 Bit', 'Link-Local: Gültigkeit ist auf den lokalen Link begrenzt'],
+          ['Flagfeld ff2 = 0', '4 Bit', 'derzeit keine dort definierten Zusatzflags gesetzt'],
+          ['Group ID = 1', '108 Bit', 'vordefinierte Gruppe „All Nodes“'],
+        ],
+      } },
+      { heading: 'Flag-Feld nicht nur als permanent oder temporär lesen', paragraphs: [
+        'In der ursprünglichen IPv6-Adressarchitektur wurde vor allem das niederwertige T-Bit betrachtet: T = 0 kennzeichnet eine von der IANA dauerhaft zugewiesene Group ID, T = 1 eine nicht dauerhaft zugewiesene beziehungsweise dynamische Gruppe. Der Begriff „permanent“ bedeutet dabei nicht, dass zu jedem Zeitpunkt Empfänger aktiv sein müssen.',
+        'Aktuelle Spezifikationen verwenden die vier Bit des ersten Flagfelds ff1 differenzierter. Neben T können P für unicast-präfixbasierte Multicastadressen und R für eingebettete Rendezvous-Point-Informationen gesetzt sein; X ist für weitere Definitionen vorgesehen. RFC 7371 bezeichnet außerdem die folgenden vier Bit nach dem Scope als ff2. Dessen noch nicht zugewiesene Bits werden beim Senden auf 0 gesetzt und beim Empfangen ignoriert. Für ff02::1 sind ff1 und ff2 jeweils 0.',
+      ], table: {
+        headers: ['Bit', 'Kurzbezeichnung', 'Grundlegende Bedeutung'],
+        rows: [
+          ['X', 'zusätzliches Flag', 'für weitere Definitionen vorgesehen; Bedeutung nur durch eine zugehörige Spezifikation'],
+          ['R', 'Rendezvous Point', 'kennzeichnet eine nach RFC 3956 gebildete Adresse mit eingebetteter RP-Information'],
+          ['P', 'Prefix based', 'kennzeichnet eine nach RFC 3306 aus einem Unicastpräfix gebildete Multicastadresse'],
+          ['T', 'Transient', '0: dauerhaft zugewiesene Group ID; 1: nicht dauerhaft zugewiesene Gruppe'],
+          ['ff2', 'zweites Flagfeld', 'vier weitere Flag-Bits; derzeit nicht zugewiesene Bits werden mit 0 gesendet'],
+        ],
+      } },
+      { heading: 'Der Scope begrenzt die Reichweite', image: { src: '/images/network/multicast/multicast-scopes.svg', alt: 'Verschachtelte Bereiche für Interface Local, Link Local, Realm Local, Admin Local, Site Local, Organization Local und Global', caption: 'Der Scope ist Bestandteil der Zieladresse. Router dürfen ein Multicastpaket nicht über die durch den Scope festgelegte Grenze hinaus weiterleiten.' }, paragraphs: [
+        'Das Scope-Nibble legt fest, in welchem Bereich die Multicastadresse gültig ist. Der Scope beschreibt nicht die Anzahl der Empfänger, sondern die maximale räumliche Reichweite. Ein Router darf ein Multicastpaket nicht über die passende Scope-Grenze hinaus weiterleiten.',
+        'Nicht jeder mögliche Nibble-Wert besitzt eine allgemeine Bedeutung. Die Werte 0 und f sind reserviert, 6 bis 7 sowie 9 bis d sind derzeit nicht allgemein zugewiesen. Realm Local wird nur verwendet, wenn eine Netztechnik den dazugehörigen Bereich eindeutig definiert.',
+      ], table: {
+        headers: ['Hexwert', 'Scope', 'Einordnung'],
+        rows: [
+          ['1', 'Interface Local', 'nur innerhalb eines einzelnen Interfaces beziehungsweise Knotens'],
+          ['2', 'Link Local', 'nur auf demselben lokalen Link; nicht über Router weiterleiten'],
+          ['3', 'Realm Local', 'für eine durch die jeweilige Netztechnik definierte lokale Domäne'],
+          ['4', 'Admin Local', 'kleinster administrativ festlegbarer Bereich'],
+          ['5', 'Site Local', 'auf einen Standort begrenzter Bereich'],
+          ['8', 'Organization Local', 'auf mehrere Standorte einer Organisation begrenzbar'],
+          ['e', 'Global', 'globale Reichweite, sofern Routing und Anwendung dies unterstützen'],
+        ],
+      } },
+      { heading: 'ff02::1 Schritt für Schritt herleiten', image: { src: '/images/network/multicast/ff02-all-nodes.svg', alt: 'Herleitung der IPv6-Multicastadresse ff02::1 aus Kennung FF, Flags 0, Scope 2 und Group ID 1', caption: 'ff02::1 adressiert alle IPv6-Knoten auf dem lokalen Link. Die Adresse darf nicht als Quelladresse verwendet und nicht über den Link hinaus weitergeleitet werden.' }, table: {
+        headers: ['Schritt', 'Wert', 'Erklärung'],
+        rows: [
+          ['1. Adresstyp', '1111 1111 = ff', 'IPv6-Multicast'],
+          ['2. Flags', '0000 = 0', 'keine Zusatzflags; dauerhaft zugewiesene Group ID'],
+          ['3. Scope', '0010 = 2', 'Link-Local-Scope'],
+          ['4. Group ID', '…0001 = 1', 'All-Nodes-Gruppe'],
+          ['5. Vollständig', 'ff02:0000:0000:0000:0000:0000:0000:0001', 'acht Hextets'],
+          ['6. Gekürzt', 'ff02::1', 'zusammenhängende Null-Hextets einmal durch :: ersetzt'],
+        ],
+      }, paragraphs: [
+        'Jedes IPv6-fähige Interface gehört auf seinem lokalen Link zur Gruppe ff02::1. Ein an diese Zieladresse gesendetes Paket kann daher alle IPv6-Knoten dieses Links erreichen. Es handelt sich trotzdem nicht um Broadcast: Die Zustellung verwendet die Multicastmechanismen und einen ausdrücklich festgelegten Scope.',
+      ] },
+      { heading: 'Wichtige Gruppenadressen korrekt zuordnen', table: {
+        headers: ['IPv6-Multicastadresse', 'Gruppe / Protokoll', 'Scope und Verwendung'],
+        rows: [
+          ['ff01::1', 'All Nodes', 'alle IPv6-Knoten innerhalb des lokalen Interfaces'],
+          ['ff02::1', 'All Nodes', 'alle IPv6-Knoten auf dem lokalen Link'],
+          ['ff01::2', 'All Routers', 'alle IPv6-Router innerhalb des lokalen Interfaces'],
+          ['ff02::2', 'All Routers', 'alle IPv6-Router auf dem lokalen Link'],
+          ['ff02::1:2', 'All DHCP Agents', 'DHCPv6-Server und Relay Agents auf dem lokalen Link'],
+          ['ff05::1:3', 'All DHCP Servers', 'DHCPv6-Server innerhalb des Site-Local-Scope'],
+          ['ff02::fb', 'mDNS', 'Multicast DNS auf dem lokalen Link'],
+          ['ff02::1:ff00:0/104', 'Solicited-Node Multicast', 'für Neighbor Discovery aus den unteren 24 Bit einer Unicast- oder Anycastadresse gebildet'],
+        ],
+      }, paragraphs: [
+        'Die Bedeutung einer dauerhaft zugewiesenen Group ID kann in mehreren zulässigen Scopes vorkommen. Die Kombination aus Flag, Scope und Group ID ist deshalb vollständig zu betrachten. Aktuelle Zuweisungen müssen bei Bedarf im IANA-Register geprüft werden.',
+        'Multicastadressen dürfen bei IPv6 nicht als Quelladresse verwendet werden. Ein Host sendet mit einer passenden Unicastadresse als Quelle an die Multicast-Zieladresse.',
+      ] },
+      { heading: 'Gruppenmitgliedschaft und lokale Ethernet-Zustellung', paragraphs: [
+        'IPv6-Hosts teilen ihre Multicast-Gruppenmitgliedschaften mit Multicast Listener Discovery mit. MLD ist Teil von ICMPv6. Router verwenden diese Informationen, um festzustellen, ob auf einem Link Empfänger für eine Gruppe vorhanden sind. Auf Switches kann MLD Snooping die unnötige Verteilung auf Ports reduzieren.',
+        'Bei Ethernet werden IPv6-Multicastziele auf MAC-Adressen im Bereich 33-33-xx-xx-xx-xx abgebildet. Dafür werden die unteren 32 Bit der IPv6-Multicastadresse übernommen. Diese Abbildung ist nicht eindeutig: Mehrere IPv6-Gruppen können dieselbe Ethernet-Multicastadresse ergeben, weshalb die Netzwerkschicht das Ziel zusätzlich prüfen muss.',
+      ], bullets: [
+        'Multicast-Routing zwischen Netzen benötigt ausdrücklich dafür konfigurierte Verfahren; gewöhnliches Unicast-Routing genügt nicht.',
+        'MLD und notwendige ICMPv6-Nachrichten dürfen nicht pauschal gefiltert werden, wenn IPv6-Multicast funktionieren soll.',
+        'Auf WLAN und anderen geteilten Medien kann Multicast geringere Datenraten und besondere Zuverlässigkeitseigenschaften besitzen; die konkrete Infrastruktur ist zu berücksichtigen.',
+      ] },
+      { heading: 'IPv4 und IPv6 im Vergleich', table: {
+        headers: ['Eigenschaft', 'IPv4', 'IPv6'],
+        rows: [
+          ['Multicast-Adressraum', '224.0.0.0/4', 'ff00::/8'],
+          ['Gruppenverwaltung', 'IGMP', 'MLD als Teil von ICMPv6'],
+          ['Lokale Ethernet-Abbildung', '01-00-5e plus ausgewählte untere 23 Bit', '33-33 plus untere 32 Bit'],
+          ['Broadcast', 'vorhanden', 'nicht vorhanden; Funktionen nutzen je nach Protokoll Multicast oder Unicast'],
+          ['Scope-Kennzeichnung', 'durch besondere Adressbereiche und Routingregeln', 'vier Bit Scope direkt in der Multicastadresse'],
+        ],
+      } },
+    ],
+    notes: [
+      'Das IPv6-Multicast-Flagfeld wird nach den aktuellen Erweiterungen und nicht nur als einfache Permanent-/Transient-Auswahl beschrieben.',
+      'Realm Local ersetzt die ältere pauschale Bezeichnung Subnet Local für den Scope-Wert 3.',
+      'Die Adresse ff02::fb wird korrekt Multicast DNS statt einem allgemeinen DNS-Serverdienst zugeordnet.',
+      'DHCPv6-Gruppen werden mit den aktuell registrierten Adressen ff02::1:2 und ff05::1:3 angegeben.',
+      'Solicited-Node Multicast, MLD und die Ethernet-Abbildung 33-33 werden als praxisrelevante Ergänzungen aufgenommen.',
+      'IPv4-Multicast wird zur Einordnung knapp gegenübergestellt; der Schwerpunkt bleibt auf Aufbau, Flags und Scope von IPv6-Multicast.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 4291 - IPv6 Addressing Architecture', url: 'https://www.rfc-editor.org/rfc/rfc4291.html' },
+      { label: 'RFC Editor: RFC 7346 - IPv6 Multicast Address Scopes', url: 'https://www.rfc-editor.org/rfc/rfc7346.html' },
+      { label: 'RFC Editor: RFC 7371 - IPv6 Multicast Address Flag Bits', url: 'https://www.rfc-editor.org/rfc/rfc7371.html' },
+      { label: 'RFC Editor: RFC 2710 - Multicast Listener Discovery for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc2710.html' },
+      { label: 'RFC Editor: RFC 3810 - Multicast Listener Discovery Version 2', url: 'https://www.rfc-editor.org/rfc/rfc3810.html' },
+      { label: 'RFC Editor: RFC 9542 - IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters', url: 'https://www.rfc-editor.org/rfc/rfc9542.html' },
+      { label: 'IANA: IPv6 Multicast Address Space Registry', url: 'https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml' },
+      { label: 'IANA: IPv4 Multicast Address Space Registry', url: 'https://www.iana.org/assignments/multicast-addresses/multicast-addresses.xhtml' },
+    ],
+  },
+  '3-7-arp-anfrage-reply': {
+    reviewedOn: '3. August 2026',
+    intro: 'Das Address Resolution Protocol ermittelt zu einer IPv4-Adresse die passende lokale Hardwareadresse. Erst dadurch kann ein IPv4-Paket innerhalb eines Ethernet-Netzes in einen Frame für den nächsten direkten Kommunikationspartner gekapselt werden. ARP wirkt damit an der Grenze zwischen Vermittlungs- und Sicherungsschicht; in diesem Lernpfad steht es bei Layer 2, weil sein praktischer Zweck die lokale Layer-2-Zustellung ist.',
+    sections: [
+      { heading: 'Warum IPv4 im lokalen Netz ARP benötigt', image: { src: '/images/network/arp/arp-einordnung.svg', alt: 'Ein IPv4-Paket benötigt für die lokale Ethernet-Zustellung zusätzlich die MAC-Adresse des nächsten direkten Kommunikationspartners', caption: 'Die Routingentscheidung bestimmt die IPv4-Adresse des nächsten direkten Ziels. ARP ermittelt dazu die lokale MAC-Adresse für den Ethernet-Frame.' }, paragraphs: [
+        'Anwendungen und Transportprotokolle kommunizieren über IP-Adressen. Ein Ethernet-Frame benötigt auf dem lokalen Link dagegen eine Quell- und Ziel-MAC-Adresse. Bevor ein Host ein IPv4-Paket über Ethernet versenden kann, muss er deshalb die IPv4-Adresse des nächsten direkten Kommunikationspartners einer MAC-Adresse zuordnen.',
+        'ARP arbeitet nur innerhalb des lokalen Layer-2-Broadcastbereichs. Router leiten gewöhnliche ARP-Anfragen nicht weiter. Für ein Ziel in einem entfernten IPv4-Netz wird daher nicht die MAC-Adresse des entfernten Endgeräts gesucht, sondern die MAC-Adresse des lokalen Next Hops - normalerweise des Default Gateways.',
+      ], table: {
+        headers: ['Ziel laut Routingentscheidung', 'ARP sucht die MAC-Adresse von', 'Ethernet-Ziel'],
+        rows: [
+          ['Ziel liegt im eigenen Subnetz', 'IPv4-Adresse des Zielhosts', 'MAC-Adresse des Zielhosts'],
+          ['Ziel liegt in einem entfernten Netz', 'IPv4-Adresse des gewählten Next Hops', 'MAC-Adresse des Routers beziehungsweise Next Hops'],
+          ['passender Eintrag bereits vorhanden', 'keine neue Anfrage erforderlich', 'gespeicherte MAC-Adresse aus der Nachbartabelle'],
+        ],
+      } },
+      { heading: 'ARP Request und ARP Reply', image: { src: '/images/network/arp/arp-request-reply.svg', alt: 'Host A sendet eine ARP-Anfrage als Ethernet-Broadcast; der gesuchte Host B antwortet normalerweise per Unicast', caption: 'Die Anfrage erreicht als Broadcast alle Teilnehmer des lokalen Netzes. Nur der angesprochene Besitzer der Ziel-IPv4-Adresse beantwortet sie regulär; die Antwort wird gewöhnlich direkt an den Fragesteller gesendet.' }, paragraphs: [
+        'Kennt Host A die MAC-Adresse zu einer lokalen IPv4-Adresse noch nicht, sendet er einen ARP Request in einem Ethernet-Frame mit der Zieladresse ff:ff:ff:ff:ff:ff. Dadurch prüfen alle Geräte im Broadcastbereich die Anfrage. Der Request lässt sich sinngemäß lesen als: „Wer besitzt 192.0.2.20? Antworte 192.0.2.10.“',
+        'Host B erkennt seine eigene IPv4-Adresse im Target Protocol Address-Feld und antwortet mit einem ARP Reply. Dieser wird im Normalfall als Ethernet-Unicast an Host A gesendet. Die Antwort teilt die Zuordnung 192.0.2.20 zu 02:00:00:00:00:20 mit. Host A kann sie in seiner Nachbartabelle speichern und danach den eigentlichen IPv4-Datenverkehr senden.',
+      ], table: {
+        headers: ['Nachricht', 'Ethernet-Ziel', 'Kernaussage'],
+        rows: [
+          ['ARP Request', 'ff:ff:ff:ff:ff:ff', 'gesuchte IPv4-Adresse ist bekannt, zugehörige MAC-Adresse wird angefragt'],
+          ['ARP Reply', 'gewöhnlich MAC-Adresse des Fragestellers', 'Besitzer nennt seine IPv4-/MAC-Zuordnung'],
+        ],
+      } },
+      { heading: 'Die vier Adressfelder richtig lesen', image: { src: '/images/network/arp/arp-adressfelder.svg', alt: 'Vergleich der vier Adressfelder Sender MAC, Sender IPv4, Target MAC und Target IPv4 in ARP Request und ARP Reply', caption: 'Im Request ist die gesuchte Target Hardware Address unbekannt und wird mit Nullen belegt. Im Reply enthält der Absender seine vollständige IPv4-/MAC-Zuordnung.' }, paragraphs: [
+        'ARP bezeichnet IPv4-Adressen als Protocol Addresses und MAC-Adressen als Hardware Addresses. Sowohl Request als auch Reply enthalten Sender Hardware Address, Sender Protocol Address, Target Hardware Address und Target Protocol Address. Entscheidend ist, aus wessen Sicht die Felder gelesen werden: Sender bezeichnet immer den Erzeuger der jeweiligen ARP-Nachricht.',
+        'Im Request kennt Host A seine eigene IPv4- und MAC-Adresse sowie die gesuchte IPv4-Adresse von Host B. Die Target Hardware Address ist noch unbekannt und wird bei Ethernet mit 00:00:00:00:00:00 belegt. Im Reply ist Host B der Sender und trägt deshalb seine Daten in die Senderfelder ein; die Daten von Host A stehen nun in den Targetfeldern.',
+      ], table: {
+        headers: ['ARP-Feld', 'Request von Host A', 'Reply von Host B'],
+        rows: [
+          ['Sender Hardware Address', 'MAC von Host A', 'MAC von Host B'],
+          ['Sender Protocol Address', 'IPv4 von Host A', 'IPv4 von Host B'],
+          ['Target Hardware Address', '00:00:00:00:00:00 - noch unbekannt', 'MAC von Host A'],
+          ['Target Protocol Address', 'IPv4 von Host B - gesucht', 'IPv4 von Host A'],
+        ],
+      } },
+      { heading: 'Aufbau einer ARP-Nachricht', table: {
+        headers: ['Feld', 'Länge bei Ethernet/IPv4', 'Bedeutung / typischer Wert'],
+        rows: [
+          ['Hardware Type', '16 Bit', '1 für Ethernet'],
+          ['Protocol Type', '16 Bit', '0x0800 für IPv4'],
+          ['Hardware Address Length', '8 Bit', '6 Byte für eine Ethernet-MAC-Adresse'],
+          ['Protocol Address Length', '8 Bit', '4 Byte für eine IPv4-Adresse'],
+          ['Operation', '16 Bit', '1 = Request, 2 = Reply'],
+          ['Sender Hardware Address', '48 Bit', 'MAC-Adresse des ARP-Senders'],
+          ['Sender Protocol Address', '32 Bit', 'IPv4-Adresse des ARP-Senders'],
+          ['Target Hardware Address', '48 Bit', 'gesuchte oder bekannte MAC-Adresse des Ziels'],
+          ['Target Protocol Address', '32 Bit', 'IPv4-Adresse des ARP-Ziels'],
+        ],
+      }, paragraphs: [
+        'Eine ARP-Nachricht für Ethernet und IPv4 ist 28 Byte groß. Sie wird direkt in einem Ethernet-Frame mit dem EtherType 0x0806 transportiert und besitzt keinen IPv4-Header. Genau deshalb ist ARP nicht einfach ein gewöhnliches Layer-3-Protokoll, obwohl es IPv4-Adressen als Protocol Addresses verarbeitet.',
+      ] },
+      { heading: 'ARP- beziehungsweise Nachbartabelle', paragraphs: [
+        'Gelernte Zuordnungen werden für eine begrenzte Zeit in einer ARP- oder Nachbartabelle gespeichert. Dadurch muss nicht vor jedem IPv4-Paket erneut ein Broadcast gesendet werden. Dynamische Einträge besitzen Zustände und Zeitgeber; das konkrete Verhalten unterscheidet sich zwischen Betriebssystemen.',
+        'Ein gespeicherter Eintrag ist kein dauerhafter Beweis für die Identität eines Geräts. Er beschreibt die momentan angenommene Zuordnung auf einem bestimmten Interface. Nach Ablauf, Änderung oder fehlender Erreichbarkeit kann das System die Zuordnung erneut prüfen.',
+      ], table: {
+        headers: ['System', 'Kompakter Prüfweg', 'Zweck'],
+        rows: [
+          ['Windows', 'arp -a', 'aktuelle ARP-Einträge aller beziehungsweise ausgewählter Interfaces anzeigen'],
+          ['Windows', 'Get-NetNeighbor -AddressFamily IPv4', 'IPv4-Nachbarn mit Interface und Zustand in PowerShell anzeigen'],
+          ['Linux', 'ip neigh show', 'Nachbartabelle einschließlich Zuständen anzeigen'],
+          ['Linux', 'ip neigh get 192.0.2.20 dev eth0', 'gezielt einen Nachbareintrag auf einem Interface abfragen'],
+        ],
+      }, bullets: [
+        'Ein Ping kann eine ARP-Auflösung auslösen, sofern das Ziel beziehungsweise der Next Hop lokal erreichbar sein soll.',
+        'Fehlt der Nachbareintrag dauerhaft im Zustand INCOMPLETE oder FAILED, sind VLAN, Link, IPv4-Konfiguration, Zielerreichbarkeit und Filterregeln zu prüfen.',
+        'Statische Einträge sind für Sonderfälle möglich, erhöhen aber den Verwaltungsaufwand und beheben keine falsche Netzplanung.',
+      ] },
+      { heading: 'ARP Probe, Announcement und Adresskonflikte', paragraphs: [
+        'Vor der Verwendung einer IPv4-Adresse kann ein Host mit ARP Probes prüfen, ob die Adresse bereits auf dem Link verwendet wird. Dabei enthält die Sender Protocol Address 0.0.0.0, damit fremde ARP-Caches nicht mit einer noch ungeprüften Zuordnung befüllt werden. Die Target Protocol Address enthält die zu prüfende IPv4-Adresse.',
+        'Nach erfolgreicher Prüfung kann ein ARP Announcement die eigene Zuordnung bekannt geben und veraltete Einträge anderer Teilnehmer aktualisieren. Sender und Target Protocol Address enthalten dabei die eigene IPv4-Adresse. Ein Announcement allein ersetzt keine vollständige Konflikterkennung; RFC 5227 beschreibt Probe, Announcement und laufende Konfliktprüfung zusammenhängend.',
+      ], table: {
+        headers: ['Nachricht', 'Sender IPv4', 'Target IPv4', 'Zweck'],
+        rows: [
+          ['ARP Probe', '0.0.0.0', 'zu prüfende Adresse', 'vor Nutzung erkennen, ob die Adresse bereits belegt ist'],
+          ['ARP Announcement', 'eigene Adresse', 'eigene Adresse', 'Zuordnung bekannt geben und Caches aktualisieren'],
+          ['gewöhnlicher ARP Request', 'eigene Adresse', 'Adresse des gesuchten Nachbarn', 'MAC-Adresse für lokale Zustellung ermitteln'],
+        ],
+      } },
+      { heading: 'Proxy ARP und ARP-Sicherheit', paragraphs: [
+        'Bei Proxy ARP beantwortet ein Router oder anderes System eine ARP-Anfrage stellvertretend für ein Ziel hinter einem anderen Layer-3-Weg. Der anfragende Host behandelt das Ziel dadurch scheinbar als lokal. Das kann in bestimmten Alt- oder Übergangsszenarien helfen, verschleiert aber Netzgrenzen und sollte nicht mit gewöhnlichem Routing verwechselt werden.',
+        'ARP besitzt keine eingebaute Authentisierung. Ein Angreifer oder falsch konfiguriertes Gerät kann gefälschte Zuordnungen verbreiten und Verkehr umleiten oder stören. Dieses Verhalten wird als ARP Spoofing beziehungsweise ARP Poisoning bezeichnet. Switch-Funktionen wie DHCP Snooping und Dynamic ARP Inspection können in verwalteten Netzen helfen, benötigen aber eine korrekte Vertrauens- und Portkonfiguration.',
+      ], bullets: [
+        'Unerwartete oder häufig wechselnde MAC-Zuordnungen untersuchen, statt nur den Cache wiederholt zu löschen.',
+        'Statische ARP-Einträge skalieren schlecht und sind kein allgemeiner Ersatz für Netzsegmentierung und Switch-Schutzfunktionen.',
+        'Verschlüsselte Anwendungsprotokolle begrenzen die Folgen einer Umleitung, verhindern jedoch nicht die Störung der lokalen Zustellung.',
+      ] },
+      { heading: 'IPv6 verwendet Neighbor Discovery statt ARP', paragraphs: [
+        'ARP wird für IPv4 verwendet. IPv6 löst lokale Nachbaradressen über das Neighbor Discovery Protocol mit ICMPv6 Neighbor Solicitation und Neighbor Advertisement auf. Dabei kommen gezielte Solicited-Node-Multicastgruppen statt eines Ethernet-Broadcasts an alle Teilnehmer zum Einsatz.',
+        'Neighbor Discovery übernimmt zusätzlich Router Discovery, Erreichbarkeitsprüfung, Duplicate Address Detection und weitere Aufgaben. ARP und NDP erfüllen daher bei der Adressauflösung einen ähnlichen Zweck, sind aber weder paketgleich noch vollständig funktionsgleich.',
+      ], table: {
+        headers: ['Aufgabe', 'IPv4', 'IPv6'],
+        rows: [
+          ['lokale Adressauflösung', 'ARP Request / Reply', 'Neighbor Solicitation / Advertisement'],
+          ['Anfragezustellung', 'Ethernet-Broadcast', 'IPv6-Multicast, meist Solicited-Node-Gruppe'],
+          ['Protokolltransport', 'direkt im Ethernet-Frame, EtherType 0x0806', 'ICMPv6 innerhalb eines IPv6-Pakets'],
+          ['zusätzliche Funktionen', 'Adresskonfliktprüfung über ergänzende ARP-Verfahren', 'unter anderem Router Discovery, DAD und Neighbor Unreachability Detection'],
+        ],
+      } },
+      { heading: 'ARP-Fehler systematisch eingrenzen', table: {
+        headers: ['Prüfschritt', 'Leitfrage'],
+        rows: [
+          ['1. Routingentscheidung', 'Gilt das Ziel als lokal oder wird die MAC-Adresse eines Next Hops benötigt?'],
+          ['2. Interface und VLAN', 'Befinden sich Sender und erwarteter ARP-Partner tatsächlich im selben Layer-2-Broadcastbereich?'],
+          ['3. Request', 'Ist ein ARP Request mit korrekter Sender- und Target-IPv4-Adresse sichtbar?'],
+          ['4. Reply', 'Antwortet der Besitzer der Adresse und erreicht der Reply den Fragesteller?'],
+          ['5. Tabelle', 'Entsteht ein plausibler dynamischer Nachbareintrag auf dem richtigen Interface?'],
+          ['6. Konflikt', 'Wird dieselbe IPv4-Adresse von mehreren MAC-Adressen beansprucht?'],
+          ['7. Sicherheit', 'Blockieren Port Security, Dynamic ARP Inspection oder andere Regeln die Nachricht berechtigt oder fehlerhaft?'],
+        ],
+      } },
+    ],
+    notes: [
+      'ARP wird als Grenzfunktion zwischen IPv4 und lokaler Layer-2-Zustellung erklärt und im Lernpfad dem Data Link Layer zugeordnet.',
+      'Request und Reply enthalten jeweils vier Adressfelder; deren Rollen werden aus Sicht des jeweiligen Senders eindeutig gegenübergestellt.',
+      'Die Remote-Zustellung wird korrigiert: ARP sucht bei entfernten Netzen die MAC-Adresse des lokalen Next Hops und nicht die des entfernten Endgeräts.',
+      'ARP-Nachrichten werden direkt in Ethernet gekapselt und besitzen keinen IPv4-Header.',
+      'ARP Probe, ARP Announcement und laufende IPv4-Adresskonfliktprüfung werden nach RFC 5227 unterschieden.',
+      'Nachbartabelle, Proxy ARP, ARP Spoofing und moderne Diagnosebefehle ergänzen die ursprüngliche Gegenüberstellung.',
+      'IPv6 Neighbor Discovery wird als Nachfolger für IPv6 eingeordnet, ohne ARP und NDP gleichzusetzen.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 826 - An Ethernet Address Resolution Protocol', url: 'https://www.rfc-editor.org/rfc/rfc826.html' },
+      { label: 'RFC Editor: RFC 5227 - IPv4 Address Conflict Detection', url: 'https://www.rfc-editor.org/rfc/rfc5227.html' },
+      { label: 'RFC Editor: RFC 1122 - Requirements for Internet Hosts - Communication Layers', url: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
+      { label: 'RFC Editor: RFC 4861 - Neighbor Discovery for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc4861.html' },
+      { label: 'Microsoft Learn: arp command', url: 'https://learn.microsoft.com/windows-server/administration/windows-commands/arp' },
+      { label: 'Microsoft Learn: Get-NetNeighbor', url: 'https://learn.microsoft.com/powershell/module/nettcpip/get-netneighbor' },
+      { label: 'Linux iproute2: ip-neighbour manual', url: 'https://man7.org/linux/man-pages/man8/ip-neighbour.8.html' },
+    ],
+  },
+  '4-5-ip-header-ipv4-ipv6': {
+    reviewedOn: '3. August 2026',
+    intro: 'IPv4 und IPv6 transportieren Daten über Netzgrenzen hinweg. Ihr jeweiliger Header enthält alle Informationen, die Endsysteme und Router für Adressierung, Weiterleitung und Verarbeitung benötigen. Diese Lernseite zeigt die Kapselung eines Transportsegments, erklärt jedes Feld der beiden IP-Header, liest reale Hexadezimalbeispiele und ordnet MTU, Path MTU Discovery sowie Fragmentierung ein.',
+    sections: [
+      { heading: 'Kapselung: Jeder Header gehört zu einer Schicht', image: { src: '/images/network/ip-header/kapselung.svg', alt: 'Anwendungsdaten werden in ein TCP-Segment, ein IP-Paket und anschließend einen Ethernet-Frame gekapselt', caption: 'Beim Senden ergänzt jede Schicht ihre Steuerinformationen. Router verarbeiten und ersetzen die lokale Layer-2-Kapselung, während das IP-Paket grundsätzlich weitertransportiert wird.' }, paragraphs: [
+        'Anwendungsdaten werden auf dem Weg durch den Protokollstapel schrittweise gekapselt. Ein Transportprotokoll ergänzt beispielsweise einen TCP- oder UDP-Header. IPv4 oder IPv6 ergänzt davor einen IP-Header. Für die Übertragung auf einem Ethernet-Link wird das vollständige IP-Paket anschließend als Nutzlast eines Ethernet-Frames transportiert.',
+        'Der Empfänger entfernt und verarbeitet die Header in umgekehrter Reihenfolge. Ein Router beendet dabei nur die lokale Layer-2-Verbindung: Er entfernt den empfangenen Ethernet-Header, verarbeitet den IP-Header und kapselt das Paket für den nächsten Link neu. MAC-Adressen gelten deshalb nur auf dem jeweiligen Link; IP-Adressen identifizieren die Kommunikation über mehrere Netze hinweg.',
+      ], table: {
+        headers: ['Schicht', 'Protokolldateneinheit', 'Beispielhafte Bestandteile'],
+        rows: [
+          ['Anwendung', 'Daten', 'Anwendungsprotokoll und Nutzdaten'],
+          ['Transport', 'TCP-Segment / UDP-Datagramm', 'Ports, Sequenzierung oder UDP-Länge'],
+          ['Vermittlung', 'IPv4- oder IPv6-Paket', 'IP-Quell- und Zieladresse, Weiterleitungsfelder'],
+          ['Sicherung', 'Ethernet-Frame', 'lokale MAC-Adressen, EtherType und FCS'],
+          ['Bitübertragung', 'Bits beziehungsweise Symbole', 'physische Übertragung auf dem Medium'],
+        ],
+      } },
+      { heading: 'IPv4-Header: variabel zwischen 20 und 60 Byte', image: { src: '/images/network/ip-header/ipv4-header.svg', alt: 'IPv4-Header im 32-Bit-Raster mit Version, IHL, DSCP, ECN, Total Length, Identification, Flags, Fragment Offset, TTL, Protocol, Checksum, Adressen und Options', caption: 'Ohne Optionen umfasst der IPv4-Header fünf 32-Bit-Zeilen beziehungsweise 20 Byte. Die IHL gibt die tatsächliche Headerlänge in 32-Bit-Wörtern an.' }, paragraphs: [
+        'Der IPv4-Header wird in 32-Bit-Zeilen dargestellt. Das vier Bit große IHL-Feld enthält die Headerlänge als Anzahl von 32-Bit-Wörtern. Der Mindestwert 5 bedeutet 5 × 4 Byte = 20 Byte. Der Maximalwert 15 bedeutet 60 Byte. Erst nach dieser Länge beginnt die Nutzlast des IPv4-Pakets.',
+        'Die ersten vier Bit enthalten im IPv4-Header immer den Wert 4. Ein IPv6-Paket verwendet einen anderen Headeraufbau und ist nicht an einer 6 innerhalb eines IPv4-Headers zu erkennen.',
+      ], table: {
+        headers: ['Feld', 'Bits', 'Bedeutung'],
+        rows: [
+          ['Version', '4', 'Wert 4 kennzeichnet den IPv4-Header'],
+          ['IHL', '4', 'Headerlänge in 32-Bit-Wörtern; 5 bis 15'],
+          ['DSCP', '6', 'Differentiated Services Code Point für eine konfigurierte Dienstklasse'],
+          ['ECN', '2', 'Explicit Congestion Notification für signalisierbare Überlast'],
+          ['Total Length', '16', 'gesamtes IPv4-Paket aus Header und Daten; maximal 65.535 Byte'],
+          ['Identification', '16', 'unter anderem Zuordnung von Fragmenten eines ursprünglichen Datagramms'],
+          ['Flags', '3', 'reserviert, DF = Don\'t Fragment, MF = More Fragments'],
+          ['Fragment Offset', '13', 'Position eines Fragments in Einheiten von acht Byte'],
+          ['TTL', '8', 'wird von jedem weiterleitenden Router mindestens um 1 vermindert'],
+          ['Protocol', '8', 'Typ der enthaltenen Nutzlast, beispielsweise ICMP = 1, TCP = 6 oder UDP = 17'],
+          ['Header Checksum', '16', 'Prüfsumme nur über den IPv4-Header; wegen TTL an jedem Router neu berechnet'],
+          ['Source Address', '32', 'IPv4-Adresse des Absenders'],
+          ['Destination Address', '32', 'IPv4-Adresse des Ziels'],
+          ['Options und Padding', '0 bis 320', 'optionale Angaben; Padding richtet den Header auf 32 Bit aus'],
+        ],
+      } },
+      { heading: 'DSCP und ECN teilen sich das frühere ToS-Byte', paragraphs: [
+        'Das historisch als Type of Service bezeichnete Byte wird heute in sechs Bit DSCP und zwei Bit ECN aufgeteilt. DSCP kann Pakete einer administrativ festgelegten Behandlungsklasse zuordnen. Daraus entsteht nur dann eine praktische Priorisierung, wenn die beteiligten Geräte passende QoS-Regeln anwenden; ein gesetzter Wert garantiert für sich allein keine bevorzugte Zustellung.',
+        'ECN ermöglicht kompatiblen Endsystemen und Netzgeräten, bevorstehende Überlast zu signalisieren, ohne jedes betroffene Paket allein zu diesem Zweck zu verwerfen. Die Wirkung hängt von der Unterstützung des Transportprotokolls und der Netzinfrastruktur ab.',
+      ] },
+      { heading: 'IPv4-Fragmentierung über drei Felder steuern', paragraphs: [
+        'Identification, Flags und Fragment Offset gehören zusammen. Ist ein IPv4-Paket größer als die MTU des nächsten Links, darf ein Router es nur fragmentieren, wenn DF nicht gesetzt ist. Alle erzeugten Fragmente tragen eine passende Identification; der Fragment Offset beschreibt die Position, und MF kennzeichnet, dass weitere Fragmente folgen.',
+        'Fragmentierung erhöht Aufwand und Fehleranfälligkeit. Fehlt ein Fragment, kann das ursprüngliche Paket nicht vollständig wieder zusammengesetzt werden. Moderne Kommunikation versucht daher, die Path MTU zu ermitteln und passende Paketgrößen bereits am Sender zu verwenden.',
+      ], table: {
+        headers: ['Feld / Wert', 'Aussage'],
+        rows: [
+          ['DF = 1', 'Paket darf unterwegs nicht fragmentiert werden; bei zu kleiner MTU verwerfen und passende ICMP-Meldung senden'],
+          ['MF = 1', 'nach diesem Fragment folgen weitere Fragmente'],
+          ['MF = 0', 'letztes Fragment oder unfragmentiertes Paket'],
+          ['Fragment Offset = 0', 'Paketbeginn beziehungsweise erstes Fragment'],
+          ['Offset > 0', 'Position in der ursprünglichen fragmentierbaren Nutzlast, angegeben in 8-Byte-Einheiten'],
+        ],
+      } },
+      { heading: 'IPv4-Hexdump schrittweise lesen', paragraphs: [
+        'Ein Hexdump wird Byte für Byte gelesen. Beim Beispiel beginnt der IPv4-Header nach dem Ethernet-EtherType 0x0800 mit 45 00 00 58 4b ff 40 00 80 06 00 00 c0 a8 b2 31 d4 a2 37 c4. Das erste Byte 0x45 enthält zwei Nibbles: Version 4 und IHL 5. Damit ist der Header 20 Byte lang.',
+        'Der Beispielwert der Header Checksum ist 0x0000. In einem lokal aufgezeichneten Paket kann dies durch Checksum Offloading entstehen: Die Netzwerkkarte ergänzt oder prüft die Prüfsumme erst außerhalb des Mitschnittpunkts. Auf dem tatsächlich übertragenen IPv4-Paket muss das Feld korrekt gebildet sein.',
+      ], table: {
+        headers: ['Bytes', 'Feld', 'Auswertung'],
+        rows: [
+          ['45', 'Version und IHL', 'IPv4, 5 × 4 Byte = 20 Byte Header'],
+          ['00', 'DSCP und ECN', 'im Beispiel keine Markierung gesetzt'],
+          ['00 58', 'Total Length', '0x0058 = 88 Byte gesamtes IPv4-Paket'],
+          ['4b ff', 'Identification', '0x4bff'],
+          ['40 00', 'Flags und Offset', 'DF gesetzt, MF nicht gesetzt, Offset 0'],
+          ['80', 'TTL', '0x80 = 128'],
+          ['06', 'Protocol', 'TCP'],
+          ['00 00', 'Header Checksum', 'im Mitschnitt 0; möglichen Offloading-Effekt beachten'],
+          ['c0 a8 b2 31', 'Source Address', '192.168.178.49'],
+          ['d4 a2 37 c4', 'Destination Address', '212.162.55.196'],
+        ],
+      } },
+      { heading: 'IPv6-Basisheader: fest 40 Byte', image: { src: '/images/network/ip-header/ipv6-header.svg', alt: 'IPv6-Basisheader im 32-Bit-Raster mit Version, Traffic Class, Flow Label, Payload Length, Next Header, Hop Limit sowie 128-Bit-Adressen', caption: 'Der IPv6-Basisheader ist immer 40 Byte lang. Optionale Informationen stehen in verketteten Extension Headern hinter dem Basisheader.' }, paragraphs: [
+        'IPv6 vereinfacht den Basisheader und macht ihn auf feste 40 Byte. Optionen stehen nicht in einem variablen Basisheader, sondern in Extension Headern. Diese befinden sich zwischen dem IPv6-Basisheader und dem Header des übergeordneten Protokolls.',
+        'Die ersten vier Bit enthalten immer 6. Traffic Class verwendet wie bei IPv4 DSCP und ECN. Ein Flow Label kann Pakete desselben Flows kennzeichnen, damit Systeme eine konsistente Behandlung unterstützen können. Es erzwingt jedoch weder einen bestimmten Pfad noch automatisch eine garantierte Dienstgüte.',
+      ], table: {
+        headers: ['Feld', 'Bits', 'Bedeutung'],
+        rows: [
+          ['Version', '4', 'Wert 6 kennzeichnet den IPv6-Basisheader'],
+          ['Traffic Class', '8', 'DSCP und ECN analog zur modernen IPv4-Nutzung'],
+          ['Flow Label', '20', 'Kennzeichnung eines Flows nach den dafür geltenden Regeln'],
+          ['Payload Length', '16', 'Länge hinter dem 40-Byte-Basisheader einschließlich vorhandener Extension Header'],
+          ['Next Header', '8', 'Typ des unmittelbar folgenden Headers: Extension Header oder Protokoll der oberen Schicht'],
+          ['Hop Limit', '8', 'wird von jedem weiterleitenden Knoten um 1 vermindert'],
+          ['Source Address', '128', 'IPv6-Adresse des Absenders'],
+          ['Destination Address', '128', 'IPv6-Adresse des aktuellen Ziels; ein Routing Header kann ein späteres Endziel enthalten'],
+        ],
+      } },
+      { heading: 'Extension Header bilden eine Headerkette', paragraphs: [
+        'Das Next-Header-Feld zeigt immer auf den unmittelbar folgenden Header. Folgt direkt TCP, enthält es den Wert 6. Ist zuerst ein Routing-, Fragment- oder anderer Extension Header vorhanden, benennt der IPv6-Basisheader diesen. Der Extension Header besitzt wiederum ein Next-Header-Feld, bis schließlich das Protokoll der oberen Schicht erreicht ist.',
+        'IPv6-Router fragmentieren Pakete nicht. Nur der Quellknoten darf bei Bedarf einen Fragment Extension Header erzeugen. Trifft ein Router auf einen Link mit zu kleiner MTU, verwirft er das Paket und sendet ICMPv6 Packet Too Big an die Quelle zurück.',
+      ], table: {
+        headers: ['Beispielkette', 'Next-Header-Folge'],
+        rows: [
+          ['IPv6 + TCP', 'IPv6 Next Header = 6 (TCP)'],
+          ['IPv6 + Routing + TCP', 'IPv6 → Routing Header → TCP'],
+          ['IPv6 + Routing + Fragment + UDP', 'IPv6 → Routing Header → Fragment Header → UDP'],
+          ['IPv6 ohne Folgeheader', 'Next Header = 59 (No Next Header)'],
+        ],
+      } },
+      { heading: 'IPv6-Hexdump schrittweise lesen', paragraphs: [
+        'Im Beispiel beginnt der IPv6-Basisheader nach dem Ethernet-EtherType 0x86dd mit 60 05 e3 1f 00 14 06 ff. Die ersten vier Byte enthalten Version, Traffic Class und Flow Label. Danach folgen Payload Length, Next Header und Hop Limit.',
+        'Die beiden 128-Bit-Adressen belegen zusammen 32 der insgesamt 40 Byte des Basisheaders. Beim Ausschreiben werden jeweils zwei aufeinanderfolgende Byte zu einem Hextet zusammengefasst und anschließend nach den IPv6-Regeln gekürzt.',
+      ], table: {
+        headers: ['Bytes', 'Feld', 'Auswertung'],
+        rows: [
+          ['60 05 e3 1f', 'Version, Traffic Class, Flow Label', 'Version 6, Traffic Class 0, Flow Label 0x5e31f'],
+          ['00 14', 'Payload Length', '0x0014 = 20 Byte hinter dem Basisheader'],
+          ['06', 'Next Header', 'TCP folgt unmittelbar'],
+          ['ff', 'Hop Limit', '0xff = 255'],
+          ['20 03 00 f4 e7 35 07 00 29 95 3a 19 36 b0 e9 70', 'Source Address', '2003:f4:e735:700:2995:3a19:36b0:e970'],
+          ['2a 01 bc 80 00 05 01 05 00 00 00 00 9b 85 fa 48', 'Destination Address', '2a01:bc80:5:105::9b85:fa48'],
+        ],
+      } },
+      { heading: 'IPv4- und IPv6-Header im direkten Vergleich', table: {
+        headers: ['Eigenschaft', 'IPv4', 'IPv6'],
+        rows: [
+          ['Basisheader', 'variabel 20 bis 60 Byte', 'fest 40 Byte'],
+          ['Adressen', '32 Bit', '128 Bit'],
+          ['Paketlänge', 'Total Length enthält Header und Daten', 'Payload Length zählt den Bereich nach dem Basisheader'],
+          ['Lebensdauer', 'TTL', 'Hop Limit'],
+          ['Folgeprotokoll', 'Protocol', 'Next Header als verkettete Angabe'],
+          ['Headerprüfsumme', 'vorhanden; an jedem Router neu berechnen', 'keine Prüfsumme im Basisheader'],
+          ['Optionale Informationen', 'Options im variablen Header', 'separate Extension Header'],
+          ['Fragmentierung', 'Quelle und gegebenenfalls Router, wenn DF nicht gesetzt', 'nur durch den Quellknoten mit Fragment Header'],
+        ],
+      } },
+      { heading: 'MTU, Link MTU und Path MTU', image: { src: '/images/network/ip-header/mtu-pmtu.svg', alt: 'Ein Pfad mit Link-MTUs 9000, 1500 und 1492 Byte; die kleinste Link-MTU bestimmt die Path MTU', caption: 'Die Path MTU ist die kleinste MTU aller Links auf dem Weg. Ein großer Wert am ersten Link erlaubt nicht automatisch gleich große IP-Pakete auf dem gesamten Pfad.' }, paragraphs: [
+        'Die Maximum Transmission Unit eines Links gibt an, wie groß ein Netzwerkschichtpaket sein darf, das ohne Fragmentierung in dessen Layer-2-Nutzlast transportiert wird. Bei gewöhnlichem Ethernet beträgt die IP-MTU typischerweise 1500 Byte. Die 14 Byte Ethernet-Header und 4 Byte FCS gehören nicht zu dieser MTU; Präambel und Interpacket Gap ebenfalls nicht.',
+        'Die Path MTU ist die kleinste Link MTU auf dem gesamten Weg. Path MTU Discovery versucht, diesen Wert zu ermitteln. IPv4 verwendet dafür üblicherweise DF und ICMP Destination Unreachable, Fragmentation Needed. IPv6-Router senden ICMPv6 Packet Too Big. Werden diese Rückmeldungen fehlerhaft blockiert, können Verbindungen scheinbar beginnen und bei größeren Paketen hängen bleiben.',
+      ], table: {
+        headers: ['Technik / Link', 'Typischer IP-MTU-Wert', 'Einordnung'],
+        rows: [
+          ['Ethernet ohne zusätzliche Kapselung', '1500 Byte', 'weit verbreiteter Standardwert'],
+          ['PPPoE über Ethernet', '1492 Byte', 'klassisch 8 Byte PPPoE-/PPP-Aufwand innerhalb der Ethernet-Nutzlast'],
+          ['IPv6 Mindest-Link-MTU', '1280 Byte', 'jeder IPv6-Link muss die Anforderungen aus RFC 8200 erfüllen'],
+          ['Jumbo Frames', 'häufig etwa 9000 Byte', 'kein einheitlicher Ethernet-Standardwert; muss auf dem gesamten lokalen Pfad zusammenpassen'],
+          ['IPv4 576 Byte', 'historische Mindestgröße für Reassembly', 'keine allgemeine ISDN-MTU und nicht als moderner Zielwert missverstehen'],
+        ],
+      } },
+      { heading: 'PPPoE und der Unterschied zwischen MTU und Framegröße', paragraphs: [
+        'Bei Ethernet mit 1500 Byte Nutzlast kann ein vollständiges IP-Paket bis 1500 Byte transportiert werden. Ein ungetaggter Ethernet-MAC-Frame umfasst dann vom Destination-MAC-Feld bis zur FCS typischerweise 1518 Byte. Ein einzelnes 802.1Q-Tag erhöht diese Framegröße auf 1522 Byte, ohne die übliche IP-MTU zwingend zu verändern.',
+        'Klassisches PPPoE benötigt innerhalb der Ethernet-Nutzlast acht Byte für PPPoE und PPP. Ohne zusätzliche Verfahren bleiben deshalb 1492 Byte für das IP-Paket. Das ist kein größerer Ethernet-Frame, sondern eine kleinere IP-MTU aufgrund der zusätzlichen Kapselung.',
+      ], table: {
+        headers: ['Beispiel', 'Layer-2-Nutzlast', 'Für das IP-Paket verfügbar'],
+        rows: [
+          ['Ethernet, MTU 1500', '1500 Byte', '1500 Byte'],
+          ['PPPoE auf Ethernet', '1500 Byte', 'typischerweise 1492 Byte nach 8 Byte PPPoE/PPP'],
+          ['Ethernet mit 802.1Q', 'IP-MTU häufig weiterhin 1500 Byte', 'Tag vergrößert den Layer-2-Frame um 4 Byte'],
+        ],
+      } },
+      { heading: 'MTU mit einem Transportbehälter vergleichen', paragraphs: [
+        'Als Merkhilfe kann ein Transportbehälter dienen: Ein Fahrzeug erlaubt eine begrenzte Gesamtgröße für einen Behälter. Ein Teil davon wird für die äußere Verpackung und Kennzeichnung benötigt; nur der verbleibende Bereich steht für den eigentlichen Inhalt zur Verfügung. Zusätzliche Kapselungen verkleinern den nutzbaren Innenraum, wenn die äußere Maximalgröße gleich bleibt.',
+        'Die Analogie hilft beim Verhältnis von Frame, Headern und Nutzdaten, ersetzt aber nicht die Schichtbegriffe. Die Ethernet-MTU bezeichnet die maximal transportierbare Layer-3-PDU, nicht die gesamte Größe einschließlich aller physischen Übertragungsbestandteile.',
+      ] },
+      { heading: 'Header und MTU systematisch prüfen', table: {
+        headers: ['Prüfschritt', 'Leitfrage'],
+        rows: [
+          ['1. Startposition', 'Beginnt die Analyse wirklich am IP-Header oder enthält der Dump davor einen Ethernet-Header?'],
+          ['2. Version', 'Zeigt das erste Nibble 4 oder 6 und wird der passende Headeraufbau verwendet?'],
+          ['3. Länge', 'Sind IHL und Total Length bei IPv4 beziehungsweise Payload Length bei IPv6 plausibel?'],
+          ['4. Folgeheader', 'Verweist Protocol oder die Next-Header-Kette auf das tatsächlich enthaltene Protokoll?'],
+          ['5. Adressen', 'Wurden jeweils vier beziehungsweise sechzehn Byte korrekt gruppiert und umgerechnet?'],
+          ['6. Weiterleitung', 'Sind TTL oder Hop Limit ausreichend und werden sie pro Router vermindert?'],
+          ['7. MTU', 'Passt die Paketgröße zur kleinsten MTU des Pfads und erreichen notwendige ICMP-Meldungen die Quelle?'],
+          ['8. Mitschnitt', 'Können Checksum-, Segmentierungs- oder Empfangs-Offloading die lokale Darstellung beeinflussen?'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die Seitennummer wurde nach dem Verschieben von ARP lückenlos von 4.6 auf 4.5 geändert.',
+      'Die IPv4-Quelladresse c0 a8 b2 31 wird korrekt als 192.168.178.49 statt 192.168.172.49 ausgewertet.',
+      'Das frühere ToS-Byte wird in die heutigen Felder DSCP und ECN aufgeteilt und nicht als automatische Prioritätsgarantie beschrieben.',
+      'IPv6 Payload Length zählt Extension Header und obere Nutzlast, nicht den 40-Byte-Basisheader.',
+      'IPv6 Next Header verweist auf den unmittelbar folgenden Header und kann daher einen Extension Header statt direkt TCP oder UDP benennen.',
+      'IPv4- und IPv6-Fragmentierung werden getrennt: IPv6-Router fragmentieren grundsätzlich nicht.',
+      'Der Wert 576 Byte wird als historische IPv4-Reassembly-Anforderung und nicht als pauschale ISDN-MTU eingeordnet.',
+      'Ethernet-MTU, Framegröße, 802.1Q, PPPoE, Jumbo Frames und Path MTU Discovery werden klar voneinander abgegrenzt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 791 - Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791.html' },
+      { label: 'RFC Editor: RFC 8200 - Internet Protocol, Version 6 Specification', url: 'https://www.rfc-editor.org/rfc/rfc8200.html' },
+      { label: 'RFC Editor: RFC 2474 - Differentiated Services Field', url: 'https://www.rfc-editor.org/rfc/rfc2474.html' },
+      { label: 'RFC Editor: RFC 3168 - Explicit Congestion Notification', url: 'https://www.rfc-editor.org/rfc/rfc3168.html' },
+      { label: 'RFC Editor: RFC 6864 - Updated Specification of the IPv4 ID Field', url: 'https://www.rfc-editor.org/rfc/rfc6864.html' },
+      { label: 'RFC Editor: RFC 1191 - Path MTU Discovery for IPv4', url: 'https://www.rfc-editor.org/rfc/rfc1191.html' },
+      { label: 'RFC Editor: RFC 8201 - Path MTU Discovery for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc8201.html' },
+      { label: 'RFC Editor: RFC 2516 - PPP over Ethernet', url: 'https://www.rfc-editor.org/rfc/rfc2516.html' },
+      { label: 'IANA: Protocol Numbers', url: 'https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml' },
+    ],
+  },
+  '4-6-routing': {
+    reviewedOn: '3. August 2026',
+    intro: 'Routing verbindet unterschiedliche IP-Netze. Endsysteme und Router vergleichen die Zieladresse eines Pakets mit ihrer Routingtabelle, wählen den passendsten Präfixeintrag und bestimmen daraus Ausgangsschnittstelle und nächsten Hop. Diese Lernseite erklärt den Weiterleitungsprozess, statische und dynamische Routen, Metriken sowie die wichtigsten Routingprotokolle.',
+    sections: [
+      { heading: 'Routing und Forwarding unterscheiden', paragraphs: [
+        'Routing bezeichnet das Ermitteln, Austauschen und Auswählen von Wegen zu IP-Netzen. Forwarding ist die eigentliche Weiterleitung eines einzelnen Pakets anhand der daraus entstandenen Weiterleitungstabelle. Ein Router arbeitet dabei an jeder seiner Schnittstellen in einem eigenen Layer-2-Netz und verbindet diese Netze auf Layer 3.',
+        'Auch ein PC besitzt eine Routingtabelle. Liegt das Ziel im direkt angeschlossenen Netz, sendet er das Paket unmittelbar an das Ziel. Liegt es außerhalb, übergibt er es an einen passenden Router - häufig an das Standardgateway. Die lokale MAC-Adresse des nächsten Hops wird anschließend über ARP beziehungsweise IPv6 Neighbor Discovery ermittelt.',
+        'Router trennen IP-Subnetze und damit auch Broadcast-Domänen. Kollisionsdomänen werden in heutigen Ethernet-Netzen dagegen vor allem durch Switch-Ports getrennt; ihre Verkleinerung ist nicht der eigentliche Zweck des Routings.',
+      ], table: {
+        headers: ['Begriff', 'Bedeutung'],
+        rows: [
+          ['Route', 'Wegbeschreibung zu einem Zielpräfix'],
+          ['Next Hop', 'nächster Router auf dem Weg zum Ziel'],
+          ['Ausgangsschnittstelle', 'lokales Interface, über das das Paket gesendet wird'],
+          ['Routingtabelle', 'vom Betriebssystem oder Routingprozess verwaltete Menge bekannter Routen'],
+          ['Forwarding-Tabelle', 'für die schnelle Paketweiterleitung aufbereitete Auswahl nutzbarer Routen'],
+        ],
+      } },
+      { heading: 'So wird ein IP-Paket weitergeleitet', image: { src: '/images/network/routing/weiterleitung.svg', alt: 'Entscheidungsweg für die lokale Verarbeitung oder Weiterleitung eines IP-Pakets', caption: 'Die Zieladresse entscheidet zuerst zwischen lokaler Verarbeitung und Weiterleitung. Fehlt jede passende Route einschließlich Default-Route, kann das Paket nicht zugestellt werden.' }, paragraphs: [
+        'Nach dem Empfang prüft ein Gerät zuerst, ob die Zieladresse zu ihm selbst gehört. Ein Router sucht für andere Ziele in seiner Routingtabelle. Das konkrete Ziel muss dabei nicht als einzelne Hostroute vorhanden sein: Meist genügt ein passender Netzpräfix, beispielsweise 10.20.0.0/16.',
+        'Vor der Weiterleitung vermindert ein IPv4-Router die TTL beziehungsweise ein IPv6-Router das Hop Limit. Er ersetzt die lokale Layer-2-Kapselung für den nächsten Link. Ist keine passende Route vorhanden, wird das Paket verworfen; sofern zulässig, informiert ICMP beziehungsweise ICMPv6 den Absender über die Nichterreichbarkeit.',
+      ], table: {
+        headers: ['Prüfschritt', 'Ergebnis'],
+        rows: [
+          ['Zieladresse ist lokal', 'Paket an die lokale Protokollverarbeitung übergeben'],
+          ['Passende spezifische Route vorhanden', 'über deren Ausgangsschnittstelle und gegebenenfalls Next Hop senden'],
+          ['Nur Default-Route passt', 'an das dort eingetragene Gateway beziehungsweise Interface senden'],
+          ['Keine Route passt', 'Paket verwerfen; gegebenenfalls Destination Unreachable melden'],
+        ],
+      } },
+      { heading: 'Die längste Präfixübereinstimmung gewinnt', image: { src: '/images/network/routing/longest-prefix.svg', alt: 'Drei passende Routen für dieselbe Zieladresse, von denen der längste Präfix ausgewählt wird', caption: 'Für 10.20.30.40 passen drei Einträge. 10.20.30.0/24 beschreibt die kleinste und damit spezifischste Zielmenge und wird ausgewählt.' }, paragraphs: [
+        'Eine Zieladresse kann zu mehreren Einträgen passen. Dann gilt Longest Prefix Match: Der Eintrag mit der größten Präfixlänge ist am spezifischsten und wird bevorzugt. Diese Regel wird vor einem Vergleich von Metriken angewendet.',
+        'Die Default-Route 0.0.0.0/0 beziehungsweise ::/0 besitzt die Präfixlänge 0 und passt zu jeder Zieladresse. Sie wird deshalb nur verwendet, wenn kein spezifischerer Eintrag passt. Eine Hostroute /32 bei IPv4 oder /128 bei IPv6 ist dagegen maximal spezifisch.',
+      ], table: {
+        headers: ['Eintrag', 'Passt zu 10.20.30.40?', 'Einordnung'],
+        rows: [
+          ['0.0.0.0/0', 'ja', 'Default-Route, am wenigsten spezifisch'],
+          ['10.20.0.0/16', 'ja', 'spezifischer als /0'],
+          ['10.20.30.0/24', 'ja', 'längster passender Präfix - wird gewählt'],
+          ['10.20.30.40/32', 'nur falls vorhanden', 'Hostroute, maximal spezifisch'],
+        ],
+      } },
+      { heading: 'Bestandteile einer Route', paragraphs: [
+        'Die Darstellung unterscheidet sich zwischen Betriebssystemen und Netzwerkgeräten. Inhaltlich benötigt eine Route mindestens ein Zielpräfix und eine Information zur Weiterleitung. Bei einem direkt angeschlossenen Netz genügt oft die Ausgangsschnittstelle; bei einem entfernten Netz wird gewöhnlich zusätzlich ein Next Hop angegeben.',
+        'Eine Metrik bewertet Routen innerhalb eines bestimmten Verfahrens. Ihre Bedeutung ist nicht universell: RIP zählt Hops, OSPF addiert Linkkosten, und Betriebssysteme können eigene Schnittstellen- oder Routenmetriken verwenden. Werte verschiedener Routingprotokolle dürfen daher nicht ohne die jeweilige Auswahlregel des Geräts direkt verglichen werden.',
+      ], table: {
+        headers: ['Feld', 'Beispiel', 'Bedeutung'],
+        rows: [
+          ['Zielpräfix', '192.168.178.0/24', 'Adressbereich, für den die Route gilt'],
+          ['Next Hop / Gateway', '192.168.1.1', 'nächster Router; bei On-Link-Routen nicht erforderlich'],
+          ['Interface', 'Ethernet 1 / eth0', 'Ausgangsschnittstelle'],
+          ['Metrik / Kosten', '25', 'protokoll- oder systemspezifische Bewertung'],
+          ['Quelle', 'connected, static, OSPF, RIP', 'wie die Route gelernt wurde'],
+          ['Status', 'active / inactive', 'ob die Route aktuell zur Weiterleitung verwendet werden kann'],
+        ],
+      } },
+      { heading: 'Beispiel einer Routenauswahl', image: { src: '/images/network/routing/routing-beispiel.svg', alt: 'PC, Router und drei Zielnetze mit einer konkreten Routentabelle', caption: 'Der PC kennt sein lokales Netz und eine Default-Route. Der Router besitzt spezifische Routen zu den angeschlossenen und entfernten Netzen.' }, paragraphs: [
+        'Der PC 192.168.10.25/24 erreicht 192.168.10.0/24 direkt. Für 10.20.30.40 passt keine spezifische lokale Route, deshalb sendet der PC das Paket an sein Standardgateway 192.168.10.1. Der Router sucht erneut - unabhängig von der Entscheidung des PCs - und verwendet seine Route 10.20.30.0/24 über den Next Hop 172.16.0.2.',
+        'Auf jedem Link werden neue lokale MAC-Adressen verwendet. Die IP-Quell- und Zieladresse bleiben bei gewöhnlicher Weiterleitung erhalten; NAT auf der nächsten Lernseite ist ein zusätzlicher Vorgang und nicht Bestandteil des Routings selbst.',
+      ], table: {
+        headers: ['Zielpräfix', 'Next Hop', 'Ausgang', 'Herkunft'],
+        rows: [
+          ['192.168.10.0/24', 'direkt', 'LAN', 'verbunden'],
+          ['172.16.0.0/30', 'direkt', 'WAN', 'verbunden'],
+          ['10.20.30.0/24', '172.16.0.2', 'WAN', 'statisch oder dynamisch gelernt'],
+          ['0.0.0.0/0', '203.0.113.1', 'Uplink', 'Default-Route'],
+        ],
+      } },
+      { heading: 'Statisches und dynamisches Routing', paragraphs: [
+        'Statische Routen werden administrativ eingetragen und ändern sich nicht selbstständig, wenn sich die Topologie ändert. Sie sind übersichtlich, erzeugen keinen Austausch von Routinginformationen und eignen sich beispielsweise für kleine, stabile Netze, Stub-Netze oder eine definierte Default-Route. Ausweichwege müssen jedoch bewusst geplant und gepflegt werden.',
+        'Dynamische Routingprotokolle tauschen Erreichbarkeitsinformationen zwischen Routern aus. Sie können neue oder ausgefallene Wege erkennen und die Routingtabellen neu berechnen. Dies erhöht Skalierbarkeit und Ausfallsicherheit, benötigt aber Konfiguration, Ressourcen und Schutz vor falschen Routinginformationen.',
+      ], table: {
+        headers: ['Eigenschaft', 'Statisch', 'Dynamisch'],
+        rows: [
+          ['Einrichtung', 'manuell oder automatisiert vorgegeben', 'Nachbarschaften und Protokollparameter konfigurieren'],
+          ['Topologieänderung', 'keine automatische Neuberechnung', 'Protokoll konvergiert auf neue Wege'],
+          ['Betriebsaufwand', 'bei vielen Netzen schnell hoch', 'höherer Einstieg, danach automatischer Austausch'],
+          ['Typischer Einsatz', 'kleine/stabile Bereiche, Default- und Spezialrouten', 'größere oder redundante Netze'],
+          ['Fehlerrisiko', 'veraltete oder falsch eingetragene Route', 'Fehlkonfiguration, falsche Ankündigung oder vorübergehende Schleife'],
+        ],
+      } },
+      { heading: 'Distance Vector und Link State', image: { src: '/images/network/routing/protokollfamilien.svg', alt: 'Vergleich des Informationsaustauschs bei Distance Vector und Link State', caption: 'Distance Vector lernt Entfernungen und Richtungen von Nachbarn. Link State verteilt Zustandsinformationen und berechnet daraus eine Topologiesicht.' }, paragraphs: [
+        'Bei klassischen Distance-Vector-Verfahren kennt ein Router vor allem die von Nachbarn gemeldete Entfernung und Richtung zu Zielen. RIP verwendet dafür den Bellman-Ford-Ansatz und die Hop-Anzahl. Schutzmechanismen wie Split Horizon und Route Poisoning begrenzen typische Schleifenprobleme, beseitigen aber nicht jede Konvergenzverzögerung.',
+        'Link-State-Protokolle verteilen Link-State-Informationen innerhalb ihres Bereichs. Jeder Router bildet daraus eine Link-State-Datenbank und berechnet mit einem Shortest-Path-First-Verfahren die besten Wege. OSPF und IS-IS gehören in diese Familie. Auch hier können Fehlkonfigurationen oder ein noch nicht konvergierter Zustand vorübergehend zu Problemen führen; „schleifenfrei“ ist daher keine pauschale Garantie.',
+        'EIGRP wird häufig als Advanced Distance Vector bezeichnet. Es ist deshalb fachlich sauberer, EIGRP nicht einfach mit klassischem RIP gleichzusetzen. Für Netzwerkgrundlagen genügt die Einordnung, dass unterschiedliche Protokolle verschiedene Algorithmen und Metriken verwenden.',
+      ], table: {
+        headers: ['Eigenschaft', 'Distance Vector', 'Link State'],
+        rows: [
+          ['Grundidee', 'Entfernung und Richtung aus Nachbarinformationen', 'Topologie aus verteilten Link-Zuständen'],
+          ['Beispiele', 'RIP; EIGRP als weiterentwickelte Variante', 'OSPF, IS-IS'],
+          ['Algorithmischer Bezug', 'Bellman-Ford bei RIP', 'Shortest Path First / Dijkstra'],
+          ['Austausch', 'RIP sendet periodische und ausgelöste Updates', 'Link-State-Informationen werden bei Änderungen geflutet und aktualisiert'],
+          ['Metrik', 'bei RIP Hop-Anzahl', 'bei OSPF aufsummierte Linkkosten'],
+          ['Einsatz', 'RIP heute vor allem Lehr-, Alt- oder Spezialumgebungen', 'häufig in größeren Unternehmens- und Providernetzen'],
+        ],
+      } },
+      { heading: 'Weitere Strategien historisch und fachlich einordnen', paragraphs: [
+        'Bei einem zentralisierten Ansatz sammelt eine zentrale Instanz Zustandsinformationen und berechnet daraus Wege. Die ältere Bezeichnung Routing Control Center ist im heutigen IP-Unterricht unüblich, die Grundidee lebt aber in Software-Defined Networking und zentralen Controllern weiter. Die tatsächlich weiterleitenden Geräte benötigen dennoch lokale Regeln und einen sinnvollen Umgang mit dem Ausfall der Steuerung.',
+        'Isoliertes Routing trifft Entscheidungen nur aus lokal verfügbaren Informationen, ohne eine vollständige Topologiesicht mit anderen Routern abzugleichen. Die in älteren Darstellungen genannten Verfahren sind keine gleichwertigen heutigen Routingprotokollfamilien, beschreiben aber besondere Entscheidungsprinzipien.',
+      ], table: {
+        headers: ['Begriff', 'Kompakte Einordnung'],
+        rows: [
+          ['Zentralisiertes Routing', 'eine zentrale Steuerung sammelt Informationen und berechnet oder verteilt Weiterleitungsregeln'],
+          ['Isoliertes Routing', 'ein Knoten entscheidet nur anhand eigener beziehungsweise unmittelbar beobachteter Informationen'],
+          ['Hot Potato Routing', 'Verkehr wird möglichst früh an ein anderes Netz beziehungsweise den nächstgelegenen geeigneten Ausgang übergeben'],
+          ['Broadcast Routing', 'ein Paket wird über mehrere oder alle geeigneten Ausgänge verteilt; nur für besondere Aufgaben sinnvoll und gegen Schleifen zu begrenzen'],
+          ['Backward Learning', 'ein Gerät lernt aus der Eingangsrichtung empfangener Pakete einen Rückweg zum Absender; als Prinzip eher aus älteren oder speziellen Verfahren bekannt'],
+        ],
+      } },
+      { heading: 'Konvergenz, Redundanz und Equal-Cost-Pfade', paragraphs: [
+        'Konvergenz bezeichnet den Zustand, in dem die beteiligten Router nach einer Änderung wieder eine konsistente Sicht auf die erreichbaren Wege besitzen. Während der Übergangszeit können Pakete verworfen, über Umwege gesendet oder in einer Schleife weitergeleitet werden. Deshalb sind schnelle Fehlererkennung, korrektes Protokolldesign und ausreichende Redundanz wichtig.',
+        'Existieren mehrere gleichwertige Wege zum selben Präfix, können viele Router Equal-Cost Multi-Path nutzen. Die Last wird dabei typischerweise anhand eines Hashes über Merkmale eines Datenstroms verteilt, damit zusammengehörige Pakete möglichst denselben Pfad verwenden. ECMP bedeutet nicht, dass jedes einzelne Paket abwechselnd über einen anderen Weg gesendet werden muss.',
+      ] },
+      { heading: 'Routingtabellen praktisch lesen', paragraphs: [
+        'Windows, Linux und Netzwerkbetriebssysteme zeigen Routinginformationen unterschiedlich an. Entscheidend ist, Zielpräfix, Next Hop, Ausgangsschnittstelle, Metrik und Herkunft der Route zu erkennen. Änderungen sollten nur mit administrativen Rechten und einem klaren Rückweg vorgenommen werden - besonders auf entfernten Systemen.',
+      ], table: {
+        headers: ['System', 'Anzeige', 'Typische Verwaltung'],
+        rows: [
+          ['Windows PowerShell', 'Get-NetRoute', 'New-NetRoute, Set-NetRoute, Remove-NetRoute'],
+          ['Windows klassisch', 'route print', 'route add / route delete'],
+          ['Linux mit iproute2', 'ip route; ip -6 route', 'ip route add / replace / del'],
+          ['Router/Firewall', 'herstellerspezifische Routing- oder Forwarding-Tabelle', 'CLI, Weboberfläche oder zentrale Verwaltung'],
+        ],
+      } },
+      { heading: 'Fehlersuche in sinnvoller Reihenfolge', table: {
+        headers: ['Schritt', 'Prüfung'],
+        rows: [
+          ['1. Lokale Adressierung', 'IP-Adresse, Präfixlänge und Interface-Status korrekt?'],
+          ['2. Ziel einordnen', 'Ist das Ziel lokal oder muss ein Router genutzt werden?'],
+          ['3. Routenauswahl', 'Welcher längste Präfix passt tatsächlich?'],
+          ['4. Next Hop', 'Ist das Gateway über die angegebene Schnittstelle erreichbar?'],
+          ['5. Rückweg', 'Besitzt die Gegenseite eine Route zurück zum Quellnetz?'],
+          ['6. Paketpfad', 'tracert beziehungsweise traceroute zeigt, bis zu welchem Hop die Weiterleitung funktioniert'],
+          ['7. Filter und NAT', 'Blockiert eine Firewall oder verändert NAT die Kommunikation?'],
+          ['8. Dynamisches Routing', 'Nachbarschaft, gelernte Präfixe, Metriken und Konvergenzzustand prüfen'],
+        ],
+      } },
+    ],
+    notes: [
+      'Routing und Forwarding werden getrennt und die Rolle der Weiterleitungstabelle ergänzt.',
+      'Die Routenauswahl wird korrekt über Longest Prefix Match vor einer Metrikbewertung erklärt.',
+      'Metrik wird nicht mehr pauschal als Anzahl von Gateways definiert, sondern protokoll- und systemspezifisch eingeordnet.',
+      'Die Aussage, bei Link-State-Routing könnten keine Schleifen auftreten, wurde korrigiert.',
+      'EIGRP wird als weiterentwickeltes Distance-Vector-Verfahren und nicht als identisch mit klassischem RIP dargestellt.',
+      'Zentralisiertes und isoliertes Routing sowie Hot Potato, Broadcast Routing und Backward Learning bleiben erhalten, werden aber historisch beziehungsweise als spezielle Prinzipien eingeordnet.',
+      'IPv4 und IPv6, direkt angeschlossene Routen, Default-Routen, Next Hop, ECMP, Konvergenz und Rückwegprüfung wurden ergänzt.',
+      'Die Beispielroute nutzt Dokumentationsadressen statt zufälliger öffentlicher Netze.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1812 - Requirements for IP Version 4 Routers', url: 'https://www.rfc-editor.org/rfc/rfc1812.html' },
+      { label: 'RFC Editor: RFC 7608 - IPv6 Prefix Length Recommendation for Forwarding', url: 'https://www.rfc-editor.org/rfc/rfc7608.html' },
+      { label: 'RFC Editor: RFC 2453 - RIP Version 2', url: 'https://www.rfc-editor.org/rfc/rfc2453.html' },
+      { label: 'RFC Editor: RFC 2328 - OSPF Version 2', url: 'https://www.rfc-editor.org/rfc/rfc2328.html' },
+      { label: 'Microsoft Learn: Get-NetRoute', url: 'https://learn.microsoft.com/powershell/module/nettcpip/get-netroute' },
+      { label: 'Linux iproute2: ip-route manual', url: 'https://man7.org/linux/man-pages/man8/ip-route.8.html' },
+    ],
+  },
+  '4-7-nat-pat': {
+    reviewedOn: '3. August 2026',
+    intro: 'Network Address Translation verändert IP-Adressen und bei der heute üblichen Portübersetzung zusätzlich Transportkennungen. Dadurch können private IPv4-Netze mit öffentlichen Netzen kommunizieren und viele Verbindungen eine öffentliche Adresse teilen. Diese Lernseite trennt NAT, NAPT/PAT, SNAT, DNAT, Masquerading und Portweiterleitung und erklärt Zustände, Grenzen sowie NAT-Traversal.',
+    sections: [
+      { heading: 'Warum IPv4-NAT eingesetzt wird', image: { src: '/images/network/nat-pat/nat-grundprinzip.svg', alt: 'Mehrere private IPv4-Geräte teilen über einen NAT-Router eine öffentliche IPv4-Adresse', caption: 'Das NAT-Gateway liegt zwischen zwei Adressbereichen. Es übersetzt die internen Verbindungen auf eine öffentliche Adresse und ordnet Antworten wieder zu.' }, paragraphs: [
+        'Private IPv4-Adressen sind im öffentlichen Internet nicht global routbar. Ein NAT-Gateway verbindet den privaten und den öffentlichen Adressbereich, indem es Adressinformationen beim Weiterleiten verändert. Am häufigsten geschieht dies am Internetzugang eines Haushalts oder Unternehmens.',
+        'In der Alltagssprache wird die gemeinsame Nutzung einer öffentlichen IPv4-Adresse oft einfach NAT genannt. Technisch handelt es sich dabei meistens um Network Address and Port Translation, kurz NAPT, beziehungsweise Port Address Translation, kurz PAT. Neben der Adresse werden Transportkennungen wie TCP- oder UDP-Ports umgesetzt.',
+      ], table: {
+        headers: ['Privater IPv4-Bereich', 'Präfix', 'Typischer Einsatz'],
+        rows: [
+          ['10.0.0.0 bis 10.255.255.255', '10.0.0.0/8', 'große private Netze'],
+          ['172.16.0.0 bis 172.31.255.255', '172.16.0.0/12', 'private Netze unterschiedlicher Größe'],
+          ['192.168.0.0 bis 192.168.255.255', '192.168.0.0/16', 'häufig in Heim- und kleinen Unternehmensnetzen'],
+          ['100.64.0.0 bis 100.127.255.255', '100.64.0.0/10', 'Shared Address Space für Carrier-Grade NAT; kein RFC-1918-Bereich'],
+        ],
+      } },
+      { heading: 'NAT und PAT sauber unterscheiden', paragraphs: [
+        'Basic NAT bildet eine IP-Adresse auf eine andere IP-Adresse ab. Dafür kann ein Pool externer Adressen verwendet werden. PAT beziehungsweise NAPT ergänzt diese Abbildung um Ports oder vergleichbare Transportkennungen. Dadurch lassen sich viele gleichzeitige Verbindungen verschiedener interner Geräte über dieselbe externe IPv4-Adresse unterscheiden.',
+        'Bei TCP und UDP ist eine Kommunikation durch Quell-IP, Quellport, Ziel-IP, Zielport und Protokoll eindeutig beschreibbar. Das NAT-Gateway muss die zugehörigen Prüfsummen nach einer Änderung ebenfalls anpassen. Bei ICMP können statt Ports beispielsweise Query-Identifier zur Zuordnung dienen.',
+      ], table: {
+        headers: ['Verfahren', 'Geänderte Angaben', 'Typischer Zweck'],
+        rows: [
+          ['Basic NAT', 'IP-Adresse', 'Adressbereiche statisch oder dynamisch abbilden'],
+          ['NAPT / PAT', 'IP-Adresse und Transportkennung', 'viele Sitzungen über eine oder wenige externe Adressen multiplexen'],
+          ['SNAT', 'Quelladresse, gegebenenfalls Quellport', 'ausgehenden Verkehr übersetzen'],
+          ['DNAT', 'Zieladresse, gegebenenfalls Zielport', 'eingehenden Verkehr zu einem internen Ziel lenken'],
+          ['Twice NAT', 'Quell- und Zielangaben', 'beide Seiten derselben Kommunikation übersetzen'],
+        ],
+      } },
+      { heading: 'SNAT und PAT bei einer ausgehenden Verbindung', image: { src: '/images/network/nat-pat/pat-ablauf.svg', alt: 'Ausgehende TCP-Verbindungen werden auf verschiedene externe Quellports derselben öffentlichen IPv4-Adresse abgebildet', caption: 'Die externen Portnummern unterscheiden die Sitzungen. Antworten an 203.0.113.8:50001 und :50002 können dadurch den richtigen internen Geräten zugeordnet werden.' }, paragraphs: [
+        'Beginnt ein internes Gerät eine Verbindung, ersetzt das Gateway die private Quelladresse durch eine externe Adresse. Bei PAT wählt oder erhält die Verbindung zusätzlich einen externen Quellport. Das Ziel im Internet sieht deshalb das NAT-Gateway als Kommunikationspartner auf IP-Ebene.',
+        'Bei der Rückrichtung findet das Gateway anhand des externen Zielports und weiterer Sitzungsmerkmale den passenden Eintrag. Es stellt die interne Zieladresse und den internen Zielport wieder her. Die Zuordnung ist zustandsbehaftet und läuft nach Protokoll- und Implementierungsregeln ab, wenn sie nicht mehr benötigt wird.',
+      ], table: {
+        headers: ['Intern', 'Übersetzte Außenseite', 'Ziel'],
+        rows: [
+          ['192.168.10.25:51520 TCP', '203.0.113.8:50001 TCP', '198.51.100.20:443'],
+          ['192.168.10.30:51520 TCP', '203.0.113.8:50002 TCP', '198.51.100.20:443'],
+          ['192.168.10.40:53000 UDP', '203.0.113.8:50003 UDP', '192.0.2.53:53'],
+        ],
+      } },
+      { heading: 'NAT-Tabelle, Bindings und Sitzungszustand', paragraphs: [
+        'Die Begriffe NAT-Tabelle und Session-Tabelle werden je nach Hersteller unterschiedlich verwendet. Fachlich hilfreich ist die Trennung zwischen einem Translation Binding und dem Zustand einer konkreten Kommunikation. Ein Binding beschreibt die Abbildung eines internen Transportendpunkts auf die externe Seite. Ein Sitzungs- oder Connection-Tracking-Eintrag kann zusätzlich Gegenstelle, Protokollstatus, Zeitstempel und Zeitüberschreitungen enthalten.',
+        'Eine Firewall kann dieselben Verbindungsinformationen zur Zustandsprüfung nutzen, NAT und Firewall sind dennoch verschiedene Funktionen. NAT allein ist keine Sicherheitsrichtlinie. Es verändert Adressinformationen, entscheidet aber nicht automatisch nach einem vollständigen Regelwerk, welcher Verkehr erlaubt sein soll.',
+      ], table: {
+        headers: ['Information', 'Beispiel', 'Aufgabe'],
+        rows: [
+          ['Inside Local', '192.168.10.25:51520', 'interner Transportendpunkt'],
+          ['Outside Mapping', '203.0.113.8:50001', 'von außen sichtbare Abbildung'],
+          ['Remote Endpoint', '198.51.100.20:443', 'Gegenstelle der Kommunikation'],
+          ['Protokoll', 'TCP', 'getrennte Namensräume und Zustandslogik'],
+          ['Zustand / Timer', 'ESTABLISHED / Restzeit', 'Lebensdauer und Rückverkehr verwalten'],
+        ],
+      } },
+      { heading: 'Masquerading und dynamische WAN-Adressen', paragraphs: [
+        'Masquerading bezeichnet in vielen Systemen eine Form von dynamischem SNAT beziehungsweise PAT, bei der die aktuell am externen Interface vorhandene Adresse verwendet wird. Das ist für Internetanschlüsse praktisch, deren öffentliche IPv4-Adresse wechseln kann.',
+        'Bei einer festen öffentlichen Adresse kann eine explizite SNAT-Regel leichter nachvollziehbar sein. Der genaue Sprachgebrauch und die Konfiguration unterscheiden sich zwischen Linux, Firewalls und Herstellern; entscheidend bleibt, welche Quelladresse und gegebenenfalls welcher Port tatsächlich abgebildet werden.',
+      ], table: {
+        headers: ['Eigenschaft', 'Explizites SNAT', 'Masquerading'],
+        rows: [
+          ['Externe Adresse', 'in der Regel fest in der Regel angegeben', 'vom Ausgangsinterface übernommen'],
+          ['Geeignet für', 'statische öffentliche Adresse oder Adresspool', 'dynamisch zugewiesene WAN-Adresse'],
+          ['Portübersetzung', 'je nach Regel möglich', 'bei gemeinsamer Adresse typischerweise enthalten'],
+        ],
+      } },
+      { heading: 'DNAT und Portweiterleitung', image: { src: '/images/network/nat-pat/portweiterleitung.svg', alt: 'Eine eingehende HTTPS-Verbindung wird von einer öffentlichen Adresse zu einem internen Webserver weitergeleitet', caption: 'Die Regel übersetzt das externe Ziel 203.0.113.8:443 auf 192.168.10.50:443. Der Rückweg muss durch dasselbe NAT-Gateway passen.' }, paragraphs: [
+        'Bei DNAT wird die Zieladresse und gegebenenfalls der Zielport eines eingehenden Pakets verändert. Eine Portweiterleitung ist ein typischer Anwendungsfall: Eine Verbindung an einer öffentlichen Adresse und einem festgelegten Port wird an einen internen Server weitergegeben.',
+        'Die Rückpakete müssen passend zur ursprünglichen Abbildung übersetzt werden. Dafür benötigt das Gateway den Verbindungszustand und einen korrekten Rückweg. Eine Weiterleitung sollte nur für tatsächlich benötigte Dienste eingerichtet und durch Firewallregeln, aktuelle Software, starke Authentisierung und Protokollverschlüsselung geschützt werden.',
+      ], table: {
+        headers: ['Außen', 'Internes Ziel', 'Beispiel'],
+        rows: [
+          ['203.0.113.8:443 TCP', '192.168.10.50:443 TCP', 'HTTPS-Server'],
+          ['203.0.113.8:2222 TCP', '192.168.10.60:22 TCP', 'externer Port 2222 auf internen SSH-Port 22'],
+          ['203.0.113.8:51820 UDP', '192.168.10.70:51820 UDP', 'VPN-Endpunkt'],
+        ],
+      } },
+      { heading: 'NAT-Verhalten nicht mit alten Cone-Klassen verwechseln', paragraphs: [
+        'Die älteren Begriffe Full Cone, Restricted Cone, Port Restricted Cone und Symmetric NAT vermischen Mapping- und Filterverhalten. Für eine präzisere Beschreibung werden diese Eigenschaften getrennt betrachtet: Welche externe Abbildung entsteht, und von welchen externen Endpunkten wird Rückverkehr akzeptiert?',
+        'Endpoint-Independent Mapping verwendet für denselben internen Endpunkt grundsätzlich dieselbe externe Abbildung, unabhängig von der Gegenstelle. Bei Address- oder Address-and-Port-Dependent Mapping kann sich die Abbildung je nach Ziel unterscheiden. Filtering beschreibt davon getrennt, welche Gegenstellen an ein bestehendes Mapping senden dürfen.',
+      ], table: {
+        headers: ['Eigenschaft', 'Frage'],
+        rows: [
+          ['Endpoint-Independent Mapping', 'Bleibt die externe Abbildung für verschiedene Gegenstellen gleich?'],
+          ['Address-Dependent Mapping', 'Hängt die Abbildung von der Ziel-IP ab?'],
+          ['Address-and-Port-Dependent Mapping', 'Hängt sie von Ziel-IP und Zielport ab?'],
+          ['Endpoint-Independent Filtering', 'Darf grundsätzlich jede externe Gegenstelle das vorhandene Mapping erreichen?'],
+          ['Address-Dependent Filtering', 'Muss das interne Gerät zuvor an diese externe IP gesendet haben?'],
+          ['Address-and-Port-Dependent Filtering', 'Muss es zuvor genau an diese externe IP und diesen Port gesendet haben?'],
+        ],
+      } },
+      { heading: 'STUN, ICE und TURN für NAT-Traversal', image: { src: '/images/network/nat-pat/stun-ice-turn.svg', alt: 'STUN ermittelt eine öffentliche Abbildung, ICE prüft Kandidaten und TURN stellt bei Bedarf einen Relay-Pfad bereit', caption: 'STUN ist ein Werkzeug innerhalb einer Traversal-Lösung. ICE koordiniert die Verbindungsprüfung; wenn kein direkter Pfad funktioniert, kann TURN den Verkehr weiterleiten.' }, paragraphs: [
+        'STUN ermöglicht einem Endpunkt unter anderem, die vom NAT zugewiesene öffentliche IP-Adresse und den Port zu ermitteln, Konnektivität zu prüfen und ein Binding durch Keep-alives aufrechtzuerhalten. STUN ist meist UDP-basiert, kann laut aktueller Spezifikation aber auch über weitere Transportvarianten genutzt werden.',
+        'STUN allein garantiert keine direkte bidirektionale Verbindung. In Echtzeitkommunikation wird es häufig innerhalb von ICE eingesetzt. ICE sammelt mögliche Verbindungswege und prüft Kandidatenpaare. Ist keine geeignete direkte Verbindung möglich, kann TURN als Relay dienen, über das die Nutzdaten laufen.',
+      ], table: {
+        headers: ['Baustein', 'Hauptaufgabe'],
+        rows: [
+          ['STUN', 'öffentliche Abbildung ermitteln, Konnektivitätsprüfung und Keep-alive unterstützen'],
+          ['ICE', 'mehrere lokale, reflexive und Relay-Kandidaten prüfen und einen funktionierenden Pfad auswählen'],
+          ['TURN', 'Daten über einen Relay-Server transportieren, wenn ein direkter Pfad nicht funktioniert'],
+        ],
+      } },
+      { heading: 'Grenzen, Doppel-NAT und Carrier-Grade NAT', paragraphs: [
+        'NAT durchbricht das einfache Ende-zu-Ende-Adressmodell. Anwendungen, die Adressen oder Ports in ihren Nutzdaten übertragen, eingehende Verbindungen erwarten oder Ende-zu-Ende-Schutz über veränderte Header benötigen, können zusätzliche Verfahren erfordern. Portknappheit, Zeitüberschreitungen und schwerer nachvollziehbare Protokollpfade erschweren Betrieb und Fehlersuche.',
+        'Bei Doppel-NAT durchläuft die Verbindung zwei Übersetzungsstufen, beispielsweise einen eigenen Router hinter einem Providerrouter. Carrier-Grade NAT teilt zusätzlich eine öffentliche IPv4-Adresse zwischen mehreren Anschlüssen und verwendet dafür häufig 100.64.0.0/10. Eine Portweiterleitung am eigenen Router genügt dann nicht, weil die vorgelagerte Übersetzungsstufe ebenfalls berücksichtigt werden müsste.',
+      ], table: {
+        headers: ['Symptom', 'Mögliche Ursache'],
+        rows: [
+          ['Portweiterleitung bleibt von außen unerreichbar', 'CGN, Doppel-NAT, Firewall, falscher Rückweg oder Dienst lauscht nicht'],
+          ['Telefonie oder Echtzeitmedien nur einseitig', 'abweichendes Mapping/Filtering, kurze UDP-Timer oder fehlerhafte Kandidatenauswahl'],
+          ['Viele Verbindungen schlagen sporadisch fehl', 'Port- oder Zustandstabellen erschöpft'],
+          ['Protokoll funktioniert ohne NAT, aber nicht mit NAT', 'Adresse/Port in Nutzdaten, fehlender ALG-Support oder Ende-zu-Ende-Abhängigkeit'],
+        ],
+      } },
+      { heading: 'IPv6: globale Adressen, Firewall und Übersetzung', paragraphs: [
+        'IPv6 stellt einen sehr großen globalen Adressraum bereit. Geräte können global eindeutige Adressen besitzen, sodass die bei IPv4 übliche Adress- und Portteilung nicht zur Adressersparnis benötigt wird. Das bedeutet nicht, dass jedes IPv6-Gerät ungefiltert erreichbar sein sollte: Eine zustandsbehaftete Firewall kann eingehende Verbindungen blockieren, ohne Adressen zu übersetzen.',
+        'Für Übergänge zwischen IPv6- und IPv4-Netzen existieren spezielle Verfahren wie NAT64. Sie lösen ein Interworking-Problem zwischen Adressfamilien und sind nicht mit dem gewöhnlichen IPv4-PAT am Heimanschluss gleichzusetzen. IPv6-Präfixübersetzung und Provideranforderungen sind Spezialthemen; in einem normalen Dual-Stack-Netz sollte zunächst natives Routing mit klaren Firewallregeln bevorzugt werden.',
+      ], table: {
+        headers: ['Aussage', 'Einordnung'],
+        rows: [
+          ['IPv6 macht eine Firewall überflüssig', 'falsch - Erreichbarkeit und Sicherheitsrichtlinie bleiben getrennte Aufgaben'],
+          ['IPv6 benötigt PAT zur Adressersparnis', 'im normalen IPv6-Betrieb nein'],
+          ['NAT64 verbindet IPv6-Clients mit IPv4-Diensten', 'ja, als gezieltes Übergangsverfahren zusammen mit passender DNS-/Netzinfrastruktur'],
+          ['Private Adressen sind automatisch sicher', 'falsch - Adressbereich ersetzt keine Zugriffskontrolle'],
+        ],
+      } },
+      { heading: 'NAT-Probleme systematisch prüfen', table: {
+        headers: ['Schritt', 'Prüfung'],
+        rows: [
+          ['1. Adressbereiche', 'Welche privaten, öffentlichen oder Shared-Adressen liegen an jeder Stufe an?'],
+          ['2. Route und Rückweg', 'Erreichen Hin- und Rückpakete dasselbe zuständige Gateway?'],
+          ['3. Regelrichtung', 'Wird Quelle oder Ziel auf der richtigen Schnittstelle und in der richtigen Richtung übersetzt?'],
+          ['4. Binding', 'Existiert ein passender Translation- beziehungsweise Connection-Tracking-Eintrag?'],
+          ['5. Ports und Protokoll', 'Stimmen TCP/UDP, externer Port, interner Port und Serverzustand?'],
+          ['6. Firewall', 'Erlaubt die Sicherheitsrichtlinie den Verkehr unabhängig von der NAT-Regel?'],
+          ['7. Weitere NAT-Stufe', 'Liegt Doppel-NAT oder Carrier-Grade NAT vor?'],
+          ['8. Mitschnitt', 'Zeigen Paketmitschnitte auf Innen- und Außenseite die erwartete Übersetzung?'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die im Alltag NAT genannte gemeinsame IPv4-Nutzung wird fachlich als NAPT beziehungsweise PAT eingeordnet.',
+      'NAT-, Binding-, Sitzungs- und Connection-Tracking-Zustand werden unterschieden, ohne herstellerspezifische Tabellennamen als allgemeingültig darzustellen.',
+      'NAT wird ausdrücklich von einer Firewall und einer Sicherheitsrichtlinie getrennt.',
+      'Masquerading wird als dynamische Form von SNAT/PAT mit der Interfaceadresse erklärt.',
+      'Portweiterleitung enthält DNAT, Rückübersetzung, Rückweg und Sicherheitsanforderungen.',
+      'Die alten Cone-Klassen werden durch die getrennte Betrachtung von Mapping und Filtering aktualisiert.',
+      'STUN wird nach RFC 8489 als Werkzeug und nicht als vollständige NAT-Traversal-Lösung beschrieben; ICE und TURN wurden ergänzt.',
+      'Doppel-NAT, Carrier-Grade NAT, 100.64.0.0/10, Portknappheit und moderne Fehlersuche wurden ergänzt.',
+      'IPv6 wird ohne den Fehlschluss eingeordnet, globale Adressen ersetzten Firewallregeln; NAT64 wird als Übergangsverfahren ergänzt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1918 - Address Allocation for Private Internets', url: 'https://www.rfc-editor.org/rfc/rfc1918.html' },
+      { label: 'RFC Editor: RFC 2663 - NAT Terminology and Considerations', url: 'https://www.rfc-editor.org/rfc/rfc2663.html' },
+      { label: 'RFC Editor: RFC 4787 - NAT Behavioral Requirements for UDP', url: 'https://www.rfc-editor.org/rfc/rfc4787.html' },
+      { label: 'RFC Editor: RFC 7857 - Updates to NAT Behavioral Requirements', url: 'https://www.rfc-editor.org/rfc/rfc7857.html' },
+      { label: 'RFC Editor: RFC 8489 - Session Traversal Utilities for NAT', url: 'https://www.rfc-editor.org/rfc/rfc8489.html' },
+      { label: 'RFC Editor: RFC 8445 - Interactive Connectivity Establishment', url: 'https://www.rfc-editor.org/rfc/rfc8445.html' },
+      { label: 'RFC Editor: RFC 8656 - Traversal Using Relays around NAT', url: 'https://www.rfc-editor.org/rfc/rfc8656.html' },
+      { label: 'RFC Editor: RFC 6598 - Shared Address Space', url: 'https://www.rfc-editor.org/rfc/rfc6598.html' },
+      { label: 'RFC Editor: RFC 6146 - Stateful NAT64', url: 'https://www.rfc-editor.org/rfc/rfc6146.html' },
+    ],
+  },
+  '5-1-uebersicht-transport-layer': {
+    reviewedOn: '4. August 2026',
+    intro: 'Die Transportschicht stellt Anwendungen eine Ende-zu-Ende-Kommunikation zwischen Prozessen bereit. Sie ordnet Daten mithilfe von Ports den richtigen Anwendungen zu und kann - abhängig vom verwendeten Protokoll - Verbindungen, Segmentierung, Reihenfolge, Zuverlässigkeit, Flusssteuerung und Überlastkontrolle bereitstellen. Diese Übersicht grenzt die allgemeinen Layer-4-Aufgaben von den Eigenschaften einzelner Protokolle ab.',
+    sections: [
+      { heading: 'Von Host-zu-Host zu Prozess-zu-Prozess', image: { src: '/images/network/transport-layer/ende-zu-ende.svg', alt: 'Die Transportschicht verbindet Anwendungen auf zwei Endsystemen über mehrere Netze hinweg', caption: 'IP bringt Pakete zum Zielhost. Die Transportschicht ordnet die Kommunikation dort dem richtigen Prozess zu und stellt den vom Protokoll angebotenen Transportdienst bereit.' }, paragraphs: [
+        'Die Vermittlungsschicht transportiert IP-Pakete zwischen Endsystemen. Die Transportschicht ergänzt darüber eine logische Kommunikation zwischen Anwendungsprozessen. Zwischenliegende Router leiten IP-Pakete weiter, sind aber normalerweise nicht Endpunkt der TCP-, UDP- oder QUIC-Kommunikation.',
+        'Für Anwendungen erscheint der Transport weitgehend unabhängig von den konkreten Übertragungsmedien und Zwischenroutern. Vollständig transparent ist er dennoch nicht: Verzögerung, Verlust, verfügbare Bandbreite, MTU und Pfadänderungen beeinflussen den Dienst, den ein Transportprotokoll bereitstellen kann.',
+      ], table: {
+        headers: ['Ebene', 'Adressiert', 'Beispiel'],
+        rows: [
+          ['Anwendung', 'Dienst oder Anwendungsfunktion', 'HTTPS, DNS, SSH'],
+          ['Transport', 'Prozess beziehungsweise Transportendpunkt', 'TCP-/UDP-Port oder QUIC-Verbindungskennung'],
+          ['Vermittlung', 'Netzinterface beziehungsweise Host', 'IPv4- oder IPv6-Adresse'],
+          ['Sicherung', 'Interface im lokalen Link', 'MAC-Adresse auf Ethernet'],
+        ],
+      } },
+      { heading: 'Allgemeine Aufgaben der Transportschicht', paragraphs: [
+        'Nicht jedes Transportprotokoll erfüllt alle denkbaren Aufgaben. Portadressierung und die Übergabe zwischen Anwendung und IP gehören zum gemeinsamen Kern von TCP und UDP. Zuverlässige Zustellung, geordnete Ausgabe, Verbindungszustand sowie Fluss- und Überlaststeuerung werden dagegen nur von Protokollen angeboten, die diese Funktionen ausdrücklich definieren.',
+      ], table: {
+        headers: ['Aufgabe', 'Bedeutung', 'Protokollabhängig?'],
+        rows: [
+          ['Multiplexing und Demultiplexing', 'mehrere Anwendungen nutzen denselben Host und dieselbe IP-Verbindung', 'Ports bei TCP und UDP; andere Kennungen sind möglich'],
+          ['Segmentierung und Wiederzusammensetzen', 'Anwendungsdaten in übertragbare Einheiten aufteilen und am Ziel zuordnen', 'ja, Form und Verhalten unterscheiden sich'],
+          ['Verbindungsverwaltung', 'Zustand aufbauen, halten und beenden', 'TCP und QUIC ja; UDP nein'],
+          ['Zuverlässigkeit', 'Verluste erkennen und Daten erneut übertragen', 'TCP und QUIC ja; UDP selbst nein'],
+          ['Reihenfolgesteuerung', 'Daten in der vorgesehenen Reihenfolge an die Anwendung geben', 'TCP-Bytestrom und QUIC-Streams ja'],
+          ['Flusssteuerung', 'schnellen Sender an die Aufnahmefähigkeit des Empfängers anpassen', 'TCP und QUIC ja'],
+          ['Überlastkontrolle', 'Sender an die Belastbarkeit des Netzes anpassen', 'TCP und QUIC ja; nicht Bestandteil des einfachen UDP-Dienstes'],
+        ],
+      } },
+      { heading: 'Ports ermöglichen Multiplexing', image: { src: '/images/network/transport-layer/ports-multiplexing.svg', alt: 'Mehrere Anwendungen werden durch Ports über dieselbe IP-Adresse gemultiplext', caption: 'Die Ziel-IP führt zum Host, der Zielport zur passenden Anwendung. Quellport und weitere Merkmale unterscheiden parallele Kommunikationsbeziehungen.' }, paragraphs: [
+        'Ein Host kann gleichzeitig Webzugriffe, Namensauflösung, Fernadministration und viele weitere Kommunikationen ausführen. TCP und UDP verwenden dafür jeweils einen eigenen 16-Bit-Portraum von 0 bis 65535. Ein Port ist keine physische Buchse, sondern eine logische Kennung innerhalb eines Transportprotokolls.',
+        'Ein Socket wird im praktischen Sprachgebrauch häufig als Kombination aus IP-Adresse, Transportprotokoll und Port beschrieben. Eine konkrete TCP-Verbindung wird durch Quell-IP, Quellport, Ziel-IP und Zielport eindeutig unterschieden. TCP-Port 53 und UDP-Port 53 sind deshalb getrennte Transportendpunkte.',
+      ], table: {
+        headers: ['Portbereich', 'Bezeichnung', 'Einordnung'],
+        rows: [
+          ['0 bis 1023', 'System / Well-Known Ports', 'für bekannte Dienste; Vergabe durch IANA'],
+          ['1024 bis 49151', 'User / Registered Ports', 'für registrierte Anwendungen und Dienste'],
+          ['49152 bis 65535', 'Dynamic / Private Ports', 'typischer Bereich für kurzlebige Clientports; konkrete Betriebssystembereiche können abweichen'],
+        ],
+      } },
+      { heading: 'Segmentierung, Kapselung und Wiederzusammensetzen', image: { src: '/images/network/transport-layer/segmentierung.svg', alt: 'Anwendungsdaten werden in mehrere Transportsegmente aufgeteilt, als IP-Pakete übertragen und am Ziel zusammengesetzt', caption: 'Die Transportschicht bildet ihre eigenen Protokolleinheiten und übergibt sie an IP. Der Empfänger verarbeitet sie nach den Regeln des verwendeten Transportprotokolls.' }, paragraphs: [
+        'Große Datenmengen werden nicht als ein einziges beliebig großes IP-Paket übertragen. Die Transportschicht beziehungsweise die jeweilige Protokollimplementierung bildet passende Einheiten. Bei TCP spricht man von Segmenten, bei UDP von Datagrammen; QUIC transportiert Frames innerhalb von QUIC-Paketen, die wiederum in UDP-Datagrammen liegen.',
+        'Der Begriff Blockung bezeichnet in älteren Darstellungen das Zusammenfassen oder Aufteilen von Daten in geeignete Übertragungseinheiten. Moderne Erklärungen unterscheiden genauer zwischen dem Bytestrom oder den Nachrichten der Anwendung, den Einheiten des Transportprotokolls und den daraus gebildeten IP-Paketen.',
+      ], table: {
+        headers: ['Protokoll', 'Dienst für die Anwendung', 'Erhält Nachrichtengrenzen?'],
+        rows: [
+          ['TCP', 'zuverlässiger geordneter Bytestrom', 'nein - Anwendung muss eigene Struktur festlegen'],
+          ['UDP', 'einzelne Datagramme mit geringem Protokollaufwand', 'ja'],
+          ['QUIC', 'sichere Verbindung mit mehreren zuverlässigen Streams und optionalen Datagrammen', 'Stream- beziehungsweise Datagrammstruktur'],
+        ],
+      } },
+      { heading: 'Zuverlässigkeit ist kein Automatismus von Layer 4', paragraphs: [
+        'Die Transportschicht kann einen zuverlässigen Ende-zu-Ende-Dienst bereitstellen, sie muss es aber nicht. TCP erkennt fehlende Daten, bestätigt empfangene Bereiche und überträgt bei Bedarf erneut. UDP garantiert weder Zustellung noch Reihenfolge noch Schutz vor Duplikaten. Benötigt eine UDP-Anwendung solche Eigenschaften, muss sie diese selbst oder durch ein darüberliegendes Protokoll ergänzen.',
+        'Auch ein zuverlässiges Transportprotokoll garantiert keinen erfolgreichen Geschäftsprozess. Ein bestätigtes TCP-Segment beweist beispielsweise nicht, dass eine Anwendung einen Datensatz fachlich verarbeitet oder dauerhaft gespeichert hat. Solche Bestätigungen gehören in das Anwendungsprotokoll.',
+      ], table: {
+        headers: ['Ebene', 'Beispiel einer Bestätigung'],
+        rows: [
+          ['Transport', 'Bytes wurden vom Transportendpunkt empfangen'],
+          ['Anwendung', 'HTTP-Anfrage wurde mit einem Status beantwortet'],
+          ['Fachprozess', 'Auftrag wurde geprüft, gespeichert und angenommen'],
+        ],
+      } },
+      { heading: 'Flusssteuerung und Überlastkontrolle unterscheiden', paragraphs: [
+        'Flusssteuerung schützt den Empfänger davor, schneller mit Daten beliefert zu werden, als er sie puffern und verarbeiten kann. Überlastkontrolle schützt den Netzpfad vor zu viel gleichzeitig eingespeistem Verkehr. Beide Mechanismen können die Sendemenge begrenzen, reagieren aber auf unterschiedliche Engpässe.',
+        'Die ältere Formulierung einer kosten- oder ressourceneffizienten Übertragung lässt sich heute deshalb präziser fassen: Ein geeignetes Transportprotokoll soll die verfügbaren Ressourcen fair und wirksam nutzen, Verluste und Verzögerungen berücksichtigen und gleichzeitig die Anforderungen der Anwendung erfüllen.',
+      ], table: {
+        headers: ['Mechanismus', 'Zu schützende Ressource', 'Typisches Signal'],
+        rows: [
+          ['Flusssteuerung', 'Empfangspuffer und verarbeitender Endpunkt', 'vom Empfänger gemeldetes Fenster oder Credit'],
+          ['Überlastkontrolle', 'Netzpfad und gemeinsam genutzte Übertragungskapazität', 'Verlust, ECN, Laufzeit- und Bestätigungsmuster'],
+        ],
+      } },
+      { heading: 'TCP, UDP, QUIC und SCTP einordnen', paragraphs: [
+        'TCP und UDP bleiben die grundlegenden Transportprotokolle des Internet Protocol Suite und werden auf der nächsten Lernseite detailliert verglichen. QUIC ist ein modernes, verbindungsorientiertes und abgesichertes Transportprotokoll, das zur leichteren Bereitstellung in UDP-Datagrammen transportiert wird. HTTP/3 verwendet QUIC.',
+        'SCTP ist ein weiteres standardisiertes Transportprotokoll. Es unterstützt Nachrichten, mehrere Streams und mehrere Netzpfade. Im allgemeinen Client-Server-Alltag ist es deutlich seltener sichtbar als TCP, UDP oder QUIC, gehört aber zur fachlich vollständigen Einordnung moderner Transportprotokolle.',
+      ], table: {
+        headers: ['Protokoll', 'Grundmodell', 'Typische Einordnung'],
+        rows: [
+          ['TCP', 'verbindungsorientierter, zuverlässiger Bytestrom', 'Web, Mail, Dateiübertragung, Administration und viele weitere Dienste'],
+          ['UDP', 'verbindungsloses Datagramm', 'DNS, Echtzeitverkehr, einfache Anfragen und Träger für andere Protokolle'],
+          ['QUIC', 'sichere Verbindung mit gemultiplexten Streams über UDP', 'HTTP/3 und moderne Anwendungen mit geringer Aufbauverzögerung'],
+          ['SCTP', 'zuverlässige Nachrichten mit Multi-Streaming und Multi-Homing', 'Telekommunikation und spezielle Infrastrukturen'],
+        ],
+      } },
+      { heading: 'Historische OSI-Transportprotokollklassen TP0 bis TP4', paragraphs: [
+        'Das klassische OSI-Transportprotokoll nach ISO/IEC 8073 beziehungsweise ITU-T X.224 definiert fünf Protokollklassen. Diese Klassen sind nicht mit TCP- oder UDP-Portbereichen und nicht mit heutigen Quality-of-Service-Klassen gleichzusetzen. Sie zeigen historisch, wie Transportfunktionen an unterschiedlich zuverlässige Netzdienste angepasst wurden.',
+        'ISO/IEC 8072 beschreibt den verbindungsorientierten Transportdienst und seine Qualitätsmerkmale, während ISO/IEC 8073 das dazugehörige Protokoll und die Klassen festlegt. Für heutige Fachinformatiker ist vor allem die Einordnung wichtig; TCP und UDP verwenden diese TP-Klassen nicht.',
+      ], table: {
+        headers: ['Klasse', 'Bezeichnung', 'Kernidee'],
+        rows: [
+          ['TP0', 'Simple Class', 'einfacher Transport über einen bereits zuverlässigen verbindungsorientierten Netzdienst'],
+          ['TP1', 'Basic Error Recovery Class', 'grundlegende Wiederherstellung nach Netzverbindungsfehlern'],
+          ['TP2', 'Multiplexing Class', 'mehrere Transportverbindungen über eine Netzverbindung multiplexen'],
+          ['TP3', 'Error Recovery and Multiplexing Class', 'Fehlerwiederherstellung und Multiplexing kombinieren'],
+          ['TP4', 'Error Detection and Recovery Class', 'Fehlererkennung, Wiederherstellung, Flusssteuerung und Betrieb auch über verbindungslose Netzdienste'],
+        ],
+      } },
+      { heading: 'Transportschicht bei der Fehlersuche', table: {
+        headers: ['Prüfschritt', 'Leitfrage'],
+        rows: [
+          ['1. Protokoll', 'Verwendet die Anwendung TCP, UDP, QUIC oder ein anderes Transportprotokoll?'],
+          ['2. Endpunkte', 'Welche Quell- und Zieladressen sowie Ports gehören zur Kommunikation?'],
+          ['3. Listener', 'Lauscht der erwartete Dienst am richtigen Interface und Port?'],
+          ['4. Verbindungszustand', 'Kommt bei verbindungsorientierten Protokollen ein Handshake zustande?'],
+          ['5. Rückweg', 'Erreichen Antworten den ursprünglichen Transportendpunkt?'],
+          ['6. Filter und NAT', 'Blockieren Firewall, ACL oder Übersetzung den benötigten Port oder Zustand?'],
+          ['7. Verlust und Laufzeit', 'Zeigen Mitschnitt und Messwerte Wiederholungen, Lücken oder auffällige Verzögerungen?'],
+          ['8. Anwendung', 'Ist der Transport funktionsfähig, aber das Anwendungsprotokoll meldet einen Fehler?'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die Aufgaben der Transportschicht werden von TCP-spezifischen Eigenschaften getrennt; UDP bietet selbst keine zuverlässige oder geordnete Zustellung.',
+      'Die Ende-zu-Ende-Kommunikation wird präzise als Kommunikation zwischen Prozessen beziehungsweise Transportendpunkten dargestellt.',
+      'Multiplexing, Ports, Sockets und die getrennten TCP-/UDP-Porträume wurden ergänzt.',
+      'Segmentierung, Datagramme, Bytestrom und Nachrichtengrenzen werden modern unterschieden.',
+      'Flusssteuerung und Überlastkontrolle werden als unterschiedliche Mechanismen erklärt.',
+      'QUIC und SCTP ergänzen die historische Beschränkung auf TCP und UDP, ohne der Detailseite 5.2 vorzugreifen.',
+      'Die früher als Transportdienstklassen bezeichneten Klassen werden korrekt als OSI-Transportprotokollklassen TP0 bis TP4 eingeordnet.',
+      'Die historische Bedeutung von ISO/IEC 8072, ISO/IEC 8073 und X.25-nahen OSI-Umgebungen bleibt erhalten, wird aber nicht als heutiger Internetstandard dargestellt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 9293 - Transmission Control Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9293.html' },
+      { label: 'RFC Editor: RFC 768 - User Datagram Protocol', url: 'https://www.rfc-editor.org/rfc/rfc768.html' },
+      { label: 'RFC Editor: RFC 9000 - QUIC Transport Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9000.html' },
+      { label: 'RFC Editor: RFC 9260 - Stream Control Transmission Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9260.html' },
+      { label: 'IANA: Service Name and Transport Protocol Port Number Registry', url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
+      { label: 'ITU-T: X.224 - OSI connection-mode transport protocol', url: 'https://www.itu.int/rec/T-REC-X.224' },
+      { label: 'ISO: ISO/IEC 8073:1997 - Connection-mode transport protocol', url: 'https://www.iso.org/standard/24077.html' },
+    ],
+  },
+  '5-2-tcp-udp': {
+    reviewedOn: '4. August 2026',
+    intro: 'TCP und UDP transportieren Anwendungsdaten zwischen Prozessen, verwenden Ports und werden in IPv4- oder IPv6-Paketen gekapselt. Ihr Dienstmodell unterscheidet sich jedoch grundlegend: TCP stellt einen verbindungsorientierten, zuverlässigen und geordneten Bytestrom bereit. UDP überträgt einzelne Datagramme ohne eigenen Verbindungsaufbau und ohne Garantie für Zustellung oder Reihenfolge. Die Wahl richtet sich deshalb nach den Anforderungen der Anwendung und nicht nach einer pauschalen Einteilung in „sauber“ oder „schnell“.',
+    sections: [
+      { heading: 'Gemeinsame Grundlage, unterschiedlicher Dienst', paragraphs: [
+        'TCP und UDP arbeiten an den Endsystemen oberhalb von IP. Router müssen für die gewöhnliche Weiterleitung weder eine TCP-Verbindung aufbauen noch UDP-Endpunkte bereitstellen. Firewalls, NAT-Gateways und Lastverteiler können Transportinformationen dennoch auswerten oder verändern.',
+        'Beide Protokolle besitzen getrennte 16-Bit-Porträume von 0 bis 65535. Ein TCP-Port und ein UDP-Port mit derselben Nummer sind daher verschiedene Endpunkte. TCP bildet Segmente und UDP Datagramme; beide werden als Nutzlast eines IP-Pakets übertragen.',
+      ], table: {
+        headers: ['Merkmal', 'TCP', 'UDP'],
+        rows: [
+          ['Dienstmodell', 'verbindungsorientierter Bytestrom', 'verbindungslose einzelne Datagramme'],
+          ['Zustellung', 'Verluste erkennen und durch Wiederholung behandeln', 'keine Zustellgarantie durch UDP selbst'],
+          ['Reihenfolge', 'geordnet für die Anwendung', 'kann vertauscht, dupliziert oder verworfen ankommen'],
+          ['Nachrichtengrenzen', 'werden im Bytestrom nicht erhalten', 'jedes Datagramm bleibt eine eigene Nachricht'],
+          ['Flusssteuerung', 'Empfangsfenster schützt den Empfänger', 'nicht Bestandteil von UDP'],
+          ['Überlastkontrolle', 'Bestandteil moderner TCP-Implementierungen', 'muss eine UDP-basierte Anwendung selbst oder durch ein höheres Protokoll lösen'],
+          ['Header', 'mindestens 20 Byte, mit Optionen bis 60 Byte', 'fest 8 Byte'],
+          ['Broadcast / Multicast', 'nein, TCP ist auf Unicast-Verbindungen ausgelegt', 'UDP kann über IP auch Broadcast oder Multicast nutzen'],
+        ],
+      } },
+      { heading: 'Ports, Dienste und Sockets', paragraphs: [
+        'Ein Port bezeichnet eine logische Transportadresse, keine physische Buchse. System- beziehungsweise Well-Known Ports reichen von 0 bis 1023, registrierte Ports von 1024 bis 49151 und dynamische oder private Ports von 49152 bis 65535. Ein Betriebssystem kann für kurzlebige Clientverbindungen einen eigenen Teilbereich verwenden.',
+        'Die IANA-Zuordnung beschreibt den vorgesehenen Dienst, beweist aber nicht, dass ein Dienst tatsächlich läuft oder durch eine Firewall erreichbar ist. Anwendungen dürfen außerdem abweichende Ports verwenden. Manche Anwendungsprotokolle nutzen bewusst TCP und UDP.',
+      ], table: {
+        headers: ['Port', 'Transport', 'Typischer Dienst', 'Einordnung'],
+        rows: [
+          ['22', 'TCP', 'SSH', 'verschlüsselte Fernadministration'],
+          ['25', 'TCP', 'SMTP', 'Übertragung von E-Mail zwischen Mailservern'],
+          ['53', 'UDP und TCP', 'DNS', 'kurze Anfragen häufig über UDP; TCP unter anderem bei großen Antworten und Zonentransfers'],
+          ['67 / 68', 'UDP', 'DHCPv4', 'Server- und Clientport für die Adresskonfiguration'],
+          ['80', 'TCP', 'HTTP', 'unverschlüsseltes HTTP/1.1 oder HTTP/2'],
+          ['161 / 162', 'meist UDP', 'SNMP', 'Abfragen sowie Traps oder Informs'],
+          ['443', 'TCP und UDP', 'HTTPS / HTTP/3', 'HTTP/1.1 und HTTP/2 über TCP; HTTP/3 über QUIC und UDP'],
+        ],
+      } },
+      { heading: 'TCP- und UDP-Header im direkten Vergleich', image: { src: '/images/network/tcp-udp/header-vergleich.svg', alt: 'Vergleich des mindestens 20 Byte langen TCP-Headers mit dem 8 Byte langen UDP-Header', caption: 'TCP trägt Zustand für Sequenzierung, Bestätigung und Steuerung im Header. UDP beschränkt sich auf Ports, Länge und Prüfsumme.' }, paragraphs: [
+        'Der TCP-Header ist wegen seiner zusätzlichen Aufgaben deutlich umfangreicher. Ohne Optionen umfasst er 20 Byte. TCP-Optionen wie Maximum Segment Size, Window Scale, Selective Acknowledgment oder Zeitstempel können den Header erweitern. Der UDP-Header besteht immer aus vier 16-Bit-Feldern und umfasst genau 8 Byte.',
+        'Weniger Headerfelder bedeuten nicht automatisch, dass eine UDP-Anwendung insgesamt schneller oder einfacher ist. Muss sie Zuverlässigkeit, Reihenfolge, Sicherheit oder Überlastkontrolle selbst ergänzen, entsteht die Komplexität oberhalb von UDP. QUIC ist ein wichtiges Beispiel dafür.',
+      ] },
+      { heading: 'Die Felder des TCP-Headers', table: {
+        headers: ['Feld', 'Länge', 'Bedeutung'],
+        rows: [
+          ['Quellport / Zielport', 'je 16 Bit', 'ordnen das Segment den Transportendpunkten zu'],
+          ['Sequenznummer', '32 Bit', 'Nummer des ersten Datenbytes im Segment; SYN belegt ebenfalls eine Sequenznummer'],
+          ['Bestätigungsnummer', '32 Bit', 'nächste Sequenznummer, die der Absender des ACK erwartet'],
+          ['Data Offset', '4 Bit', 'Länge des TCP-Headers in 32-Bit-Wörtern; Mindestwert 5'],
+          ['Reserviert', '4 Bit', 'für zukünftige Verwendung; ohne definierte Erweiterung null'],
+          ['Steuerbits', '8 Bit', 'CWR, ECE, URG, ACK, PSH, RST, SYN und FIN'],
+          ['Window', '16 Bit', 'vom Empfänger angekündigte Menge weiterer Bytes; Window Scale kann den wirksamen Wert vergrößern'],
+          ['Prüfsumme', '16 Bit', 'prüft TCP-Header, Daten und einen IPv4- beziehungsweise IPv6-Pseudoheader; nicht optional'],
+          ['Urgent Pointer', '16 Bit', 'nur bei gesetztem URG auszuwerten; kennzeichnet die Grenze dringender Daten'],
+          ['Optionen / Füllung', '0 bis 40 Byte', 'unter anderem MSS, Window Scale, SACK und Zeitstempel; Header endet auf einer 32-Bit-Grenze'],
+        ],
+      } },
+      { heading: 'TCP-Steuerbits richtig lesen', paragraphs: [
+        'Die sechs klassischen Flags aus vielen Lehrdarstellungen werden heute durch ECE und CWR für Explicit Congestion Notification ergänzt. Ein einzelnes Flag erklärt noch nicht den vollständigen Zustand; entscheidend sind Kombination, Verbindungsphase, Sequenz- und Bestätigungsnummern.',
+      ], table: {
+        headers: ['Flag', 'Bedeutung'],
+        rows: [
+          ['CWR', 'Sender signalisiert, dass sein Congestion Window als Reaktion auf ECN reduziert wurde.'],
+          ['ECE', 'übermittelt ECN-bezogene Überlastinformationen und wird beim Aufbau auch zur Aushandlung verwendet.'],
+          ['URG', 'Urgent Pointer ist gültig; heute nur selten genutzt.'],
+          ['ACK', 'Bestätigungsnummer ist gültig; nach dem Aufbau bei normalen Segmenten gesetzt.'],
+          ['PSH', 'Empfänger soll bereitstehende Daten zeitnah an die Anwendung weitergeben.'],
+          ['RST', 'Verbindung wird abrupt zurückgesetzt oder ein unerwartetes Segment abgewiesen.'],
+          ['SYN', 'Sequenznummern werden beim Verbindungsaufbau synchronisiert.'],
+          ['FIN', 'Absender hat in dieser Richtung keine weiteren Daten.'],
+        ],
+      } },
+      { heading: 'TCP-Verbindung aufbauen und geordnet schließen', image: { src: '/images/network/tcp-udp/tcp-verbindungsablauf.svg', alt: 'TCP-Verbindungsaufbau mit Three-Way Handshake, bidirektionaler Datenaustausch und Verbindungsabbau mit FIN und ACK', caption: 'SYN, SYN-ACK und ACK etablieren den Zustand beider Endpunkte. Da jede Richtung getrennt geschlossen wird, sind beim geordneten Abbau typischerweise FIN und ACK in beide Richtungen sichtbar.' }, paragraphs: [
+        'Der Client beginnt den Three-Way Handshake mit SYN und einer Initial Sequence Number. Der Server antwortet mit SYN und ACK sowie seiner eigenen Initial Sequence Number. Das abschließende ACK bestätigt die Serversequenz. Erst dann besteht auf beiden Seiten ein abgestimmter Verbindungszustand.',
+        'TCP ist vollduplex: Beide Seiten können unabhängig Daten senden. Beim geordneten Schließen beendet FIN jeweils nur eine Senderichtung. ACK und FIN können in getrennten oder kombinierten Segmenten auftreten. RST beendet eine Verbindung dagegen abrupt. Der Zustand TIME_WAIT verhindert am aktiv schließenden Endpunkt, dass verspätete Segmente sofort einer neuen Verbindung mit denselben Endpunkten zugeordnet werden.',
+      ] },
+      { heading: 'Sequenznummern, ACK und Retransmission', image: { src: '/images/network/tcp-udp/tcp-zuverlaessigkeit.svg', alt: 'Ein verlorenes TCP-Segment erzeugt eine Lücke, die durch wiederholte ACKs sichtbar und durch Retransmission geschlossen wird', caption: 'TCP nummeriert Bytes. Kumulative ACKs bestätigen zusammenhängend empfangene Bereiche; eine Lücke bleibt erkennbar, bis die fehlenden Daten erneut eintreffen.' }, paragraphs: [
+        'TCP nummeriert nicht einfach Pakete, sondern Bytes im Datenstrom. Die Bestätigungsnummer nennt das nächste erwartete Byte. Dadurch bestätigt ein kumulatives ACK alle davor lückenlos empfangenen Bytes. Ein Empfänger darf ACKs verzögern oder mehrere Segmente gemeinsam bestätigen; deshalb folgt nicht zwingend auf jedes Segment sofort ein eigenes ACK.',
+        'Fehlende Daten können nach Ablauf eines berechneten Retransmission Timeout erneut gesendet werden. Mehrere gleiche ACKs können eine Lücke früher sichtbar machen und eine schnelle Wiederholung auslösen. Mit Selective Acknowledgment kann der Empfänger zusätzlich bereits vorhandene Bereiche oberhalb der Lücke melden.',
+        'Die TCP-Prüfsumme erkennt viele Übertragungsfehler, ist aber weder Verschlüsselung noch kryptografischer Manipulationsschutz. Vertraulichkeit, Authentizität und ein stärkerer Integritätsschutz werden beispielsweise durch TLS oberhalb von TCP ergänzt.',
+      ] },
+      { heading: 'Flusssteuerung und Überlastkontrolle sind nicht dasselbe', paragraphs: [
+        'Die Flusssteuerung richtet sich nach dem Empfänger. Er meldet mit dem Receive Window, kurz rwnd, wie viele weitere Bytes er aufnehmen kann. Ein Fenster von null stoppt neue Nutzdaten vorübergehend; Window-Probes helfen zu erkennen, wann wieder Platz vorhanden ist.',
+        'Die Überlastkontrolle richtet sich nach dem Netzpfad. Der Sender verwaltet dafür ein Congestion Window, kurz cwnd, und reagiert abhängig vom eingesetzten Algorithmus auf ACK-Verhalten, Verlust, Laufzeit und gegebenenfalls ECN. Die praktisch sendbare Datenmenge wird unter anderem durch den kleineren Wert aus rwnd und cwnd begrenzt. Die ältere Pauschalaussage, bei jedem Verlust werde die Zahl aller Pakete einfach halbiert, ist deshalb zu ungenau.',
+      ], table: {
+        headers: ['Mechanismus', 'Schützt', 'Zentrale Größe'],
+        rows: [
+          ['Flusssteuerung', 'Empfangspuffer und Empfänger', 'rwnd - angekündigtes Empfangsfenster'],
+          ['Überlastkontrolle', 'gemeinsam genutzten Netzpfad', 'cwnd - senderseitiges Überlastfenster'],
+          ['Sendefenster', 'beide Grenzen', 'unter anderem Minimum aus rwnd und cwnd'],
+        ],
+      } },
+      { heading: 'Sockets verbinden Anwendung und Transport', paragraphs: [
+        'Ein Socket ist eine vom Betriebssystem bereitgestellte Kommunikationsschnittstelle. Anwendungen erzeugen einen Socket, binden ihn bei Bedarf an eine lokale Adresse und einen Port und lesen oder schreiben darüber Daten. Server binden typischerweise einen bekannten Port, lauschen und nehmen Verbindungen an; Clients verwenden häufig einen dynamisch vergebenen Quellport.',
+        'Diese Rollen sind ein häufiges Anwendungsmuster, aber keine allgemeine technische Pflicht jedes Sockets. Peer-to-Peer-Anwendungen können beide Rollen übernehmen. Stream-Sockets werden üblicherweise mit TCP verwendet, Datagram-Sockets mit UDP. Eine TCP-Verbindung wird durch Transportprotokoll, Quell-IP, Quellport, Ziel-IP und Zielport unterschieden.',
+      ], table: {
+        headers: ['Socket-Typ', 'Typischer Transport', 'Sicht der Anwendung'],
+        rows: [
+          ['Stream', 'TCP', 'geordneter Bytestrom ohne erhaltene Nachrichtengrenzen'],
+          ['Datagram', 'UDP', 'einzelne Nachrichten mit erhaltenen Datagrammgrenzen'],
+        ],
+      } },
+      { heading: 'UDP-Header und Prüfsumme', paragraphs: [
+        'Der UDP-Header enthält Quellport, Zielport, Länge und Prüfsumme. Das Längenfeld umfasst Header und Nutzdaten. Der kleinste Wert ist deshalb 8 Byte. Das theoretische Maximum eines gewöhnlichen UDP-Datagramms wird durch das 16-Bit-Längenfeld bestimmt; praktisch begrenzen Pfad-MTU, IP-Header und Anwendungsprotokoll die sinnvolle Größe.',
+        'Bei IPv4 darf eine UDP-Prüfsumme als null übertragen werden und ist dann deaktiviert. Bei gewöhnlichem UDP über IPv6 ist die Prüfsumme erforderlich. Sie deckt UDP-Header, Nutzdaten und einen IP-Pseudoheader ab, erkennt aber keinen Verlust eines vollständigen Datagramms und erzeugt keine Wiederholung.',
+      ], table: {
+        headers: ['Feld', 'Länge', 'Bedeutung'],
+        rows: [
+          ['Quellport', '16 Bit', 'Port des Absenders; darf in besonderen Fällen null sein'],
+          ['Zielport', '16 Bit', 'Port des vorgesehenen Empfängers'],
+          ['Länge', '16 Bit', 'Gesamtlänge von UDP-Header und Nutzdaten'],
+          ['Prüfsumme', '16 Bit', 'Fehlererkennung über Header, Daten und IP-Pseudoheader'],
+        ],
+      } },
+      { heading: 'MTU, MSS und Fragmentierung', paragraphs: [
+        'Die häufige Ethernet-MTU von 1500 Byte beschreibt die maximale Größe des IP-Pakets im Ethernet-Frame, nicht die maximale Größe eines TCP-Segments. Ohne IP- oder TCP-Optionen bleiben bei IPv4 typischerweise 1460 Byte und bei IPv6 1440 Byte TCP-Nutzdaten. Die Maximum Segment Size, kurz MSS, bezieht sich auf die TCP-Nutzdaten und wird beim Verbindungsaufbau angekündigt.',
+        'UDP besitzt keine MSS-Aushandlung. Eine Anwendung sollte Datagramme an die zulässige Größe des Pfades anpassen. Zu große IP-Pakete können bei IPv4 fragmentiert werden; bei IPv6 fragmentieren Router nicht. Fragmentverlust macht das gesamte ursprüngliche Datagramm unbrauchbar. Die historische 512-Byte-Grenze betrifft klassische DNS-Antworten ohne EDNS und ist keine allgemeine UDP-Grenze.',
+      ], table: {
+        headers: ['Größe bei Ethernet-MTU 1500', 'IPv4 ohne Optionen', 'IPv6 ohne Erweiterungsheader'],
+        rows: [
+          ['IP-Header', '20 Byte', '40 Byte'],
+          ['TCP-Header ohne Optionen', '20 Byte', '20 Byte'],
+          ['typische TCP-MSS', '1460 Byte', '1440 Byte'],
+          ['UDP-Nutzdaten ohne Fragmentierung', '1472 Byte', '1452 Byte'],
+        ],
+      } },
+      { heading: 'Welches Protokoll passt zur Anwendung?', paragraphs: [
+        'TCP eignet sich, wenn ein geordneter zuverlässiger Bytestrom gewünscht ist und die Anwendung diese Funktionen nicht selbst implementieren soll. UDP eignet sich für kompakte Anfrage-Antwort-Protokolle, Broadcast oder Multicast und Anwendungen, die Aktualität höher bewerten als die Wiederholung veralteter Daten. Echtzeitverkehr kann Paketverluste tolerieren, benötigt aber weiterhin eine kontrollierte Senderate.',
+        'QUIC zeigt, dass UDP auch als Träger für ein komplexes Transportprotokoll dienen kann. QUIC ergänzt unter anderem sichere Verbindungen, zuverlässige Streams, Verlustbehandlung und Überlastkontrolle und bildet die Transportbasis von HTTP/3. Die Aussage „UDP ist immer schneller“ ist daher fachlich nicht haltbar; entscheidend sind Aufbau, Datenmenge, Netzbedingungen und Protokollfunktionen der gesamten Anwendung.',
+      ], table: {
+        headers: ['Anforderung', 'Naheliegende Wahl', 'Beispiel'],
+        rows: [
+          ['zuverlässiger geordneter Bytestrom', 'TCP', 'SSH, SMTP, HTTP/1.1 und HTTP/2'],
+          ['kleine einzelne Anfrage und Antwort', 'UDP', 'viele DNS-Abfragen'],
+          ['Broadcast oder Multicast', 'UDP', 'DHCPv4 oder ausgewählte Streaming-/Discovery-Verfahren'],
+          ['moderne sichere Streams mit geringer Aufbauverzögerung', 'QUIC über UDP', 'HTTP/3'],
+          ['Echtzeitdaten mit eigener Verlustbehandlung', 'häufig UDP-basiert', 'Sprach- oder Videokommunikation'],
+        ],
+      } },
+      { heading: 'TCP und UDP bei der Fehlersuche', table: {
+        headers: ['Beobachtung', 'Mögliche Bedeutung', 'Nächster Prüfschritt'],
+        rows: [
+          ['SYN ohne SYN-ACK', 'Dienst nicht erreichbar, Filter, falscher Port oder fehlender Rückweg', 'Listener, Firewall, Routing und Mitschnitt an beiden Enden prüfen'],
+          ['sofortiges RST', 'kein Listener oder Verbindung bewusst abgewiesen', 'Dienststatus und Zielport prüfen'],
+          ['viele Retransmissions', 'Verlust, starke Verzögerung oder fehlerhafter Rückweg', 'Paketpfad, Interfacezähler, RTT und MTU untersuchen'],
+          ['Zero Window', 'Empfangsanwendung liest zu langsam oder Puffer ist gefüllt', 'Empfängerressourcen und Anwendung analysieren'],
+          ['UDP-Anfrage ohne Antwort', 'Verlust, Filter, falscher Port oder Anwendungsfehler', 'beide Richtungen mitschneiden und Anwendungsprotokoll prüfen'],
+          ['ICMP Port Unreachable', 'am Ziel ist gewöhnlich kein passender UDP-Empfänger vorhanden', 'Dienst und Portzuordnung kontrollieren'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die unzutreffende gemeinsame virtuelle Verbindung wurde korrigiert: Nur TCP verwaltet eine Verbindung, UDP arbeitet verbindungslos.',
+      'TCP-Segmente und UDP-Datagramme werden korrekt von den umgebenden IP-Paketen und der MTU unterschieden.',
+      'Die Portbereiche wurden auf 0-1023, 1024-49151 und 49152-65535 berichtigt; DNS und HTTPS/HTTP/3 zeigen die parallele Nutzung beider Transportprotokolle.',
+      'Der TCP-Header wurde auf die acht aktuell zugewiesenen Steuerbits einschließlich ECE und CWR aktualisiert.',
+      'Sequenznummern werden byteorientiert, ACKs kumulativ und Retransmission mit Timeout, Duplicate ACK und SACK eingeordnet.',
+      'Flusssteuerung über rwnd und Überlastkontrolle über cwnd werden als getrennte Mechanismen dargestellt.',
+      'Die pauschale 512-Byte-Grenze für UDP wurde entfernt und als historischer DNS-Sonderfall eingeordnet.',
+      'Sockets werden als Betriebssystemschnittstelle beschrieben, ohne eine zwingend asymmetrische Client-Server-Beziehung zu behaupten.',
+      'QUIC über UDP und HTTP/3 ergänzen die moderne praktische Einordnung.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 9293 - Transmission Control Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9293.html' },
+      { label: 'RFC Editor: RFC 768 - User Datagram Protocol', url: 'https://www.rfc-editor.org/rfc/rfc768.html' },
+      { label: 'RFC Editor: RFC 1122 - Requirements for Internet Hosts', url: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
+      { label: 'RFC Editor: RFC 5681 - TCP Congestion Control', url: 'https://www.rfc-editor.org/rfc/rfc5681.html' },
+      { label: 'RFC Editor: RFC 7323 - TCP Extensions for High Performance', url: 'https://www.rfc-editor.org/rfc/rfc7323.html' },
+      { label: 'RFC Editor: RFC 8200 - Internet Protocol Version 6', url: 'https://www.rfc-editor.org/rfc/rfc8200.html' },
+      { label: 'RFC Editor: RFC 9000 - QUIC Transport Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9000.html' },
+      { label: 'IANA: Service Name and Transport Protocol Port Number Registry', url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
+    ],
+  },
+  '5-3-paketvermittlungsverfahren': {
+    reviewedOn: '4. August 2026',
+    intro: 'Paketvermittelte Netze zerlegen Datenströme in handhabbare Übertragungseinheiten, die sich Übertragungswege und Netzwerkkomponenten mit vielen anderen Kommunikationsbeziehungen teilen. Entscheidend ist die Unterscheidung zwischen verbindungsloser Datagrammvermittlung, virtuellen Verbindungen und einer Transportverbindung zwischen Anwendungen. Diese Begriffe beschreiben unterschiedliche Ebenen und dürfen nicht gleichgesetzt werden.',
+    sections: [
+      { heading: 'Warum Daten in Paketen übertragen werden', paragraphs: [
+        'Bei der Paketvermittlung wird eine Übertragungsressource nicht dauerhaft exklusiv für genau eine Kommunikation reserviert. Viele Teilnehmer können einen Link zeitlich nacheinander nutzen. Netzwerkkomponenten empfangen Übertragungseinheiten, prüfen die für ihre Aufgabe relevanten Steuerinformationen und leiten sie über einen geeigneten Ausgang weiter. Dieses Prinzip wird Store-and-Forward genannt.',
+        'Die Aufteilung ermöglicht eine flexible gemeinsame Nutzung vorhandener Kapazität. Gleichzeitig können Warteschlangen entstehen. Ist ein Ausgang ausgelastet, werden Pakete zwischengespeichert, verzögert oder bei gefülltem Puffer verworfen. Paketvermittlung garantiert daher nicht automatisch eine konstante Laufzeit oder Datenrate.',
+      ], table: {
+        headers: ['Eigenschaft', 'Auswirkung'],
+        rows: [
+          ['gemeinsam genutzte Links', 'Kapazität kann dynamisch zwischen vielen Kommunikationsbeziehungen verteilt werden'],
+          ['Store-and-Forward', 'jede beteiligte Komponente benötigt Zeit zum Empfangen, Prüfen und Weiterleiten'],
+          ['Warteschlangen', 'Auslastung führt zu zusätzlicher und schwankender Verzögerung'],
+          ['begrenzte Puffer', 'bei Überlast können Pakete verworfen werden'],
+          ['Header je Übertragungseinheit', 'Adressierung und Steuerung erzeugen Protokoll-Overhead'],
+        ],
+      } },
+      { heading: 'Datagrammvermittlung und virtuelle Verbindungen', image: { src: '/images/network/paketvermittlung/datagramm-virtueller-pfad.svg', alt: 'Vergleich von verbindungsloser IP-Datagrammvermittlung und labelbasierter MPLS-Weiterleitung über einen festgelegten Pfad', caption: 'IP-Router treffen für jedes Paket eine Weiterleitungsentscheidung. MPLS leitet innerhalb einer Domäne anhand kurzer Labels über einen Label-Switched Path weiter.' }, paragraphs: [
+        'Bei einem verbindungslosen Datagrammdienst wird vor dem Senden kein Pfad im Netz eingerichtet. Jedes IP-Paket trägt die für die Weiterleitung benötigte Zieladresse. Router behandeln Pakete grundsätzlich einzeln. Änderungen am Routing oder eine Lastverteilung können dazu führen, dass Pakete derselben Kommunikation unterschiedliche Wege nehmen. Daraus folgt keine Garantie für Zustellung, Reihenfolge oder konstante Laufzeit.',
+        'Bei einer virtuellen Verbindung beziehungsweise einem verbindungsorientierten Paketdienst wird zunächst ein logischer Pfad oder Zustand im Netz eingerichtet. Nachfolgende Übertragungseinheiten können eine kürzere Kennung statt einer vollständigen Endadresse für jede interne Weiterleitungsentscheidung verwenden. ATM verwendete dafür unter anderem VPI und VCI. MPLS verwendet Labels und bildet Label-Switched Paths. Die physische Leitung bleibt dennoch mit anderem Verkehr geteilt.',
+      ], table: {
+        headers: ['Merkmal', 'Verbindungslose Datagrammvermittlung', 'Virtuelle Verbindung / Labelpfad'],
+        rows: [
+          ['Vorbereitung im Netz', 'kein Verbindungsaufbau für den Datenpfad', 'logischer Pfad oder Weiterleitungszustand wird eingerichtet'],
+          ['Weiterleitungsinformation', 'beispielsweise vollständige Ziel-IP-Adresse', 'kurze Verbindungskennung oder Label'],
+          ['Pfad', 'kann sich zwischen Paketen ändern', 'folgt innerhalb des Gültigkeitsbereichs dem eingerichteten Pfad'],
+          ['Reihenfolge', 'nicht durch den Datagrammdienst garantiert', 'gemeinsamer Pfad begünstigt Reihenfolge, ist aber keine allgemeine Ende-zu-Ende-Garantie'],
+          ['Beispiele', 'IPv4 und IPv6', 'ATM sowie MPLS-Label-Switched Paths'],
+        ],
+      } },
+      { heading: 'Netzwerkverbindung und Transportverbindung trennen', paragraphs: [
+        'TCP ist verbindungsorientiert, aber kein Paketvermittlungsverfahren innerhalb von Routern. Eine TCP-Verbindung besteht als Zustand zwischen zwei Transportendpunkten. Die TCP-Segmente werden weiterhin in verbindungslosen IP-Paketen transportiert. Router im Internet müssen den TCP-Zustand für die normale IP-Weiterleitung nicht kennen.',
+        'UDP stellt keinen Verbindungszustand bereit. Seine Datagramme werden ebenfalls in IP-Paketen transportiert. Ethernet ist auf einem einzelnen Link ein Frame-basiertes Sicherungsprotokoll und nicht mit einer IP-Ende-zu-Ende-Verbindung gleichzusetzen. Die Begriffe „verbindungslos“ und „verbindungsorientiert“ müssen deshalb immer zusammen mit der betrachteten Schicht und dem konkreten Protokoll genannt werden.',
+      ], table: {
+        headers: ['Ebene', 'Beispiel', 'Was „Verbindung“ hier bedeutet'],
+        rows: [
+          ['Transport zwischen Anwendungen', 'TCP', 'Endpunkte bauen einen gemeinsamen Transportzustand mit Sequenzierung und Bestätigung auf.'],
+          ['Internet-/Vermittlungsschicht', 'IPv4, IPv6', 'Pakete werden ohne vorher eingerichtete IP-Verbindung weitergeleitet.'],
+          ['Weiterleitung in einer Providerdomäne', 'MPLS', 'Labels ordnen Pakete einem Label-Switched Path zu.'],
+          ['historische zellbasierte Vermittlung', 'ATM', 'Zellen werden anhand von VPI/VCI einer virtuellen Verbindung zugeordnet.'],
+          ['lokaler Link', 'Ethernet', 'Frames werden innerhalb eines Layer-2-Netzes anhand von MAC-Adressen vermittelt.'],
+        ],
+      } },
+      { heading: 'Was ein Router mit einem IP-Paket macht', paragraphs: [
+        'Ein Router empfängt einen Link-Layer-Frame und entnimmt daraus das IP-Paket. Er prüft die IP-Zieladresse, sucht eine passende Route nach dem Longest-Prefix-Match-Prinzip, reduziert bei IPv4 die TTL beziehungsweise bei IPv6 den Hop Limit und kapselt das Paket für den nächsten Link in einen neuen Frame. Der Router stellt dabei keine Zuverlässigkeit für TCP oder UDP her.',
+        'Existieren mehrere gleichwertige Pfade, kann ein Router Verkehr verteilen. In der Praxis wird dafür häufig ein Hash über Felder einer Kommunikation verwendet, damit zusammengehörige Pakete möglichst denselben Pfad nehmen. Eine Garantie des verbindungslosen IP-Dienstes ist dies trotzdem nicht.',
+      ], table: {
+        headers: ['Schritt', 'Typische Aktion'],
+        rows: [
+          ['1. Empfangen', 'Frame prüfen und IP-Paket entnehmen'],
+          ['2. Ziel auswerten', 'passendsten Routingeintrag für die Ziel-IP-Adresse bestimmen'],
+          ['3. Weiterleitbarkeit prüfen', 'Hop Limit beziehungsweise TTL und weitere Richtlinien auswerten'],
+          ['4. Nächsten Hop bestimmen', 'Ausgangsschnittstelle und gegebenenfalls Nachbaradresse auswählen'],
+          ['5. Neu kapseln', 'neuen Link-Layer-Frame für die nächste Teilstrecke erzeugen'],
+        ],
+      } },
+      { heading: 'ATM und MPLS heute einordnen', paragraphs: [
+        'ATM überträgt Zellen mit fester Länge und war in Telekommunikations- und Zugangsnetzen bedeutend. In aktuellen Ethernet- und IP-Umgebungen spielt es für neue Installationen meist keine zentrale Rolle, bleibt aber zum Verständnis älterer Infrastrukturen und des Konzepts virtueller Verbindungen relevant.',
+        'MPLS wird weiterhin in Provider- und Unternehmens-WANs eingesetzt. Ein Eingangsrouter ordnet ein Paket einer Forwarding Equivalence Class zu und fügt ein Label hinzu. Label Switch Router leiten anhand des Labels weiter und können es austauschen; am Ausgang wird das Label entfernt. MPLS selbst verschlüsselt die Nutzdaten nicht und ist nicht automatisch ein VPN-Sicherheitsmechanismus.',
+      ], bullets: [
+        'LER: Label Edge Router am Rand einer MPLS-Domäne',
+        'LSR: Label Switch Router innerhalb der MPLS-Domäne',
+        'LSP: Label-Switched Path, dem gelabelte Pakete folgen',
+        'FEC: Gruppe von Paketen, die gleich behandelt und über denselben LSP weitergeleitet werden können',
+      ] },
+      { heading: 'Paketvermittlung bei der Fehlersuche', table: {
+        headers: ['Beobachtung', 'Mögliche Erklärung', 'Geeignetes Werkzeug'],
+        rows: [
+          ['Laufzeit schwankt stark', 'wechselnde Warteschlangen oder Auslastung', 'Ping-Reihen, Interfaceauslastung und Telemetrie vergleichen'],
+          ['Pakete erreichen das Ziel nicht', 'fehlende Route, Filter, Schleife oder erschöpfter Hop-Zähler', 'Routingtabelle, Traceroute und Paketmitschnitt prüfen'],
+          ['Reihenfolge stimmt nicht', 'parallele Pfade oder unterschiedliche Verzögerungen', 'Mitschnitt an mehreren Punkten und ECMP-Konfiguration untersuchen'],
+          ['TCP wiederholt Daten', 'IP-Paket oder Bestätigung ging verloren', 'TCP-Analyse mit dem zugrunde liegenden Pfad und Interfacezählern verbinden'],
+          ['MPLS-Ziel nicht erreichbar', 'Labelverteilung oder LSP gestört', 'Provider-/Routerdiagnose für Labels und LSP verwenden'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die Transportprotokolle TCP und UDP werden von Paketvermittlungsverfahren auf der Netzwerkebene getrennt.',
+      'Die pauschale Aussage, jedes verbindungslose Paket trage eine Sequenznummer, wurde entfernt; IP selbst besitzt keine allgemeine Sequenznummer zur Ende-zu-Ende-Reihenfolge.',
+      'Ethernet wird als Link-Layer-Verfahren und nicht als gleichwertiges Beispiel zu UDP und IP eingeordnet.',
+      'MPLS wird korrekt als labelbasierte Weiterleitung über Label-Switched Paths beschrieben und nicht mit einer TCP-Verbindung gleichgesetzt.',
+      'ATM bleibt als historisch relevantes Beispiel virtueller Verbindungen erhalten.',
+      'Store-and-Forward, Warteschlangen, Paketverlust und ECMP ergänzen die praktische Einordnung.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1122 - Requirements for Internet Hosts', url: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
+      { label: 'RFC Editor: RFC 8200 - Internet Protocol, Version 6', url: 'https://www.rfc-editor.org/rfc/rfc8200.html' },
+      { label: 'RFC Editor: RFC 9293 - Transmission Control Protocol', url: 'https://www.rfc-editor.org/rfc/rfc9293.html' },
+      { label: 'RFC Editor: RFC 3031 - Multiprotocol Label Switching Architecture', url: 'https://www.rfc-editor.org/rfc/rfc3031.html' },
+    ],
+  },
+  '6-1-session-layer': {
+    reviewedOn: '4. August 2026',
+    intro: 'Die Sitzungsschicht ist Schicht 5 des OSI-Referenzmodells. Sie beschreibt Funktionen, mit denen Kommunikationspartner einen geordneten Dialog beginnen, steuern, synchronisieren, nach Unterbrechungen fortsetzen und beenden können. Im heutigen TCP/IP-Stapel erscheint dafür meist keine eigenständige Schicht: Anwendungen, Anwendungsprotokolle, Sicherheitsprotokolle und Laufzeitumgebungen übernehmen die Sitzungsfunktionen gemeinsam.',
+    sections: [
+      { heading: 'Was eine Sitzung von einer Transportverbindung unterscheidet', paragraphs: [
+        'Eine Transportschichtverbindung beschreibt den Datentransport zwischen Endpunkten. TCP verwaltet dafür unter anderem Sequenznummern, Bestätigungen und Flusssteuerung. Eine Anwendungssitzung beschreibt dagegen den fachlichen Zusammenhang einer Kommunikation: welcher Benutzer angemeldet ist, welcher Vorgang bearbeitet wird, welcher Zustand erreicht wurde und ob der Dialog nach einer Unterbrechung fortgesetzt werden kann.',
+        'Beide Lebenszyklen müssen nicht identisch sein. Eine Anwendungssitzung kann mehrere nacheinander aufgebaute TCP-Verbindungen überdauern. Umgekehrt kann eine einzelne TCP-Verbindung mehrere unabhängige Anfragen oder logische Vorgänge transportieren. Der Begriff „Session“ muss deshalb immer im Kontext des verwendeten Protokolls oder der Anwendung verstanden werden.',
+      ], table: {
+        headers: ['Ebene', 'Beispiel für Zustand', 'Typische Lebensdauer'],
+        rows: [
+          ['Transport', 'TCP-Sequenznummern, Fenster und Verbindungszustand', 'bis zum Schließen oder Abbruch der TCP-Verbindung'],
+          ['Sicherheit', 'ausgehandelte Schlüssel und TLS-bezogener Zustand', 'abhängig von Sicherheitsprotokoll und Wiederaufnahmeverfahren'],
+          ['Anwendung', 'angemeldeter Benutzer, Warenkorb, Transaktion oder Arbeitsstand', 'kann eine oder mehrere Transportverbindungen umfassen'],
+        ],
+      } },
+      { heading: 'Die klassischen Aufgaben der Sitzungsschicht', image: { src: '/images/network/session-layer/sitzungsfunktionen-heute.svg', alt: 'Zuordnung klassischer OSI-Sitzungsfunktionen zu Anwendungen, Protokollen und Laufzeitumgebungen heutiger TCP-IP-Systeme', caption: 'Die Sitzungsaufgaben sind weiterhin relevant. In realen TCP/IP-Anwendungen liegen sie jedoch selten gesammelt in einer separat sichtbaren Schicht 5.' }, bullets: [
+        'Aufbau, geordnete Durchführung und Beendigung einer Sitzung',
+        'Zuordnung und Synchronisation der beteiligten Kommunikationspartner',
+        'Dialogverwaltung einschließlich möglicher Sprecher- oder Senderechte',
+        'Setzen von Synchronisationspunkten innerhalb längerer Abläufe',
+        'Wiederaufnahme eines Vorgangs ab einem bekannten Zustand',
+        'Meldung und Behandlung sitzungsbezogener Fehler',
+        'Koordination mehrerer logischer Dialoge über gemeinsame Transportmöglichkeiten',
+      ] },
+      { heading: 'Dialogsteuerung und Senderecht', paragraphs: [
+        'Die OSI-Sitzungsschicht kann festlegen, ob beide Partner gleichzeitig senden dürfen oder ob ein kontrollierter Wechsel vorgesehen ist. Bei einer Token- beziehungsweise Senderechtsverwaltung darf nur der Partner mit dem entsprechenden Recht eine bestimmte Aktion ausführen. Dadurch lassen sich konkurrierende Änderungen oder ungeordnete Dialoge vermeiden.',
+        'Moderne Anwendungen lösen solche Anforderungen meist in ihrer eigenen Logik. Beispiele sind eine Moderationsrolle in einer Konferenz, das Sperren eines gemeinsam bearbeiteten Datensatzes oder ein Protokollzustand, der nur eine bestimmte nächste Nachricht erlaubt. Das ist nicht mit dem Token in einem Zugriffskontrollverfahren wie Token Ring und auch nicht automatisch mit einem Anmelde-Token gleichzusetzen.',
+      ], table: {
+        headers: ['Dialogform', 'Bedeutung', 'Praktische Einordnung'],
+        rows: [
+          ['Simplex', 'Nutzdaten fließen nur in eine Richtung.', 'beispielsweise ein einseitiger Datenstrom'],
+          ['Halbduplex', 'beide Seiten können senden, aber nicht gleichzeitig.', 'Senderecht oder Sprecherwechsel kann erforderlich sein'],
+          ['Vollduplex', 'beide Seiten können gleichzeitig senden.', 'TCP stellt einen vollduplexen Bytestrom bereit; die Anwendung kann ihn dennoch logisch einschränken'],
+        ],
+      } },
+      { heading: 'Synchronisationspunkte und Wiederaufnahme', paragraphs: [
+        'Bei langen Vorgängen können Synchronisationspunkte einen bestätigten Zwischenstand kennzeichnen. Nach einer Unterbrechung muss dann nicht zwingend der gesamte Vorgang von vorn beginnen. Wichtig ist, dass beide Partner eindeutig bestimmen können, welche Daten vollständig verarbeitet wurden und ab welchem Zustand die Fortsetzung sicher ist.',
+        'Ein Checkpoint ist mehr als die zuletzt empfangene Netzwerkposition. Eine Anwendung muss auch berücksichtigen, ob Daten bereits dauerhaft gespeichert, eine Transaktion abgeschlossen oder eine Aktion nur teilweise ausgeführt wurde. Andernfalls kann eine Wiederholung doppelte Buchungen, unvollständige Dateien oder widersprüchliche Zustände erzeugen.',
+      ], table: {
+        headers: ['Beispiel', 'Möglicher Synchronisationszustand', 'Risiko ohne saubere Prüfung'],
+        rows: [
+          ['Dateiübertragung', 'bestätigter Byte-Offset und Identität der Datei', 'doppelte oder fehlende Datenbereiche'],
+          ['Datenimport', 'zuletzt vollständig verarbeiteter Datensatz', 'Datensätze werden doppelt importiert'],
+          ['Arbeitsablauf', 'abgeschlossener Prozessschritt mit eindeutiger Vorgangs-ID', 'Aktion wird mehrfach ausgelöst'],
+          ['Medienwiedergabe', 'bestätigte Zeitposition oder Segmentnummer', 'Sprung oder Wiederholung nach Wiederaufnahme'],
+        ],
+      } },
+      { heading: 'Multiplexing richtig einordnen', paragraphs: [
+        'Multiplexing bedeutet, mehrere logische Kommunikationsbeziehungen über eine gemeinsame darunterliegende Verbindung oder Ressource abzubilden. Das Ausgangsdokument ordnet diese Anpassung der Sitzungsschicht zu. Das ist im OSI-Kontext nachvollziehbar, in heutigen Protokollstapeln aber keine exklusive Schicht-5-Aufgabe.',
+        'TCP unterscheidet Verbindungen über Endpunktinformationen, HTTP/2 und HTTP/3 transportieren mehrere Streams innerhalb einer Verbindung, und Anwendungen können mehrere Benutzer- oder Arbeitskontexte über denselben Dienst verwalten. Welche Ebene multiplext, hängt daher vom konkreten Protokoll ab.',
+      ], table: {
+        headers: ['Beispiel', 'Was gemeinsam genutzt wird', 'Was getrennt bleibt'],
+        rows: [
+          ['TCP/IP', 'IP-Netz und darunterliegende Links', 'TCP-Verbindungen anhand ihrer Endpunkte'],
+          ['HTTP/2', 'eine TCP-Verbindung', 'mehrere HTTP-Streams'],
+          ['HTTP/3', 'eine QUIC-Verbindung über UDP', 'mehrere unabhängige QUIC-Streams'],
+          ['Anwendungsserver', 'Dienst und Infrastruktur', 'Benutzer-, Mandanten- oder Vorgangssitzungen'],
+        ],
+      } },
+      { heading: 'RPC: entfernte Funktionen aufrufen', paragraphs: [
+        'Remote Procedure Call, kurz RPC, lässt eine Anwendung eine Funktion auf einem entfernten System so aufrufen, als wäre sie Teil eines lokalen Programms. Unter der Oberfläche müssen Anfrage, Parameter, Ergebnis und Fehler in Nachrichten übersetzt, übertragen und dem richtigen Aufruf zugeordnet werden. Zeitüberschreitungen, Wiederholungen und doppelte Ausführung müssen ausdrücklich behandelt werden.',
+        'RPC ist kein einzelnes universelles OSI-Schicht-5-Protokoll. Es ist ein Kommunikationsmodell mit verschiedenen konkreten Umsetzungen. ONC RPC ist beispielsweise in RFC 5531 beschrieben; weitere heutige Umsetzungen verwenden andere Datenformate und Transportprotokolle. Ein RPC-Aufruf kann Sitzungsfunktionen benötigen, wird in der Internetarchitektur aber gewöhnlich der Anwendungsebene zugerechnet.',
+      ], table: {
+        headers: ['RPC-Schritt', 'Aufgabe'],
+        rows: [
+          ['1. Aufruf bilden', 'Prozedur, Parameter und eindeutige Aufrufkennung codieren'],
+          ['2. Übertragen', 'Nachricht über ein geeignetes Transportprotokoll senden'],
+          ['3. Zuordnen', 'Server ordnet die Anfrage einer Prozedur und einem Ausführungskontext zu'],
+          ['4. Antworten', 'Ergebnis oder Fehler codieren und zurücksenden'],
+          ['5. Fehlerfall behandeln', 'Timeout, Wiederholung und mögliche doppelte Ausführung berücksichtigen'],
+        ],
+      } },
+      { heading: 'SCP historisch und begrifflich einordnen', paragraphs: [
+        'In älteren Darstellungen wird SCP als Session Control Protocol der Sitzungsschicht genannt. Diese Bezeichnung ist ohne konkrete Spezifikation jedoch nicht eindeutig und spielt im heutigen TCP/IP-Alltag keine mit TCP, HTTP oder DNS vergleichbare Rolle. Sie eignet sich daher vor allem als Hinweis auf historische oder produktspezifische Sitzungssteuerung.',
+        'SCP darf außerdem nicht mit Secure Copy verwechselt werden. Das gleichnamige Dateiübertragungswerkzeug nutzt SSH und gehört aus Sicht des TCP/IP-Modells zur Anwendungsebene. Bei Abkürzungen muss deshalb immer der Kontext oder die vollständige Protokollbezeichnung angegeben werden.',
+      ] },
+      { heading: 'Sitzungsprobleme in der Praxis untersuchen', table: {
+        headers: ['Beobachtung', 'Mögliche Ebene', 'Prüfung'],
+        rows: [
+          ['Benutzer wird unerwartet abgemeldet', 'Anwendungssitzung, Cookie oder Token abgelaufen', 'Ablaufzeiten, Serverprotokolle und Clientzustand prüfen'],
+          ['TCP-Verbindung bricht ab, Anmeldung bleibt erhalten', 'Transport wurde erneuert, Anwendungssitzung besteht weiter', 'Neuaufbau der Verbindung und Sitzungs-ID nachvollziehen'],
+          ['Vorgang wird nach Wiederholung doppelt ausgeführt', 'fehlende Idempotenz oder unklare RPC-Wiederholung', 'Vorgangs-ID, Serverprotokoll und Transaktionsgrenzen untersuchen'],
+          ['Fortsetzung beginnt an falscher Stelle', 'Checkpoint oder bestätigter Zustand widersprüchlich', 'Offset, Versionskennung und dauerhaft gespeicherten Stand vergleichen'],
+          ['mehrere Dialoge blockieren sich gegenseitig', 'fehlerhafte Zustands- oder Ressourcenverwaltung', 'Locks, Streamzuordnung und Parallelitätsgrenzen analysieren'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die Sitzungsschicht wird als OSI-Modellfunktion und nicht als zwingend separat implementierte Schicht jedes TCP/IP-Systems dargestellt.',
+      'Transportverbindung, Sicherheitssitzung und Anwendungssitzung werden voneinander unterschieden.',
+      'Dialogverwaltung, Senderecht, Synchronisation, Fehlerbehandlung und Multiplexing aus dem Ausgangsdokument bleiben vollständig erhalten.',
+      'RPC wird korrekt als Kommunikationsmodell mit verschiedenen Protokollumsetzungen eingeordnet.',
+      'Die mehrdeutige Abkürzung SCP wird erklärt und von Secure Copy über SSH abgegrenzt.',
+      'HTTP/2-, HTTP/3- und Anwendungsserver-Beispiele ergänzen die moderne Umsetzung von Multiplexing und Sitzungszustand.',
+    ],
+    sources: [
+      { label: 'ITU-T: X.225 - OSI connection-mode session protocol', url: 'https://www.itu.int/rec/T-REC-X.225' },
+      { label: 'RFC Editor: RFC 5531 - RPC: Remote Procedure Call Protocol Specification Version 2', url: 'https://www.rfc-editor.org/rfc/rfc5531.html' },
+      { label: 'RFC Editor: RFC 8446 - The Transport Layer Security Protocol Version 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446.html' },
+      { label: 'RFC Editor: RFC 9113 - HTTP/2', url: 'https://www.rfc-editor.org/rfc/rfc9113.html' },
+      { label: 'RFC Editor: RFC 9114 - HTTP/3', url: 'https://www.rfc-editor.org/rfc/rfc9114.html' },
+    ],
+  },
+  '6-2-presentation-layer': {
+    reviewedOn: '4. August 2026',
+    intro: 'Die Darstellungsschicht ist Schicht 6 des OSI-Referenzmodells. Sie beschreibt, wie unterschiedliche Systeme Daten in eine gemeinsam verstandene Darstellung überführen. Dazu gehören Syntax, Zeichencodierung, Serialisierung, Zahlen- und Byteanordnung, Kompression sowie der Schutz übertragener Daten. In heutigen TCP/IP-Anwendungen liegen diese Aufgaben meist in Datenformaten, Bibliotheken, Medien-Codecs, Anwendungsprotokollen und TLS.',
+    sections: [
+      { heading: 'Syntax, Semantik und gemeinsame Darstellung', paragraphs: [
+        'Syntax beschreibt den formalen Aufbau von Daten, Semantik ihre Bedeutung. Zwei Systeme können dieselbe Information intern unterschiedlich speichern und trotzdem kommunizieren, wenn das Übertragungsformat eindeutig festlegt, wie Werte codiert, angeordnet und interpretiert werden. Die Darstellung darf sich ändern, der beabsichtigte Bedeutungsinhalt muss erhalten bleiben.',
+        'Eine reine Bytefolge erklärt sich nicht selbst. Sender und Empfänger benötigen Vereinbarungen über Datentypen, Feldreihenfolge, Länge, Zeichencodierung, Zahlenformat, Version und zulässige Werte. Ein formal korrektes Dokument kann trotzdem fachlich ungültig sein, wenn beispielsweise ein Pflichtfeld fehlt oder ein Wert außerhalb des erlaubten Bereichs liegt.',
+      ], table: {
+        headers: ['Ebene der Prüfung', 'Frage', 'Beispiel'],
+        rows: [
+          ['Syntax', 'Entspricht die Byte- oder Textfolge den Grammatikregeln?', 'JSON-Klammern und Zeichenfolgen sind korrekt aufgebaut.'],
+          ['Struktur', 'Sind erwartete Felder und Datentypen vorhanden?', 'Die Eigenschaft „port“ enthält eine Ganzzahl.'],
+          ['Semantik', 'Hat der Wert im Anwendungsfall eine zulässige Bedeutung?', 'Der Port liegt zwischen 0 und 65535.'],
+        ],
+      } },
+      { heading: 'Vom Datenobjekt zur Übertragung und zurück', image: { src: '/images/network/presentation-layer/darstellungspipeline.svg', alt: 'Sender serialisiert, komprimiert und schützt Daten; der Empfänger prüft, entschlüsselt, dekomprimiert und deserialisiert sie', caption: 'Darstellungsfunktionen bilden eine Verarbeitungskette. Die Empfangsseite kann die Schritte nur mit denselben vereinbarten Formaten und Parametern rückgängig machen.' }, paragraphs: [
+        'Serialisierung wandelt interne Objekte und abstrakte Datentypen in eine übertragbare Bytefolge um. Deserialisierung prüft und rekonstruiert daraus eine für die Zielanwendung nutzbare Struktur. Dabei dürfen empfangene Daten niemals ungeprüft als vertrauenswürdig gelten.',
+        'Kompression wird gewöhnlich vor der Verschlüsselung durchgeführt. Gut verschlüsselte Daten wirken statistisch nahezu zufällig und lassen sich anschließend kaum sinnvoll komprimieren. Welche Schritte tatsächlich vorkommen und in welcher Reihenfolge sie ausgeführt werden, legt das konkrete Protokoll fest.',
+      ] },
+      { heading: 'Zeichen, Unicode und UTF-8', paragraphs: [
+        'Ein Zeichen ist nicht dasselbe wie ein Byte. Unicode ordnet Zeichen abstrakte Codepoints zu; eine Codierung wie UTF-8 legt fest, wie diese Codepoints als Bytes dargestellt werden. UTF-8 verwendet je nach Codepoint unterschiedlich viele Bytes und ist mit ASCII für dessen Zeichenbereich kompatibel.',
+        'Fehler entstehen, wenn Bytes mit der falschen Zeichencodierung interpretiert werden oder wenn Anwendungen unterschiedlich mit Normalisierungsformen umgehen. Deshalb müssen Protokolle die erwartete Codierung eindeutig festlegen. Längenangaben müssen außerdem unterscheiden, ob Bytes, Codepoints oder angezeigte Zeichen gemeint sind.',
+      ], table: {
+        headers: ['Begriff', 'Bedeutung'],
+        rows: [
+          ['Codepoint', 'abstrakte Unicode-Nummer eines Zeichens oder Zeichenelements'],
+          ['UTF-8', 'variable Bytecodierung für Unicode-Codepoints'],
+          ['Graphem', 'für Benutzer sichtbare Einheit; kann aus mehreren Codepoints bestehen'],
+          ['Normalisierung', 'vereinheitlicht unterschiedliche, aber äquivalente Codepointfolgen'],
+          ['Mojibake', 'unleserliche Darstellung durch falsche Interpretation der Bytes'],
+        ],
+      } },
+      { heading: 'Zahlen, Byte-Reihenfolge und Datentypen', paragraphs: [
+        'Rechnersysteme können mehrbyteige Zahlen intern unterschiedlich anordnen. Bei Big Endian steht das höchstwertige Byte zuerst, bei Little Endian das niedrigstwertige. Viele Internetprotokolle verwenden die Network Byte Order, also Big Endian. Ein Übertragungsformat muss die Reihenfolge ausdrücklich festlegen oder vollständig durch seine Codierungsregeln bestimmen.',
+        'Auch Ganzzahlbreite, Vorzeichen, Fließkommadarstellung, Rundung, Datumsformat und Zeitzone sind Teil der Darstellung. Eine direkte Übertragung interner Speicherstrukturen ist deshalb nicht portabel: Padding, Architektur, Compiler und Programmiersprache können die interne Repräsentation verändern.',
+      ], table: {
+        headers: ['Problem', 'Notwendige Vereinbarung'],
+        rows: [
+          ['16-, 32- oder 64-Bit-Zahl', 'Breite und Vorzeichen'],
+          ['mehrbyteige Ganzzahl', 'Byte-Reihenfolge'],
+          ['Fließkommazahl', 'Format, Genauigkeit und Umgang mit Sonderwerten'],
+          ['Zeitangabe', 'Format, Zeitzone und Genauigkeit'],
+          ['optionales Feld', 'Kennzeichnung, Standardwert und Versionsverhalten'],
+        ],
+      } },
+      { heading: 'Textuelle und binäre Serialisierungsformate', paragraphs: [
+        'Textformate sind häufig leicht lesbar und gut mit Standardwerkzeugen zu untersuchen. Binärformate können kompakter sein und Datentypen direkter abbilden, benötigen aber passende Decoder. Die Wahl hängt von Interoperabilität, Datenmenge, Rechenaufwand, Schemaanforderungen und Fehlersuche ab.',
+        'ASN.1 ist eine formale Notation zur Beschreibung abstrakter Datentypen. Konkrete Encoding Rules wie BER, DER oder PER bestimmen daraus die Bytes. ASN.1 ist weiterhin in Bereichen wie Zertifikaten und Telekommunikation relevant. Daneben sind heute JSON, XML, CBOR und schemaorientierte binäre Formate verbreitet.',
+      ], table: {
+        headers: ['Format / Konzept', 'Darstellung', 'Typische Stärke'],
+        rows: [
+          ['JSON', 'textuell', 'breite Unterstützung und gute Lesbarkeit'],
+          ['XML', 'textuell', 'Namensräume, Schemas und dokumentorientierte Strukturen'],
+          ['CBOR', 'binär', 'kompakte, erweiterbare Darstellung auch für eingeschränkte Systeme'],
+          ['ASN.1 mit Encoding Rules', 'abstraktes Schema plus definierte Binärcodierung', 'präzise Typen und standardisierte Codierungsvarianten'],
+          ['Protocol Buffers', 'schemaorientiert binär', 'kompakte Nachrichten und Codegenerierung'],
+        ],
+      } },
+      { heading: 'Verlustfreie Kompression', paragraphs: [
+        'Verlustfreie Kompression ermöglicht die exakte Rekonstruktion der ursprünglichen Daten. Sie ist für Programme, Dokumente, Datenbanken und andere Inhalte erforderlich, bei denen kein Informationsverlust akzeptabel ist. Der erreichbare Gewinn hängt von Wiederholungen und statistischen Eigenschaften der Daten ab.',
+        'Lauflängencodierung ersetzt längere Folgen gleicher Werte durch Wert und Anzahl. Huffman-Codierung ordnet häufigen Symbolen kürzere und seltenen Symbolen längere Bitmuster zu. Arithmetische Codierung beschreibt eine gesamte Symbolfolge als Bereich. Wörterbuch- und Substitutionsverfahren ersetzen wiederkehrende Muster durch Referenzen. Praktische Formate kombinieren häufig mehrere Verfahren.',
+      ], table: {
+        headers: ['Verfahren', 'Grundidee', 'Geeignet, wenn'],
+        rows: [
+          ['RLE', 'Folgen gleicher Werte als Wert plus Anzahl speichern', 'lange Wiederholungen vorkommen'],
+          ['Huffman', 'variable Codelängen nach Häufigkeit', 'Symbolhäufigkeiten ungleich verteilt sind'],
+          ['arithmetische Codierung', 'Symbolfolge als Wahrscheinlichkeitsintervall darstellen', 'feine Wahrscheinlichkeitsmodelle genutzt werden'],
+          ['Wörterbuchverfahren', 'wiederkehrende Muster referenzieren', 'Text oder strukturierte Daten viele Wiederholungen enthalten'],
+        ],
+      } },
+      { heading: 'Verlustbehaftete Medienkompression', paragraphs: [
+        'Verlustbehaftete Verfahren entfernen Informationen, die für den vorgesehenen Wahrnehmungs- oder Qualitätszweck als weniger wichtig bewertet werden. Das Original lässt sich nicht exakt zurückgewinnen. Dafür können Bild-, Audio- und Videodaten deutlich stärker verkleinert werden. Qualität, Bitrate, Auflösung, Bildrate und Latenz müssen zum Einsatzgebiet passen.',
+        'Prädiktive Verfahren codieren Abweichungen von einer Vorhersage. Transformationsverfahren überführen Daten in einen anderen Wertebereich, in dem weniger wichtige Anteile gröber quantisiert oder entfernt werden können. Viele Medien-Codecs kombinieren Prädiktion, Transformation, Quantisierung und Entropiecodierung.',
+      ], table: {
+        headers: ['Bereich', 'Historische Beispiele', 'Heute verbreitete Beispiele'],
+        rows: [
+          ['Einzelbilder', 'JPEG', 'JPEG, PNG verlustfrei, WebP und AVIF'],
+          ['Video', 'MPEG-1/2, H.261 und p×64', 'H.264/AVC, H.265/HEVC, VP9 und AV1'],
+          ['Audio', 'DVI/IMA ADPCM und frühe MPEG-Audioverfahren', 'AAC, Opus und FLAC verlustfrei'],
+        ],
+      } },
+      { heading: 'Kryptografie: drei Schutzziele unterscheiden', paragraphs: [
+        'Verschlüsselung schützt die Vertraulichkeit, also den Inhalt vor unberechtigtem Lesen. Sie beweist allein weder, dass Daten unverändert sind, noch wer sie gesendet hat. Moderne gesicherte Verbindungen kombinieren Verschlüsselung mit Integritäts- und Authentisierungsmechanismen.',
+        'TLS 1.3 schützt Anwendungsprotokolle während der Übertragung und wird praktisch häufig zwischen Anwendungs- und Transportschicht eingeordnet. Die Anwendung muss Zertifikate, Namen, Vertrauenskette und Fehler korrekt prüfen. Kompression und Verschlüsselung dürfen nicht beliebig kombiniert werden, weil Größenunterschiede trotz Verschlüsselung Informationen über geheime Inhalte verraten können.',
+      ], table: {
+        headers: ['Schutzziel', 'Bedeutung', 'Beispielmechanismus'],
+        rows: [
+          ['Vertraulichkeit', 'Unbefugte sollen den Inhalt nicht lesen.', 'Verschlüsselung'],
+          ['Integrität', 'Unbemerkte Veränderungen sollen erkannt werden.', 'authentisierte Verschlüsselung oder MAC'],
+          ['Authentizität', 'Identität beziehungsweise Herkunft soll geprüft werden.', 'Zertifikate, Signaturen oder gemeinsam bekannte Schlüssel'],
+        ],
+      } },
+      { heading: 'Darstellungsfehler systematisch untersuchen', table: {
+        headers: ['Fehlerbild', 'Mögliche Ursache', 'Prüfung'],
+        rows: [
+          ['Umlaute erscheinen falsch', 'falsche Zeichencodierung', 'Content-Type, Charset und tatsächliche Bytes vergleichen'],
+          ['Zahl ist extrem groß oder negativ', 'falsche Byte-Reihenfolge, Breite oder Vorzeichen', 'Formatspezifikation und Hexdarstellung prüfen'],
+          ['Nachricht lässt sich nicht parsen', 'Syntaxfehler, falsche Version oder abgeschnittene Daten', 'Länge, Schema, Decoderfehler und Mitschnitt prüfen'],
+          ['Bild oder Audio ist beschädigt', 'falscher Codec, fehlende Daten oder unpassende Parameter', 'Medientyp, Container, Codec und Prüfsummen kontrollieren'],
+          ['TLS-Verbindung scheitert', 'Zertifikat, Name, Zeit, Version oder Cipher Suite unpassend', 'TLS-Handshake und Zertifikatskette analysieren'],
+        ],
+      } },
+    ],
+    notes: [
+      'Die vollständigen Themen Datenformatumwandlung, Codekonvertierung, abstrakte Datentypen, ASN.1, Kompression und Kryptografie bleiben erhalten.',
+      'Zeichencodierung, Unicode, UTF-8, Byte-Reihenfolge, Versionierung und sichere Deserialisierung ergänzen die heutige Praxis.',
+      'H.261/p×64 und DVI werden historisch eingeordnet und um aktuelle Bild-, Audio- und Videoformate ergänzt.',
+      'Verlustfreie Entropie- und Wörterbuchverfahren werden von verlustbehafteter Prädiktion, Transformation und Quantisierung getrennt.',
+      'Vertraulichkeit, Integrität und Authentizität werden als unterschiedliche Schutzziele erklärt.',
+      'TLS wird als praktische Umsetzung oberhalb des Transports eingeordnet, nicht als pauschal eigenständige OSI-Schicht 6.',
+    ],
+    sources: [
+      { label: 'ITU-T: X.216 - OSI presentation service definition', url: 'https://www.itu.int/rec/T-REC-X.216' },
+      { label: 'ITU-T: X.680 - Abstract Syntax Notation One (ASN.1)', url: 'https://www.itu.int/rec/T-REC-X.680' },
+      { label: 'Unicode Consortium: The Unicode Standard', url: 'https://www.unicode.org/standard/standard.html' },
+      { label: 'RFC Editor: RFC 8259 - The JavaScript Object Notation Data Interchange Format', url: 'https://www.rfc-editor.org/rfc/rfc8259.html' },
+      { label: 'RFC Editor: RFC 8949 - Concise Binary Object Representation', url: 'https://www.rfc-editor.org/rfc/rfc8949.html' },
+      { label: 'RFC Editor: RFC 8446 - The Transport Layer Security Protocol Version 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446.html' },
+    ],
+  },
+  '6-3-application-layer': {
+    reviewedOn: '4. August 2026',
+    intro: 'Die Anwendungsschicht ist Schicht 7 und damit die oberste Schicht des OSI-Referenzmodells. Sie stellt Netzwerkfunktionen für Anwendungsprozesse bereit und definiert die Nachrichten, mit denen Dienste wie Web, E-Mail, Dateiübertragung, Fernadministration und Netzwerküberwachung genutzt werden. Eine Benutzeranwendung ist dabei nicht automatisch selbst ein Protokoll, und ein Anwendungsprotokoll ist nicht mit dem bereitgestellten Dienst gleichzusetzen.',
+    sections: [
+      { heading: 'Anwendung, Anwendungsprotokoll und Netzwerkdienst', image: { src: '/images/network/application-layer/anwendung-protokoll-dienst.svg', alt: 'Ein Webbrowser nutzt HTTP, um einen Webdienst auf einem Server über Transportprotokoll und IP anzusprechen', caption: 'Die Anwendung stellt die Benutzerfunktion bereit, das Anwendungsprotokoll definiert die ausgetauschten Nachrichten und der Server stellt den eigentlichen Netzwerkdienst bereit.' }, paragraphs: [
+        'Eine Benutzeranwendung ist beispielsweise ein Browser, Mailprogramm oder Administrationswerkzeug. Sie nutzt ein Anwendungsprotokoll mit festgelegten Nachrichtentypen, Feldern, Reihenfolgen und Fehlerantworten. Der Netzwerkdienst ist die auf einem System bereitgestellte Funktion, etwa eine Website, ein Postfach oder eine entfernte Kommandozeile.',
+        'Die Anwendungsschicht existiert logisch zwischen den beteiligten Anwendungsprozessen. Tatsächlich werden ihre Nachrichten über Transport, IP und Linktechnik übertragen. Router im Pfad müssen für die gewöhnliche Weiterleitung nicht verstehen, ob ein IP-Paket eine HTTP-Anfrage oder eine SSH-Sitzung enthält.',
+      ], table: {
+        headers: ['Begriff', 'Beispiel', 'Aufgabe'],
+        rows: [
+          ['Benutzeranwendung', 'Browser', 'stellt Bedienoberfläche und Fachfunktion bereit'],
+          ['Anwendungsprotokoll', 'HTTP', 'definiert Anfrage, Antwort, Methoden, Felder und Statuscodes'],
+          ['Netzwerkdienst', 'Webdienst', 'verarbeitet Anfragen und stellt Ressourcen oder Funktionen bereit'],
+          ['Transportendpunkt', 'TCP- oder UDP-Port', 'ordnet Daten dem passenden Prozess beziehungsweise Socket zu'],
+        ],
+      } },
+      { heading: 'Zentrale Aufgaben der Anwendungsschicht', paragraphs: [
+        'Anwendungsprotokolle bestimmen, wie Kommunikationspartner identifiziert und angesprochen, Fähigkeiten ausgehandelt, Anfragen gestellt, Antworten interpretiert und Fehler gemeldet werden. Sie können außerdem Authentisierung, Autorisierung, Zustandsverwaltung, Datenvalidierung und Anforderungen an Antwortzeit oder Zuverlässigkeit beschreiben.',
+        'Die Anwendungsschicht kann Dienstqualität anfordern, messen oder darauf reagieren, garantiert aber nicht allein Durchsatz, Antwortzeit und Fehlerrate des gesamten Netzes. Diese Werte hängen zusätzlich von Anwendung, Endsystemen, Transport, Routing, Warteschlangen und Übertragungsmedien ab.',
+      ], bullets: [
+        'Kommunikationspartner und gewünschte Ressource benennen',
+        'Erreichbarkeit und Fähigkeiten eines Dienstes ermitteln',
+        'Nachrichtenablauf und erlaubte Operationen festlegen',
+        'Zugriff kontrollieren und unberechtigte Nutzung verhindern',
+        'Syntax, Pflichtfelder und zulässige Werte prüfen',
+        'Anwendungsprozesse und gemeinsam genutzte Ressourcen koordinieren',
+        'Fehler, Status und Wiederholbarkeit von Operationen beschreiben',
+        'Antwortzeit, Verfügbarkeit und Fehlerraten überwachen',
+      ] },
+      { heading: 'Dienst finden und Kommunikationspartner identifizieren', paragraphs: [
+        'Ein Benutzer arbeitet meist mit Namen und Ressourcenbezeichnern statt direkt mit IP-Adressen. Eine Anwendung kann einen Hostnamen auflösen, einen Dienstport bestimmen, einen Proxy oder Load Balancer verwenden und anschließend einen Transportendpunkt kontaktieren. DNS wird auf der folgenden Lernseite detailliert behandelt.',
+        'Technische Erreichbarkeit bedeutet noch nicht, dass der gewünschte Dienst vorhanden oder fachlich nutzbar ist. Ein erreichbarer Host kann auf dem erwarteten Port keinen Listener besitzen, eine Anwendung kann einen anderen Pfad verlangen oder ein Dienst kann zwar antworten, aber wegen Wartung oder fehlender Berechtigung nicht verfügbar sein.',
+      ], table: {
+        headers: ['Ebene der Erreichbarkeit', 'Prüffrage'],
+        rows: [
+          ['Namensauflösung', 'Lässt sich der Dienstname in geeignete Zielinformationen auflösen?'],
+          ['Netzwerk', 'Existiert ein erreichbarer IP-Pfad zum Ziel?'],
+          ['Transport', 'Ist der benötigte Port erreichbar und nimmt ein Prozess Verbindungen oder Datagramme an?'],
+          ['Anwendung', 'Spricht die Gegenstelle das erwartete Protokoll und akzeptiert die Anfrage?'],
+          ['Fachfunktion', 'Darf der angemeldete Benutzer die gewünschte Aktion durchführen?'],
+        ],
+      } },
+      { heading: 'Authentisierung, Autorisierung und Integrität', paragraphs: [
+        'Authentisierung prüft die behauptete Identität eines Benutzers, Dienstes oder Systems. Autorisierung entscheidet anschließend, welche Aktionen diese Identität ausführen darf. Beides ist von der Integrität zu unterscheiden, die unbemerkte Veränderungen an Daten oder Nachrichten verhindern beziehungsweise erkennbar machen soll.',
+        'Ein erfolgreicher Netzwerkzugriff ist keine Berechtigung. Anwendungen müssen Zugriffsentscheidungen für jede schützenswerte Operation serverseitig prüfen. Passwörter, Schlüssel, Token und Sitzungskennungen dürfen nicht ungeschützt übertragen oder protokolliert werden. Transportverschlüsselung wie TLS schützt den Übertragungsweg, ersetzt aber keine fachliche Rechteprüfung.',
+      ], table: {
+        headers: ['Begriff', 'Frage', 'Beispiel'],
+        rows: [
+          ['Identifikation', 'Welche Identität wird behauptet?', 'Benutzername oder Zertifikatsname'],
+          ['Authentisierung', 'Ist die behauptete Identität nachgewiesen?', 'Passwort plus zweiter Faktor oder Schlüssel'],
+          ['Autorisierung', 'Welche Ressource oder Aktion ist erlaubt?', 'Lesen erlaubt, Administration verweigert'],
+          ['Accounting / Protokollierung', 'Wer hat wann welche Aktion durchgeführt?', 'Audit-Log mit Vorgangskennung'],
+        ],
+      } },
+      { heading: 'Wichtige Anwendungsprotokolle', paragraphs: [
+        'Ein Port ist nur eine übliche Zuordnung und kein sicherer Protokollnachweis. Dienste können abweichende Ports nutzen, und auf demselben Port können je nach Aushandlung unterschiedliche Protokollvarianten vorkommen. Unverschlüsselte historische Varianten sollten nicht ohne Schutz in nicht vertrauenswürdigen Netzen eingesetzt werden.',
+      ], table: {
+        headers: ['Aufgabe', 'Protokoll', 'Typische Ports / Transport', 'Heutige Einordnung'],
+        rows: [
+          ['Web', 'HTTP / HTTPS / HTTP/3', '80 TCP; 443 TCP oder UDP', 'HTTPS schützt HTTP mit TLS; HTTP/3 verwendet QUIC über UDP'],
+          ['E-Mail übertragen', 'SMTP', '25, 465 oder 587 TCP', 'Port und TLS-Nutzung hängen von Server-zu-Server- oder Client-Einlieferung ab'],
+          ['E-Mail abrufen', 'IMAP', '143 oder 993 TCP', '993 verwendet TLS von Beginn an'],
+          ['Datei übertragen', 'FTP / FTPS / SFTP', '21 TCP; FTPS abhängig vom Modus; SFTP meist 22 TCP', 'SFTP ist ein SSH-Subsystem und nicht FTP mit Verschlüsselung'],
+          ['Fernadministration', 'SSH', '22 TCP', 'verschlüsselte Anmeldung, Kommandozeile, Tunneling und weitere Subsysteme'],
+          ['Netzwerkmanagement', 'SNMP', '161 und 162 meist UDP', 'SNMPv3 kann Authentisierung und Vertraulichkeit bereitstellen'],
+          ['Zeit synchronisieren', 'NTP', '123 UDP', 'Zeitbasis für Protokolle, Zertifikatsprüfung und Protokollauswertung'],
+          ['Namen auflösen', 'DNS', '53 UDP und TCP; weitere geschützte Varianten', 'wird in 6.4 ausführlich behandelt'],
+        ],
+      } },
+      { heading: 'Anfrage, Antwort, Ereignis und Datenstrom', paragraphs: [
+        'Nicht jedes Anwendungsprotokoll folgt einem einfachen Anfrage-Antwort-Muster. Manche Protokolle übertragen kontinuierliche Datenströme, senden Ereignisse ohne vorherige Einzelanfrage oder halten eine bidirektionale Kommunikation offen. Das Nachrichtenmodell muss daher zur Fachfunktion passen.',
+      ], table: {
+        headers: ['Muster', 'Beschreibung', 'Beispielhafte Nutzung'],
+        rows: [
+          ['Request/Response', 'Client fragt an, Server antwortet.', 'HTTP-Anfrage und HTTP-Antwort'],
+          ['Publish/Subscribe', 'Teilnehmer abonnieren Themen und erhalten veröffentlichte Ereignisse.', 'Messaging und IoT-Telemetrie'],
+          ['Streaming', 'Daten werden fortlaufend oder in Segmenten übertragen.', 'Audio, Video oder Protokolldaten'],
+          ['bidirektionaler Dialog', 'beide Seiten senden unabhängig Nachrichten.', 'Chat, Fernsteuerung oder WebSocket-basierte Anwendung'],
+          ['Store-and-Forward', 'Zwischensystem nimmt Nachricht an und leitet sie später weiter.', 'E-Mail-Transport zwischen Mailservern'],
+        ],
+      } },
+      { heading: 'System-Management und Application-Management', paragraphs: [
+        'Ältere OSI-Lehrdarstellungen teilen die Anwendungsschicht teils in Standardanwendungsdienste und Netzverwaltung sowie in eine anwendungsnahe Teilschicht auf. Auch die Begriffe System-Management und Application-Management werden verwendet. Diese Unterteilungen sind keine übliche Schichtdarstellung moderner TCP/IP-Architekturen, die enthaltenen Betriebsaufgaben sind jedoch weiterhin wichtig.',
+      ], table: {
+        headers: ['Bereich', 'Aufgaben aus der klassischen Darstellung', 'Heutige Beispiele'],
+        rows: [
+          ['System-Management', 'Ressourcen aktivieren, konfigurieren, überwachen und Fehler behandeln', 'Konfigurationsmanagement, SNMP, Telemetrie, Logging und automatische Wiederherstellung'],
+          ['Application-Management', 'Anwendungsprozesse initialisieren, betreiben, beenden und mit Ressourcen versorgen', 'Service Manager, Container-Orchestrierung, Health Checks und Anwendungsmetriken'],
+          ['Konflikt- und Integritätssteuerung', 'Ressourcenkonflikte verhindern und konsistente Zustände erhalten', 'Transaktionen, Locks, Idempotenz und verteilte Koordination'],
+          ['Wiederanlauf', 'Anwendungsprozess nach Fehler erneut starten', 'Restart-Policy, Failover und Wiederaufnahme anhand gespeicherten Zustands'],
+        ],
+      } },
+      { heading: 'Anwendungsprotokolle bei der Fehlersuche', paragraphs: [
+        'Eine erfolgreiche Ping-Antwort beweist nur eine begrenzte IP-Erreichbarkeit. Für die Fehlersuche muss jede Stufe vom Namen bis zur Fachfunktion getrennt geprüft werden. Verschlüsselte Anwendungsdaten lassen sich im Mitschnitt ohne passende Schlüssel normalerweise nicht inhaltlich lesen; Metadaten und Endpunktprotokolle bleiben dann besonders wichtig.',
+      ], table: {
+        headers: ['Beobachtung', 'Mögliche Ursache', 'Nächster Schritt'],
+        rows: [
+          ['Name funktioniert nicht', 'DNS- oder Konfigurationsfehler', 'Namensauflösung und verwendeten Resolver prüfen'],
+          ['Verbindung wird abgewiesen', 'kein Listener oder aktives Reject', 'Dienststatus, Bind-Adresse und Port prüfen'],
+          ['Timeout', 'Paketverlust, Filter oder nicht antwortende Anwendung', 'Pfad, Firewall und Serverprotokolle vergleichen'],
+          ['HTTP 401', 'Authentisierung fehlt oder ist ungültig', 'Anmeldedaten und Authentisierungsschema prüfen'],
+          ['HTTP 403', 'Identität erkannt, Aktion nicht erlaubt', 'Rollen, Richtlinien und Ressourcenberechtigung prüfen'],
+          ['HTTP 5xx', 'Server oder vorgelagerter Dienst meldet Fehler', 'Vorgangs-ID, Serverlogs, Abhängigkeiten und Kapazität untersuchen'],
+          ['Daten formal korrekt, Inhalt falsch', 'semantischer oder fachlicher Fehler', 'Schema, Version und Anwendungslogik prüfen'],
+        ],
+      } },
+    ],
+    notes: [
+      'Alle Grundaufgaben des Ausgangsdokuments - Identifikation, Erreichbarkeit, Zugriffsschutz, Dienstqualität, Synchronisation und Datenstrukturprüfung - bleiben erhalten.',
+      'Benutzeranwendung, Anwendungsprotokoll und Netzwerkdienst werden als unterschiedliche Begriffe erklärt.',
+      'Die historische Einteilung in 7a/7b sowie System- und Application-Management wird beibehalten, aber in heutige Betriebsbegriffe übersetzt.',
+      'Dienstqualität wird nicht als alleinige Garantie der Anwendungsschicht dargestellt.',
+      'Authentisierung, Autorisierung, Integrität und Protokollierung werden sauber getrennt.',
+      'Aktuelle geschützte Varianten und die Abgrenzung von SFTP, FTPS und FTP ergänzen die Dienstübersicht.',
+      'Die Fehlersuche folgt einer überprüfbaren Kette von Namensauflösung, Netzwerk, Transport, Protokoll und Fachberechtigung.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1123 - Requirements for Internet Hosts - Application and Support', url: 'https://www.rfc-editor.org/rfc/rfc1123.html' },
+      { label: 'RFC Editor: RFC 9110 - HTTP Semantics', url: 'https://www.rfc-editor.org/rfc/rfc9110.html' },
+      { label: 'RFC Editor: RFC 4251 - The Secure Shell Protocol Architecture', url: 'https://www.rfc-editor.org/rfc/rfc4251.html' },
+      { label: 'RFC Editor: RFC 3411 - Architecture for SNMP Management Frameworks', url: 'https://www.rfc-editor.org/rfc/rfc3411.html' },
+      { label: 'RFC Editor: RFC 5321 - Simple Mail Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc5321.html' },
+      { label: 'RFC Editor: RFC 9114 - HTTP/3', url: 'https://www.rfc-editor.org/rfc/rfc9114.html' },
+    ],
+  },
+  '6-4-dns': {
+    reviewedOn: '4. August 2026',
+    intro: 'Das Domain Name System, kurz DNS, ist ein hierarchisch aufgebautes, verteiltes Namenssystem und ein Anfrage-Antwort-Protokoll. Es ordnet Namen nicht nur IP-Adressen zu, sondern veröffentlicht zahlreiche weitere Informationen zu Zonen und Diensten. Resolver, autoritative Nameserver, Delegationen und Caches sorgen gemeinsam dafür, dass Anwendungen Namen zuverlässig und skalierbar auflösen können.',
+    sections: [
+      { heading: 'Warum DNS entstanden ist', paragraphs: [
+        'In kleinen Netzen lassen sich Namen und Adressen noch in lokalen hosts-Dateien pflegen. Mit wachsender Teilnehmerzahl werden zentrale Verteilung, Aktualisierung und Konfliktvermeidung jedoch unbeherrschbar. Paul Mockapetris beschrieb DNS 1983 zunächst in RFC 882 und RFC 883. Die grundlegenden RFC 1034 und RFC 1035 ersetzten diese Dokumente 1987 und wurden seitdem durch zahlreiche Standards erweitert.',
+        'DNS ist heute zugleich Namensraum, verteilte Datenbank und Protokoll. Seine Aufgabe ist nicht auf die Zuordnung eines Hostnamens zu einer IP-Adresse beschränkt. Es veröffentlicht unter anderem zuständige Nameserver, Mailserver, Textinformationen, Dienstparameter und kryptografische Daten für DNSSEC.',
+      ], table: {
+        headers: ['Komponente', 'Aufgabe'],
+        rows: [
+          ['Domain-Namensraum', 'ordnet Namen hierarchisch als Baum aus Labels'],
+          ['autoritative Nameserver', 'veröffentlichen die maßgeblichen Daten einer Zone'],
+          ['Resolver', 'nehmen Anfragen entgegen, suchen Antworten und nutzen Caches'],
+          ['Resource Records', 'speichern typisierte Informationen zu Namen'],
+        ],
+      } },
+      { heading: 'Labels, Domainnamen und FQDN', paragraphs: [
+        'Ein Domainname besteht aus einer geordneten Folge von Labels. In der üblichen Schreibweise werden Labels durch Punkte getrennt. Die Hierarchie wird von rechts nach links gelesen: Bei www.example.de steht de näher an der Root, darunter folgt example und darunter www. Der abschließende Punkt in www.example.de. stellt das leere Root-Label ausdrücklich dar und kennzeichnet den vollständig qualifizierten Namen.',
+        'Ein Label umfasst im DNS-Wire-Format höchstens 63 Oktette. Der vollständige Name darf dort einschließlich Längenangaben und Root-Label höchstens 255 Oktette belegen. Die ältere pauschale Regel, jedes Label müsse mit einem Buchstaben beginnen, gilt nicht allgemein; für Hostnamen sind jedoch strengere Zeichenregeln üblich. Internationalisierte Namen werden für das DNS über IDNA in ASCII-kompatibler Form dargestellt.',
+      ], table: {
+        headers: ['Schreibweise', 'Einordnung'],
+        rows: [
+          ['www.example.de.', 'FQDN im Präsentationsformat mit sichtbarem Root-Label'],
+          ['www.example.de', 'übliche Anzeigeform; der abschließende Root-Punkt wird weggelassen'],
+          ['www', 'relativer Name, dessen Ergänzung vom Suchkontext abhängt'],
+          ['xn--…', 'ASCII-kompatible IDNA-Darstellung eines internationalisierten Labels'],
+        ],
+      } },
+      { heading: 'Root, TLD, Domain und Delegation', paragraphs: [
+        'Die Root-Zone steht an der Spitze des globalen DNS. Sie delegiert Top-Level-Domains wie de, ch, com oder org an deren zuständige Nameserver. Länderspezifische TLDs werden als ccTLDs bezeichnet; generische TLDs als gTLDs. Die heutige Auswahl ist wesentlich größer als die ursprünglich wenigen generischen TLDs.',
+        'Eine Delegation überträgt die Verantwortung für einen Teilbaum des Namensraums an andere autoritative Nameserver. Die übergeordnete Zone veröffentlicht dafür NS-Einträge und bei Bedarf Glue Records mit Adressen, damit die delegierten Server erreichbar sind. Eine Domain ist ein Bereich des Namensraums; eine Zone ist der administrativ zusammenhängend veröffentlichte Teil davon. Beide Begriffe sind daher nicht immer deckungsgleich.',
+      ], table: {
+        headers: ['Begriff', 'Beispiel', 'Bedeutung'],
+        rows: [
+          ['Root', '.', 'Ausgangspunkt der globalen DNS-Hierarchie'],
+          ['TLD', 'de.', 'direkt unterhalb der Root delegierter Namensbereich'],
+          ['Second-Level-Domain', 'example.de.', 'unter einer TLD registrierter beziehungsweise delegierter Name'],
+          ['Subdomain', 'intern.example.de.', 'weiterer Namensbereich unterhalb einer Domain'],
+          ['Zone', 'example.de. mit verwalteten Records', 'von autoritativen Servern veröffentlichter Verwaltungsbereich'],
+        ],
+      } },
+      { heading: 'Autoritative Nameserver und Resolver', paragraphs: [
+        'Ein autoritativer Nameserver beantwortet Anfragen aus den maßgeblichen Daten einer Zone. Sowohl Primary- als auch Secondary-Server sind autoritativ. Der Primary bezieht die Zone typischerweise aus einer lokal gepflegten Quelle; Secondaries übernehmen sie über Zonentransfer oder andere Bereitstellungsverfahren. Die ältere Aussage, ein Secondary sei nicht autoritativ oder seine Daten seien grundsätzlich ungesichert, ist falsch.',
+        'Ein rekursiver Resolver sucht Antworten im Auftrag seiner Clients und speichert Ergebnisse zeitlich begrenzt im Cache. Er ist für fremde Zonen normalerweise nicht autoritativ. Ein einzelner DNS-Serverprozess kann je nach Konfiguration mehrere Rollen besitzen, diese sollten aber begrifflich getrennt bleiben.',
+      ], table: {
+        headers: ['Rolle', 'Datenquelle', 'Antwortverhalten'],
+        rows: [
+          ['Primary autoritativ', 'lokal verwaltete oder anderweitig führende Zonendaten', 'maßgebliche Antwort für die Zone'],
+          ['Secondary autoritativ', 'übertragene oder replizierte Zonendaten', 'ebenfalls maßgebliche Antwort für die Zone'],
+          ['rekursiver Resolver', 'Cache und Abfragen an andere DNS-Server', 'liefert dem Client eine fertige Antwort oder einen Fehler'],
+          ['Stub Resolver', 'Betriebssystembibliothek auf dem Client', 'sendet Anfragen an einen konfigurierten rekursiven Resolver'],
+          ['Forwarder', 'leitet rekursive Anfragen an einen anderen Resolver weiter', 'nutzt eine übergeordnete Auflösungsinstanz'],
+        ],
+      } },
+      { heading: 'Rekursive und iterative Namensauflösung', image: { src: '/images/network/dns/dns-aufloesung.svg', alt: 'Ein Client fragt einen rekursiven Resolver, der bei Bedarf Root-, TLD- und autoritative Nameserver iterativ abfragt und das Ergebnis zwischenspeichert', caption: 'Der Client erwartet vom rekursiven Resolver eine fertige Antwort. Der Resolver folgt Verweisen durch die DNS-Hierarchie, bis er eine autoritative Antwort erhält oder einen Fehler feststellen kann.' }, paragraphs: [
+        'Bei einer rekursiven Anfrage soll der angesprochene Resolver die vollständige Auflösung übernehmen. Autoritative Server beantworten dagegen typischerweise die Frage aus ihrer Zone oder liefern einen Verweis auf zuständigere Server. Der rekursive Resolver führt diese iterativen Schritte aus.',
+        'Vor externen Anfragen prüft der Resolver seinen Cache. Resource Records besitzen eine Time to Live, kurz TTL. Sie begrenzt, wie lange ein Ergebnis weiterverwendet werden darf. Auch negative Antworten wie NXDOMAIN können zwischengespeichert werden. Änderungen an einer Zone sind deshalb nicht sofort überall sichtbar, sondern verbreiten sich abhängig von vorherigen Cacheeinträgen und deren Restlaufzeit.',
+      ] },
+      { heading: 'Root-Server richtig verstehen', paragraphs: [
+        'Das Root-Server-System veröffentlicht die Root-Zone. Es gibt 13 benannte Root-Serveridentitäten von A bis M, weil das historische Protokoll- und Paketformat diese überschaubare Menge begünstigte. Diese Bezeichnungen stehen nicht für nur 13 physische Rechner. Jede Identität wird über viele weltweit verteilte Anycast-Instanzen bereitgestellt.',
+        'Ein rekursiver Resolver fragt Root-Server nur, wenn sein Cache keine ausreichenden Delegationsinformationen enthält. Root-Server kennen normalerweise nicht die Adresse jedes beliebigen Hosts. Sie verweisen auf die zuständigen Nameserver der Top-Level-Domain. Die IANA-Funktionen für die Root-Zone werden durch Public Technical Identifiers im ICANN-Umfeld ausgeführt; die Root-Server werden von mehreren unabhängigen Organisationen betrieben.',
+      ] },
+      { heading: 'DNS-Nachrichten und Transport', paragraphs: [
+        'Klassisches DNS verwendet Port 53 über UDP und TCP. Kleine Anfragen und Antworten werden häufig über UDP übertragen. TCP ist jedoch kein reiner Sonderweg für Zonentransfers: DNS-Implementierungen müssen TCP unterstützen, unter anderem für große Antworten, abgeschnittene UDP-Antworten und robuste Kommunikation. AXFR-Zonentransfers verwenden TCP; Benachrichtigung und Prüfung von Seriennummern folgen eigenen Abläufen.',
+        'Die historische UDP-Nutzlastgrenze von 512 Byte gilt für klassisches DNS ohne Erweiterungen. EDNS(0) erlaubt größere UDP-Nachrichten und zusätzliche Optionen. Zu große UDP-Antworten können fragmentiert werden oder verloren gehen. Resolver müssen das gesetzte TC-Bit als abgeschnittene Antwort erkennen und gegebenenfalls auf TCP wechseln. Eine übermäßig große angekündigte EDNS-Puffergröße ist nicht automatisch sinnvoll.',
+      ], table: {
+        headers: ['Transport', 'Port', 'Typische Nutzung'],
+        rows: [
+          ['UDP', '53', 'viele gewöhnliche DNS-Anfragen und Antworten'],
+          ['TCP', '53', 'große oder abgeschnittene Antworten, AXFR und weitere Fälle'],
+          ['DNS over TLS', '853 TCP', 'verschlüsselter DNS-Transport zu einem Resolver'],
+          ['DNS over HTTPS', '443 TCP oder über HTTP/3 UDP', 'DNS-Nachrichten über HTTPS'],
+          ['DNS over QUIC', '853 UDP', 'DNS über QUIC'],
+        ],
+      } },
+      { heading: 'Aufbau einer DNS-Nachricht', paragraphs: [
+        'Anfrage und Antwort verwenden denselben Grundaufbau. Ein 12 Byte langer Header enthält Transaktionskennung, Flags und Zähler für die folgenden Bereiche. Danach folgen Question, Answer, Authority und Additional. Namen können innerhalb einer Nachricht per Zeiger komprimiert werden.',
+      ], table: {
+        headers: ['Bereich / Flag', 'Bedeutung'],
+        rows: [
+          ['Transaction ID', 'ordnet eine Antwort der passenden Anfrage zu'],
+          ['QR', 'kennzeichnet Anfrage oder Antwort'],
+          ['AA', 'Antwort stammt autoritativ für den beantworteten Namen aus einer Zone'],
+          ['TC', 'Nachricht wurde abgeschnitten; erneute Anfrage über geeigneten Transport kann nötig sein'],
+          ['RD / RA', 'Rekursion gewünscht beziehungsweise vom Server verfügbar'],
+          ['AD / CD', 'DNSSEC-validierte Daten beziehungsweise Abschalten der clientseitig verlangten Prüfung'],
+          ['RCODE', 'Ergebniscode wie NOERROR, SERVFAIL oder NXDOMAIN'],
+          ['Question', 'gesuchter Name, Record-Typ und Klasse'],
+          ['Answer / Authority / Additional', 'Antwortdaten, Autoritätsinformationen und ergänzende Records'],
+        ],
+      } },
+      { heading: 'Wichtige Resource-Record-Typen', paragraphs: [
+        'Ein Resource Record besteht unter anderem aus Name, Typ, Klasse, TTL und typabhängigen Daten. Records gleichen Namens und Typs bilden ein RRset. CNAME ist kein beliebiger Zusatztext, sondern kennzeichnet einen Alias, dessen Zielname weiter aufgelöst wird. PTR wird für Reverse DNS genutzt und liegt bei IPv4 unter in-addr.arpa beziehungsweise bei IPv6 unter ip6.arpa.',
+      ], table: {
+        headers: ['Typ', 'Aufgabe', 'Beispielhafte Daten'],
+        rows: [
+          ['A', 'IPv4-Adresse zu einem Namen', '192.0.2.10'],
+          ['AAAA', 'IPv6-Adresse zu einem Namen', '2001:db8::10'],
+          ['CNAME', 'Alias verweist auf einen kanonischen Namen', 'www → service.example.net.'],
+          ['NS', 'autoritativer Nameserver einer Zone oder Delegation', 'ns1.example.net.'],
+          ['SOA', 'Verwaltungsdaten einer Zone', 'Primary-Name, Kontakt, Serial und Zeitparameter'],
+          ['MX', 'Mailserver mit Priorität', '10 mail.example.de.'],
+          ['PTR', 'Reverse-Zuordnung zu einem Namen', '10.2.0.192.in-addr.arpa. → host.example.'],
+          ['TXT', 'Textdaten für definierte Anwendungen', 'unter anderem SPF-Richtlinien oder Verifikationswerte'],
+          ['SRV', 'Dienstziel mit Port, Priorität und Gewicht', 'Dienstsuche innerhalb einer Domain'],
+          ['CAA', 'legt zulässige Zertifizierungsstellen für eine Domain fest', 'issue "ca.example"'],
+          ['SVCB / HTTPS', 'Dienstparameter und alternative Endpunkte', 'Hinweise für moderne Dienstverbindungen'],
+        ],
+      } },
+      { heading: 'Zonenverwaltung und Zonentransfer', paragraphs: [
+        'Der SOA-Record enthält unter anderem eine Seriennummer. Secondaries vergleichen den Stand und können eine vollständige Zone per AXFR oder Änderungen per IXFR übernehmen. NOTIFY kann sie auf eine mögliche Änderung hinweisen. Transfers dürfen nicht unkontrolliert für beliebige Clients zugänglich sein, weil Zonendaten interne Strukturen offenlegen können.',
+        'Redundanz erfordert mehrere autoritative Server, möglichst in getrennten Fehlerdomänen. Eine hohe Seriennummer allein beweist jedoch keine korrekte oder konsistente Zone. Betreiber müssen Syntax, Delegationen, DNSSEC-Zustand, Erreichbarkeit über IPv4 und IPv6 sowie Antworten über UDP und TCP überwachen.',
+      ] },
+      { heading: 'DNSSEC: Herkunft und Integrität prüfen', image: { src: '/images/network/dns/dnssec-verschluesseltes-dns.svg', alt: 'DNSSEC validiert signierte DNS-Daten, während DoT, DoH und DoQ den Transport zwischen Client und Resolver verschlüsseln', caption: 'DNSSEC und verschlüsselter DNS-Transport lösen unterschiedliche Probleme. DNSSEC verschlüsselt Namen und Antworten nicht.' }, paragraphs: [
+        'DNS Security Extensions ergänzen kryptografische Signaturen und eine Vertrauenskette von der Root über Delegationen bis zur signierten Zone. RRSIG enthält Signaturen zu RRsets, DNSKEY veröffentlicht Zonenschlüssel und DS verknüpft eine Delegation mit dem Schlüssel der untergeordneten Zone. NSEC beziehungsweise NSEC3 ermöglichen den authentisierten Nachweis, dass ein Name oder Record nicht existiert.',
+        'Ein validierender Resolver unterscheidet erfolgreich validierte Daten, absichtlich unsignierte Bereiche und fehlerhafte beziehungsweise bogus Antworten. DNSSEC bietet Datenherkunftsauthentisierung und Integrität, aber keine Vertraulichkeit. Schlüsselwechsel und Signaturgültigkeit müssen sorgfältig betrieben werden; alte Nutzungsstatistiken oder ein einzelnes Root-Key-Rollover-Datum sind keine dauerhafte Beschreibung des Verfahrens.',
+      ], table: {
+        headers: ['Record', 'Aufgabe'],
+        rows: [
+          ['DNSKEY', 'veröffentlicht öffentliche Schlüssel einer Zone'],
+          ['DS', 'bindet den Schlüssel einer delegierten Zone an die übergeordnete Zone'],
+          ['RRSIG', 'Signatur eines RRsets'],
+          ['NSEC / NSEC3', 'signierter Nachweis nicht vorhandener Namen oder Record-Typen'],
+        ],
+      } },
+      { heading: 'DoT, DoH und DoQ', paragraphs: [
+        'DNS over TLS, DNS over HTTPS und DNS over QUIC verschlüsseln die Verbindung zwischen Client und Resolver. Dadurch können Beobachter auf diesem Abschnitt die DNS-Nachrichten nicht ohne Weiteres mitlesen oder verändern. Der verwendete Resolver sieht die Anfragen weiterhin, und die weitere Auflösung zu autoritativen Servern ist nicht automatisch Ende-zu-Ende verschlüsselt.',
+        'DoT verwendet einen eigenen Port und ist im Netz vergleichsweise eindeutig erkennbar. DoH nutzt HTTPS und kann sich daher in gewöhnlichen Webverkehr einfügen. DoQ verwendet QUIC. Welcher Resolver gewählt wird, welche Protokolle zulässig sind und ob Geräte einen Unternehmensresolver umgehen dürfen, ist eine Betriebs- und Datenschutzentscheidung und keine pauschal für alle Netze gleiche Antwort.',
+      ], table: {
+        headers: ['Verfahren', 'Transport', 'Stärke', 'Betriebliche Frage'],
+        rows: [
+          ['DoT', 'TLS über TCP, Port 853', 'klarer geschützter DNS-Kanal', 'kann gezielt erlaubt, blockiert oder bereitgestellt werden'],
+          ['DoH', 'HTTPS, üblicherweise Port 443', 'Integration in Webinfrastruktur', 'kann lokale DNS-Richtlinien oder Split DNS umgehen, wenn fremde Resolver genutzt werden'],
+          ['DoQ', 'QUIC über UDP, Port 853', 'verschlüsselter Transport ohne TCP', 'benötigt passende Client-, Resolver- und Firewallunterstützung'],
+        ],
+      } },
+      { heading: 'Interner DNS und eigener Resolver', paragraphs: [
+        'Unternehmen verwenden DNS häufig für interne Namen, Active-Directory-nahe Dienste, Split DNS, lokale Richtlinien und die Erkennung schädlicher Ziele. Ein selbst betriebener Resolver kann Kontrolle und Protokollierbarkeit verbessern, erzeugt aber Verantwortung für Updates, Härtung, Verfügbarkeit, Datenschutz und Missbrauchsschutz.',
+        'Verschlüsseltes DNS verhindert nicht grundsätzlich Load Balancing, CDN-Nutzung oder Malware-Schutz. Probleme entstehen vor allem dann, wenn ein Client einen nicht vorgesehenen externen Resolver wählt und dadurch interne Ansichten oder Richtlinien umgeht. Moderne Planung definiert deshalb Resolverauswahl, Fallback, mobile Geräte, Gastnetze und Ausfallszenarien ausdrücklich.',
+      ], bullets: [
+        'rekursive Anfragen nur für berechtigte interne Clients zulassen',
+        'keinen offenen Resolver für das Internet betreiben',
+        'redundante Resolver und erreichbare Fallbackpfade planen',
+        'DNSSEC-Validierung und verschlüsselten Clientzugang getrennt konfigurieren',
+        'Abfrageprotokollierung datensparsam und mit klarer Aufbewahrung gestalten',
+        'interne und öffentliche Zonen sowie Split-DNS-Verhalten dokumentieren',
+      ] },
+      { heading: 'Angriffe und Missbrauch', paragraphs: [
+        'DNS-Spoofing und Cache Poisoning versuchen, falsche Antworten als gültig erscheinen zu lassen. Zufällige Transaktionskennungen, zufällige Quellports, Bailiwick-Prüfungen und DNSSEC-Validierung erschweren solche Angriffe. DNS-Amplification missbraucht offene rekursive Resolver oder falsch konfigurierte autoritative Server als Reflektoren gegen gefälschte Quelladressen.',
+        'DNS kann außerdem als Steuer- oder Exfiltrationskanal missbraucht werden, beispielsweise durch auffällige TXT-Abfragen oder lange, ständig wechselnde Subdomains. TXT ist dabei nicht „der Schadkanal“, sondern ein legitimer Record-Typ, der missbraucht werden kann. Erkennung benötigt Kontext, Baselines, Rate-Limits und gegebenenfalls Analyse ungewöhnlicher Namen und Antwortmuster.',
+      ], table: {
+        headers: ['Angriff / Missbrauch', 'Prinzip', 'Gegenmaßnahmen'],
+        rows: [
+          ['Cache Poisoning', 'gefälschte Antwort wird zwischengespeichert', 'Quellport-/ID-Zufall, strenge Prüfung und DNSSEC-Validierung'],
+          ['Amplification / Reflection', 'kleine Anfrage erzeugt große Antwort an gefälschte Quelle', 'keine offenen Resolver, Response Rate Limiting und Source Address Validation'],
+          ['DoS gegen autoritative Infrastruktur', 'Kapazität oder Erreichbarkeit erschöpfen', 'Anycast, Redundanz, Rate-Limits und DDoS-Schutz'],
+          ['DNS-Tunneling', 'Daten oder Steuerbefehle in Namen und Antworten verstecken', 'Anomalieerkennung, Richtlinien und kontrollierte Resolverpfade'],
+          ['Domain-Hijacking', 'Kontrolle über Registrierung oder Zonendaten übernehmen', 'MFA, Registry Lock, Rollen- und Änderungsüberwachung'],
+        ],
+      } },
+      { heading: 'Alternative Namenssysteme und Blockchain-DNS', paragraphs: [
+        'Blockchain-basierte und andere dezentrale Namenssysteme verwenden teilweise domainähnliche Namen, sind aber nicht automatisch Teil des globalen DNS. Sie können andere Vertrauens-, Governance- und Auflösungsmodelle besitzen und benötigen häufig besondere Resolver, Browsererweiterungen oder Gateways.',
+        'Dezentralität beseitigt nicht automatisch Namenskonflikte, Schlüsselverlust, Missbrauch, Datenschutzprobleme oder die Notwendigkeit einer verlässlichen Softwareverteilung. Solche Systeme sind deshalb nicht pauschal „der Nachfolger von DNS“. Sie müssen nach Interoperabilität, Verwaltung, Wiederherstellung, Sicherheitsmodell und tatsächlicher Verbreitung beurteilt werden. DNSCrypt, Proxies, VPN, Tor oder I2P sind ebenfalls keine direkten DNS-Nachfolger, sondern lösen jeweils andere Transport-, Datenschutz- oder Erreichbarkeitsprobleme.',
+      ] },
+      { heading: 'DNS systematisch prüfen', table: {
+        headers: ['Prüfung', 'Aussage'],
+        rows: [
+          ['lokaler Cache und hosts-Datei', 'zeigt, ob die Antwort überhaupt aus DNS stammt'],
+          ['konfigurierter Resolver', 'bestimmt, an wen der Client seine Anfrage sendet'],
+          ['A/AAAA/CNAME-Antwort und TTL', 'zeigt Ziel, Alias-Kette und Cache-Laufzeit'],
+          ['autoritative Abfrage', 'trennt Zonendaten von Resolvercache und Weiterleitung'],
+          ['Delegation mit NS und Glue', 'zeigt den Übergang zwischen Parent- und Child-Zone'],
+          ['UDP und TCP', 'deckt blockierte TCP-Antworten oder Größenprobleme auf'],
+          ['DNSSEC-Status', 'unterscheidet validiert, unsigniert und fehlerhaft'],
+          ['SERVFAIL, NXDOMAIN und NODATA', 'trennt Serverfehler, fehlenden Namen und fehlenden Record-Typ'],
+          ['Paketmitschnitt und Serverlogs', 'zeigen tatsächlichen Resolverpfad, Transport und Antwortcode'],
+        ],
+      } },
+    ],
+    notes: [
+      'Alle Themen des Ausgangsdokuments von Geschichte und Namensraum bis DNSSEC, DoT, DoH, Angriffen und alternativen Namenssystemen bleiben erhalten.',
+      'Primary und Secondary werden korrekt als autoritative Nameserver eingeordnet; Resolver und Caching sind davon getrennt.',
+      'Die historischen 512 Byte werden als klassisches DNS ohne EDNS erklärt und TCP als regulärer DNS-Transport ergänzt.',
+      'Die 13 Root-Server werden korrekt als benannte Identitäten mit vielen Anycast-Instanzen dargestellt.',
+      'Veraltete Momentaufnahmen zu Betriebssystemen, Browsern, Testserverzahlen und nationalen DNSSEC-Prozenten wurden entfernt.',
+      'DNSSEC wird von DoT, DoH und DoQ nach Schutzziel und geschütztem Pfad abgegrenzt.',
+      'Die pauschalen Aussagen, verschlüsseltes DNS verhindere CDN oder Load Balancing und DNS benötige zwingend einen Nachfolger, wurden korrigiert.',
+      'Moderne Records wie SRV, CAA und SVCB/HTTPS sowie aktuelle Betriebs- und Fehlersuchaspekte wurden ergänzt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1034 - Domain Names - Concepts and Facilities', url: 'https://www.rfc-editor.org/rfc/rfc1034.html' },
+      { label: 'RFC Editor: RFC 1035 - Domain Names - Implementation and Specification', url: 'https://www.rfc-editor.org/rfc/rfc1035.html' },
+      { label: 'RFC Editor: RFC 8499 - DNS Terminology', url: 'https://www.rfc-editor.org/rfc/rfc8499.html' },
+      { label: 'RFC Editor: RFC 6891 - Extension Mechanisms for DNS (EDNS(0))', url: 'https://www.rfc-editor.org/rfc/rfc6891.html' },
+      { label: 'RFC Editor: RFC 7766 - DNS Transport over TCP', url: 'https://www.rfc-editor.org/rfc/rfc7766.html' },
+      { label: 'RFC Editor: RFC 4033 - DNS Security Introduction and Requirements', url: 'https://www.rfc-editor.org/rfc/rfc4033.html' },
+      { label: 'RFC Editor: RFC 7858 - DNS over TLS', url: 'https://www.rfc-editor.org/rfc/rfc7858.html' },
+      { label: 'RFC Editor: RFC 8484 - DNS Queries over HTTPS', url: 'https://www.rfc-editor.org/rfc/rfc8484.html' },
+      { label: 'RFC Editor: RFC 9250 - DNS over Dedicated QUIC Connections', url: 'https://www.rfc-editor.org/rfc/rfc9250.html' },
+      { label: 'Root Server Technical Operations Association', url: 'https://root-servers.org/' },
+      { label: 'IANA: Root Zone Management', url: 'https://www.iana.org/domains/root' },
+    ],
+  },
+  '6-5-dhcp-nat-pat': {
+    reviewedOn: '4. August 2026',
+    intro: 'DHCP automatisiert die Netzwerkkonfiguration von Clients. NAT verändert Adressen zwischen unterschiedlichen Adressräumen, während NAPT beziehungsweise PAT zusätzlich Transportports übersetzt und dadurch viele interne IPv4-Verbindungen über wenige öffentliche Adressen führen kann. Die Verfahren lösen verschiedene Aufgaben und müssen getrennt von Routing, Firewallregeln und IPv6-Adresskonfiguration betrachtet werden.',
+    sections: [
+      { heading: 'Private IPv4-Adressbereiche', paragraphs: [
+        'RFC 1918 reserviert drei IPv4-Bereiche für private Netze. Sie dürfen innerhalb von Organisationen geroutet werden, werden aber im globalen öffentlichen Internet nicht als gewöhnliche Ziel- oder Quelladressen weitergeleitet. Die alte Zuordnung zu den Klassen A, B und C ist nur noch historisch; geplant wird mit CIDR-Präfixen.',
+      ], table: {
+        headers: ['Bereich', 'Präfix', 'Adressanzahl'],
+        rows: [['10.0.0.0 bis 10.255.255.255', '10.0.0.0/8', '16.777.216'], ['172.16.0.0 bis 172.31.255.255', '172.16.0.0/12', '1.048.576'], ['192.168.0.0 bis 192.168.255.255', '192.168.0.0/16', '65.536']],
+      } },
+      { heading: 'Was NAT verändert', paragraphs: [
+        'Network Address Translation verändert IPv4-Quell- oder Zieladressen beim Übergang zwischen Adressräumen. Das Gateway muss dabei auch abhängige Prüfsummen anpassen. Source NAT verändert typischerweise die Quelle ausgehender Pakete; Destination NAT verändert das Ziel, beispielsweise bei einer veröffentlichten internen Serveradresse.',
+        'Die Cisco-Begriffe Inside Local, Inside Global, Outside Local und Outside Global beschreiben die Sicht auf Adressen. In vielen einfachen Netzen sind Outside Local und Outside Global identisch. Die Begriffe sind hilfreich für Geräteausgaben, aber kein Ersatz für die klare Angabe, welche Adresse vor und nach der Übersetzung vorhanden ist.',
+      ], table: {
+        headers: ['Begriff', 'Bedeutung'],
+        rows: [['Inside Local', 'Adresse eines internen Hosts aus Sicht des internen Netzes'], ['Inside Global', 'Adresse, mit der dieser interne Host außen dargestellt wird'], ['Outside Global', 'tatsächliche globale Adresse eines externen Hosts'], ['Outside Local', 'Adresse des externen Hosts, wie sie im internen Netz erscheint']],
+      } },
+      { heading: 'Statisches NAT, dynamisches NAT und PAT', image: { src: '/images/network/dhcp-nat/pat-uebersetzung.svg', alt: 'Zwei interne Clients mit demselben Quellport werden durch unterschiedliche externe PAT-Ports über eine öffentliche IPv4-Adresse unterschieden', caption: 'PAT führt eine zustandsbehaftete Zuordnung. Der externe Port muss nicht dem internen Quellport entsprechen.' }, table: {
+        headers: ['Verfahren', 'Zuordnung', 'Typischer Einsatz'],
+        rows: [['statisches NAT', 'feste 1:1-Abbildung', 'dauerhaft veröffentlichte Adresse oder Kopplung überlappender Netze'], ['dynamisches NAT', 'temporäre 1:1-Adresse aus einem Pool', 'ausgehende Verbindungen mit mehreren öffentlichen Adressen'], ['NAPT / PAT', 'Adresse und TCP-/UDP-Port werden abgebildet', 'viele interne Verbindungen teilen eine öffentliche IPv4-Adresse'], ['Portweiterleitung / DNAT', 'öffentliche Zieladresse und Port auf internen Dienst abbilden', 'gezielt eingehenden Dienst veröffentlichen']],
+      }, paragraphs: [
+        'Eine TCP-Verbindung wird an einem Beobachtungspunkt durch Protokoll, Quelladresse, Quellport, Zieladresse und Zielport unterschieden. PAT verwaltet für aktive Verbindungen passende Zuordnungen. Bei UDP verwendet das Gateway zeitlich begrenzte Zustände; für ICMP können andere Identifikatoren berücksichtigt werden.',
+        'Ports werden nicht zwingend nur aus einem historischen Bereich oberhalb 32767 gewählt. Die Implementierung bestimmt die externe Portauswahl und muss Konflikte vermeiden. Bei erschöpften Adressen oder Ports können keine neuen Zuordnungen angelegt werden.',
+      ] },
+      { heading: 'NAT ist keine Firewall', paragraphs: [
+        'Eine zustandsbehaftete PAT-Zuordnung führt dazu, dass eine unerwartete neue Verbindung von außen ohne Portweiterleitung meist keinem internen Host zugeordnet werden kann. Das ist ein Nebeneffekt des Übersetzungszustands, aber kein vollständiges Sicherheitskonzept. NAT prüft nicht automatisch Benutzerrechte, Anwendungsinhalte oder Schadsoftware.',
+        'Eine Firewall setzt ausdrücklich Regeln durch und protokolliert Entscheidungen. NAT und Firewall werden häufig auf demselben Gerät kombiniert, bleiben technisch jedoch verschiedene Funktionen. Die interne Adressstruktur zu verbergen bietet nur begrenzten Zusatznutzen und ersetzt weder Segmentierung noch Härtung.',
+      ] },
+      { heading: 'Nutzen und Grenzen von NAT/PAT', table: {
+        headers: ['Nutzen', 'Grenze oder Folge'],
+        rows: [['spart öffentliche IPv4-Adressen', 'erzeugt Zustand und begrenzt die Zahl gleichzeitiger Zuordnungen'], ['interne Adressen bleiben bei Providerwechsel stabil', 'öffentliche Dienste und Abhängigkeiten müssen dennoch angepasst werden'], ['kann überlappende private Netze verbinden', 'Adressübersetzung und Fehlersuche werden komplex'], ['ermöglicht Portweiterleitung', 'eingehende Erreichbarkeit muss ausdrücklich geplant werden'], ['verbirgt interne Adressen', 'ist kein Ersatz für Firewall und Zugriffsschutz'], ['CGNAT spart Provideradressen', 'erschwert eingehende Dienste, Protokollierung und eindeutige Kundenzuordnung']],
+      } },
+      { heading: 'NAT-Konfiguration, Prüfung und Fehlersuche', paragraphs: [
+        'Die konkrete Syntax hängt vom Hersteller ab. In Cisco-IOS-artigen Konfigurationen werden Schnittstellen als innen oder außen markiert, übersetzbare Quellen ausgewählt und statische Regeln, Pools oder Overload/PAT eingerichtet. Vor jeder Änderung müssen Richtung, Adressräume und erwarteter Datenfluss skizziert werden.',
+      ], table: {
+        headers: ['Schritt', 'Cisco-IOS-artiges Beispiel beziehungsweise Prüfung'],
+        rows: [['Innen/Außen festlegen', '`ip nat inside` und `ip nat outside` an den richtigen Interfaces'], ['statische Abbildung', '`ip nat inside source static …`'], ['dynamischer Pool', '`ip nat pool …` plus passende Auswahlregel'], ['PAT aktivieren', '`ip nat inside source … overload`'], ['Zuordnungen anzeigen', '`show ip nat translations`'], ['Statistik prüfen', '`show ip nat statistics`'], ['Fehler eingrenzen', 'Routing, ACL-Auswahl, Interface-Rolle, Rückweg und Übersetzungstabelle vergleichen']],
+      }, bullets: ['Existiert vor NAT eine passende Route?', 'Trifft die Auswahlregel wirklich den Quellverkehr?', 'Wurde eine Zuordnung erzeugt und läuft ihr Timer noch?', 'Ist der Rückweg über dasselbe übersetzende Gerät geführt?', 'Sind Protokolle mit eingebetteten Adressen durch passende Verfahren unterstützt?', 'Ist der Port- oder Adresspool erschöpft?'] },
+      { heading: 'NAT in IPv6-Netzen', paragraphs: [
+        'IPv6 benötigt für gewöhnliche Endsystemadressierung kein PAT zur Adressersparnis. Globale IPv6-Adressen und eine zustandsbehaftete Firewall ermöglichen das Ende-zu-Ende-Adressmodell, ohne jedes interne System ungefiltert erreichbar zu machen.',
+        'Für besondere Übergänge existieren dennoch Übersetzungsverfahren. NAT64 übersetzt zwischen IPv6- und IPv4-Kommunikation und wird häufig mit DNS64 kombiniert. NPTv6 übersetzt IPv6-Präfixe zustandslos, ist aber kein portübersetzendes PAT. Diese Verfahren sind keine Begründung, IPv6 grundsätzlich wie ein privates IPv4-Netz mit NAT zu planen.',
+      ], table: { headers: ['Verfahren', 'Aufgabe'], rows: [['NAT64', 'IPv6-Clients erreichen IPv4-Ziele über Protokollübersetzung'], ['DNS64', 'erzeugt passende synthetische AAAA-Antworten für NAT64'], ['NPTv6', 'zustandslose Übersetzung zwischen IPv6-Präfixen'], ['Firewall ohne NAT', 'steuert eingehende und ausgehende IPv6-Verbindungen anhand expliziter Regeln']] } },
+      { heading: 'DHCPv4 verteilt mehr als eine Adresse', paragraphs: [
+        'DHCPv4 vergibt Netzparameter als zeitlich begrenztes Lease. Neben der IPv4-Adresse können unter anderem Präfix beziehungsweise Subnetzmaske, Standardgateway, DNS-Server, Domain-Suchliste und weitere Optionen übertragen werden. Ein Client darf nicht annehmen, jede mögliche Option werde immer bereitgestellt.',
+        'Automatische beziehungsweise dynamische Vergabe wählt eine freie Adresse aus einem Pool. Eine Reservierung ordnet einem bekannten Client eine bestimmte Konfiguration zu. BOOTP arbeitete stärker mit festen Zuordnungen und gilt heute hauptsächlich als historischer Vorläufer; DHCP behielt Teile des Nachrichtenformats und der Relay-Logik bei.',
+      ], table: { headers: ['DHCPv4-Element', 'Bedeutung'], rows: [['Scope / Pool', 'Adressbereich und gemeinsame Optionen eines Netzes'], ['Ausschluss', 'Adressen im Bereich, die nicht dynamisch vergeben werden'], ['Reservierung', 'vorbestimmte Zuordnung für einen Client-Identifier beziehungsweise ein Gerät'], ['Lease', 'befristetes Nutzungsrecht an einer Konfiguration'], ['Option', 'zusätzlicher Parameter wie Router oder DNS-Server'], ['Relay', 'leitet DHCP-Nachrichten über Routergrenzen zum Server weiter']] } },
+      { heading: 'DORA: Discover, Offer, Request, Acknowledge', image: { src: '/images/network/dhcp-nat/dhcp-dora.svg', alt: 'DHCPv4-Client und Server tauschen Discover, Offer, Request und Acknowledge aus', caption: 'Der anfänglich unkonfigurierte Client nutzt UDP 68, der Server UDP 67. Broadcasts bleiben ohne Relay auf die lokale Broadcast-Domäne begrenzt.' }, paragraphs: [
+        'Ein neuer Client sendet DHCPDISCOVER, weil er Server und eigene IPv4-Konfiguration noch nicht kennt. Server können DHCPOFFER senden. Mit DHCPREQUEST wählt der Client ein Angebot und macht seine Auswahl auch für andere Server sichtbar. DHCPACK bestätigt das Lease; DHCPNAK kann eine ungültige Anforderung ablehnen.',
+        'Ein DHCP-Relay empfängt lokale Clientnachrichten und leitet sie als Unicast zum entfernten Server weiter. Es liefert Informationen über das Clientnetz, damit der Server den richtigen Pool auswählt. Ohne Relay erreicht ein Broadcast keinen Server in einem anderen IP-Netz.',
+      ] },
+      { heading: 'Lease verlängern und freigeben', paragraphs: [
+        'Ein Lease endet nicht erst plötzlich am Ablaufzeitpunkt. Der Client versucht zunächst bei T1, üblicherweise nach 50 Prozent der Lease-Zeit, den bisherigen Server per DHCPREQUEST zu erreichen. Bei T2, üblicherweise nach 87,5 Prozent, versucht er die Verlängerung breiter. Diese Standardwerte können durch den Server beeinflusst werden.',
+      ], table: { headers: ['Ereignis', 'Bedeutung'], rows: [['T1 / RENEWING', 'Client fragt bevorzugt den bisherigen Server nach Verlängerung'], ['T2 / REBINDING', 'Client versucht jeden erreichbaren DHCP-Server zu nutzen'], ['Ablauf', 'Adresse darf ohne gültiges Lease nicht weiterverwendet werden'], ['DHCPRELEASE', 'Client gibt das Lease freiwillig zurück; Zustellung ist nicht garantiert'], ['DHCPDECLINE', 'Client meldet eine angebotene Adresse als offenbar bereits benutzt']] } },
+      { heading: 'DHCPv6 und SLAAC', paragraphs: [
+        'DHCPv6 ist ein eigenes Protokoll und keine einfache Portvariante von DHCPv4. Es verwendet UDP 546 am Client und UDP 547 an Server beziehungsweise Relay. Stateful DHCPv6 kann Adressen und Präfixe vergeben; Stateless DHCPv6 liefert nur weitere Konfigurationsparameter. Prefix Delegation versorgt Router mit einem delegierten IPv6-Präfix.',
+        'SLAAC bildet Adressen aus Router Advertisements. DHCPv6 kann anstelle von oder zusätzlich zu SLAAC verwendet werden. Das Standardgateway wird bei IPv6 grundsätzlich über Router Advertisements gelernt, nicht als gewöhnliche DHCPv6-Gateway-Option. Die Flags in Router Advertisements und die Clientimplementierung beeinflussen das Verhalten.',
+      ], table: { headers: ['Verfahren', 'Adressvergabe', 'Weitere Parameter'], rows: [['SLAAC', 'aus Präfix des Router Advertisements', 'unter anderem Routerinformationen; DNS je nach RA-Option'], ['Stateless DHCPv6', 'nicht durch DHCPv6', 'beispielsweise DNS- oder Domaininformationen'], ['Stateful DHCPv6', 'Server verwaltet IPv6-Adresszuordnung', 'weitere Optionen möglich'], ['DHCPv6 Prefix Delegation', 'delegiert ein Präfix an einen Router', 'Router bildet daraus Netze für nachgelagerte Segmente']] } },
+      { heading: 'DHCP absichern', paragraphs: [
+        'Ein nicht autorisierter DHCP-Server kann falsche Gateways oder DNS-Server verteilen und Verkehr umleiten. DHCP-Starvation versucht, einen Pool durch viele vorgetäuschte Clients zu erschöpfen. Switchfunktionen wie DHCP Snooping können vertrauenswürdige Serverports festlegen und Bindings für weitere Schutzmechanismen erzeugen.',
+      ], table: { headers: ['Risiko', 'Gegenmaßnahme'], rows: [['Rogue DHCP', 'DHCP Snooping, kontrollierte Server-/Relaypfade und Monitoring'], ['Pool-Erschöpfung', 'Port Security, Rate Limits, Snooping und ausreichend dimensionierte Pools'], ['Adresskonflikt', 'Ausschlüsse, Reservierungen, Konflikterkennung und saubere statische Adressplanung'], ['falscher Scope', 'Relayinformation, VLAN-Zuordnung und Poolauswahl prüfen'], ['Manipulierte Optionen', 'Zugang zum lokalen Netz begrenzen und kritische Dienste zusätzlich authentisieren']] } },
+      { heading: 'DHCP prüfen und Fehler finden', table: {
+        headers: ['Beobachtung', 'Prüfung'],
+        rows: [['Client erhält keine Adresse', 'Link/VLAN, Discover, Relay, Serverdienst und freien Pool prüfen'], ['Client nutzt 169.254.0.0/16', 'DHCPv4 ist fehlgeschlagen; APIPA/Link-Local ist kein Server-Lease'], ['Adresse stimmt, Gateway oder DNS nicht', 'Optionen im richtigen Scope und Client-Lease kontrollieren'], ['nur andere Subnetze funktionieren nicht', 'Relay und Auswahl des Clientnetzes prüfen'], ['Lease wird nicht verlängert', 'Unicast zu Server, T1/T2-Ablauf, Firewall und Serverbindung untersuchen'], ['doppelte Adresse', 'statische Adressen, Ausschlüsse, Reservierungen und mehrere DHCP-Server abgleichen'], ['IPv6 verhält sich unerwartet', 'Router Advertisements, M/O-Flags, SLAAC und DHCPv6 getrennt mitschneiden']],
+      } },
+    ],
+    notes: [
+      'Alle Themen der 42 Folien - private Adressen, NAT-Begriffe, statische und dynamische Übersetzung, PAT, Konfiguration, Verifikation, Fehlersuche, BOOTP und DHCP - bleiben erhalten.',
+      'Klassenbasierte private Netze wurden in die heute gültige CIDR-Darstellung überführt.',
+      'PAT wird als NAPT eingeordnet und die zustandsbehaftete Zuordnung anhand vollständiger Endpunkte erklärt.',
+      'Die unzutreffende Gleichsetzung von NAT und Sicherheit wurde korrigiert.',
+      'CGNAT, NAT64, DNS64, NPTv6 und eine IPv6-Firewall ohne NAT ergänzen die aktuelle Praxis.',
+      'DHCPv4 wurde um Relay, Lease-Zustände, T1/T2, Optionen und Sicherheitsrisiken erweitert.',
+      'DHCPv6, SLAAC, stateless/stateful DHCPv6 und Prefix Delegation wurden ergänzt.',
+      'Historische Cisco-Befehle werden als herstellerspezifische Beispiele statt als allgemeine Protokollregeln dargestellt.',
+    ],
+    sources: [
+      { label: 'RFC Editor: RFC 1918 - Address Allocation for Private Internets', url: 'https://www.rfc-editor.org/rfc/rfc1918.html' },
+      { label: 'RFC Editor: RFC 3022 - Traditional IP Network Address Translator', url: 'https://www.rfc-editor.org/rfc/rfc3022.html' },
+      { label: 'RFC Editor: RFC 6888 - Common Requirements for Carrier-Grade NATs', url: 'https://www.rfc-editor.org/rfc/rfc6888.html' },
+      { label: 'RFC Editor: RFC 6146 - Stateful NAT64', url: 'https://www.rfc-editor.org/rfc/rfc6146.html' },
+      { label: 'RFC Editor: RFC 6296 - IPv6-to-IPv6 Network Prefix Translation', url: 'https://www.rfc-editor.org/rfc/rfc6296.html' },
+      { label: 'RFC Editor: RFC 2131 - Dynamic Host Configuration Protocol', url: 'https://www.rfc-editor.org/rfc/rfc2131.html' },
+      { label: 'RFC Editor: RFC 2132 - DHCP Options and BOOTP Vendor Extensions', url: 'https://www.rfc-editor.org/rfc/rfc2132.html' },
+      { label: 'RFC Editor: RFC 8415 - DHCP for IPv6', url: 'https://www.rfc-editor.org/rfc/rfc8415.html' },
+      { label: 'RFC Editor: RFC 4862 - IPv6 Stateless Address Autoconfiguration', url: 'https://www.rfc-editor.org/rfc/rfc4862.html' },
+    ],
+  },
+  '7-1-vlan': {
+    reviewedOn: '4. August 2026',
+    intro: 'Virtual LANs teilen eine gemeinsam genutzte Switch-Infrastruktur in getrennte logische Layer-2-Netze und Broadcast-Domänen. Die Zuordnung erfolgt heute meist portbasiert oder dynamisch über eine Zugangskontrolle. IEEE 802.1Q kennzeichnet VLANs auf Verbindungen, die mehrere dieser Netze transportieren. Kommunikation zwischen VLANs benötigt immer eine Layer-3-Instanz und ausdrücklich geplante Sicherheitsregeln.',
+    sections: [
+      { heading: 'Was ein VLAN leistet', image: { src: '/images/network/vlan/vlan-broadcast-routing.svg', alt: 'Zwei VLANs bilden auf zwei gemeinsam genutzten Switches getrennte Broadcast-Domänen und werden über ein Layer-3-Gateway verbunden', caption: 'Physische Switches können mehrere logische Layer-2-Netze tragen. Ein Broadcast bleibt in seinem VLAN; Verkehr in ein anderes VLAN wird geroutet.' }, paragraphs: [
+        'Ein VLAN ist eine logische Broadcast-Domäne innerhalb eines VLAN-fähigen Bridged Networks. Ports desselben VLANs können auf unterschiedlichen Switches liegen und auf Layer 2 miteinander kommunizieren. Frames eines anderen VLANs werden ohne Routing nicht zugestellt.',
+        'Ein VLAN ersetzt keine IP-Planung. Üblicherweise wird jedem VLAN ein eigenes IPv4-Subnetz und ein eigenes IPv6-Präfix zugeordnet. Mehrere IP-Netze im selben VLAN oder dasselbe IP-Netz über mehrere getrennte VLANs sind technisch in Sonderfällen möglich, erschweren jedoch Betrieb und Fehlersuche.',
+      ], table: { headers: ['Ebene', 'Trennung beziehungsweise Aufgabe'], rows: [['VLAN / Layer 2', 'trennt Broadcast-Domänen und die MAC-Weiterleitung'], ['IP-Subnetz / Layer 3', 'definiert den logischen Adressbereich und die lokale Zustellung'], ['Routing', 'vermittelt Pakete zwischen VLANs beziehungsweise IP-Netzen'], ['Firewall oder ACL', 'entscheidet, welcher geroutete Verkehr tatsächlich erlaubt ist']] } },
+      { heading: 'Warum VLANs eingesetzt werden', paragraphs: [
+        'VLANs ermöglichen eine Struktur nach Funktion, Vertrauensniveau oder Betriebsaufgabe, ohne für jede Gruppe eine eigene Switch-Hardware zu benötigen. Ein Arbeitsplatz kann dadurch auch nach einem Umzug im passenden logischen Netz bleiben, sofern der neue Port korrekt konfiguriert oder die Zuordnung automatisiert wird.',
+      ], table: { headers: ['Ziel', 'Beispiel'], rows: [['Broadcast-Domäne begrenzen', 'Clients, Server oder Geräteklassen erzeugen Broadcasts nur im zugeordneten VLAN'], ['Organisation abbilden', 'Verwaltung, Schulungsräume, VoIP, Drucker und Gebäudetechnik trennen'], ['Sicherheitszonen vorbereiten', 'Verkehr muss eine kontrollierbare Layer-3- beziehungsweise Firewall-Grenze passieren'], ['Betrieb vereinfachen', 'Ports, IP-Netze, DHCP-Scopes, Regeln und Monitoring eindeutig zuordnen'], ['Fehler eingrenzen', 'Störungen und Schleifen betreffen bei sauberem Design einen kleineren Layer-2-Bereich']] } },
+      { heading: 'VLAN-Zuordnung: statisch und dynamisch', paragraphs: [
+        'Bei der statischen portbasierten Zuordnung gehört ein Access-Port zu genau einem Daten-VLAN. Das angeschlossene Endgerät sendet und empfängt seinen gewöhnlichen Datenverkehr dort ungetaggt. Separate Voice-VLAN-Funktionen oder VLAN-fähige Endsysteme sind zusätzliche Hersteller- und Einsatzvarianten und müssen bewusst konfiguriert werden.',
+        'Dynamische VLAN-Zuordnung geschieht heute typischerweise im Rahmen von Network Access Control: Ein Switch oder Access Point authentifiziert Gerät oder Benutzer beispielsweise mit IEEE 802.1X und erhält die VLAN-Zuordnung von einem RADIUS-Server. MAC Authentication Bypass kann Geräte ohne 802.1X einbinden, besitzt aber eine schwächere Identität. Historische switchlokale MAC-Datenbanken und protokollbasierte VLANs für IPX, DECnet oder AppleTalk spielen in modernen Unternehmensnetzen kaum noch eine Rolle.',
+      ], table: { headers: ['Methode', 'Entscheidungsgrundlage', 'Einordnung'], rows: [['statischer Access-Port', 'manuell konfigurierte Portzuordnung', 'einfach und verbreitet für feste Anschlüsse'], ['802.1X mit RADIUS', 'authentifizierter Benutzer oder authentifiziertes Gerät', 'skalierbare dynamische Zuweisung'], ['MAC Authentication Bypass', 'beobachtete MAC-Adresse', 'für Geräte ohne 802.1X; MAC-Adressen sind nachahmbar'], ['protokollbasiert', 'älteres Layer-3-Protokoll im Frame', 'historisch; für heutige IP-Netze gewöhnlich nicht sinnvoll']] } },
+      { heading: 'Access-Port und Trunk', image: { src: '/images/network/vlan/access-trunk-tag.svg', alt: 'Endgeräte sind über ungetaggte Access-Ports angebunden, während ein 802.1Q-Trunk zwei VLANs getaggt zwischen Switches transportiert', caption: 'Der Access-Port ordnet ungetaggten Endgeräteverkehr einem VLAN zu. Auf dem Trunk macht der 802.1Q-Tag die VLAN-Zugehörigkeit eindeutig.' }, table: {
+        headers: ['Porttyp', 'Transport', 'Typische Gegenstelle'], rows: [['Access', 'gewöhnlich ein VLAN, Endgeräteframes ungetaggt', 'PC, Drucker, Kamera oder nicht VLAN-fähiger Server'], ['Trunk', 'mehrere zugelassene VLANs mit 802.1Q-Kennzeichnung', 'Switch, Router, Firewall, Hypervisor oder VLAN-fähiger Access Point'], ['Hybrid / General', 'herstellerabhängige Mischung aus getaggten und ungetaggten VLANs', 'Sonderfälle; Begriffe und Verhalten im Handbuch prüfen']],
+      }, paragraphs: [
+        'Ein Trunk ist eine Punkt-zu-Punkt-Verbindung, auf der mehrere VLANs transportiert werden können. Er erweitert nicht automatisch alle vorhandenen VLANs: Eine Allowed-VLAN-Liste sollte nur die tatsächlich benötigten VLANs zulassen. Beide Enden müssen bei Tagging, zugelassenen VLANs und gegebenenfalls ungetaggtem beziehungsweise Native-VLAN zusammenpassen.',
+        'Das Native-VLAN-Konzept ist nicht auf jedem Hersteller gleich benannt. Bei klassischem Cisco-802.1Q-Verhalten werden Frames des Native VLAN auf dem Trunk standardmäßig ungetaggt übertragen. Eine Abweichung zwischen beiden Seiten kann Verkehr in das falsche VLAN einordnen. Moderne Designs vermeiden unnötigen ungetaggten Trunkverkehr und verwenden keine produktiven Endgeräteports für das Native VLAN.',
+      ] },
+      { heading: 'Aufbau des IEEE-802.1Q-Tags', paragraphs: [
+        '802.1Q fügt in einen Ethernet-Frame vier Byte zwischen Quell-MAC-Adresse und dem ursprünglichen EtherType-/Längenfeld ein. Das Tag Protocol Identifier-Feld besitzt bei einem gewöhnlichen Customer-VLAN-Tag den Wert 0x8100. Die Tag Control Information enthält Priorität, einen Drop-Eligible-Indikator und die VLAN-ID.',
+      ], table: { headers: ['Feld', 'Breite', 'Bedeutung'], rows: [['TPID', '16 Bit', 'kennzeichnet den nachfolgenden 802.1Q-Tag; gewöhnlich 0x8100'], ['PCP', '3 Bit', 'Priority Code Point für Layer-2-Priorisierung nach 802.1p'], ['DEI', '1 Bit', 'kennzeichnet Verkehr, der bei Überlast eher verworfen werden darf'], ['VID', '12 Bit', 'VLAN-Identifier; 1 bis 4094 nutzbar, 0 und 4095 reserviert']] } },
+      { heading: 'Was beim Tagging mit dem Frame geschieht', paragraphs: [
+        'Ein Access-Port ordnet einen eingehenden ungetaggten Frame zunächst seinem konfigurierten VLAN zu. Soll der Frame über einen Trunk weitergeleitet werden, fügt der Switch den passenden 802.1Q-Tag ein. Der entfernte Switch liest die VLAN-ID, trifft seine Weiterleitungsentscheidung innerhalb dieses VLANs und entfernt den Tag wieder, wenn der Zielport ein gewöhnlicher Access-Port ist.',
+        'Durch die zusätzlichen vier Byte wächst der getaggte Ethernet-Frame. Die Frame Check Sequence wird beim Verändern des Frames neu berechnet. Endgeräte an gewöhnlichen Access-Ports müssen den Tag deshalb weder erzeugen noch auswerten. VLAN-fähige Server, Hypervisor oder Access Points können dagegen selbst getaggte Frames verwenden.',
+      ], bullets: ['VLAN-ID und Ziel-MAC erfüllen unterschiedliche Aufgaben: Die VLAN-ID wählt die logische Forwarding-Domäne, die Ziel-MAC das Ziel innerhalb dieser Domäne.', 'Ein Tag ist keine Verschlüsselung und authentisiert weder Absender noch Inhalt.', 'QinQ beziehungsweise Provider Bridging kann mehrere Tags verschachteln; das ist eine Erweiterung für Provider- und Campus-Szenarien, kein gewöhnlicher Access-Port-Fall.'] },
+      { heading: 'Inter-VLAN-Routing', paragraphs: [
+        'Switches leiten Frames nur innerhalb der zugehörigen VLAN-Forwarding-Domäne weiter. Für Kommunikation zwischen VLAN 10 und VLAN 20 sendet ein Client das IP-Paket an sein Standardgateway. Dieses routet über ein Router-Subinterface, eine Firewall-Schnittstelle oder ein Switch Virtual Interface auf einem Layer-3-Switch in das Zielnetz.',
+      ], table: { headers: ['Variante', 'Prinzip', 'Einsatz'], rows: [['Router-on-a-Stick', 'ein physischer Routerlink mit mehreren 802.1Q-Subinterfaces', 'Labor, kleine Netze oder geringe Datenraten'], ['Layer-3-Switch mit SVIs', 'virtuelle Layer-3-Schnittstelle je VLAN routet im Switch', 'Campus- und Unternehmensnetze mit hoher Leistung'], ['Firewall als Gateway', 'Firewall-Interfaces oder Subinterfaces verbinden Sicherheitszonen', 'wenn Verkehr zwischen VLANs kontrolliert und protokolliert werden soll']] } },
+      { heading: 'Lokale VLANs statt unnötig großer Layer-2-Domänen', paragraphs: [
+        'Ein VLAN kann technisch über viele Switches und Gebäude ausgedehnt werden. Das ist jedoch nicht automatisch ein gutes Design. Lokale VLANs begrenzen Fehlerdomänen, Broadcast-Ausbreitung und die Reichweite von Spanning-Tree-Ereignissen. Routing findet dann näher an den Zugangsbereichen oder im Distribution-/Core-Bereich statt.',
+        'Die historische 80/20-Regel ist keine belastbare Planungsgrundlage für heutige Netze. Anwendungen, Cloud-Dienste, Rechenzentren, WLAN, Echtzeitkommunikation und lokale Dienste erzeugen je nach Umgebung sehr unterschiedliche Verkehrsflüsse. VLAN-Grenzen werden anhand von Anforderungen, Fehlerdomänen, Sicherheitszonen, Mobilität und Betriebsaufwand geplant.',
+      ] },
+      { heading: 'Cisco-IOS-artige Grundkonfiguration', paragraphs: [
+        'Die Befehle sind ein herstellerspezifisches Beispiel. Aktuelle Cisco-IOS-artige Systeme legen VLANs im globalen Konfigurationsmodus an. Der frühere Modus `vlan database` ist historisch und gehört nicht in eine neue Standardkonfiguration. Portnamen und unterstützte Funktionen hängen vom Gerät ab.',
+      ], table: { headers: ['Aufgabe', 'Beispiel'], rows: [['VLAN anlegen', '`vlan 10` und anschließend `name VERWALTUNG`'], ['Access-Port festlegen', '`switchport mode access`'], ['Access-VLAN zuweisen', '`switchport access vlan 10`'], ['Trunk statisch festlegen', '`switchport mode trunk`'], ['VLANs begrenzen', '`switchport trunk allowed vlan 10,20`'], ['DTP bei passender Plattform deaktivieren', '`switchport nonegotiate`'], ['VLANs prüfen', '`show vlan brief`'], ['Trunks prüfen', '`show interfaces trunk`'], ['Portdetails prüfen', '`show interfaces <port> switchport`']] } },
+      { heading: 'VLAN 1, Management und sichere Portpraxis', paragraphs: [
+        'VLAN 1 existiert auf vielen Switch-Plattformen als Standard-VLAN, doch genaue Defaultwerte, löschbare VLANs, Managementzugang und Steuerprotokolle sind hersteller- und modellabhängig. Eine alte Aussage wie „die Switch-IP gehört immer zu VLAN 1“ ist daher nicht allgemein gültig. Das Managementnetz wird ausdrücklich geplant und auf einem Layer-3-Interface beziehungsweise Management-Interface konfiguriert.',
+      ], bullets: ['Unbenutzte Ports administrativ deaktivieren und einem ungenutzten VLAN zuweisen.', 'Endgeräteports ausdrücklich als Access konfigurieren; Trunks ebenfalls statisch festlegen.', 'Auf Trunks nur benötigte VLANs zulassen und beide Seiten konsistent dokumentieren.', 'Managementzugriff in ein eigenes, kontrolliertes Netz legen und durch ACL oder Firewall begrenzen.', 'Native-VLAN-Abweichungen, unerwartete Trunks und neue VLANs überwachen.', 'VLANs sind Segmentierung, aber keine alleinige Sicherheitsgrenze; Inter-VLAN-Regeln und Endgeräteschutz bleiben erforderlich.'] },
+      { heading: 'Prüfung und Fehlersuche', table: { headers: ['Symptom', 'Prüfung'], rows: [['Hosts im selben VLAN erreichen sich nicht', 'Portstatus, Access-VLAN, MAC-Tabelle, lokale Firewall und Verkabelung prüfen'], ['Verkehr über Switchgrenze fehlt', 'Trunkstatus, Allowed-VLAN-Liste und Existenz des VLANs auf beiden Switches prüfen'], ['Inter-VLAN-Verkehr fehlt', 'Clientpräfix, Standardgateway, SVI/Subinterface, Routing und ACL/Firewall prüfen'], ['ein VLAN landet im falschen Netz', 'Native-/PVID-Zuordnung und ungetaggten Verkehr an beiden Trunkenden vergleichen'], ['DHCP funktioniert nur in einem VLAN', 'DHCP-Scope und Relay je geroutetem VLAN prüfen'], ['sporadische Schleifen oder Ausfälle', 'Spanning Tree, redundante Links, Native-VLAN-Mismatch und MAC-Flapping untersuchen'], ['VoIP oder WLAN-VLAN fehlt', 'Endgeräte-/AP-Tagging, Voice-VLAN und Trunk-Allowlist kontrollieren']] } },
+    ],
+    notes: [
+      'Definition, Nutzen, Broadcast-Domänen, statische und dynamische Zuordnung, Tagging, Inter-VLAN-Routing, VLAN-Design, Konfiguration, Verifikation und Löschen beziehungsweise Entfernen von Zuordnungen wurden vollständig übernommen.',
+      'Die historischen protokollbasierten VLAN-Beispiele mit IPX, DECnet, AppleTalk und weiteren Altprotokollen wurden eingeordnet, nicht als moderne Empfehlung fortgeführt.',
+      'ISL, `vlan database`, Catalyst-29xx-Grenzen und pauschale VLAN-1-/DTP-Defaults wurden durch aktuelle und herstellerneutrale Erläuterungen ersetzt.',
+      'Dynamische VLANs wurden um die heute übliche Verbindung aus IEEE 802.1X, RADIUS und Network Access Control ergänzt.',
+      'Native VLAN, Allowed-VLAN-Liste, sichere statische Portmodi, Inter-VLAN-Firewalling, DHCP-Relay und moderne Fehlersuche wurden ergänzt.',
+      'Die überholte 80/20-Regel wurde durch eine an Anforderungen und Fehlerdomänen orientierte Planung ersetzt.',
+    ],
+    sources: [
+      { label: 'IEEE Standards Association: IEEE 802.1Q-2018 - Bridges and Bridged Networks', url: 'https://standards.ieee.org/ieee/802.1Q/6844/' },
+      { label: 'IEEE 802.1 Working Group: 802.1Q Bridges and Bridged Networks', url: 'https://1.ieee802.org/tsn/802-1q/' },
+      { label: 'Cisco: VLAN Configuration Guide - Configure VLAN Trunking', url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html' },
+      { label: 'RFC Editor: RFC 5517 - Private VLANs', url: 'https://www.rfc-editor.org/rfc/rfc5517.html' },
+      { label: 'RFC Editor: RFC 4675 - VLAN and Priority Attributes for RADIUS', url: 'https://www.rfc-editor.org/rfc/rfc4675.html' },
+      { label: 'RFC Editor: RFC 8944 - Layer 2 Network Topologies', url: 'https://www.rfc-editor.org/rfc/rfc8944.html' },
+    ],
+  },
+  '7-2-vpn': {
+    reviewedOn: '4. August 2026',
+    intro: 'Ein Virtual Private Network bildet über eine gemeinsam genutzte oder nicht vollständig vertrauenswürdige Infrastruktur eine logisch private Verbindung. In der betrieblichen Praxis schützt das VPN ausgewählte Datenströme kryptografisch und verbindet Endgeräte, Standorte oder einzelne Systeme. Der Tunnel allein legt jedoch weder Berechtigungen fest noch macht er einen Nutzer automatisch anonym.',
+    sections: [
+      { heading: 'VPN richtig einordnen', paragraphs: [
+        'Ein VPN kapselt Verkehr so, dass er durch ein anderes Netz transportiert werden kann. Häufig ist dieses Transportnetz das Internet. Die äußeren Paketheader müssen für Router weiterhin sichtbar bleiben; geschützt wird der innere Verkehr zwischen den festgelegten VPN-Endpunkten.',
+        'Nicht jedes Tunnelprotokoll bietet automatisch Vertraulichkeit. GRE oder einfache Layer-2-Tunnel können Daten kapseln, ohne sie zu verschlüsseln. Ein betriebliches Sicherheits-VPN kombiniert Kapselung daher mit kryptografischem Schutz, gegenseitiger oder serverseitiger Authentisierung und einer kontrollierten Verkehrsauswahl.',
+      ], table: { headers: ['Begriff', 'Bedeutung'], rows: [['Transportnetz', 'Netz, über das der Tunnel geführt wird, beispielsweise das Internet'], ['VPN-Endpunkt', 'Client, Router, Firewall oder Server, der den Tunnel aufbaut und verarbeitet'], ['inneres Paket', 'ursprünglicher Verkehr, der durch den Tunnel transportiert wird'], ['äußeres Paket', 'Paket, das zwischen den VPN-Endpunkten im Transportnetz geroutet wird'], ['VPN-Gateway', 'Endpunkt, der ein ganzes Netz oder mehrere Nutzer anbindet'], ['Security Association', 'vereinbarter Satz aus Schlüsseln, Algorithmen, Lebensdauer und weiteren Parametern für eine Verkehrsrichtung']] } },
+      { heading: 'Sicherheitsziele und ihre Grenzen', paragraphs: [
+        'Ein sicher konfiguriertes VPN soll Vertraulichkeit, Integrität und Authentizität für den geschützten Kommunikationsweg erreichen. Replay-Schutz kann wiederholt eingespielte Pakete erkennen. Die Verfügbarkeit bleibt dagegen von Internetzugang, Gateway, Software und Gegenstelle abhängig.',
+      ], table: { headers: ['Ziel', 'Umsetzung', 'Nicht automatisch gelöst'], rows: [['Vertraulichkeit', 'Verschlüsselung der geschützten Daten', 'Schadsoftware oder berechtigte Nutzer können Daten an den Endpunkten lesen'], ['Integrität', 'authentisierte Verschlüsselung oder MAC erkennt Veränderungen', 'fehlerhafte oder bösartige Anwendungseingaben'], ['Authentizität', 'Zertifikat, Schlüssel, Benutzeranmeldung oder EAP bestätigt Identität', 'pauschale Berechtigung auf alle internen Ressourcen'], ['Replay-Schutz', 'Sequenznummern und Empfangsfenster erkennen Wiederholungen', 'Denial-of-Service gegen Leitung oder Gateway'], ['Verfügbarkeit', 'Redundanz, Monitoring und Kapazitätsplanung', 'ein VPN garantiert keine störungsfreie Verbindung']] } },
+      { heading: 'Verbindungsarten', image: { src: '/images/network/vpn/vpn-verbindungsarten.svg', alt: 'Site-to-Site verbindet zwei Netze, Remote Access ein Endgerät mit einem Netz und Host-to-Host zwei Endsysteme', caption: 'Die VPN-Endpunkte bestimmen, welcher Abschnitt geschützt ist. Innerhalb der angebundenen Netze muss der weitere Datenweg separat abgesichert werden.' }, table: {
+        headers: ['Art', 'Endpunkte', 'Typischer Einsatz'], rows: [['Site-to-Site', 'Gateway eines Standorts zu Gateway des anderen Standorts', 'Niederlassungen oder Cloud-Netze verbinden'], ['Remote Access / End-to-Site', 'Clientsoftware zu Unternehmensgateway', 'Homeoffice, Außendienst oder Administration'], ['Host-to-Host / End-to-End', 'zwei Endsysteme', 'gezielte Systemkommunikation oder Administrationspfad'], ['Host-to-Gateway', 'ein Endsystem zu einem Sicherheitsgateway', 'geschützter Zugriff auf ausgewählte interne Netze']],
+      } },
+      { heading: 'Bestandteile einer VPN-Lösung', paragraphs: [
+        'Eine funktionierende Lösung besteht nicht nur aus einem Protokoll. Sie benötigt erreichbare Endpunkte, eine Identitätsprüfung, Schlüsselmaterial, eine Richtlinie für den geschützten Verkehr und passende Routen sowie Firewallregeln. Bei Remote Access kommen Clientverwaltung, Gerätezustand und Benutzerrechte hinzu.',
+      ], bullets: ['VPN-Client oder VPN-Gateway mit gepflegter Software', 'Identitätsquelle, Zertifikate oder vorab vereinbarte Schlüssel', 'Schlüsselaustausch und regelmäßige Schlüsselerneuerung', 'Security Policy beziehungsweise Traffic Selector für die zu schützenden Netze und Ports', 'Routen, DNS-Konfiguration, MTU und Firewallfreigaben', 'Protokollierung, Monitoring, Zeitabgleich und sichere Administration', 'Widerruf beziehungsweise Sperrung verlorener Geräte und kompromittierter Zugangsdaten'] },
+      { heading: 'Aktuelle und veraltete Kryptografie', paragraphs: [
+        'Ein VPN-Profil ist nur so stark wie seine ausgehandelte Kombination. Moderne Verfahren verwenden authentisierte Verschlüsselung wie AES-GCM oder ChaCha20-Poly1305, geeignete Diffie-Hellman-Gruppen und starke Authentisierung. HMAC mit SHA-2 bleibt relevant, wenn Verschlüsselung und Integrität getrennt umgesetzt werden.',
+        'DES, 3DES, Blowfish, MD5 und SHA-1 gehören nicht in neue VPN-Konfigurationen. RSA ist nicht pauschal „die Authentifizierung“, sondern kann abhängig vom Protokoll für Signaturen oder ältere Schlüsselaustauschverfahren eingesetzt werden. Zertifikate, Pre-Shared Keys und Benutzeranmeldung sind ebenfalls keine austauschbaren Algorithmen, sondern unterschiedliche Bausteine der Identitätsprüfung.',
+      ], table: { headers: ['Aufgabe', 'Heute übliche Richtung', 'Nicht neu einsetzen'], rows: [['Verschlüsselung mit Integrität', 'AES-GCM oder ChaCha20-Poly1305', 'DES, 3DES, Blowfish'], ['separater Integritätsschutz', 'HMAC-SHA-256 oder stärkere passende Verfahren', 'MD5, HMAC-MD5, SHA-1'], ['Schlüsselaustausch', 'IKEv2 mit geeigneten DH-/ECDH-Gruppen und Perfect Forward Secrecy', 'schwache oder zu kleine DH-Gruppen'], ['Authentisierung', 'Zertifikate, starke Schlüssel oder EAP mit abgesichertem Servernachweis', 'gemeinsame schwache Passwörter beziehungsweise PSKs'], ['Benutzerzugriff', 'MFA und zentral verwaltete Identitäten', 'nur ein statisches Kennwort']] } },
+      { heading: 'IPsec: Architektur und Rollen', paragraphs: [
+        'IPsec schützt IP-Verkehr auf der Vermittlungsschicht. IKEv2 authentisiert die Gegenstellen, handelt Algorithmen und Schlüssel aus und verwaltet Security Associations. Eine IKE SA schützt die IKE-Steuerkommunikation; Child SAs schützen den eigentlichen Nutzdatenverkehr. SAs gelten jeweils für eine Richtung, weshalb für bidirektionalen Verkehr passende Zuordnungen in beide Richtungen bestehen.',
+        'Die Security Policy Database entscheidet anhand von Traffic Selectors, welcher Verkehr geschützt, verworfen oder ungeschützt weitergeleitet wird. Die Security Association Database enthält die aktiven Parameter. Dieses Zusammenspiel erklärt, warum ein aufgebauter IKE-Tunnel allein noch nicht beweist, dass das gewünschte Subnetz tatsächlich durch den Tunnel läuft.',
+      ], table: { headers: ['Baustein', 'Aufgabe'], rows: [['IKEv2', 'Gegenstellen authentisieren, Schlüssel ableiten und SAs verwalten'], ['ESP', 'Vertraulichkeit und/oder Integrität, Authentizität sowie Replay-Schutz für IP-Verkehr'], ['AH', 'Integrität und Authentizität ohne Verschlüsselung; heute selten und NAT-unfreundlich'], ['SPD', 'Richtlinie, welcher Verkehr geschützt, umgangen oder verworfen wird'], ['SAD', 'aktive Security Associations mit Schlüsseln, Algorithmen, SPI und Zählern'], ['Traffic Selector', 'lokale und entfernte Adress-/Portbereiche einer Child SA']] } },
+      { heading: 'AH und ESP unterscheiden', paragraphs: [
+        'Authentication Header schützt ausgewählte Bestandteile des IP-Pakets gegen Manipulation, verschlüsselt aber keine Nutzdaten. Veränderliche IP-Headerfelder werden bei der Berechnung passend behandelt. Weil NAT Adressfelder ändert, ist AH mit NAT problematisch und wird in üblichen VPN-Szenarien kaum verwendet.',
+        'Encapsulating Security Payload ist das praktisch dominierende IPsec-Nutzdatenprotokoll. ESP kann die Nutzdaten verschlüsseln und ihre Integrität sowie Authentizität sichern. Bei modernen AEAD-Verfahren werden Verschlüsselung und Integrität gemeinsam erbracht. Der äußere IP-Header im Tunnelmodus bleibt sichtbar, da das Transportnetz ihn routen muss.',
+      ] },
+      { heading: 'Transportmodus und Tunnelmodus', image: { src: '/images/network/vpn/ipsec-transport-tunnel.svg', alt: 'Im IPsec-Transportmodus bleibt der ursprüngliche IP-Header sichtbar, im Tunnelmodus wird das vollständige innere IP-Paket hinter einem neuen äußeren IP-Header gekapselt', caption: 'ESP schützt nicht den neuen äußeren IP-Header als geheimen Inhalt. Er muss für die Weiterleitung zwischen den VPN-Endpunkten lesbar bleiben.' }, paragraphs: [
+        'Im Transportmodus bleibt der ursprüngliche IP-Header bestehen und ESP schützt vor allem die nachfolgenden Transportdaten. Er eignet sich hauptsächlich für Host-to-Host-Szenarien.',
+        'Im Tunnelmodus wird das vollständige ursprüngliche IP-Paket einschließlich seines Headers als inneres Paket gekapselt. Ein neuer äußerer IP-Header adressiert die VPN-Endpunkte. Site-to-Site- und Remote-Access-VPNs nutzen überwiegend diesen Modus.',
+      ] },
+      { heading: 'IKEv2-Verbindungsaufbau vereinfacht', timeline: [
+        { label: '1. IKE_SA_INIT', text: 'Die Gegenstellen handeln kryptografische Verfahren aus, tauschen Diffie-Hellman-Werte und Nonces aus und bereiten gemeinsame Schlüssel vor.' },
+        { label: '2. IKE_AUTH', text: 'Die Partner authentisieren sich, schützen ihre Identitäten innerhalb der IKE-Kommunikation und erzeugen die erste Child SA.' },
+        { label: '3. ESP-Datenverkehr', text: 'Pakete passend zu den Traffic Selectors werden über die ausgehandelten Child SAs geschützt.' },
+        { label: '4. Wartung', text: 'CREATE_CHILD_SA erneuert Schlüssel oder erzeugt weitere Child SAs; INFORMATIONAL meldet Zustände und beendet Zuordnungen.' },
+      ], paragraphs: ['IKEv2 verwendet gewöhnlich UDP 500. Befindet sich NAT auf dem Weg, wird NAT Traversal eingesetzt und ESP in UDP 4500 gekapselt. Native ESP-Pakete verwenden die IP-Protokollnummer 50 und besitzen keine TCP- oder UDP-Ports.'] },
+      { heading: 'Weitere heutige VPN-Familien', table: { headers: ['Familie', 'Eigenschaften', 'Einordnung'], rows: [['IPsec mit IKEv2', 'standardisierte IP-Schicht-Sicherung, viele Plattformen, Site-to-Site und Remote Access', 'starke Interoperabilität bei abgestimmten Profilen'], ['TLS-basierte VPNs', 'nutzen TLS und häufig TCP oder UDP; können Netzwerk- oder Anwendungszugriff bereitstellen', 'Produktbegriff „SSL-VPN“ beschreibt nicht immer dieselbe Technik'], ['WireGuard', 'kleiner Protokollentwurf über UDP mit festgelegter moderner Kryptografie und öffentlichen Schlüsseln', 'einfacher Datenpfad; Identitäts-, Adress- und Richtlinienverwaltung muss ergänzt werden'], ['L2TP over IPsec', 'Layer-2-Tunnel wird durch IPsec geschützt', 'noch vorhanden, für neue Designs meist nicht erste Wahl'], ['PPTP', 'historisches Tunnelverfahren mit bekannten Schwächen', 'nicht mehr sicher einsetzen']] } },
+      { heading: 'Full Tunnel und Split Tunnel', paragraphs: [
+        'Bei einem Full Tunnel wird der gesamte oder nahezu gesamte Clientverkehr über das Unternehmensgateway geleitet. Dadurch können zentrale Filter und Protokollierung greifen, das Gateway und die Standortanbindung müssen aber genügend Kapazität besitzen.',
+        'Split Tunneling sendet nur definierte Zielnetze durch das VPN; übriger Internetverkehr nutzt den lokalen Zugang. Das spart Bandbreite und kann Cloud- oder Videodienste beschleunigen, erweitert jedoch die Sicherheits- und DNS-Planung. Die Entscheidung ist eine Richtlinienfrage und keine pauschale Eigenschaft des VPN-Protokolls.',
+      ], table: { headers: ['Kriterium', 'Full Tunnel', 'Split Tunnel'], rows: [['Datenweg', 'gesamter Verkehr über das VPN-Gateway', 'nur ausgewählte Präfixe oder Anwendungen durch das VPN'], ['Kontrolle', 'zentrale Filterung einfacher', 'lokaler und zentraler Pfad müssen getrennt betrachtet werden'], ['Kapazität', 'höhere Last und längere Wege möglich', 'entlastet Gateway und WAN'], ['DNS', 'meist zentral lösbar', 'Split DNS und Suchdomänen sorgfältig konfigurieren'], ['Risiko', 'Gateway wird zentraler Engpass', 'Client ist gleichzeitig mit lokalem und Unternehmensnetz verbunden']] } },
+      { heading: 'Authentisierung und Zugriffsschutz', paragraphs: [
+        'Ein gemeinsamer Pre-Shared Key für viele Benutzer ist schwer sicher zu verteilen und zu widerrufen. Für Remote Access sind individuelle Konten, Mehrfaktor-Authentisierung und verwaltete Geräte beziehungsweise Zertifikate vorzuziehen. Site-to-Site-Gateways nutzen häufig starke individuelle PSKs oder Zertifikate.',
+        'Nach erfolgreichem Tunnelaufbau gilt weiterhin das Prinzip der geringsten Rechte. Benutzer, Geräte und Standorte erhalten nur Zugriff auf benötigte Netze und Dienste. Ein VPN darf ein kompromittiertes Endgerät nicht ungefiltert in das gesamte interne Netz stellen.',
+      ], bullets: ['VPN-Gateway und Clients regelmäßig aktualisieren', 'Zertifikatslaufzeiten, Widerruf und Schlüsselrotation überwachen', 'MFA gegen gestohlene Kennwörter einsetzen', 'Administrationszugänge und Benutzerzugänge trennen', 'Gerätezustand und verwaltete Endgeräte berücksichtigen', 'Anmeldeversuche, neue Geräte, ungewöhnliche Länder und Datenmengen überwachen'] },
+      { heading: 'Was ein VPN nicht leistet', paragraphs: [
+        'Ein Unternehmens-VPN bietet keine allgemeine Anonymität. Gegenstellen im Internet sehen gegebenenfalls die öffentliche Adresse des VPN-Ausgangs, während der VPN-Betreiber Verbindungen technisch zuordnen kann. Cookies, Benutzerkonten, Browsermerkmale und Endgerätesoftware bleiben davon unberührt.',
+        'Der Schutz endet an den konfigurierten VPN-Endpunkten. Wird ein Site-to-Site-Tunnel an zwei Gateways beendet, läuft der Verkehr innerhalb der angeschlossenen Netze nicht automatisch weiter verschlüsselt. Anwendungssicherheit wie TLS bleibt deshalb sinnvoll und häufig erforderlich.',
+      ] },
+      { heading: 'Planung und Betrieb', table: { headers: ['Planungspunkt', 'Frage'], rows: [['Schutzumfang', 'Welche Netze, Anwendungen, Benutzer und Geräte dürfen den Tunnel nutzen?'], ['Adressierung', 'Überlappen lokale und entfernte Netze? Welche virtuellen Clientadressen werden vergeben?'], ['Routing', 'Welche Präfixe laufen durch den Tunnel und ist der Rückweg symmetrisch?'], ['DNS', 'Welche Resolver und Suchdomänen gelten innerhalb und außerhalb des VPNs?'], ['MTU', 'Verkleinert die Kapselung die nutzbare Paketgröße und entsteht Fragmentierung?'], ['Redundanz', 'Gibt es zweite Gateways, alternative Provider und getestetes Failover?'], ['Protokollierung', 'Welche Ereignisse werden datenschutzgerecht erfasst und wie lange aufbewahrt?'], ['Notfall', 'Wie werden Schlüssel, Zertifikate oder Konten schnell gesperrt?']] } },
+      { heading: 'Fehlersuche systematisch durchführen', table: { headers: ['Symptom', 'Prüfung'], rows: [['Gegenstelle nicht erreichbar', 'DNS, öffentliche Route, Firewall und UDP 500/4500 beziehungsweise verwendeten VPN-Port prüfen'], ['IKE startet, Authentisierung scheitert', 'Identität, Zertifikatskette, Uhrzeit, PSK, EAP und erlaubte Verfahren vergleichen'], ['Tunnel steht, aber kein Nutzverkehr', 'Traffic Selectors, Routen, Firewall, NAT-Ausnahmen und Rückweg prüfen'], ['nur bestimmte Ziele fehlen', 'Split-Tunnel-Präfixe, ACL, DNS und überlappende Netze kontrollieren'], ['kleine Pakete funktionieren, große nicht', 'Path MTU, Fragmentierung, MSS-Anpassung und Kapselungs-Overhead untersuchen'], ['Verbindung bricht regelmäßig ab', 'SA-Lebensdauer, Rekeying, NAT-Timer, Mobilfunkwechsel und Dead Peer Detection prüfen'], ['Name funktioniert nicht, IP-Adresse schon', 'VPN-DNS, Suchsuffix, Split DNS und Resolvererreichbarkeit prüfen'], ['Leistung ist gering', 'Latenz, Paketverlust, CPU/Krypto-Beschleunigung, Full-Tunnel-Umweg und Gatewayauslastung messen']] } },
+    ],
+    notes: [
+      'Definition, VPN-Komponenten, Sicherheitsziele, Security Associations, AH, ESP, Transport-/Tunnelmodus, Site-to-Site, End-to-Site, End-to-End sowie Vor- und Nachteile wurden vollständig übernommen.',
+      'DES, 3DES, Blowfish, MD5 und SHA-1 wurden als veraltet gekennzeichnet und durch zeitgemäße Verfahren wie AES-GCM, ChaCha20-Poly1305 und SHA-2-basierte Integrität ergänzt.',
+      'Die pauschale Aussage, VPNs erzeugten Anonymität, wurde fachlich korrigiert.',
+      'IKEv2, IKE SA, Child SA, Traffic Selectors, NAT Traversal sowie UDP 500/4500 wurden ergänzt.',
+      'TLS-basierte VPNs, WireGuard, Full Tunnel, Split Tunnel, MFA, Gerätezustand und zentrale Identitätsverwaltung bilden die aktuelle Betriebspraxis ab.',
+      'Die Vorteile wurden um konkrete Grenzen bei Endpunktsicherheit, Kapazität, MTU, DNS, Routing und Berechtigungen ergänzt.',
+    ],
+    sources: [
+      { label: 'BSI: TR-02102-3 - IPsec und IKEv2', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR02102/BSI-TR-02102-3.html' },
+      { label: 'BSI IT-Grundschutz: NET.3.3 VPN', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2021/09_NET_Netze_und_Kommunikation/NET_3_3_VPN_Edition_2021.pdf' },
+      { label: 'RFC Editor: RFC 4301 - Security Architecture for IP', url: 'https://www.rfc-editor.org/rfc/rfc4301.html' },
+      { label: 'RFC Editor: RFC 4302 - IP Authentication Header', url: 'https://www.rfc-editor.org/rfc/rfc4302.html' },
+      { label: 'RFC Editor: RFC 4303 - IP Encapsulating Security Payload', url: 'https://www.rfc-editor.org/rfc/rfc4303.html' },
+      { label: 'RFC Editor: RFC 7296 - Internet Key Exchange Protocol Version 2', url: 'https://www.rfc-editor.org/rfc/rfc7296.html' },
+      { label: 'WireGuard: Protocol and Cryptography', url: 'https://www.wireguard.com/protocol/' },
+    ],
+  },
+  '7-3-firewall-dmz': {
+    reviewedOn: '4. August 2026',
+    intro: 'Firewalls kontrollieren Datenflüsse zwischen Systemen oder Sicherheitszonen anhand einer festgelegten Richtlinie. Sie sind kein automatisch wirksames Allzweckmittel, sondern ein technisch durchgesetzter Teil eines Sicherheitskonzepts. Eine DMZ nimmt bewusst erreichbare Dienste in einer getrennten Zone auf, damit eine Kompromittierung nicht unmittelbar den Zugang zum internen Netz eröffnet.',
+    sections: [
+      { heading: 'Aufgabe einer Firewall', paragraphs: [
+        'Eine Firewall erlaubt, verwirft oder weist Netzwerkverkehr nach definierten Regeln zurück. Sie kann an einer Netzgrenze, zwischen internen Segmenten, auf einem einzelnen Endsystem oder innerhalb einer Cloud- und Virtualisierungsplattform arbeiten. Grundlage ist immer die Einteilung in unterschiedlich vertrauenswürdige Zonen und die Beschreibung der tatsächlich benötigten Kommunikationsbeziehungen.',
+        'Eine Firewall verhindert nicht pauschal Viren, Angriffe oder Überlastung. Verkehr über erlaubte Verbindungen, kompromittierte Endgeräte, gestohlene Zugangsdaten und Schwachstellen in freigegebenen Diensten bleiben mögliche Angriffswege. Updates, Härtung, Segmentierung, Identitätsmanagement, Schutz vor Schadsoftware, Backups und Monitoring bleiben erforderlich.',
+      ], table: { headers: ['Firewall kann', 'Firewall kann nicht allein'], rows: [['unerwünschte Verbindungen an einer kontrollierten Grenze blockieren', 'Schwachstellen in erlaubten Diensten beseitigen'], ['Datenflüsse nach Adresse, Dienst, Zustand oder Anwendung begrenzen', 'berechtigte Benutzer automatisch von missbräuchlichem Verhalten abhalten'], ['Entscheidungen und Sitzungsdaten protokollieren', 'jede verschlüsselte Nutzlast ohne zusätzliche Maßnahmen bewerten'], ['Zonen und interne Segmente voneinander abschotten', 'ein bereits kompromittiertes System automatisch bereinigen'], ['bestimmte Angriffe erkennen oder begrenzen', 'großvolumige DDoS-Angriffe ohne vorgelagerte Providermaßnahmen abfangen']] } },
+      { heading: 'Firewallrichtlinie: Default Deny statt Reaktion auf Bekanntes', paragraphs: [
+        'Bei einer Allowlist- beziehungsweise Default-Deny-Strategie ist nur ausdrücklich benötigter Verkehr erlaubt. Alles andere trifft am Ende auf eine implizite oder explizite Sperrregel. Dieses Prinzip reduziert die Angriffsfläche, verlangt aber eine saubere Erhebung der Kommunikationsanforderungen.',
+        'Eine reine Denylist erlaubt zunächst alles und versucht nur bekannte unerwünschte Fälle zu blockieren. Neue Protokolle, unbekannte Ziele oder abweichende Ports können dadurch unkontrolliert passieren. Für Sicherheitszonengrenzen ist sie deshalb keine geeignete Grundstrategie. Ausnahmen müssen fachlich begründet, befristet und überprüfbar sein.',
+      ], table: { headers: ['Strategie', 'Grundregel', 'Einordnung'], rows: [['Default Deny / Allowlist', 'Alles sperren, nur benötigte Kommunikation freigeben.', 'empfohlene Basis für Zonengrenzen'], ['Default Allow / Denylist', 'Alles freigeben, nur bekannte unerwünschte Fälle sperren.', 'bequem, aber lückenhaft und schwer beherrschbar'], ['Defense in Depth', 'Mehrere unabhängige Kontrollen ergänzen sich.', 'Firewall, Endgeräteschutz, Identität, Segmentierung, Monitoring und Backups kombinieren']] } },
+      { heading: 'Wie eine zustandsbehaftete Firewall entscheidet', image: { src: '/images/network/firewall/firewall-entscheidungsweg.svg', alt: 'Ein Paket wird nach Zone, Verbindungszustand, Regelparametern und optionaler Anwendungsprüfung erlaubt oder verworfen', caption: 'Regelreihenfolge und Verbindungszustand sind entscheidend. Eine allgemeine Regel vor einer speziellen kann diese vollständig überdecken.' }, paragraphs: [
+        'Eine zustandsbehaftete Firewall führt eine Zustandstabelle. Sie kann Rückverkehr einer zuvor erlaubten Verbindung zuordnen, ohne dafür eine gleich breite Gegenregel zu benötigen. Bei TCP berücksichtigt sie unter anderem Verbindungsphasen und Flags; bei UDP und ICMP arbeitet sie mit zeitlich begrenzten Zuordnungen und protokollspezifischen Merkmalen.',
+        '„Stateful“ bedeutet nicht, dass jede DoS-Attacke automatisch erkannt oder abgewehrt wird. Zustandstabellen können selbst erschöpft werden. Schutz benötigt passende Grenzwerte, SYN-Schutz, Ressourcenplanung und bei großen volumetrischen Angriffen Unterstützung durch Provider oder vorgelagerte DDoS-Dienste.',
+      ] },
+      { heading: 'Technologien und Prüftiefe', table: { headers: ['Technik', 'Prüfung', 'Grenze'], rows: [['zustandsloser Paketfilter', 'Headerfelder einzelner Pakete wie Adresse, Protokoll und Port', 'kennt den Zusammenhang einer Sitzung nicht'], ['Stateful Packet Inspection', 'Header plus Zustand einer Verbindung', 'kennt nicht automatisch Bedeutung und Berechtigung der Anwendung'], ['Proxy / Application Gateway', 'beendet eine Verbindung und erzeugt eine neue zur Gegenstelle', 'protokoll- und leistungsabhängig'], ['Contentfilter', 'bewertet übertragene Inhalte, Dateitypen, URLs oder Kategorien', 'verschlüsselte oder unbekannte Formate begrenzen die Sicht'], ['Deep Packet Inspection', 'analysiert protokollspezifische Inhalte und Abweichungen', 'Ressourcenbedarf, Datenschutz, Verschlüsselung und Evasion'], ['IDS / IPS', 'erkennt beziehungsweise blockiert verdächtige Muster und Verhalten', 'Signaturen und Heuristiken erzeugen Fehlalarme oder übersehen Neues'], ['Web Application Firewall', 'prüft HTTP-Anfragen vor Webanwendungen', 'ersetzt keine sichere Anwendung und keine allgemeine Netzwerk-Firewall']] } },
+      { heading: 'TLS-Inspektion bewusst einsetzen', paragraphs: [
+        'Für die Inhaltsprüfung verschlüsselter Verbindungen kann eine Organisation TLS am Sicherheitsproxy terminieren und zum Ziel neu aufbauen. Der Client muss dafür einer organisationsinternen Zertifizierungsstelle vertrauen. Technisch wird die Ende-zu-Ende-TLS-Verbindung in zwei Verbindungen geteilt; die Prüfinstanz kann den Klartext sehen.',
+        'Das Verfahren ist kein unsichtbares Zusatzmerkmal. Es benötigt Rechts- und Datenschutzprüfung, Schutz der CA-Schlüssel, sichere Zertifikatsvalidierung, dokumentierte Ausnahmen und ausreichende Leistung. Certificate Pinning, gegenseitige TLS-Authentisierung, QUIC oder nicht unterstützte Anwendungen können die Inspektion verhindern oder erfordern angepasste Richtlinien. Besonders sensible Kategorien werden häufig von der Entschlüsselung ausgenommen.',
+      ] },
+      { heading: 'Firewallarten nach Einsatzort', table: { headers: ['Art', 'Position', 'Typische Stärke'], rows: [['Host-Firewall / Personal Firewall', 'direkt auf Client oder Server', 'kann lokale Prozesse, Benutzerprofile und einzelne Schnittstellen berücksichtigen'], ['Netzwerk-Firewall', 'zwischen Netzen oder Sicherheitszonen', 'kontrolliert viele Systeme unabhängig von deren Betriebssystem'], ['virtuelle Firewall', 'als virtuelle Appliance oder Funktion im Hypervisor', 'segmentiert virtuelle Netze und Workloads'], ['Cloud Firewall / Security Group', 'providerseitig an VPC, Subnetz oder Instanz', 'automatisierbare Regeln nahe an Cloud-Ressourcen'], ['Next Generation Firewall', 'Netzgrenze oder interne Segmentierung', 'kombiniert Stateful Inspection mit Anwendungsidentifikation und optional IDS/IPS'], ['Web Application Firewall', 'vor HTTP-/Webanwendungen', 'anwendungsspezifische Filterung von Webanfragen']] } },
+      { heading: 'Host- und Netzwerk-Firewall ergänzen sich', paragraphs: [
+        'Eine Host-Firewall bleibt wirksam, wenn sich ein Notebook außerhalb des Unternehmensnetzes befindet oder Verkehr innerhalb desselben VLANs nicht über die zentrale Firewall läuft. Eine Netzwerk-Firewall setzt dagegen gemeinsame Zonengrenzen durch und lässt sich zentral überwachen. Beide Kontrollen ersetzen einander nicht.',
+        'Der Begriff „Hardware-Firewall“ ist unscharf. Auch ein dediziertes Gerät besteht aus Software auf einer Hardwareplattform. Entscheidend sind Funktionsumfang, sichere Implementierung, Durchsatz unter aktivierten Prüfungen, Wartung, Support und die Einbindung in die Architektur - nicht allein die Gehäuseform.',
+      ] },
+      { heading: 'Aufbau einer Firewallregel', paragraphs: [
+        'Eine Regel beschreibt nicht einfach nur einen Port. Sie verbindet Quelle und Ziel mit Zonen, Protokoll beziehungsweise Anwendung, Richtung, Zustand und Aktion. Kommentare, Verantwortliche und ein fachlicher Zweck machen das Regelwerk langfristig wartbar.',
+      ], table: { headers: ['Feld', 'Beispiel', 'Frage'], rows: [['Quellzone und Quelle', 'Intern / 10.20.30.0/24', 'Wer beginnt die Kommunikation?'], ['Zielzone und Ziel', 'DMZ / 192.0.2.20', 'Welches konkrete System soll erreicht werden?'], ['Dienst / Anwendung', 'TCP 443 / HTTPS', 'Welches Protokoll ist wirklich nötig?'], ['Zustand', 'neue sowie aufgebaute Verbindung', 'Darf eine Sitzung aufgebaut werden oder nur Rückverkehr passieren?'], ['Aktion', 'Allow, Drop oder Reject', 'Wie wird mit einem Treffer verfahren?'], ['Protokollierung', 'Verbindungsbeginn und Regel-ID', 'Welche Daten werden für Betrieb und Erkennung benötigt?'], ['Gültigkeit', 'bis Projektende', 'Ist die Ausnahme dauerhaft erforderlich?'], ['Begründung / Owner', 'Webfrontend zu API, Team X', 'Wer verantwortet und überprüft die Freigabe?']] } },
+      { heading: 'Drop und Reject unterscheiden', paragraphs: [
+        'Drop verwirft ein Paket ohne Antwort. Reject weist die Verbindung aktiv zurück, beispielsweise mit TCP RST oder einer passenden ICMP-Fehlermeldung. Reject kann die Fehlersuche und das schnelle Scheitern legitimer Clients verbessern; Drop gibt weniger direkte Rückmeldung. Die Wahl hängt von Zone, Protokoll und Richtlinie ab.',
+        'ICMP pauschal zu blockieren ist keine gute Standardlösung. IPv4 und besonders IPv6 benötigen bestimmte ICMP-Nachrichten unter anderem für Fehlerbehandlung, Path MTU Discovery und Neighbor Discovery. Erlaubt werden notwendige Typen und Richtungen statt „alles“ oder „nichts“.',
+      ] },
+      { heading: 'Regelreihenfolge und implizite Sperre', paragraphs: [
+        'Viele Firewalls werten Regeln von oben nach unten aus und verwenden die erste passende Regel. Objektsammlungen, verschachtelte Policies oder Plattformlogik können davon abweichen; das konkrete Produktverhalten muss bekannt sein. Eine breite Freigabe vor einer engen Regel macht die engere Regel wirkungslos.',
+      ], table: { headers: ['Reihenfolge', 'Quelle', 'Ziel', 'Dienst', 'Aktion'], rows: [['1', 'Internet', 'DMZ-Webproxy', 'TCP 443', 'Allow + Log'], ['2', 'DMZ-Webproxy', 'interne Web-API', 'TCP 8443', 'Allow + Log'], ['3', 'Adminnetz', 'DMZ-Systeme', 'SSH/HTTPS-Management', 'Allow + Log'], ['4', 'DMZ', 'Intern', 'beliebig', 'Drop + Log'], ['5', 'beliebig', 'beliebig', 'beliebig', 'Default Deny']] } },
+      { heading: 'DMZ: öffentlich erreichbar, aber nicht intern', image: { src: '/images/network/firewall/dmz-architektur.svg', alt: 'Internet, äußere Firewall, DMZ mit Reverse Proxy, Mail-Relay und VPN-Gateway, innere Firewall und internes Netz sind als getrennte Zonen dargestellt', caption: 'Ein erfolgreicher Angriff auf einen DMZ-Server darf nicht automatisch den Weg in das interne Netz öffnen. Nur fachlich erforderliche Verbindungen werden durch die innere Firewall erlaubt.' }, paragraphs: [
+        'Eine Demilitarized Zone ist ein eigenes physisches oder logisches Netzsegment für Systeme, die aus einem nicht vertrauenswürdigen Netz erreichbar sein müssen. Sie liegt zwischen Internet und internem Netz oder bildet an einer mehrarmigen Firewall eine eigene Zone. Entscheidend ist nicht die Zahl der Geräte, sondern die wirksame Trennung und ein restriktives Regelwerk in jede Richtung.',
+        'Typische DMZ-Systeme sind Reverse Proxies, öffentliche DNS-Dienste, Mail-Relays und VPN-Gateways. Datenbanken, Verzeichnisdienste und Administrationssysteme gehören gewöhnlich nicht direkt in die öffentlich erreichbare Zone. Benötigt ein Frontend Zugriff auf eine interne API, wird nur genau diese Verbindung erlaubt.',
+      ] },
+      { heading: 'DMZ-Architekturvarianten', table: { headers: ['Variante', 'Aufbau', 'Einordnung'], rows: [['mehrarmige Firewall', 'eine Firewall besitzt getrennte Interfaces/Zonen für Internet, DMZ und intern', 'verbreitet und wirtschaftlich; Firewall bleibt zentrale Vertrauensinstanz'], ['Screened Subnet mit zwei Firewalls', 'äußere und innere Firewall begrenzen die DMZ', 'zusätzliche Trennung; höherer Betriebs- und Konfigurationsaufwand'], ['Cloud-DMZ', 'separate Subnetze, Routingtabellen, Security Groups, Cloud-Firewall und Load Balancer/WAF', 'logische Kontrollen müssen wie klassische Zonen dokumentiert und getestet werden'], ['Microsegmentation', 'Regeln nahe an einzelnen Workloads oder Identitäten', 'ergänzt Makrosegmente; ersetzt keine verständliche Gesamtarchitektur']] } },
+      { heading: 'Heimrouter-„DMZ“ ist meist keine echte DMZ', paragraphs: [
+        'Viele Heimrouter nennen eine Funktion „DMZ Host“ oder „Exposed Host“. Dabei wird eingehender Verkehr, für den keine andere Zuordnung besteht, an ein einzelnes internes Gerät weitergeleitet. Dieses Gerät befindet sich häufig weiterhin im normalen LAN und ist besonders stark exponiert.',
+        'Eine echte DMZ besitzt dagegen ein getrenntes Netzsegment und eigene Regeln zwischen Internet, DMZ und internem Netz. Ein Exposed Host ist deshalb kein Ersatz für eine DMZ-Architektur und sollte nicht leichtfertig aktiviert werden.',
+      ] },
+      { heading: 'Regeln für eine DMZ ableiten', table: { headers: ['Verbindung', 'Grundsatz'], rows: [['Internet → DMZ', 'nur veröffentlichte Dienste an konkrete Systeme erlauben'], ['Internet → intern', 'grundsätzlich sperren; sichere Remote-Zugänge über vorgesehene Gateways führen'], ['DMZ → intern', 'nur zwingend benötigte Backendverbindungen zu konkreten Zielen erlauben'], ['Intern → DMZ', 'Administration nur aus kontrolliertem Managementnetz; Nutzung nach Bedarf'], ['DMZ → Internet', 'Updates, DNS, Zeit oder externe APIs zielgerichtet begrenzen'], ['DMZ → DMZ', 'laterale Kommunikation zwischen Diensten ebenfalls minimieren'], ['Management → Firewall', 'nur dedizierte Adminsysteme und sichere Protokolle; niemals frei aus dem Internet']] } },
+      { heading: 'Betrieb, Pflege und Kontrolle', bullets: [
+        'Regelwerk versionieren, Änderungen freigeben, testen und mit Rückfallplan umsetzen.',
+        'Temporäre Freigaben mit Ablaufdatum versehen und regelmäßig rezertifizieren.',
+        'Ungenutzte, verschattete und zu breite Regeln entfernen.',
+        'Firewallsoftware, Signaturen und Betriebssystem zeitnah aktualisieren.',
+        'Konfiguration verschlüsselt sichern und eine Wiederherstellung praktisch testen.',
+        'Administration über ein separates Managementnetz und mit MFA absichern.',
+        'Erlaubte und abgelehnte Ereignisse risikoorientiert protokollieren; Logfluten vermeiden.',
+        'Kapazität, Zustandstabellen, CPU, Speicher, Schnittstellen und Hochverfügbarkeit überwachen.',
+        'IPv4- und IPv6-Regeln gleichwertig pflegen; IPv6 darf keine unbeachtete Nebenroute bilden.',
+      ] },
+      { heading: 'Fehlersuche an der Firewall', table: { headers: ['Symptom', 'Prüfung'], rows: [['Regel sieht korrekt aus, trifft aber nicht', 'Zonen, Richtung, NAT-Reihenfolge, Regelpriorität und tatsächliche Adressen prüfen'], ['Verbindungsaufbau geht hinaus, Antwort fehlt', 'Rückroute, Zustandstabelle, asymmetrisches Routing und Upstream-Filter prüfen'], ['nur große Pakete scheitern', 'Path MTU, ICMP-Regeln, Fragmentierung und Tunnel-Overhead untersuchen'], ['Anwendung nutzt anderen Port', 'Protokollanalyse und dynamische Nebenverbindungen statt bloßer Portannahme prüfen'], ['IPv4 funktioniert, IPv6 nicht', 'separates IPv6-Regelwerk, Neighbor Discovery, Routing und DNS kontrollieren'], ['TLS-Fehler nach Inspektion', 'Clientvertrauen, Zertifikatsvalidierung, Pinning, mTLS, QUIC und Ausnahme prüfen'], ['Firewall wird langsam', 'aktive Sitzungen, DPI/IPS, Logging, CPU, Speicher und Durchsatzlizenz messen'], ['DMZ-Server erreicht zu viel', 'ausgehende DMZ-Regeln, interne Ziele und laterale Verbindungen minimieren']] } },
+    ],
+    notes: [
+      'Firewallzweck, Default-Deny/Default-Allow, Richtung, Paketfilter, Stateful Inspection, Proxy, Contentfilter, DPI, Host-/Netzwerk-Firewall, Regelfelder und DMZ wurden vollständig übernommen.',
+      'Die pauschalen Aussagen, Firewalls verhinderten Viren oder wehrten DoS automatisch ab, wurden fachlich korrigiert.',
+      'TLS-Inspektion wurde um Zertifikatsvalidierung, Datenschutz, CA-Schutz, Pinning, mTLS und QUIC ergänzt.',
+      'NGFW, IDS/IPS, WAF, virtuelle Firewalls, Cloud-Sicherheitskontrollen und Microsegmentation bilden heutige Umgebungen ab.',
+      'DMZ wurde als Sicherheitszone mit mehrarmiger oder zweistufiger Firewall erklärt; der irreführende Heimrouter-Begriff „DMZ Host“ wurde abgegrenzt.',
+      'Die Prüfungsaufgabe wurde nicht kopiert, ihre fachlichen Anforderungen sind als aktuelle Regelmatrix und systematische Ableitung enthalten.',
+      'IPv6, ICMP, Regelpflege, Änderungsprozess, Hochverfügbarkeit und betriebliche Fehlersuche wurden ergänzt.',
+    ],
+    sources: [
+      { label: 'BSI IT-Grundschutz: NET.3.2 Firewall', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2021/09_NET_Netze_und_Kommunikation/NET_3_2_Firewall_Edition_2021.pdf' },
+      { label: 'BSI IT-Grundschutz: NET.1.1 Netzarchitektur und -design', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_1_1_Netzarchitektur_und_design_Edition_2023.pdf' },
+      { label: 'NIST SP 800-41 Revision 1: Guidelines on Firewalls and Firewall Policy', url: 'https://csrc.nist.gov/pubs/sp/800/41/r1/final' },
+      { label: 'CISA: Enhanced Visibility and Hardening Guidance for Communications Infrastructure', url: 'https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure' },
+      { label: 'CISA: Layering Network Security Through Segmentation', url: 'https://www.cisa.gov/resources-tools/resources/layering-network-security-through-segmentation' },
+    ],
+  },
 }

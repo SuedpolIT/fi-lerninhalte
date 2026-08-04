@@ -11,4 +11,5 @@ server.log
 server-error.log
 .dev*.log
 tmp/
+output/
 *.tsbuildinfo

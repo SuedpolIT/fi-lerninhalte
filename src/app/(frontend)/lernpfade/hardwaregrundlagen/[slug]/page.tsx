@@ -5,6 +5,8 @@ import { hardwareChapters, hardwareLessons } from '@/data/hardwareStructure'
 import { hardwareContent } from '@/data/hardwareContent'
 import { SiteHeader } from '@/components/SiteHeader'
 import { LessonProgressControl } from '@/components/LessonProgressControl'
+import { LessonCompleteNext } from '@/components/LessonCompleteNext'
+import { LessonDownload } from '@/components/LessonDownload'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -30,7 +32,7 @@ export default async function HardwareLessonPage({ params }: Props) {
   return <>
     <SiteHeader />
     <main className="lesson-layout container">
-      <aside className="lesson-sidebar"><Link className="sidebar-back" href="/lernpfade/hardwaregrundlagen">← Hardwaregrundlagen</Link><nav aria-label="Kapitelnavigation">{hardwareChapters.map((chapter) => <Link href={`/lernpfade/hardwaregrundlagen#${chapter.slug}`} key={chapter.slug}>{String(chapter.order).padStart(2, '0')} · {chapter.title}</Link>)}</nav></aside>
+      <aside className="lesson-sidebar"><Link className="sidebar-back" href="/lernpfade/hardwaregrundlagen">← Hardwaregrundlagen</Link><nav aria-label="Kapitelnavigation">{hardwareChapters.map((chapter) => <Link href={`/lernpfade/hardwaregrundlagen/kapitel/${chapter.slug}`} key={chapter.slug}>{String(chapter.order).padStart(2, '0')} · {chapter.title}</Link>)}</nav></aside>
       <article className="lesson-content">
         <nav className="breadcrumbs"><Link href="/">Startseite</Link><span>/</span><Link href="/lernpfade/hardwaregrundlagen">Hardwaregrundlagen</Link><span>/</span><span>{lesson.chapter.title}</span></nav>
         <span className="section-kicker">Kapitel {String(lesson.chapter.order).padStart(2, '0')}</span>
@@ -54,11 +56,8 @@ export default async function HardwareLessonPage({ params }: Props) {
           <details className="revision-notes"><summary>Fachliche Einordnung und Aktualisierungen</summary><ul>{content.notes.map((note) => <li key={note}>{note}</li>)}</ul></details>
           <section className="content-sources"><h2>Quellen zur fachlichen Prüfung</h2><ul>{content.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul></section>
         </div> : <div className="content-status"><span>Inhaltliche Prüfung ausstehend</span><p>Die Seitenstruktur wurde aus dem vorhandenen Unterrichtsmaterial übernommen. Der Inhalt wird nach fachlicher Prüfung und Aktualisierung an dieser Stelle als Webseite bereitgestellt.</p><dl><div><dt>Quelle</dt><dd>{lesson.sourcePath}</dd></div><div><dt>Ausgangsformat</dt><dd>{lesson.sourceType}</dd></div></dl></div>}
-        <section className="lesson-download" aria-labelledby="lesson-download-heading">
-          <div><span className="section-kicker">Unterlage mitnehmen</span><h2 id="lesson-download-heading">Diese Lernseite als PDF</h2><p>Die PDF wird aus demselben Inhalt wie diese Lernseite erstellt und enthält Texte, Tabellen, Formeln, Abbildungen sowie Quellen.</p></div>
-          <a className="lesson-download-button" href={`/api/lernpfade/hardwaregrundlagen/${lesson.slug}/pdf`} download>PDF herunterladen <span aria-hidden="true">↓</span></a>
-        </section>
-        <nav className="lesson-pagination" aria-label="Seitennavigation">{previous ? <Link href={`/lernpfade/hardwaregrundlagen/${previous.slug}`}><small>Zurück</small><span>{previous.title}</span></Link> : <span/>}{next && <Link href={`/lernpfade/hardwaregrundlagen/${next.slug}`}><small>Weiter</small><span>{next.title}</span></Link>}</nav>
+        <LessonDownload downloadHref={`/api/lernpfade/hardwaregrundlagen/${lesson.slug}/pdf`} lessonHref={`/lernpfade/hardwaregrundlagen/${lesson.slug}`} includesFormulas />
+        <nav className="lesson-pagination" aria-label="Seitennavigation">{previous ? <Link href={`/lernpfade/hardwaregrundlagen/${previous.slug}`}><small>Zurück</small><span>{previous.title}</span></Link> : <span/>}{next && <LessonCompleteNext learningPath="hardwaregrundlagen" slug={lesson.slug} nextHref={`/lernpfade/hardwaregrundlagen/${next.slug}`} nextTitle={next.title} />}</nav>
       </article>
     </main>
   </>

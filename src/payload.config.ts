@@ -24,7 +24,22 @@ export default buildConfig({
   },
   collections: [CMSUsers, Users, Materials, LearningPaths, LessonProgress],
   onInit: async (payload) => {
-    const existing = await payload.count({ collection: 'learning-paths' })
+    const existing = await payload.find({ collection: 'learning-paths', limit: 100 })
+    for (const learningPath of existing.docs) {
+      const projectTitles = ['Prüfungsvorbereitung Abschlussprojekt', 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt']
+      const renamedModules = learningPath.modules?.map((module) => projectTitles.includes(module.title)
+        ? { ...module, title: 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt, die Präsentation und das Fachgespräch' }
+        : module.title === 'Prüfungsvorbereitung Teil 1'
+          ? { ...module, title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 1' }
+          : module.title === 'Prüfungsvorbereitung Teil 2 - FISI'
+            ? { ...module, title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 2' }
+            : module)
+      const projectModule = renamedModules?.find((module) => module.title === 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt, die Präsentation und das Fachgespräch')
+      const modules = projectModule ? [...(renamedModules?.filter((module) => module !== projectModule) || []), projectModule] : renamedModules
+      if (modules && modules.map((module) => module.title).join('|') !== learningPath.modules?.map((module) => module.title).join('|')) {
+        await payload.update({ collection: 'learning-paths', id: learningPath.id, data: { modules } })
+      }
+    }
     if (existing.totalDocs > 0) return
 
     await payload.create({
@@ -42,9 +57,9 @@ export default buildConfig({
       data: {
         title: 'Prüfungsvorbereitung', category: 'exam', order: 20,
         modules: [
-          { title: 'Prüfungsvorbereitung Teil 1' },
-          { title: 'Prüfungsvorbereitung Abschlussprojekt' },
-          { title: 'Prüfungsvorbereitung Teil 2 - FISI' },
+          { title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 1' },
+          { title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 2' },
+          { title: 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt, die Präsentation und das Fachgespräch' },
         ],
       },
     })

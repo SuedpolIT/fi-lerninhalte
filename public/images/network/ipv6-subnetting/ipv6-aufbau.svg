@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
+<title id="t">Aufbau einer IPv6-Adresse</title><desc id="d">Acht Hextets mit je 16 Bit ergeben 128 Bit.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#17384a}.h{font-size:30px;font-weight:700}.a{font-size:25px;font-weight:700}.s{font-size:20px}.box{fill:#eef8f7;stroke:#159f82;stroke-width:3}</style>
+<rect width="1200" height="430" rx="22" fill="#fff"/><text x="60" y="62" class="h">IPv6: 128 Bit in acht Hextets</text>
+<g class="a" text-anchor="middle">
+<rect class="box" x="55" y="125" width="125" height="92" rx="10"/><text x="117" y="180">2001</text>
+<rect class="box" x="195" y="125" width="125" height="92" rx="10"/><text x="257" y="180">0db8</text>
+<rect class="box" x="335" y="125" width="125" height="92" rx="10"/><text x="397" y="180">0000</text>
+<rect class="box" x="475" y="125" width="125" height="92" rx="10"/><text x="537" y="180">0000</text>
+<rect class="box" x="615" y="125" width="125" height="92" rx="10"/><text x="677" y="180">0000</text>
+<rect class="box" x="755" y="125" width="125" height="92" rx="10"/><text x="817" y="180">8a2e</text>
+<rect class="box" x="895" y="125" width="125" height="92" rx="10"/><text x="957" y="180">0070</text>
+<rect class="box" x="1035" y="125" width="125" height="92" rx="10"/><text x="1097" y="180">7344</text></g>
+<g class="s" text-anchor="middle"><text x="117" y="254">16 Bit</text><text x="257" y="254">16 Bit</text><text x="397" y="254">16 Bit</text><text x="537" y="254">16 Bit</text><text x="677" y="254">16 Bit</text><text x="817" y="254">16 Bit</text><text x="957" y="254">16 Bit</text><text x="1097" y="254">16 Bit</text></g>
+<path d="M60 310v26h1080v-26M600 336v30" fill="none" stroke="#0d84a5" stroke-width="5"/><text x="600" y="405" text-anchor="middle" class="h">8 × 16 Bit = 128 Bit</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" role="img" aria-labelledby="title desc">
+  <title id="title">Hierarchische Aufteilung von IPv4-Präfixen</title>
+  <desc id="desc">Ein /8 wird in 16 /12-Präfixe und eines dieser Präfixe in 4096 /24-Präfixe geteilt.</desc>
+  <rect width="1320" height="760" rx="30" fill="#f5faf9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="660" y="60" text-anchor="middle" font-size="31" font-weight="700" fill="#173746">Mit jedem zusätzlichen Netzbit verdoppelt sich die Zahl der Teilnetze</text>
+    <rect x="440" y="105" width="440" height="110" rx="22" fill="#173746"/>
+    <text x="660" y="150" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">Ausgangspräfix /8</text>
+    <text x="660" y="187" text-anchor="middle" font-size="19" fill="#dceff5">24 Hostbits · 16.777.216 Adressen</text>
+    <path d="M654 215 H666 V270 H678 L660 292 L642 270 H654 Z" fill="#118bb2"/>
+    <rect x="125" y="315" width="1070" height="135" rx="22" fill="#e4f5ef" stroke="#149c7d" stroke-width="4"/>
+    <text x="660" y="360" text-anchor="middle" font-size="27" font-weight="700" fill="#149c7d">16 Teilnetze mit /12</text>
+    <text x="660" y="402" text-anchor="middle" font-size="21" fill="#173746">4 zusätzliche Netzbits → 2 hoch 4 = 16</text>
+    <text x="660" y="432" text-anchor="middle" font-size="18" fill="#45626d">20 Hostbits · 1.048.576 Adressen je /12</text>
+    <path d="M654 450 H666 V505 H678 L660 527 L642 505 H654 Z" fill="#118bb2"/>
+    <rect x="125" y="550" width="1070" height="135" rx="22" fill="#eaf4f8" stroke="#118bb2" stroke-width="4"/>
+    <text x="660" y="595" text-anchor="middle" font-size="27" font-weight="700" fill="#118bb2">4096 Teilnetze mit /24 aus einem /12</text>
+    <text x="660" y="637" text-anchor="middle" font-size="21" fill="#173746">12 zusätzliche Netzbits → 2 hoch 12 = 4096</text>
+    <text x="660" y="667" text-anchor="middle" font-size="18" fill="#45626d">8 Hostbits · 256 Adressen je /24</text>
+    <text x="660" y="725" text-anchor="middle" font-size="20" fill="#45626d">Teilnetze = 2 hoch (neue Präfixlänge - ursprüngliche Präfixlänge)</text>
+  </g>
+</svg>
