@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Datagrammvermittlung und labelbasierter Pfad im Vergleich</title>
+  <desc id="desc">Oben werden IP-Pakete unabhängig anhand ihrer Zieladresse weitergeleitet und können unterschiedliche Wege nehmen. Unten folgen MPLS-Pakete einem zuvor eingerichteten Label-Switched Path.</desc>
+  <rect width="1200" height="820" rx="24" fill="#f4f8fa"/>
+  <g font-family="Segoe UI,Arial" fill="#263f4d">
+    <text x="60" y="64" font-size="32" font-weight="700">Zwei Arten der Paketweiterleitung</text>
+    <rect x="50" y="100" width="1100" height="310" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="78" y="145" font-size="25" font-weight="700" fill="#0075aa">Verbindungslose Datagrammvermittlung mit IP</text>
+    <text x="78" y="178" font-size="18" fill="#647780">Jeder Router wertet die Ziel-IP-Adresse aus. Der konkrete nächste Hop kann sich ändern.</text>
+    <rect x="790" y="190" width="38" height="8" rx="4" fill="#0075aa"/><text x="840" y="200" font-size="15" fill="#0075aa">Weg von Paket 1</text>
+    <rect x="955" y="190" width="38" height="8" rx="4" fill="#d56b43"/><text x="1005" y="200" font-size="15" fill="#d56b43">Weg von Paket 2</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <rect x="85" y="248" width="150" height="70" rx="12" fill="#0075aa"/><text x="160" y="290" fill="#ffffff">Sender</text>
+      <rect x="345" y="215" width="150" height="70" rx="12" fill="#315665"/><text x="420" y="257" fill="#ffffff">Router A</text>
+      <rect x="345" y="325" width="150" height="70" rx="12" fill="#315665"/><text x="420" y="367" fill="#ffffff">Router B</text>
+      <rect x="650" y="215" width="150" height="70" rx="12" fill="#315665"/><text x="725" y="257" fill="#ffffff">Router C</text>
+      <rect x="650" y="325" width="150" height="70" rx="12" fill="#315665"/><text x="725" y="367" fill="#ffffff">Router D</text>
+      <rect x="950" y="248" width="150" height="70" rx="12" fill="#159a75"/><text x="1025" y="290" fill="#ffffff">Empfänger</text>
+    </g>
+    <g fill="#0075aa"><path d="M235 268H328V260L345 273L328 286V278H235Z"/><path d="M495 240H633V232L650 245L633 258V250H495Z"/><path d="M800 258H933V250L950 263L933 276V268H800Z"/></g>
+    <g fill="#d56b43"><path d="M235 300H300L340 343L328 354L345 357L341 339L330 350L294 312H235Z"/><path d="M495 350H633V342L650 355L633 368V360H495Z"/><path d="M800 345H850L940 300L934 293L950 288L946 306L941 298L855 357H800Z"/></g>
+
+    <rect x="50" y="450" width="1100" height="310" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="78" y="495" font-size="25" font-weight="700" fill="#d56b43">Labelbasierte Weiterleitung mit MPLS</text>
+    <text x="78" y="528" font-size="18" fill="#647780">Pakete werden am Eingang klassifiziert und folgen anschließend einem Label-Switched Path.</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <rect x="85" y="610" width="150" height="70" rx="12" fill="#0075aa"/><text x="160" y="652" fill="#ffffff">Sender</text>
+      <rect x="315" y="610" width="180" height="70" rx="12" fill="#315665"/><text x="405" y="642" fill="#ffffff">Ingress LER</text><text x="405" y="665" font-size="14" fill="#dce8ec">Label hinzufügen</text>
+      <rect x="575" y="610" width="180" height="70" rx="12" fill="#315665"/><text x="665" y="642" fill="#ffffff">LSR</text><text x="665" y="665" font-size="14" fill="#dce8ec">Label tauschen</text>
+      <rect x="835" y="610" width="180" height="70" rx="12" fill="#315665"/><text x="925" y="642" fill="#ffffff">Egress LER</text><text x="925" y="665" font-size="14" fill="#dce8ec">Label entfernen</text>
+      <rect x="1035" y="610" width="95" height="70" rx="12" fill="#159a75"/><text x="1082" y="652" font-size="15" fill="#ffffff">Ziel</text>
+    </g>
+    <g fill="#d56b43"><path d="M235 638H298V630L315 645L298 660V652H235Z"/><path d="M495 638H558V630L575 645L558 660V652H495Z"/><path d="M755 638H818V630L835 645L818 660V652H755Z"/><path d="M1015 638H1018V630L1035 645L1018 660V652H1015Z"/></g>
+    <rect x="500" y="704" width="330" height="36" rx="18" fill="#fff1e9"/><text x="665" y="728" font-size="16" font-weight="700" text-anchor="middle" fill="#b75335">ein festgelegter Label-Switched Path</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 650" role="img" aria-labelledby="title desc">
+  <title id="title">Netz- und Hostanteil bei einem IPv4-Präfix</title>
+  <desc id="desc">Die Adresse 10.213.137.24/27 besitzt 27 Netzbits und 5 Hostbits.</desc>
+  <rect width="1320" height="650" rx="30" fill="#f5faf9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="660" y="58" text-anchor="middle" font-size="31" font-weight="700" fill="#173746">10.213.137.24/27</text>
+    <text x="660" y="98" text-anchor="middle" font-size="20" fill="#45626d">27 Netzbits · 5 Hostbits</text>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <rect x="70" y="150" width="1012" height="72" rx="14" fill="#149c7d"/>
+      <rect x="1082" y="150" width="168" height="72" rx="14" fill="#f2be42"/>
+      <text x="576" y="193" fill="#fff">Netzanteil: 27 Bit</text>
+      <text x="1166" y="193" fill="#173746">Host: 5 Bit</text>
+    </g>
+    <g font-size="17" text-anchor="middle" fill="#173746">
+      <rect x="70" y="250" width="290" height="68" rx="12" fill="#fff" stroke="#149c7d" stroke-width="3"/><text x="215" y="292">00001010 · 10</text>
+      <rect x="370" y="250" width="290" height="68" rx="12" fill="#fff" stroke="#149c7d" stroke-width="3"/><text x="515" y="292">11010101 · 213</text>
+      <rect x="670" y="250" width="290" height="68" rx="12" fill="#fff" stroke="#149c7d" stroke-width="3"/><text x="815" y="292">10001001 · 137</text>
+      <rect x="970" y="250" width="280" height="68" rx="12" fill="#fff" stroke="#ef8b72" stroke-width="3"/><text x="1110" y="292">00011000 · 24</text>
+    </g>
+    <text x="660" y="385" text-anchor="middle" font-size="26" font-weight="700" fill="#173746">Subnetzmaske /27</text>
+    <rect x="160" y="425" width="1000" height="84" rx="17" fill="#173746"/>
+    <text x="660" y="478" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#fff">11111111 · 11111111 · 11111111 · 11100000</text>
+    <text x="660" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#149c7d">255.255.255.224</text>
+    <text x="660" y="603" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#45626d">2 hoch 5 = 32 Adressen je /27-Block</text>
+  </g>
+</svg>

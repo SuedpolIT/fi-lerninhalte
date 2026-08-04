@@ -14,11 +14,16 @@ const fallbackPaths: LearningPath[] = [
     { title: 'Hardwaregrundlagen' },
   ]},
   { id: 'exam', title: 'Prüfungsvorbereitung', category: 'exam', modules: [
-    { title: 'Prüfungsvorbereitung Teil 1' },
-    { title: 'Prüfungsvorbereitung Abschlussprojekt' },
-    { title: 'Prüfungsvorbereitung Teil 2 - FISI' },
+    { title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 1' },
+    { title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 2' },
+    { title: 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt, die Präsentation und das Fachgespräch' },
   ]},
 ]
+
+const projectPathTitle = 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt, die Präsentation und das Fachgespräch'
+const previousProjectPathTitles = new Set(['Prüfungsvorbereitung Abschlussprojekt', 'Prüfungsvorbereitung Teil 2 - Das Abschlussprojekt'])
+const partOneTitle = 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 1'
+const partTwoTitle = 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 2'
 
 const resolvedMaterials = (module: Module): Material[] =>
   (module.materials || []).filter((material): material is Material => typeof material === 'object' && material !== null)
@@ -36,7 +41,12 @@ export default async function HomePage() {
     payload.find({ collection: 'learning-paths', sort: 'order', limit: 10, depth: 2 }),
     getHeiseNews(6),
   ])
-  const paths = (result.docs.length ? result.docs : fallbackPaths) as LearningPath[]
+  const paths = ((result.docs.length ? result.docs : fallbackPaths) as LearningPath[]).map((path) => {
+    if (path.category !== 'exam' || !path.modules) return path
+    const modules = path.modules.map((module) => previousProjectPathTitles.has(module.title) ? { ...module, title: projectPathTitle } : module.title === 'Prüfungsvorbereitung Teil 1' ? { ...module, title: partOneTitle } : module.title === 'Prüfungsvorbereitung Teil 2 - FISI' ? { ...module, title: partTwoTitle } : module)
+    const projectModule = modules.find((module) => module.title === projectPathTitle)
+    return { ...path, modules: projectModule ? [...modules.filter((module) => module !== projectModule), projectModule] : modules }
+  })
 
   return <>
     <SiteHeader />
@@ -81,10 +91,12 @@ export default async function HomePage() {
             <div className="path-sidebar"><span>Lernpfad {String(pathIndex + 1).padStart(2, '0')}</span><h3>{path.title}</h3>{path.description && <p>{path.description}</p>}<small>{path.modules?.length || 0} Lernbereiche</small></div>
             <div className="course-grid">{path.modules?.map((module, moduleIndex) => {
               const materials = resolvedMaterials(module)
+              const moduleTitle = module.title
+              const learningPathHref = moduleTitle === 'Hardwaregrundlagen' ? '/lernpfade/hardwaregrundlagen' : moduleTitle === 'Netzwerkgrundlagen' ? '/lernpfade/netzwerkgrundlagen' : moduleTitle === partOneTitle ? '/lernpfade/pruefungsvorbereitung-teil-1' : moduleTitle === partTwoTitle ? '/lernpfade/pruefungsvorbereitung-teil-2' : moduleTitle === projectPathTitle ? '/lernpfade/abschlussprojekt' : null
               return <section className="course-card" key={module.id || `${path.id}-${moduleIndex}`}>
                 <div className="course-index">{String(moduleIndex + 1).padStart(2, '0')}</div>
-                <div className="course-body"><span className="course-type">{path.title}</span><h4>{module.title}</h4>{module.description && <p>{module.description}</p>}
-                  {module.title === 'Hardwaregrundlagen' || module.title === 'Netzwerkgrundlagen' ? <div className="downloads"><a className="course-open" href={module.title === 'Hardwaregrundlagen' ? '/lernpfade/hardwaregrundlagen' : '/lernpfade/netzwerkgrundlagen'}>Lernpfad öffnen <span>→</span></a></div> : <div className="downloads">{materials.length ? materials.map((material) => material.url && <a href={material.url} download key={material.id}><span>PDF</span>{material.title || material.filename || 'Unterlage herunterladen'}</a>) : <span className="no-material">Noch keine Inhalte hinterlegt</span>}</div>}
+                <div className="course-body"><span className="course-type">{path.title}</span><h4>{moduleTitle}</h4>{module.description && <p>{module.description}</p>}
+                  {learningPathHref ? <div className="downloads"><a className="course-open" href={learningPathHref}>Lernpfad öffnen <span>→</span></a></div> : <div className="downloads">{materials.length ? materials.map((material) => material.url && <a href={material.url} download key={material.id}><span>PDF</span>{material.title || material.filename || 'Unterlage herunterladen'}</a>) : <span className="no-material">Noch keine Inhalte hinterlegt</span>}</div>}
                 </div>
               </section>
             })}</div>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+  <title id="title">Entscheidungsweg bei der IP-Weiterleitung</title><desc id="desc">Ein Paket wird lokal verarbeitet, über eine spezifische Route oder die Default-Route weitergeleitet oder bei fehlender Route verworfen.</desc>
+  <style>.t{font:700 24px Arial,sans-serif;fill:#173746}.s{font:18px Arial,sans-serif;fill:#334f5c}.b{fill:#fff;stroke:#0b8fb4;stroke-width:3}.g{fill:#eef8f5;stroke:#22b4af;stroke-width:3}.y{fill:#fff8e4;stroke:#efb735;stroke-width:3}.r{fill:#fff0ed;stroke:#ef765f;stroke-width:3}.a{fill:#0b8fb4}</style>
+  <rect width="1100" height="650" rx="28" fill="#f7fbfa"/>
+  <rect class="b" x="390" y="35" width="320" height="75" rx="16"/><text class="t" x="550" y="82" text-anchor="middle">IP-Paket empfangen</text>
+  <path class="a" d="M542 110h16v46h18l-26 28-26-28h18z"/>
+  <rect class="g" x="340" y="184" width="420" height="82" rx="16"/><text class="t" x="550" y="222" text-anchor="middle">Zieladresse lokal?</text><text class="s" x="550" y="251" text-anchor="middle">Adresse gehört zu diesem Gerät</text>
+  <path class="a" d="M760 217h105v-18l28 26-28 26v-18H760z"/><text class="s" x="810" y="204" text-anchor="middle">Ja</text>
+  <rect class="g" x="895" y="184" width="175" height="82" rx="16"/><text class="t" x="982" y="218" text-anchor="middle">Lokal</text><text class="s" x="982" y="247" text-anchor="middle">verarbeiten</text>
+  <path class="a" d="M542 266h16v46h18l-26 28-26-28h18z"/><text class="s" x="575" y="297">Nein</text>
+  <rect class="b" x="340" y="340" width="420" height="82" rx="16"/><text class="t" x="550" y="377" text-anchor="middle">Spezifische Route vorhanden?</text><text class="s" x="550" y="406" text-anchor="middle">Längste Präfixübereinstimmung</text>
+  <path class="a" d="M760 373h105v-18l28 26-28 26v-18H760z"/><text class="s" x="810" y="360" text-anchor="middle">Ja</text>
+  <rect class="b" x="895" y="340" width="175" height="82" rx="16"/><text class="t" x="982" y="374" text-anchor="middle">Route</text><text class="s" x="982" y="403" text-anchor="middle">verwenden</text>
+  <path class="a" d="M542 422h16v42h18l-26 28-26-28h18z"/><text class="s" x="575" y="451">Nein</text>
+  <rect class="y" x="340" y="492" width="420" height="72" rx="16"/><text class="t" x="550" y="536" text-anchor="middle">Default-Route vorhanden?</text>
+  <path class="a" d="M760 520h105v-18l28 26-28 26v-18H760z"/><text class="s" x="810" y="507" text-anchor="middle">Ja</text>
+  <rect class="y" x="895" y="492" width="175" height="72" rx="16"/><text class="t" x="982" y="536" text-anchor="middle">Gateway</text>
+  <path class="a" d="M332 520H235v-18l-28 26 28 26v-18h97z"/><text class="s" x="282" y="507" text-anchor="middle">Nein</text>
+  <rect class="r" x="30" y="492" width="175" height="72" rx="16"/><text class="t" x="117" y="521" text-anchor="middle">Verwerfen</text><text class="s" x="117" y="550" text-anchor="middle">ggf. ICMP</text>
+</svg>

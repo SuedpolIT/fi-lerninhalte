@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" role="img" aria-labelledby="title desc">
+  <title id="title">MTU und Fragmentierung bei IPv4 und IPv6</title>
+  <desc id="desc">IPv4-Router können abhängig vom DF-Bit fragmentieren. IPv6-Router melden Packet Too Big, damit der Sender kleinere Pakete sendet.</desc>
+  <rect width="1320" height="760" rx="30" fill="#f5faf9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="660" y="60" text-anchor="middle" font-size="30" font-weight="700" fill="#173746">Wenn das Paket größer als die MTU des nächsten Links ist</text>
+    <rect x="55" y="105" width="580" height="570" rx="24" fill="#fff" stroke="#35b8c3" stroke-width="4"/>
+    <text x="345" y="155" text-anchor="middle" font-size="28" font-weight="700" fill="#118bb2">IPv4</text>
+    <rect x="115" y="195" width="250" height="76" rx="14" fill="#eaf4f8" stroke="#118bb2" stroke-width="3"/>
+    <text x="240" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#173746">Paket: 2000 Byte</text>
+    <text x="240" y="252" text-anchor="middle" font-size="18" fill="#45626d">nächster Link: MTU 1500</text>
+    <path d="M365 229 H440 V221 L459 233 L440 245 V237 H365 Z" fill="#118bb2"/>
+    <rect x="460" y="195" width="115" height="76" rx="14" fill="#173746"/>
+    <text x="517" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Router</text>
+    <path d="M341 285 H349 V330 H357 L345 349 L333 330 H341 Z" fill="#f2be42"/>
+    <text x="345" y="385" text-anchor="middle" font-size="21" font-weight="700" fill="#173746">DF = 0</text>
+    <rect x="95" y="410" width="210" height="68" rx="12" fill="#e4f5ef" stroke="#149c7d" stroke-width="3"/>
+    <rect x="325" y="410" width="210" height="68" rx="12" fill="#e4f5ef" stroke="#149c7d" stroke-width="3"/>
+    <text x="200" y="452" text-anchor="middle" font-size="19" fill="#173746">Fragment 1</text>
+    <text x="430" y="452" text-anchor="middle" font-size="19" fill="#173746">Fragment 2</text>
+    <text x="345" y="520" text-anchor="middle" font-size="18" fill="#45626d">Der Router darf fragmentieren.</text>
+    <line x1="115" y1="552" x2="575" y2="552" stroke="#cad8dc" stroke-width="2"/>
+    <text x="345" y="592" text-anchor="middle" font-size="21" font-weight="700" fill="#173746">DF = 1</text>
+    <text x="345" y="628" text-anchor="middle" font-size="18" fill="#c95f4d">Verwerfen + ICMP „Fragmentation Needed“</text>
+
+    <rect x="685" y="105" width="580" height="570" rx="24" fill="#fff" stroke="#149c7d" stroke-width="4"/>
+    <text x="975" y="155" text-anchor="middle" font-size="28" font-weight="700" fill="#149c7d">IPv6</text>
+    <rect x="745" y="195" width="250" height="76" rx="14" fill="#e4f5ef" stroke="#149c7d" stroke-width="3"/>
+    <text x="870" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#173746">Paket: 2000 Byte</text>
+    <text x="870" y="252" text-anchor="middle" font-size="18" fill="#45626d">nächster Link: MTU 1500</text>
+    <path d="M995 229 H1070 V221 L1089 233 L1070 245 V237 H995 Z" fill="#149c7d"/>
+    <rect x="1090" y="195" width="115" height="76" rx="14" fill="#173746"/>
+    <text x="1147" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Router</text>
+    <path d="M971 285 H979 V330 H987 L975 349 L963 330 H971 Z" fill="#f2be42"/>
+    <rect x="770" y="382" width="410" height="84" rx="16" fill="#fff2ef" stroke="#ef8b72" stroke-width="3"/>
+    <text x="975" y="416" text-anchor="middle" font-size="20" font-weight="700" fill="#c95f4d">Router verwirft das Paket</text>
+    <text x="975" y="446" text-anchor="middle" font-size="18" fill="#173746">ICMPv6 Packet Too Big + zulässige MTU</text>
+    <path d="M971 485 H979 V530 H987 L975 549 L963 530 H971 Z" fill="#118bb2"/>
+    <rect x="770" y="565" width="410" height="70" rx="16" fill="#eaf4f8" stroke="#118bb2" stroke-width="3"/>
+    <text x="975" y="594" text-anchor="middle" font-size="19" font-weight="700" fill="#173746">Sender passt Paketgröße an</text>
+    <text x="975" y="620" text-anchor="middle" font-size="17" fill="#45626d">Router fragmentieren IPv6-Pakete nicht.</text>
+    <text x="660" y="720" text-anchor="middle" font-size="19" fill="#45626d">Path MTU Discovery vermeidet unnötige Fragmentierung und findet eine passende Paketgröße für den gesamten Weg.</text>
+  </g>
+</svg>

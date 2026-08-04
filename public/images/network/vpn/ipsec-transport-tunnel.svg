@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">IPsec im Transportmodus und Tunnelmodus</title>
+  <desc id="desc">Der Transportmodus schützt die Nutzlast eines bestehenden IP-Pakets. Der Tunnelmodus kapselt das vollständige innere IP-Paket hinter einem neuen äußeren IP-Header.</desc>
+  <rect width="1200" height="850" rx="28" fill="#f4f8fa"/>
+  <text x="58" y="68" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#263f4d">IPsec: Transportmodus und Tunnelmodus</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="60" y="120" width="1080" height="285" rx="24" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+    <text x="95" y="168" font-size="26" font-weight="700" fill="#315260">Transportmodus</text>
+    <text x="95" y="200" font-size="18" fill="#526b77">Der ursprüngliche IP-Header bleibt außen sichtbar; ESP schützt die nachfolgenden Daten.</text>
+    <g text-anchor="middle" font-weight="700">
+      <rect x="95" y="252" width="210" height="88" rx="12" fill="#dbe9ee"/><text x="200" y="305" font-size="20" fill="#284654">IP-Header</text>
+      <rect x="313" y="252" width="170" height="88" rx="12" fill="#f4b544"/><text x="398" y="305" font-size="20" fill="#3c3423">ESP</text>
+      <rect x="491" y="252" width="330" height="88" rx="12" fill="#179f7a"/><text x="656" y="305" font-size="20" fill="#fff">Transportdaten</text>
+      <rect x="829" y="252" width="130" height="88" rx="12" fill="#f4b544"/><text x="894" y="292" font-size="17" fill="#3c3423">ESP-</text><text x="894" y="317" font-size="17" fill="#3c3423">Trailer</text>
+      <rect x="967" y="252" width="112" height="88" rx="12" fill="#7256a8"/><text x="1023" y="292" font-size="16" fill="#fff">Auth-</text><text x="1023" y="317" font-size="16" fill="#fff">Tag</text>
+    </g>
+    <text x="313" y="363" font-size="15" font-weight="700" fill="#147f63">Verschlüsselung</text>
+    <path d="M445 358H959" stroke="#179f7a" stroke-width="5" stroke-linecap="round"/>
+    <text x="313" y="393" font-size="15" font-weight="700" fill="#08779b">Integrität</text>
+    <path d="M390 388H959" stroke="#0b83ad" stroke-width="5" stroke-linecap="round"/>
+
+    <rect x="60" y="435" width="1080" height="330" rx="24" fill="#fff" stroke="#bfd1d8" stroke-width="3"/>
+    <text x="95" y="483" font-size="26" font-weight="700" fill="#315260">Tunnelmodus</text>
+    <text x="95" y="515" font-size="18" fill="#526b77">Das vollständige innere IP-Paket wird gekapselt; nur der neue äußere IP-Header bleibt für den Transport sichtbar.</text>
+    <g text-anchor="middle" font-weight="700">
+      <rect x="95" y="567" width="190" height="92" rx="12" fill="#0b83ad"/><text x="190" y="601" font-size="18" fill="#fff">neuer äußerer</text><text x="190" y="630" font-size="18" fill="#fff">IP-Header</text>
+      <rect x="293" y="567" width="145" height="92" rx="12" fill="#f4b544"/><text x="366" y="621" font-size="20" fill="#3c3423">ESP</text>
+      <rect x="446" y="567" width="190" height="92" rx="12" fill="#7256a8"/><text x="541" y="601" font-size="18" fill="#fff">innerer</text><text x="541" y="630" font-size="18" fill="#fff">IP-Header</text>
+      <rect x="644" y="567" width="210" height="92" rx="12" fill="#179f7a"/><text x="749" y="621" font-size="19" fill="#fff">innere Nutzlast</text>
+      <rect x="862" y="567" width="110" height="92" rx="12" fill="#f4b544"/><text x="917" y="606" font-size="16" fill="#3c3423">ESP-</text><text x="917" y="632" font-size="16" fill="#3c3423">Trailer</text>
+      <rect x="980" y="567" width="99" height="92" rx="12" fill="#7256a8"/><text x="1030" y="606" font-size="15" fill="#fff">Auth-</text><text x="1030" y="632" font-size="15" fill="#fff">Tag</text>
+    </g>
+    <text x="293" y="685" font-size="15" font-weight="700" fill="#147f63">Verschlüsselung</text>
+    <path d="M425 680H972" stroke="#179f7a" stroke-width="5" stroke-linecap="round"/>
+    <text x="293" y="726" font-size="15" font-weight="700" fill="#08779b">Integrität</text>
+    <path d="M370 721H972" stroke="#0b83ad" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="817" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#315260">Für Standortkopplung und Remote Access wird überwiegend der Tunnelmodus verwendet.</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Aufbau, Datenaustausch und Abbau einer TCP-Verbindung</title><desc id="desc">Client und Server bauen eine TCP-Verbindung mit SYN, SYN ACK und ACK auf, tauschen Daten aus und schließen beide Richtungen mit FIN und ACK.</desc>
+  <rect width="1200" height="1040" rx="24" fill="#f4f8fa"/>
+  <text x="60" y="65" font-family="Segoe UI,Arial" font-size="32" font-weight="700" fill="#263f4d">Lebenszyklus einer TCP-Verbindung</text>
+  <g font-family="Segoe UI,Arial"><rect x="115" y="100" width="250" height="62" rx="12" fill="#0075aa"/><rect x="835" y="100" width="250" height="62" rx="12" fill="#315665"/><text x="240" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="white">Client</text><text x="960" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="white">Server</text>
+    <line x1="240" y1="162" x2="240" y2="980" stroke="#7f959f" stroke-width="4"/><line x1="960" y1="162" x2="960" y2="980" stroke="#7f959f" stroke-width="4"/>
+    <text x="60" y="225" font-size="18" font-weight="700" fill="#0075aa">VERBINDUNGSAUFBAU</text>
+    <g fill="#0075aa"><path d="M260 255H930V249L950 260L930 271V265H260Z"/><path d="M940 325H270V319L250 330L270 341V335H940Z"/><path d="M260 395H930V389L950 400L930 411V405H260Z"/></g>
+    <g font-size="18" font-weight="700" fill="#263f4d" text-anchor="middle"><text x="600" y="234">1 · SYN · Seq = x</text><text x="600" y="304">2 · SYN, ACK · Seq = y · Ack = x + 1</text><text x="600" y="374">3 · ACK · Ack = y + 1</text></g>
+    <rect x="60" y="455" width="1080" height="210" rx="16" fill="#e7f2f5"/><text x="82" y="492" font-size="18" font-weight="700" fill="#0075aa">BIDIREKTIONALER DATENAUSTAUSCH</text>
+    <g fill="#159a75"><path d="M260 530H930V524L950 535L930 546V540H260Z"/><path d="M940 600H270V594L250 605L270 616V610H940Z"/></g><g font-size="18" font-weight="700" fill="#263f4d" text-anchor="middle"><text x="600" y="509">Daten · Sequenznummern zählen Bytes</text><text x="600" y="579">ACK · bestätigt das nächste erwartete Byte</text></g>
+    <text x="60" y="725" font-size="18" font-weight="700" fill="#d56b43">GEORDNETER VERBINDUNGSABBAU</text>
+    <g fill="#d56b43"><path d="M260 755H930V749L950 760L930 771V765H260Z"/><path d="M940 825H270V819L250 830L270 841V835H940Z"/><path d="M940 895H270V889L250 900L270 911V905H940Z"/><path d="M260 965H930V959L950 970L930 981V975H260Z"/></g>
+    <g font-size="18" font-weight="700" fill="#263f4d" text-anchor="middle"><text x="600" y="734">FIN</text><text x="600" y="804">ACK</text><text x="600" y="874">FIN</text><text x="600" y="944">ACK · Client wechselt anschließend in TIME_WAIT</text></g>
+  </g>
+</svg>

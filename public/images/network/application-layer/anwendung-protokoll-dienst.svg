@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Benutzeranwendung, Anwendungsprotokoll und Netzwerkdienst</title>
+  <desc id="desc">Ein Browser nutzt HTTP, um einen Webdienst anzusprechen. Beide Endsysteme verwenden Transport, IP und Linktechnik; nur die Endsysteme verarbeiten das Anwendungsprotokoll.</desc>
+  <rect width="1200" height="760" rx="24" fill="#f4f8fa"/>
+  <g font-family="Segoe UI,Arial">
+    <text x="60" y="68" font-size="32" font-weight="700" fill="#263f4d">Anwendung, Protokoll und Dienst sind nicht dasselbe</text>
+    <text x="60" y="108" font-size="19" fill="#647780">Das Anwendungsprotokoll legt die Nachrichten fest, mit denen Programme einen Netzwerkdienst nutzen.</text>
+    <rect x="60" y="150" width="420" height="470" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="90" y="195" font-size="24" font-weight="700" fill="#0075aa">Client-Endsystem</text>
+    <rect x="105" y="230" width="330" height="78" rx="14" fill="#0075aa"/><text x="270" y="264" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Benutzeranwendung</text><text x="270" y="290" text-anchor="middle" font-size="16" fill="#dce8ec">z. B. Webbrowser</text>
+    <rect x="105" y="340" width="330" height="78" rx="14" fill="#d56b43"/><text x="270" y="374" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Anwendungsprotokoll</text><text x="270" y="400" text-anchor="middle" font-size="16" fill="#fff1e9">z. B. HTTP</text>
+    <rect x="105" y="450" width="330" height="78" rx="14" fill="#315665"/><text x="270" y="484" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Transport und IP</text><text x="270" y="510" text-anchor="middle" font-size="16" fill="#dce8ec">TCP + TLS oder QUIC, danach IP</text>
+    <g fill="#d56b43"><path d="M262 308H278V324H290L270 340L250 324H262Z"/><path d="M262 418H278V434H290L270 450L250 434H262Z"/></g>
+
+    <rect x="720" y="150" width="420" height="470" rx="20" fill="#ffffff" stroke="#b9ccd3" stroke-width="3"/>
+    <text x="750" y="195" font-size="24" font-weight="700" fill="#159a75">Server-Endsystem</text>
+    <rect x="765" y="230" width="330" height="78" rx="14" fill="#159a75"/><text x="930" y="264" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Netzwerkdienst</text><text x="930" y="290" text-anchor="middle" font-size="16" fill="#e1f3ed">z. B. Webdienst</text>
+    <rect x="765" y="340" width="330" height="78" rx="14" fill="#d56b43"/><text x="930" y="374" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Anwendungsprotokoll</text><text x="930" y="400" text-anchor="middle" font-size="16" fill="#fff1e9">z. B. HTTP</text>
+    <rect x="765" y="450" width="330" height="78" rx="14" fill="#315665"/><text x="930" y="484" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Transport und IP</text><text x="930" y="510" text-anchor="middle" font-size="16" fill="#dce8ec">passender Gegenendpunkt</text>
+    <g fill="#d56b43"><path d="M922 308H938V324H950L930 340L910 324H922Z"/><path d="M922 418H938V434H950L930 450L910 434H922Z"/></g>
+
+    <path d="M480 371H695V359L720 379L695 399V387H480Z" fill="#d56b43"/>
+    <path d="M720 425H505V413L480 433L505 453V441H720Z" fill="#0075aa"/>
+    <text x="600" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#b75335">Anfrage</text>
+    <text x="600" y="477" text-anchor="middle" font-size="17" font-weight="700" fill="#0075aa">Antwort</text>
+    <rect x="245" y="660" width="710" height="45" rx="22" fill="#dce8ec"/><text x="600" y="689" text-anchor="middle" font-size="17" font-weight="700" fill="#315665">Router dazwischen leiten IP-Pakete weiter, verstehen aber nicht zwingend die Anwendungsnachrichten.</text>
+  </g>
+</svg>

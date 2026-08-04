@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">Longest Prefix Match</title><desc id="desc">Die Zieladresse 10.20.30.40 passt zu drei Routen. Der längste Präfix 10.20.30.0/24 gewinnt.</desc>
+  <style>.h{font:700 30px Arial,sans-serif;fill:#173746}.t{font:700 24px Arial,sans-serif;fill:#173746}.s{font:20px Arial,sans-serif;fill:#405966}.a{fill:#0b8fb4}.ok{fill:#eef8f5;stroke:#22b4af;stroke-width:4}.box{fill:#fff;stroke:#b8ced5;stroke-width:3}</style>
+  <rect width="1100" height="560" rx="28" fill="#f7fbfa"/><text class="h" x="550" y="55" text-anchor="middle">Zieladresse 10.20.30.40</text>
+  <path class="a" d="M542 76h16v48h18l-26 28-26-28h18z"/>
+  <rect class="box" x="90" y="160" width="920" height="82" rx="15"/><text class="t" x="135" y="196">0.0.0.0/0</text><text class="s" x="410" y="196">passt immer</text><text class="s" x="890" y="196" text-anchor="end">0 Präfixbits</text><rect x="135" y="211" width="700" height="10" rx="5" fill="#d9e8ec"/>
+  <rect class="box" x="90" y="260" width="920" height="82" rx="15"/><text class="t" x="135" y="296">10.20.0.0/16</text><text class="s" x="410" y="296">passt</text><text class="s" x="890" y="296" text-anchor="end">16 Präfixbits</text><rect x="135" y="311" width="700" height="10" rx="5" fill="#d9e8ec"/><rect x="135" y="311" width="350" height="10" rx="5" fill="#efb735"/>
+  <rect class="ok" x="90" y="360" width="920" height="105" rx="15"/><text class="t" x="135" y="397">10.20.30.0/24</text><text class="s" x="410" y="397">passt und ist am spezifischsten</text><text class="s" x="890" y="397" text-anchor="end">24 Präfixbits</text><rect x="135" y="419" width="700" height="12" rx="6" fill="#d9e8ec"/><rect x="135" y="419" width="525" height="12" rx="6" fill="#22b4af"/><text class="t" x="550" y="515" text-anchor="middle" fill="#0b8fb4">Diese Route wird ausgewählt</text>
+</svg>

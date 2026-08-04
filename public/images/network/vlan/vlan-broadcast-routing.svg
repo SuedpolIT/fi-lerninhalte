@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">VLANs trennen Broadcast-Domänen</title>
+  <desc id="desc">Zwei VLANs teilen sich physische Switches, bleiben auf Schicht 2 getrennt und kommunizieren nur über ein Layer-3-Gateway.</desc>
+  <rect width="1200" height="760" rx="28" fill="#f4f8fa"/>
+  <text x="60" y="66" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#263f4d">Logische Trennung auf gemeinsamer Infrastruktur</text>
+  <rect x="62" y="114" width="1076" height="224" rx="24" fill="#e6f7fb" stroke="#138ab0" stroke-width="3"/>
+  <text x="92" y="150" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#087ca3">VLAN 10 · Verwaltung</text>
+  <text x="92" y="178" font-family="Arial,sans-serif" font-size="18" fill="#087ca3">Beispielnetz 192.0.2.0/24</text>
+  <rect x="62" y="362" width="1076" height="224" rx="24" fill="#fff5e9" stroke="#df7048" stroke-width="3"/>
+  <text x="92" y="398" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#c7542f">VLAN 20 · Schulung</text>
+  <text x="92" y="426" font-family="Arial,sans-serif" font-size="18" fill="#c7542f">Beispielnetz 198.51.100.0/24</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g fill="#fff" stroke="#138ab0" stroke-width="3">
+      <rect x="105" y="195" width="185" height="86" rx="18"/><rect x="910" y="195" width="185" height="86" rx="18"/>
+    </g>
+    <g fill="#fff" stroke="#df7048" stroke-width="3">
+      <rect x="105" y="443" width="185" height="86" rx="18"/><rect x="910" y="443" width="185" height="86" rx="18"/>
+    </g>
+    <g fill="#284654">
+      <text x="198" y="229" font-size="22" font-weight="700">Client A</text><text x="198" y="258" font-size="17">Access VLAN 10</text>
+      <text x="1002" y="229" font-size="22" font-weight="700">Client B</text><text x="1002" y="258" font-size="17">Access VLAN 10</text>
+      <text x="198" y="477" font-size="22" font-weight="700">Client C</text><text x="198" y="506" font-size="17">Access VLAN 20</text>
+      <text x="1002" y="477" font-size="22" font-weight="700">Client D</text><text x="1002" y="506" font-size="17">Access VLAN 20</text>
+    </g>
+    <rect x="397" y="210" width="170" height="304" rx="22" fill="#335d6d"/>
+    <text x="482" y="250" font-size="24" font-weight="700" fill="#fff">Switch 1</text>
+    <text x="482" y="288" font-size="17" fill="#d7e7ec">VLAN 10 + 20</text>
+    <rect x="633" y="210" width="170" height="304" rx="22" fill="#335d6d"/>
+    <text x="718" y="250" font-size="24" font-weight="700" fill="#fff">Switch 2</text>
+    <text x="718" y="288" font-size="17" fill="#d7e7ec">VLAN 10 + 20</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="8">
+    <path d="M290 238H397" stroke="#138ab0"/><path d="M803 238H910" stroke="#138ab0"/>
+    <path d="M290 486H397" stroke="#df7048"/><path d="M803 486H910" stroke="#df7048"/>
+    <path d="M567 320H633" stroke="#138ab0"/><path d="M567 404H633" stroke="#df7048"/>
+  </g>
+  <rect x="526" y="615" width="148" height="76" rx="18" fill="#179f7a"/>
+  <text x="600" y="645" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">Layer 3</text>
+  <text x="600" y="672" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#fff">Gateway / Firewall</text>
+  <path d="M482 514V653H526" fill="none" stroke="#263f4d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M718 514V653H674" fill="none" stroke="#263f4d" stroke-width="5" stroke-linecap="round"/>
+  <text x="600" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#315260">Verkehr zwischen VLANs benötigt Routing und passende Sicherheitsregeln.</text>
+</svg>

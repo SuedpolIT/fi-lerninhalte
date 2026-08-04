@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+  <title id="title">Grundprinzip von IPv4-NAT</title><desc id="desc">Drei private Endgeräte kommunizieren über ein NAT-Gateway mit einer gemeinsamen öffentlichen IPv4-Adresse.</desc>
+  <style>.h{font:700 28px Arial,sans-serif;fill:#173746}.t{font:700 22px Arial,sans-serif;fill:#173746}.s{font:18px Arial,sans-serif;fill:#405966}.n{fill:#eaf7fb;stroke:#0b8fb4;stroke-width:3}.g{fill:#fff8e4;stroke:#efb735;stroke-width:3}.a{fill:#0b8fb4}</style>
+  <rect width="1100" height="590" rx="28" fill="#f7fbfa"/><text class="h" x="250" y="58" text-anchor="middle">Privates IPv4-Netz</text><text class="h" x="855" y="58" text-anchor="middle">Öffentliches Netz</text>
+  <rect class="n" x="40" y="95" width="420" height="405" rx="24"/><g>
+    <rect x="85" y="145" width="185" height="80" rx="14" fill="#fff" stroke="#173746" stroke-width="3"/><text class="t" x="177" y="178" text-anchor="middle">Notebook</text><text class="s" x="177" y="207" text-anchor="middle">192.168.10.25</text>
+    <rect x="85" y="260" width="185" height="80" rx="14" fill="#fff" stroke="#173746" stroke-width="3"/><text class="t" x="177" y="293" text-anchor="middle">PC</text><text class="s" x="177" y="322" text-anchor="middle">192.168.10.30</text>
+    <rect x="85" y="375" width="185" height="80" rx="14" fill="#fff" stroke="#173746" stroke-width="3"/><text class="t" x="177" y="408" text-anchor="middle">Telefon</text><text class="s" x="177" y="437" text-anchor="middle">192.168.10.40</text>
+  </g><g stroke="#0b8fb4" stroke-width="7" stroke-linecap="round"><line x1="270" y1="185" x2="395" y2="260"/><line x1="270" y1="300" x2="395" y2="300"/><line x1="270" y1="415" x2="395" y2="340"/></g>
+  <rect class="g" x="395" y="225" width="230" height="150" rx="24"/><text class="h" x="510" y="278" text-anchor="middle">NAT / PAT</text><text class="s" x="510" y="312" text-anchor="middle">Router oder Firewall</text><text class="s" x="510" y="345" text-anchor="middle">203.0.113.8</text>
+  <path class="a" d="M625 291h160v-20l32 29-32 29v-20H625z"/>
+  <path d="M860 245c18-48 82-47 99-9 50-20 92 45 54 78 25 46-39 80-76 55-34 36-103 6-88-42-46-14-32-76 11-82z" fill="#eaf7fb" stroke="#0b8fb4" stroke-width="4"/><text class="t" x="931" y="302" text-anchor="middle">Internet</text><text class="s" x="931" y="333" text-anchor="middle">sieht 203.0.113.8</text>
+  <rect x="215" y="525" width="670" height="45" rx="12" fill="#173746"/><text x="550" y="555" text-anchor="middle" font-family="Arial" font-size="20" fill="#fff">Mehrere interne Sitzungen teilen eine öffentliche IPv4-Adresse</text>
+</svg>

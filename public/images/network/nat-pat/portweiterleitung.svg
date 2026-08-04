@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+  <title id="title">DNAT und Portweiterleitung</title><desc id="desc">Eine HTTPS-Verbindung an einer öffentlichen Adresse wird zu einem internen Webserver übersetzt.</desc>
+  <style>.h{font:700 27px Arial,sans-serif;fill:#173746}.t{font:700 21px Arial,sans-serif;fill:#173746}.s{font:18px Arial,sans-serif;fill:#405966}.b{fill:#eaf7fb;stroke:#0b8fb4;stroke-width:3}.g{fill:#fff8e4;stroke:#efb735;stroke-width:3}.a{fill:#0b8fb4}</style>
+  <rect width="1100" height="570" rx="28" fill="#f7fbfa"/><text class="h" x="550" y="52" text-anchor="middle">Portweiterleitung: externes Ziel wird internes Ziel</text>
+  <rect class="b" x="45" y="180" width="230" height="145" rx="22"/><text class="h" x="160" y="228" text-anchor="middle">Client</text><text class="s" x="160" y="266" text-anchor="middle">198.51.100.25</text><text class="s" x="160" y="296" text-anchor="middle">HTTPS-Anfrage</text>
+  <path class="a" d="M275 240h115v-19l31 28-31 28v-19H275z"/>
+  <rect class="g" x="421" y="142" width="285" height="220" rx="24"/><text class="h" x="563" y="194" text-anchor="middle">NAT-Gateway</text><text class="t" x="563" y="236" text-anchor="middle">203.0.113.8:443</text><line x1="465" y1="260" x2="661" y2="260" stroke="#b8ced5" stroke-width="2"/><text class="s" x="563" y="296" text-anchor="middle">DNAT-Regel</text><text class="s" x="563" y="328" text-anchor="middle">→ 192.168.10.50:443</text>
+  <path class="a" d="M706 240h115v-19l31 28-31 28v-19H706z"/>
+  <rect class="b" x="852" y="180" width="205" height="145" rx="22"/><text class="h" x="954" y="228" text-anchor="middle">Webserver</text><text class="s" x="954" y="266" text-anchor="middle">192.168.10.50</text><text class="s" x="954" y="296" text-anchor="middle">TCP 443</text>
+  <path d="M852 349h-146v18l-30-27 30-27v18h146zM421 349H275v18l-30-27 30-27v18h146z" fill="#22b4af"/><text class="s" x="550" y="403" text-anchor="middle">Antwortweg: Quelladresse wird passend zurückübersetzt</text>
+  <rect x="180" y="455" width="740" height="67" rx="15" fill="#173746"/><text x="550" y="485" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#fff">NAT-Regel und Firewallfreigabe sind getrennte Prüfungen</text><text x="550" y="512" text-anchor="middle" font-family="Arial" font-size="18" fill="#d8f4f2">Nur benötigte Dienste gezielt veröffentlichen</text>
+</svg>

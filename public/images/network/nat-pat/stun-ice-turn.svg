@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+  <title id="title">STUN, ICE und TURN</title><desc id="desc">Ein Endpunkt ermittelt über STUN seine öffentliche Abbildung, ICE prüft direkte Kandidaten und TURN bietet bei Bedarf einen Relay-Weg.</desc>
+  <style>.h{font:700 27px Arial,sans-serif;fill:#173746}.t{font:700 21px Arial,sans-serif;fill:#173746}.s{font:18px Arial,sans-serif;fill:#405966}.b{fill:#eaf7fb;stroke:#0b8fb4;stroke-width:3}.g{fill:#eef8f5;stroke:#22b4af;stroke-width:3}.y{fill:#fff8e4;stroke:#efb735;stroke-width:3}.a{fill:#0b8fb4}.d{fill:none;stroke:#22b4af;stroke-width:8;stroke-dasharray:16 12}</style>
+  <rect width="1100" height="650" rx="28" fill="#f7fbfa"/><text class="h" x="550" y="48" text-anchor="middle">NAT-Traversal besteht aus mehreren Bausteinen</text>
+  <rect class="b" x="50" y="245" width="220" height="120" rx="22"/><text class="h" x="160" y="291" text-anchor="middle">Endpunkt A</text><text class="s" x="160" y="329" text-anchor="middle">hinter NAT</text>
+  <rect class="b" x="830" y="245" width="220" height="120" rx="22"/><text class="h" x="940" y="291" text-anchor="middle">Endpunkt B</text><text class="s" x="940" y="329" text-anchor="middle">hinter NAT</text>
+  <rect class="g" x="400" y="80" width="300" height="100" rx="22"/><text class="h" x="550" y="135" text-anchor="middle">STUN-Server</text><text class="s" x="550" y="215" text-anchor="middle">öffentliche Abbildung ermitteln</text>
+  <path class="a" d="M262 245l172-76-8-18 40 11-20 37-8-18-170 75zM838 245l-172-76 8-18-40 11 20 37 8-18 170 75z"/>
+  <path class="d" d="M270 302C430 230 670 230 830 302"/><text class="t" x="550" y="254" text-anchor="middle">ICE prüft direkte Kandidaten</text>
+  <rect class="y" x="400" y="445" width="300" height="120" rx="22"/><text class="h" x="550" y="491" text-anchor="middle">TURN-Relay</text><text class="s" x="550" y="525" text-anchor="middle">Ausweichweg für Nutzdaten</text>
+  <path class="a" d="M270 355l178 92-9 17 41-7-16-39-9 17-178-92zM830 355l-178 92 9 17-41-7 16-39 9 17 178-92z"/>
+  <text class="s" x="550" y="612" text-anchor="middle">STUN allein ist keine vollständige Traversal-Lösung</text>
+</svg>

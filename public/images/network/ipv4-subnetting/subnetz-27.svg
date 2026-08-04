@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 650" role="img" aria-labelledby="title desc">
+  <title id="title">Adressbereich des Subnetzes 10.213.137.0/27</title>
+  <desc id="desc">Netzadresse .0, nutzbarer Hostbereich .1 bis .30 und Broadcast .31.</desc>
+  <rect width="1320" height="650" rx="30" fill="#f5faf9"/>
+  <g font-family="Arial, sans-serif">
+    <text x="660" y="60" text-anchor="middle" font-size="31" font-weight="700" fill="#173746">10.213.137.24 liegt im Block 10.213.137.0/27</text>
+    <text x="660" y="105" text-anchor="middle" font-size="20" fill="#45626d">Blockgröße 32 · Adresswerte im letzten Oktett: 0 bis 31</text>
+
+    <rect x="90" y="170" width="1140" height="105" rx="22" fill="#e4f5ef" stroke="#149c7d" stroke-width="4"/>
+    <rect x="90" y="170" width="130" height="105" rx="22" fill="#173746"/>
+    <rect x="1100" y="170" width="130" height="105" rx="22" fill="#ef8b72"/>
+    <text x="155" y="215" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">.0</text>
+    <text x="155" y="247" text-anchor="middle" font-size="17" fill="#fff">Netz</text>
+    <text x="660" y="215" text-anchor="middle" font-size="24" font-weight="700" fill="#173746">.1 bis .30</text>
+    <text x="660" y="247" text-anchor="middle" font-size="18" fill="#45626d">30 nutzbare Hostadressen</text>
+    <text x="1165" y="215" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">.31</text>
+    <text x="1165" y="247" text-anchor="middle" font-size="17" fill="#fff">Broadcast</text>
+
+    <path d="M910 320 V370 H922 L906 390 L890 370 H902 V320 Z" fill="#f2be42"/>
+    <rect x="760" y="405" width="300" height="100" rx="18" fill="#fff8e5" stroke="#f2be42" stroke-width="3"/>
+    <text x="910" y="445" text-anchor="middle" font-size="22" font-weight="700" fill="#173746">Gegebene IP: .24</text>
+    <text x="910" y="478" text-anchor="middle" font-size="18" fill="#45626d">liegt innerhalb des Hostbereichs</text>
+
+    <rect x="90" y="405" width="570" height="145" rx="20" fill="#fff" stroke="#35b8c3" stroke-width="3"/>
+    <text x="375" y="448" text-anchor="middle" font-size="23" font-weight="700" fill="#173746">Nächster /27-Block</text>
+    <text x="375" y="490" text-anchor="middle" font-size="20" fill="#45626d">10.213.137.32 bis 10.213.137.63</text>
+    <text x="375" y="525" text-anchor="middle" font-size="18" fill="#45626d">Blockanfänge: 0, 32, 64, 96, 128, 160, 192, 224</text>
+    <text x="660" y="610" text-anchor="middle" font-size="20" fill="#45626d">Netzadresse und Broadcast ergeben sich aus den Hostbits, nicht aus einem gerade/ungerade-Merksatz.</text>
+  </g>
+</svg>
