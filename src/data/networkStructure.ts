@@ -1,4 +1,4 @@
-export type NetworkLesson = { slug: string; title: string; sourcePath: string; sourceType: 'PDF'; group: string | null }
+export type NetworkLesson = { slug: string; title: string; sourcePath: string; sourceType: 'PDF' | 'Test'; group: string | null }
 export type NetworkChapter = { slug: string; title: string; order: number; lessons: NetworkLesson[] }
 const lesson = (slug: string, title: string, sourcePath: string): NetworkLesson => ({ slug, title, sourcePath, sourceType: 'PDF', group: null })
 
@@ -52,6 +52,9 @@ export const networkChapters: NetworkChapter[] = [
     lesson('7-1-vlan', '7.1 VLAN', '7. Netzwerkdienste/7.1 VLAN.pdf'),
     lesson('7-2-vpn', '7.2 VPN', '7. Netzwerkdienste/7.2 VPN.pdf'),
     lesson('7-3-firewall-dmz', '7.3 Firewall und DMZ', '7. Netzwerkdienste/7.3 Firewall_DMZ.pdf'),
+  ]},
+  { slug: '8-lernerfolgskontrolle', title: 'Lernerfolgskontrolle', order: 8, lessons: [
+    { slug: 'lernerfolgskontrolle', title: '8.1 Lernerfolgskontrolle Netzwerkgrundlagen', sourcePath: 'Interaktive Lernerfolgskontrolle', sourceType: 'Test', group: null },
   ]},
 ]
 

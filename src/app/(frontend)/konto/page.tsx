@@ -18,6 +18,7 @@ export default async function AccountPage() {
   if (!user) redirect('/login?next=/konto')
   const payload = await getPayload({ config })
   const result = await payload.find({ collection: 'lesson-progress', where: { user: { equals: user.id } }, limit: 1000, sort: '-lastVisitedAt', overrideAccess: true })
+  const assessmentResults = await payload.find({ collection: 'assessment-results', where: { user: { equals: user.id } }, limit: 10, sort: '-attemptedAt', overrideAccess: true })
   const paths = [
     { slug: 'hardwaregrundlagen', title: 'Hardwaregrundlagen', lessons: hardwareLessons },
     { slug: 'netzwerkgrundlagen', title: 'Netzwerkgrundlagen', lessons: networkLessons },
@@ -38,6 +39,11 @@ export default async function AccountPage() {
             const latest = records[0]
             return <article className="progress-card" key={path.slug}><header><div><span>Grundlagenfach</span><h2>{path.title}</h2></div><strong>{percent}%</strong></header><div className="progress-large-track"><span style={{ width: `${percent}%` }} /></div><p>{completed} von {path.lessons.length} Lernseiten abgeschlossen</p><div className="progress-card-actions">{latest ? <Link className="button button-primary" href={`/lernpfade/${path.slug}/${latest.lessonSlug}`}>Weiterlernen: {latest.lessonTitle}</Link> : <Link className="button button-primary" href={`/lernpfade/${path.slug}`}>Lernpfad beginnen</Link>}<Link className="button button-secondary" href={`/lernpfade/${path.slug}`}>Alle Inhalte</Link></div></article>
           })}</div>
+          <section className="account-assessment-section"><div className="section-heading"><span className="section-kicker">Lernerfolgskontrollen</span><h2>Meine letzten Testergebnisse</h2></div><div className="account-assessment-grid">{paths.map((path) => {
+            const testResult = assessmentResults.docs.find((entry) => entry.learningPath === path.slug)
+            const testHref = `/lernpfade/${path.slug}/lernerfolgskontrolle`
+            return <article className={`account-assessment-card${testResult?.passed ? ' is-passed' : testResult ? ' is-failed' : ''}`} key={path.slug}><header><div><span>{path.title}</span><h3>Lernerfolgskontrolle</h3></div>{testResult && <strong>{testResult.percent}%</strong>}</header>{testResult ? <><div className="assessment-result-line"><span>{testResult.points} von {testResult.total} Punkten</span><b>{testResult.passed ? 'Bestanden' : 'Noch nicht bestanden'}</b></div><p>Letzter Versuch: {new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(testResult.attemptedAt))}</p><Link className="button button-secondary" href={testHref}>Test erneut öffnen</Link></> : <><p>Für dieses Grundlagenfach wurde noch keine Lernerfolgskontrolle ausgewertet.</p><Link className="button button-secondary" href={testHref}>Zur Lernerfolgskontrolle</Link></>}</article>
+          })}</div></section>
         </div>
         <aside className="account-settings"><span className="section-kicker">Account</span><h2>Account verwalten</h2><p>Änderungen werden erst nach Bestätigung mit dem aktuellen Passwort gespeichert.</p><AccountSettingsForm initialEmail={user.email ?? ''} /><LogoutButton /></aside>
       </section>

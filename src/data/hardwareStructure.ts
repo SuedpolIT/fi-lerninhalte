@@ -559,6 +559,20 @@ export const hardwareChapters: HardwareChapter[] = [
         "group": "USV"
       }
     ]
+  },
+  {
+    "slug": "15-lernerfolgskontrolle",
+    "title": "Lernerfolgskontrolle",
+    "order": 15,
+    "lessons": [
+      {
+        "slug": "lernerfolgskontrolle",
+        "title": "15.1 Lernerfolgskontrolle Hardwaregrundlagen",
+        "sourcePath": "Interaktive Lernerfolgskontrolle",
+        "sourceType": "Test",
+        "group": null
+      }
+    ]
   }
 ]
 
