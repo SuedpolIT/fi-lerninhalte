@@ -7,6 +7,7 @@ import { Materials } from './collections/Materials'
 import { Users } from './collections/Users'
 import { LessonProgress } from './collections/LessonProgress'
 import { CMSUsers } from './collections/CMSUsers'
+import { AssessmentResults } from './collections/AssessmentResults'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,7 +23,7 @@ export default buildConfig({
     },
     meta: { titleSuffix: '– Lernraum CMS' },
   },
-  collections: [CMSUsers, Users, Materials, LearningPaths, LessonProgress],
+  collections: [CMSUsers, Users, Materials, LearningPaths, LessonProgress, AssessmentResults],
   onInit: async (payload) => {
     const existing = await payload.find({ collection: 'learning-paths', limit: 100 })
     for (const learningPath of existing.docs) {
