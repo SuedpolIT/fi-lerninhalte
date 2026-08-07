@@ -15,6 +15,7 @@ export const LessonProgress: CollectionConfig = {
     { name: 'learningPath', label: 'Lernpfad', type: 'select', required: true, options: [
       { label: 'Hardwaregrundlagen', value: 'hardwaregrundlagen' },
       { label: 'Netzwerkgrundlagen', value: 'netzwerkgrundlagen' },
+      { label: 'Prüfungsvorbereitung Teil 1', value: 'pruefungsvorbereitung-teil-1' },
     ] },
     { name: 'lessonSlug', label: 'Lernseite', type: 'text', required: true, index: true },
     { name: 'lessonTitle', label: 'Titel', type: 'text', required: true },

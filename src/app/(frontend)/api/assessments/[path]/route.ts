@@ -24,6 +24,7 @@ export async function POST(request: Request, { params }: Context) {
 
   const assessment = assessments[path]
   let points = 0
+  const total = assessment.questions.reduce((sum, question) => sum + (question.points ?? 1), 0)
   const details = assessment.questions.map((question) => {
     const given = body.answers?.[question.id]
     let correct = false
@@ -40,12 +41,12 @@ export async function POST(request: Request, { params }: Context) {
       correctAnswer = `${question.answer.toLocaleString('de-DE')} ${question.unit}`
       givenAnswer = Number.isFinite(value) ? `${value.toLocaleString('de-DE')} ${question.unit}` : 'Keine gültige Zahl'
     }
-    if (correct) points += 1
-    return { id: question.id, correct, givenAnswer, correctAnswer, explanation: question.explanation }
+    if (correct) points += question.points ?? 1
+    return { id: question.id, correct, points: question.points ?? 1, givenAnswer, correctAnswer, explanation: question.explanation }
   })
-  const percent = Math.round(points / assessment.questions.length * 100)
+  const percent = Math.round(points / total * 100)
   const passed = percent >= assessment.passingPercent
-  await saveLatestAssessmentResult(user.id, path, assessment.title, points, assessment.questions.length, percent, passed)
+  await saveLatestAssessmentResult(user.id, path, assessment.title, points, total, percent, passed)
   if (passed) await markAssessmentComplete(user.id, path, assessment.title)
-  return Response.json({ points, total: assessment.questions.length, percent, passed, passingPercent: assessment.passingPercent, details })
+  return Response.json({ points, total, percent, passed, passingPercent: assessment.passingPercent, details })
 }

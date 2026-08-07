@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" role="img" aria-labelledby="title desc">
   <title id="title">Die sieben Schichten des OSI-Referenzmodells</title>
-  <desc id="desc">Sieben klar getrennte Ebenen mit Aufgaben und typischen Beispielen</desc>
+  <desc id="desc">Sieben klar getrennte Ebenen mit deutschen und englischen Bezeichnungen, Aufgaben und typischen Beispielen</desc>
   <rect width="1200" height="1040" rx="28" fill="#f2f7f8"/>
   <text x="60" y="70" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#24313a">Das OSI-Referenzmodell</text>
   <text x="60" y="112" font-family="Arial, sans-serif" font-size="20" fill="#65737c">Schichten beschreiben Aufgaben - sie sind keine starre Bauanleitung für Software.</text>
@@ -8,37 +8,37 @@
     <g transform="translate(60 155)">
       <rect width="1080" height="105" rx="14" fill="#e6c8ed" stroke="#8d5a9e" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#8d5a9e"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">7</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Anwendung</text><text x="105" y="76" font-size="20" fill="#46545d">Netzdienste für Programme - z. B. HTTP, DNS, SMTP</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Anwendung · Application Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Netzdienste für Programme - z. B. HTTP, DNS, SMTP</text>
     </g>
     <g transform="translate(60 270)">
       <rect width="1080" height="105" rx="14" fill="#f2d0df" stroke="#b45b7e" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#b45b7e"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">6</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Darstellung</text><text x="105" y="76" font-size="20" fill="#46545d">Syntax, Codierung, Kompression und Verschlüsselung</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Darstellung · Presentation Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Syntax, Codierung, Kompression und Verschlüsselung</text>
     </g>
     <g transform="translate(60 385)">
       <rect width="1080" height="105" rx="14" fill="#d9d5f3" stroke="#7164ab" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#7164ab"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">5</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Sitzung</text><text x="105" y="76" font-size="20" fill="#46545d">Dialogsteuerung, Sitzungsaufbau und Wiederaufnahme</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Sitzung · Session Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Dialogsteuerung, Sitzungsaufbau und Wiederaufnahme</text>
     </g>
     <g transform="translate(60 500)">
       <rect width="1080" height="105" rx="14" fill="#cbe7f5" stroke="#277ca6" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#277ca6"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">4</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Transport</text><text x="105" y="76" font-size="20" fill="#46545d">Ende-zu-Ende-Transport, Ports, Segmentierung - TCP, UDP</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Transport · Transport Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Ende-zu-Ende-Transport, Ports, Segmentierung - TCP, UDP</text>
     </g>
     <g transform="translate(60 615)">
       <rect width="1080" height="105" rx="14" fill="#dcebbf" stroke="#65983c" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#65983c"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">3</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Vermittlung</text><text x="105" y="76" font-size="20" fill="#46545d">Logische Adressen und Weiterleitung über Netze - IPv4, IPv6</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Vermittlung · Network Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Logische Adressen und Weiterleitung über Netze - IPv4, IPv6</text>
     </g>
     <g transform="translate(60 730)">
       <rect width="1080" height="105" rx="14" fill="#fff0b8" stroke="#c48c15" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#c48c15"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">2</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Sicherung</text><text x="105" y="76" font-size="20" fill="#46545d">Frames, MAC-Adressen, Medienzugriff und Fehlererkennung</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Sicherung · Data Link Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Frames, MAC-Adressen, Medienzugriff und Fehlererkennung</text>
     </g>
     <g transform="translate(60 845)">
       <rect width="1080" height="105" rx="14" fill="#ffd8c9" stroke="#c96745" stroke-width="3"/>
       <circle cx="55" cy="52" r="29" fill="#c96745"/><text x="55" y="63" font-size="30" text-anchor="middle" font-weight="700" fill="#fff">1</text>
-      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Bitübertragung</text><text x="105" y="76" font-size="20" fill="#46545d">Signale, Medien, Stecker, Bitübertragung und physische Schnittstellen</text>
+      <text x="105" y="43" font-size="27" font-weight="700" fill="#24313a">Bitübertragung · Physical Layer</text><text x="105" y="76" font-size="20" fill="#46545d">Signale, Medien, Stecker, Bitübertragung und physische Schnittstellen</text>
     </g>
     <text x="60" y="1002" font-size="19" fill="#65737c">Merksatz von 1 nach 7: Please Do Not Throw Salami Pizza Away</text>
   </g>

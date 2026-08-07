@@ -15,6 +15,7 @@ export const AssessmentResults: CollectionConfig = {
     { name: 'learningPath', label: 'Grundlagenfach', type: 'select', required: true, options: [
       { label: 'Hardwaregrundlagen', value: 'hardwaregrundlagen' },
       { label: 'Netzwerkgrundlagen', value: 'netzwerkgrundlagen' },
+      { label: 'Prüfungsvorbereitung Teil 1 - Simulation 01', value: 'pruefungsvorbereitung-teil-1-simulation-1' },
     ] },
     { name: 'assessmentTitle', label: 'Lernerfolgskontrolle', type: 'text', required: true },
     { name: 'points', label: 'Punkte', type: 'number', required: true, min: 0 },

@@ -2,8 +2,9 @@ import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 import { hardwareLessons } from '@/data/hardwareStructure'
 import { networkLessons } from '@/data/networkStructure'
+import { partOneChapters } from '@/data/examPreparationPaths'
 
-const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons } as const
+const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons, 'pruefungsvorbereitung-teil-1': partOneChapters.filter((chapter) => chapter.slug !== 'pruefungssimulation') } as const
 type LearningPath = keyof typeof catalogs
 
 async function currentUser(request: Request) {

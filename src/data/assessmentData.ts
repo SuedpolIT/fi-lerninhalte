@@ -1,4 +1,4 @@
-export type AssessmentPath = 'hardwaregrundlagen' | 'netzwerkgrundlagen'
+export type AssessmentPath = 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'pruefungsvorbereitung-teil-1-simulation-1'
 
 export type ChoiceQuestion = {
   id: string
@@ -9,6 +9,7 @@ export type ChoiceQuestion = {
   correct: number[]
   multiple?: boolean
   explanation: string
+  points?: number
 }
 
 export type NumberQuestion = {
@@ -20,6 +21,7 @@ export type NumberQuestion = {
   tolerance?: number
   unit: string
   explanation: string
+  points?: number
 }
 
 export type AssessmentQuestion = ChoiceQuestion | NumberQuestion
@@ -31,11 +33,16 @@ export type Assessment = {
   durationMinutes: number
   passingPercent: number
   questions: AssessmentQuestion[]
+  information?: {
+    title: string
+    intro: string
+    sections: Array<{ heading: string; paragraphs?: string[]; bullets?: string[]; table?: { headers: string[]; rows: string[][] } }>
+  }
 }
 
 export type PublicQuestion =
-  | { id: string; chapter: string; type: 'choice'; prompt: string; options: string[]; multiple: boolean }
-  | { id: string; chapter: string; type: 'number'; prompt: string; unit: string }
+  | { id: string; chapter: string; type: 'choice'; prompt: string; options: string[]; multiple: boolean; points: number }
+  | { id: string; chapter: string; type: 'number'; prompt: string; unit: string; points: number }
 
 export type PublicAssessment = Omit<Assessment, 'questions'> & { questions: PublicQuestion[] }
 
@@ -101,9 +108,61 @@ const networkQuestions: AssessmentQuestion[] = [
   { id: 'nw-28', chapter: 'Kapitel 7 · Netzwerkdienste', type: 'choice', prompt: 'Welche Regeln passen zu einer DMZ?', options: ['Internet → DMZ nur für veröffentlichte Dienste erlauben.', 'DMZ → internes Netz auf zwingend benötigte Backendverbindungen begrenzen.', 'Internet → internes Netz grundsätzlich offen lassen.', 'Administration aus einem kontrollierten Managementnetz durchführen.'], correct: [0, 1, 3], multiple: true, explanation: 'Eine DMZ begrenzt die Auswirkungen kompromittierter öffentlicher Systeme durch restriktive Zonenregeln.' },
 ]
 
+const partOneSimulationQuestions: AssessmentQuestion[] = [
+  { id: 'ap1-01', chapter: 'Kundenbedarfe', type: 'choice', prompt: 'Welche Frage eignet sich am besten, um einen Kundenbedarf zunächst offen zu ermitteln?', options: ['Welches konkrete Notebookmodell möchten Sie kaufen?', 'Welche Aufgaben sollen mit dem neuen Arbeitsplatz erledigt werden?', 'Sie benötigen sicher mindestens 32 GB RAM, richtig?', 'Soll die Rechnung heute oder morgen erstellt werden?'], correct: [1], explanation: 'Eine offene Frage nach den auszuführenden Aufgaben ermittelt den Bedarf, ohne die Lösung vorwegzunehmen.' },
+  { id: 'ap1-02', chapter: 'Kundenbedarfe', type: 'choice', prompt: 'Welche Angaben gehören zu einer belastbaren Anforderungsaufnahme?', options: ['Einsatzgebiet und benötigte Anwendungen', 'Budget und gewünschter Termin', 'Vorhandene Infrastruktur und Schnittstellen', 'Persönliche Vorliebe des Vertriebs ohne Kundenbezug'], correct: [0, 1, 2], multiple: true, explanation: 'Funktion, Rahmenbedingungen und vorhandene Umgebung bestimmen die spätere Auswahl; eine unbegründete Vertriebsvorliebe ist kein Kundenbedarf.' },
+  { id: 'ap1-03', chapter: 'Kundenbedarfe', type: 'choice', prompt: 'Was beschreibt eine Muss-Anforderung?', options: ['Eine optionale Verbesserung', 'Eine zwingend zu erfüllende Eigenschaft', 'Eine Eigenschaft ohne Einfluss auf die Abnahme', 'Ausschließlich einen Wunsch zur Gehäusefarbe'], correct: [1], explanation: 'Wird eine Muss-Anforderung nicht erfüllt, ist die angebotene Lösung für den vorgesehenen Zweck ungeeignet.' },
+  { id: 'ap1-04', chapter: 'Kundenbedarfe', type: 'choice', prompt: 'Welches Vorgehen verbessert die Nachvollziehbarkeit eines Beratungsgesprächs?', options: ['Anforderungen und Entscheidungen dokumentieren', 'Fachbegriffe ohne Erklärung verwenden', 'Widersprüchliche Anforderungen ignorieren', 'Nur den Endpreis notieren'], correct: [0], explanation: 'Dokumentierte Anforderungen, Randbedingungen und Entscheidungen bilden die Grundlage für Auswahl, Angebot und Abnahme.' },
+  { id: 'ap1-05', chapter: 'Hard- und Software auswählen', type: 'choice', prompt: 'Welche Kombination ist für einen mobilen Arbeitsplatz mit vielen virtuellen Besprechungen besonders relevant?', options: ['Ausreichende Akkulaufzeit, Kamera, Mikrofon und WLAN', 'Nur eine leistungsstarke dedizierte GPU', 'Ausschließlich ein optisches Laufwerk', 'Ein Server-Netzteil im ATX-Format'], correct: [0], explanation: 'Die Auswahl muss den mobilen Einsatz und die Kommunikationsanforderungen abdecken.' },
+  { id: 'ap1-06', chapter: 'Hard- und Software auswählen', type: 'choice', prompt: 'Eine Beschäftigte soll einer externen Ansprechperson ein vertrauliches Dokument asymmetrisch verschlüsselt senden. Welcher Schlüssel wird zum Verschlüsseln verwendet?', options: ['Der öffentliche Schlüssel der empfangenden Person', 'Der private Schlüssel der sendenden Person', 'Der private Schlüssel der empfangenden Person', 'Ein beliebiger öffentlicher Schlüssel'], correct: [0], explanation: 'Nur die empfangende Person kann die mit ihrem öffentlichen Schlüssel verschlüsselten Daten mit ihrem privaten Schlüssel entschlüsseln.' },
+  { id: 'ap1-07', chapter: 'Hard- und Software auswählen', type: 'number', prompt: 'Berechnen Sie für acht vollständige Arbeitsplätze aus der Informationssammlung den Nettogesamtpreis nach 8 Prozent Mengenrabatt.', answer: 11776, tolerance: 0.01, unit: '€', explanation: 'Ein Arbeitsplatz kostet 1.600 Euro netto. 8 × 1.600 Euro = 12.800 Euro; abzüglich 8 Prozent ergeben sich 11.776 Euro.' },
+  { id: 'ap1-08', chapter: 'Hard- und Software auswählen', type: 'choice', prompt: 'Für ein heruntergeladenes Installationspaket veröffentlicht der Hersteller einen SHA-256-Wert. Welchem Zweck dient der Vergleich mit dem lokal berechneten Wert?', options: ['Prüfung, ob die Datei unverändert ist', 'Verschlüsselung der Datei für den Transport', 'Komprimierung des Installationspakets', 'Ermittlung der benötigten Lizenzanzahl'], correct: [0], explanation: 'Ein übereinstimmender kryptografischer Hashwert spricht dafür, dass die Datei seit der Berechnung nicht verändert wurde.' },
+  { id: 'ap1-09', chapter: 'Hard- und Software auswählen', type: 'choice', prompt: 'Welche Punkte müssen vor dem Einsatz einer Softwarelösung lizenzrechtlich geklärt werden?', options: ['Zulässige Anzahl von Nutzern oder Geräten', 'Laufzeit und Kündigungsbedingungen', 'Erlaubnis für geschäftliche und gegebenenfalls virtuelle Nutzung', 'Farbe und Form des Programmsymbols'], correct: [0, 1, 2], multiple: true, explanation: 'Nutzungsumfang, Laufzeit und erlaubte Einsatzformen entscheiden darüber, ob die Software rechtmäßig eingesetzt werden kann.' },
+  { id: 'ap1-10', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'choice', prompt: 'Welche Maßnahmen gehören zu einer sicheren Grundkonfiguration?', options: ['Verfügbare Sicherheitsupdates installieren', 'Benötigte Benutzerrechte nach dem Minimalprinzip vergeben', 'Nicht benötigte Dienste deaktivieren', 'Für alle Personen dasselbe Administratorkonto verwenden'], correct: [0, 1, 2], multiple: true, explanation: 'Aktualisierung, minimale Rechte und eine reduzierte Angriffsfläche gehören zur sicheren Basiskonfiguration.' },
+  { id: 'ap1-11', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'choice', prompt: 'Das Netz 192.168.44.0/24 verwendet 192.168.44.1 als Gateway. Der DHCP-Pool reicht von 192.168.44.100 bis 192.168.44.199. Welche statische Konfiguration eignet sich für einen Netzwerkdrucker?', options: ['192.168.44.20 / 255.255.255.0 / Gateway 192.168.44.1', '192.168.44.120 / 255.255.255.0 / Gateway 192.168.44.1', '192.168.45.20 / 255.255.255.0 / Gateway 192.168.44.1', '192.168.44.255 / 255.255.255.0 / Gateway 192.168.44.1'], correct: [0], explanation: 'Die Adresse liegt im richtigen Subnetz, außerhalb des DHCP-Pools und ist weder Netz- noch Broadcastadresse.' },
+  { id: 'ap1-12', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'number', prompt: 'Ein 2,4 GB großes Installationsabbild wird idealisiert mit 80 Mbit/s übertragen. Berechnen Sie die Dauer ohne Protokoll-Overhead.', answer: 240, tolerance: 0.1, unit: 's', explanation: '2,4 GB × 8 = 19,2 Gbit = 19.200 Mbit. 19.200 Mbit ÷ 80 Mbit/s = 240 Sekunden.' },
+  { id: 'ap1-13', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'choice', prompt: 'Warum reicht die Angabe „USB-C vorhanden“ für die Auswahl der Dockingstation nicht aus?', options: ['Steckform, Datenrate, Ladeleistung und Bildausgabe müssen getrennt geprüft werden.', 'Jeder USB-C-Anschluss unterstützt automatisch zwei Monitore.', 'USB-C kann grundsätzlich keine Energie übertragen.', 'Dockingstationen benötigen immer einen USB-Typ-B-Anschluss.'], correct: [0], explanation: 'USB-C beschreibt zunächst die Steckform; die tatsächlich unterstützten Funktionen hängen von Anschluss und Gerät ab.' },
+  { id: 'ap1-14', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'choice', prompt: 'Welche Prüfungen gehören zu einem geeigneten Funktionstest der eingerichteten Arbeitsplätze?', options: ['Anmeldung mit einem Benutzerkonto', 'Netzwerkzugriff per Kabel und WLAN', 'Bildausgabe und Laden über die Dockingstation', 'Vergabe lokaler Administratorrechte an alle Beschäftigten'], correct: [0, 1, 2], multiple: true, explanation: 'Der Test leitet sich aus den vereinbarten Funktionen ab; unnötige Administratorrechte sind kein Abnahmekriterium.' },
+  { id: 'ap1-15', chapter: 'Arbeitsplatz konfigurieren und testen', type: 'choice', prompt: 'Ein Notebook erhält am Netzwerkkabel keine DHCP-Adresse. Welche Schritte bilden einen sinnvollen Beginn der Fehlersuche?', options: ['Linkstatus sowie Kabel und Switchport prüfen', 'IP-Konfiguration des Clients kontrollieren', 'Erreichbarkeit des DHCP-Dienstes beziehungsweise DHCP-Relays prüfen', 'Ungeprüft das Mainboard austauschen'], correct: [0, 1, 2], multiple: true, explanation: 'Die strukturierte Fehlersuche beginnt bei Verbindung und Clientkonfiguration und arbeitet sich anschließend zum zuständigen Netzwerkdienst vor.' },
+  { id: 'ap1-16', chapter: 'Nutzung einweisen', type: 'number', prompt: 'Gegeben ist der Pseudocode: gesamt = 0; für jeden Wert in [12, 8, 15]: Wenn Wert >= 10, dann gesamt = gesamt + Wert. Welchen Wert besitzt gesamt am Ende?', answer: 27, tolerance: 0, unit: 'Punkte', explanation: 'Nur 12 und 15 erfüllen die Bedingung. Daher ergibt sich 12 + 15 = 27.' },
+  { id: 'ap1-17', chapter: 'Leistungserbringung kontrollieren', type: 'choice', prompt: 'In einer relationalen Datenbank werden Beschäftigte und ausgegebene Geräte getrennt gespeichert. Welche Aussage ist korrekt?', options: ['Die Gerätenummer kann Primärschlüssel der Gerätetabelle sein; die Beschäftigten-ID in der Gerätetabelle kann als Fremdschlüssel dienen.', 'Ein Fremdschlüssel muss in jeder Tabelle eindeutig sein.', 'Primärschlüssel dürfen Datensätze nicht eindeutig kennzeichnen.', 'Beziehungen zwischen Tabellen benötigen grundsätzlich identische Tabellennamen.'], correct: [0], explanation: 'Ein Primärschlüssel identifiziert den Gerätedatensatz eindeutig; ein Fremdschlüssel verweist auf den zugehörigen Datensatz einer anderen Tabelle.' },
+  { id: 'ap1-18', chapter: 'Leistungserbringung kontrollieren', type: 'number', prompt: 'Ein Projekt enthält folgende Vorgänge: Analyse 2 Stunden; Installation 3 Stunden nach der Analyse; Test 4 Stunden nach der Analyse; Übergabe 2 Stunden nach Installation und Test. Wie lang ist die kürzeste Projektdauer?', answer: 8, tolerance: 0, unit: 'h', explanation: 'Nach 2 Stunden Analyse laufen Installation und Test parallel. Der längere Zweig benötigt 4 Stunden; danach folgen 2 Stunden Übergabe: 2 + 4 + 2 = 8 Stunden.' },
+  { id: 'ap1-19', chapter: 'Leistungserbringung kontrollieren', type: 'choice', prompt: 'Wie ist mit einem bei der Kontrolle festgestellten Mangel umzugehen?', options: ['Mangel dokumentieren, Ursache und Auswirkung bewerten sowie die Behebung nachverfolgen', 'Mangel aus dem Protokoll entfernen', 'System ohne Hinweis übergeben', 'Unabhängig von der Ursache alle Komponenten entsorgen'], correct: [0], explanation: 'Abweichungen müssen nachvollziehbar dokumentiert und durch angemessene Korrekturmaßnahmen bearbeitet werden.' },
+  { id: 'ap1-20', chapter: 'Leistungserbringung kontrollieren', type: 'number', prompt: 'Von 25 festgelegten Prüfkriterien wurden 23 erfüllt. Wie hoch ist der Erfüllungsgrad in Prozent?', answer: 92, tolerance: 0.01, unit: '%', explanation: '23 geteilt durch 25 mal 100 ergeben 92 Prozent.' },
+]
+
+const partOneSimulationTaskLabels = [
+  '1. Aufgabe · Bedarfsanalyse und Auswahl',
+  '2. Aufgabe · Beschaffung, Software und Sicherheit',
+  '3. Aufgabe · Einrichtung, Netzwerk und Übergabe',
+  '4. Aufgabe · Daten, Ablauf und Qualitätskontrolle',
+] as const
+const partOneSimulationPoints = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] as const
+const partOneSimulationTaskIndex = (index: number) => index < 5 ? 0 : index < 10 ? 1 : index < 15 ? 2 : 3
+
 export const assessments: Record<AssessmentPath, Assessment> = {
   hardwaregrundlagen: { path: 'hardwaregrundlagen', title: 'Lernerfolgskontrolle Hardwaregrundlagen', description: '28 Aufgaben aus Rechentechnik, Peripherie, Schnittstellen, PC-Komponenten, Speicher, Datensicherung, Stromversorgung und Software.', durationMinutes: 90, passingPercent: 70, questions: hardwareQuestions },
   netzwerkgrundlagen: { path: 'netzwerkgrundlagen', title: 'Lernerfolgskontrolle Netzwerkgrundlagen', description: '28 Aufgaben von den Netzwerkgrundlagen und OSI-Schichten bis zu VLAN, VPN, Firewall und DMZ.', durationMinutes: 90, passingPercent: 70, questions: networkQuestions },
+  'pruefungsvorbereitung-teil-1-simulation-1': {
+    path: 'pruefungsvorbereitung-teil-1-simulation-1',
+    title: 'Prüfungssimulation 01 - Abschlussprüfung Teil 1',
+    description: 'Vier zusammenhängende Aufgaben mit insgesamt 100 Punkten zum Einrichten eines IT-gestützten Arbeitsplatzes.',
+    durationMinutes: 90,
+    passingPercent: 50,
+    questions: partOneSimulationQuestions.map((question, index) => ({ ...question, chapter: partOneSimulationTaskLabels[partOneSimulationTaskIndex(index)], points: partOneSimulationPoints[index] })),
+    information: {
+      title: 'Informationssammlung - Beratungshaus Elbwerk GmbH',
+      intro: 'Die Elbwerk GmbH richtet für eine neue Beratungsstelle acht Arbeitsplätze ein. Die Beschäftigten bearbeiten vertrauliche Kundendaten, führen Videokonferenzen durch und greifen auf zentrale Datei- und Fachanwendungen zu. Die Aufgaben 1 bis 4 beziehen sich auf diese Ausgangssituation.',
+      sections: [
+        { heading: 'Rahmenbedingungen', bullets: ['Acht identisch ausgestattete Arbeitsplätze', 'Mobiles Arbeiten an zwei Tagen pro Woche', 'Vorhandenes Gigabit-Ethernet und zentral verwaltetes WLAN', 'Zentrale Benutzerverwaltung und verschlüsselte Datensicherung', 'Geplante Nutzungsdauer der Arbeitsplatzgeräte: vier Jahre'] },
+        { heading: 'Anforderungen', bullets: ['Office- und browserbasierte Fachanwendungen', 'Videokonferenzen mit Kamera und Headset', 'Zwei externe Monitore pro Arbeitsplatz', 'Anschluss an das kabelgebundene Netzwerk über eine Dockingstation', 'Nachvollziehbare Einrichtung, Funktionsprüfung, Einweisung und Übergabe'] },
+        { heading: 'Angebotsdaten für Aufgabe 1', table: { headers: ['Position', 'Nettopreis je Arbeitsplatz'], rows: [['Notebook und Netzteil', '980,00 €'], ['Dockingstation', '165,00 €'], ['Zwei Monitore', '360,00 €'], ['Headset und Kamera', '95,00 €']] } },
+        { heading: 'Netzwerkdaten', bullets: ['IPv4-Netz: 192.168.44.0/24', 'Standardgateway: 192.168.44.1', 'DHCP-Adressbereich: 192.168.44.100 bis 192.168.44.199', 'Der Netzwerkdrucker soll eine statische Adresse außerhalb des DHCP-Adressbereichs erhalten.'] },
+        { heading: 'Projektvorgänge', table: { headers: ['Vorgang', 'Dauer', 'Vorgänger'], rows: [['Analyse', '2 Stunden', '–'], ['Installation', '3 Stunden', 'Analyse'], ['Test', '4 Stunden', 'Analyse'], ['Übergabe', '2 Stunden', 'Installation und Test']] } },
+        { heading: 'Rechenhinweise', bullets: ['1 Byte = 8 Bit', 'Prozentwert = Grundwert × Prozentsatz / 100', 'Nettogesamtpreis = Einzelpreis × Menge', 'Soweit nicht anders angegeben, wird kaufmännisch auf zwei Nachkommastellen gerundet.'] },
+      ],
+    },
+  },
 }
 
 export function isAssessmentPath(value: string): value is AssessmentPath { return value in assessments }
@@ -115,8 +174,13 @@ export function publicAssessment(assessment: Assessment): PublicAssessment {
     description: assessment.description,
     durationMinutes: assessment.durationMinutes,
     passingPercent: assessment.passingPercent,
+    information: assessment.information,
     questions: assessment.questions.map((question) => question.type === 'choice'
-      ? { id: question.id, chapter: question.chapter, type: question.type, prompt: question.prompt, options: question.options, multiple: Boolean(question.multiple) }
-      : { id: question.id, chapter: question.chapter, type: question.type, prompt: question.prompt, unit: question.unit }),
+      ? { id: question.id, chapter: question.chapter, type: question.type, prompt: question.prompt, options: question.options, multiple: Boolean(question.multiple), points: question.points ?? 1 }
+      : { id: question.id, chapter: question.chapter, type: question.type, prompt: question.prompt, unit: question.unit, points: question.points ?? 1 }),
   }
+}
+
+export function assessmentTotalPoints(assessment: Pick<Assessment, 'questions'> | Pick<PublicAssessment, 'questions'>) {
+  return assessment.questions.reduce((total, question) => total + (question.points ?? 1), 0)
 }
