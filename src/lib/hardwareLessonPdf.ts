@@ -31,9 +31,6 @@ export async function createHardwareLessonPdf(lesson: HardwareLesson & { chapter
     drawStatus(doc, content.reviewedOn)
     doc.moveDown(0.7).font('Noto').fontSize(11).fillColor(COLORS.ink).text(content.intro, { lineGap: 3 }).moveDown(0.8)
     for (const section of content.sections) await drawSection(doc, section)
-    ensureSpace(doc, Math.min(80 + content.notes.length * 34, 320))
-    drawHeading(doc, 'Fachliche Einordnung und Aktualisierungen')
-    drawBullets(doc, content.notes)
     ensureSpace(doc, 180)
     drawHeading(doc, 'Quellen zur fachlichen Prüfung')
     for (const source of content.sources) {

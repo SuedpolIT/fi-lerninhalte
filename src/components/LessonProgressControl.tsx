@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-type Props = { learningPath: 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'pruefungsvorbereitung-teil-1'; slug: string; title: string }
+type Props = { learningPath: 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'pruefungsvorbereitung-teil-1' | 'abschlussprojekt-systemintegration'; slug: string; title: string }
 
 export const lessonProgressEvent = 'lesson-progress-updated'
 

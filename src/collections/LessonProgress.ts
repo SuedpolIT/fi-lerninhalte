@@ -16,6 +16,7 @@ export const LessonProgress: CollectionConfig = {
       { label: 'Hardwaregrundlagen', value: 'hardwaregrundlagen' },
       { label: 'Netzwerkgrundlagen', value: 'netzwerkgrundlagen' },
       { label: 'Prüfungsvorbereitung Teil 1', value: 'pruefungsvorbereitung-teil-1' },
+      { label: 'Abschlussprojekt Systemintegration', value: 'abschlussprojekt-systemintegration' },
     ] },
     { name: 'lessonSlug', label: 'Lernseite', type: 'text', required: true, index: true },
     { name: 'lessonTitle', label: 'Titel', type: 'text', required: true },

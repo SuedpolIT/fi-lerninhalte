@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Modell der vollständigen Handlung</title>
+  <desc id="desc">Sechs nummerierte Schritte führen von Informieren über Planen, Entscheiden, Ausführen und Kontrollieren zum Bewerten.</desc>
+  <defs>
+    <style>
+      .title{font:700 34px 'Segoe UI',Arial,sans-serif;fill:#17384a}.sub{font:400 18px 'Segoe UI',Arial,sans-serif;fill:#526b78}.num{font:800 24px 'Segoe UI',Arial,sans-serif;fill:white}.head{font:700 23px 'Segoe UI',Arial,sans-serif;fill:#17384a}.copy{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#526b78}.arrow{fill:#168bb1}.box{fill:#f7fbfc;stroke:#72bdce;stroke-width:3}.badge{fill:#168bb1}
+    </style>
+  </defs>
+  <rect width="1200" height="660" rx="24" fill="#eef6f7"/>
+  <text x="60" y="68" class="title">Die vollständige Handlung</text>
+  <text x="60" y="100" class="sub">Vom Auftrag bis zur begründeten Bewertung</text>
+  <path class="arrow" d="M342 214H418V202L438 220L418 238V226H342Z"/>
+  <path class="arrow" d="M762 214H838V202L858 220L838 238V226H762Z"/>
+  <path class="arrow" d="M1004 300H1016V345H1028L1010 365L992 345H1004Z"/>
+  <path class="arrow" d="M858 454H782V442L762 460L782 478V466H858Z"/>
+  <path class="arrow" d="M438 454H362V442L342 460L362 478V466H438Z"/>
+  <path class="arrow" d="M184 365H196V320H208L190 300L172 320H184Z"/>
+  <g transform="translate(60 140)"><rect class="box" width="282" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">1</text><text class="head" x="80" y="49">Informieren</text><text class="copy" x="28" y="95">Auftrag und Anforderungen</text><text class="copy" x="28" y="122">vollständig verstehen</text></g>
+  <g transform="translate(438 140)"><rect class="box" width="324" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">2</text><text class="head" x="80" y="49">Planen</text><text class="copy" x="28" y="95">Vorgehen, Ressourcen, Zeit,</text><text class="copy" x="28" y="122">Kosten und Risiken festlegen</text></g>
+  <g transform="translate(858 140)"><rect class="box" width="282" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">3</text><text class="head" x="80" y="49">Entscheiden</text><text class="copy" x="28" y="95">Lösung auswählen und</text><text class="copy" x="28" y="122">fachlich begründen</text></g>
+  <g transform="translate(858 365)"><rect class="box" width="282" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">4</text><text class="head" x="80" y="49">Ausführen</text><text class="copy" x="28" y="95">Geplante Arbeitsschritte</text><text class="copy" x="28" y="122">fachgerecht umsetzen</text></g>
+  <g transform="translate(438 365)"><rect class="box" width="324" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">5</text><text class="head" x="80" y="49">Kontrollieren</text><text class="copy" x="28" y="95">Ergebnis testen und mit</text><text class="copy" x="28" y="122">den Anforderungen vergleichen</text></g>
+  <g transform="translate(60 365)"><rect class="box" width="282" height="160" rx="18"/><circle class="badge" cx="42" cy="42" r="25"/><text class="num" x="35" y="50">6</text><text class="head" x="80" y="49">Bewerten</text><text class="copy" x="28" y="95">Ziele, Vorgehen und</text><text class="copy" x="28" y="122">Verbesserungen beurteilen</text></g>
+  <text x="600" y="606" text-anchor="middle" class="sub">Jede Phase wird durch passende Unterlagen und Entscheidungen nachvollziehbar dokumentiert.</text>
+</svg>

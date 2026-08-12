@@ -4,7 +4,7 @@ import { hardwareLessons } from '@/data/hardwareStructure'
 import { networkLessons } from '@/data/networkStructure'
 import { partOneChapters } from '@/data/examPreparationPaths'
 
-const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons, 'pruefungsvorbereitung-teil-1': partOneChapters.filter((chapter) => chapter.slug !== 'pruefungssimulation') } as const
+const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons, 'pruefungsvorbereitung-teil-1': partOneChapters.filter((chapter) => chapter.slug !== 'pruefungssimulation'), 'abschlussprojekt-systemintegration': [{ slug: 'praktikum', title: 'Das Praktikum' }, { slug: 'projektantrag', title: 'Der Projektantrag' }, { slug: 'projektdurchfuehrung', title: 'Die Durchführung des Projekts' }, { slug: 'abschlussdokumentation', title: 'Die Abschlussdokumentation' }] } as const
 type LearningPath = keyof typeof catalogs
 
 async function currentUser(request: Request) {
