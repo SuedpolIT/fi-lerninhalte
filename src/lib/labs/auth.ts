@@ -6,7 +6,7 @@ export type LabUser = {
   id: number | string
   collection: 'users'
   email?: string | null
-  role?: 'learner' | 'instructor' | null
+  role?: 'learner' | 'instructor' | 'admin' | null
   labsEnabled?: boolean | null
 }
 
@@ -20,4 +20,8 @@ export async function getLabUser(requestHeaders: Headers | ReadonlyHeaders) {
 export function mayUseLabs(user: LabUser | null) {
   if (!user) return false
   return user.role !== 'learner' || user.labsEnabled === true
+}
+
+export function isInstructor(user: LabUser | null) {
+  return user?.role === 'instructor' || user?.role === 'admin'
 }

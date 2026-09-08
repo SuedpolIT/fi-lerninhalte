@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react'
 
-type LearningPath = 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'pruefungsvorbereitung-teil-1'
+type LearningPath = 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'datenbanken' | 'pruefungsvorbereitung-teil-1'
 type RecordItem = { slug: string; completed: boolean }
 
 const CompletedLessonsContext = createContext<Set<string> | null>(null)

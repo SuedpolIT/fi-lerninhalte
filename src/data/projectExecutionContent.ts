@@ -8,9 +8,26 @@ const officialSources = [
 
 export const projectExecutionContent: Record<string, ReviewedLessonContent> = {
   projektdurchfuehrung: {
-    reviewedOn: '10. August 2026',
+    reviewedOn: '8. September 2026',
     intro: 'Während der Projektdurchführung wird aus dem genehmigten Plan ein nachvollziehbares Arbeitsergebnis. Für Fachinformatikerinnen und Fachinformatiker der Fachrichtung Systemintegration zählen dabei nicht möglichst viele Konfigurationsschritte, sondern eine fachlich begründete Vorgehensweise, kontrollierte Änderungen, aussagekräftige Tests und eine geregelte Übergabe.',
     sections: [
+      {
+        heading: 'FISI-Projektarbeit: Integration statt Installationsprotokoll',
+        paragraphs: [
+          'Die fachliche Leistung liegt in der Beherrschung des Gesamtsystems. Zu einer Änderung gehören deshalb neben der Zielkomponente auch Kommunikationsbeziehungen, Namensauflösung, Identitäten, Berechtigungen, Protokollierung, Datensicherung, Überwachung und die Einbindung in vorhandene Betriebsprozesse. Die Durchführung zeigt, welche Abhängigkeiten vorab erkannt und wie Auswirkungen begrenzt wurden.',
+          'Als durchgehendes Beispiel kann die Einführung eines neuen zentralen Dateidienstes dienen: Kapazität und Berechtigungen werden analysiert, On-Premises-, Appliance- und Cloud-Varianten verglichen, Zielarchitektur und Migration geplant, Pilotdaten übertragen, Rechte und Zugriffspfade getestet, Rückfallkriterien bewertet und der Dienst anschließend dokumentiert übergeben. Das Kopieren der Daten ist dabei nur ein Arbeitsschritt – nicht das gesamte Projekt.',
+        ],
+        table: {
+          headers: ['Projektphase', 'FISI-spezifischer Arbeitsnachweis'],
+          rows: [
+            ['Analyse', 'Ist-Netzplan, Dienstabhängigkeiten, Schutzbedarf, Kapazitäts- und Verfügbarkeitsdaten'],
+            ['Entscheidung', 'Gewichteter Vergleich zu Sicherheit, Kompatibilität, Kosten, Wartbarkeit und Betriebsaufwand'],
+            ['Umsetzung', 'Freigegebener Change, gesicherter Ausgangszustand, Konfigurationsstand und Rückfallmöglichkeit'],
+            ['Kontrolle', 'Funktions-, Rechte-, Negativ-, Leistungs-, Wiederanlauf- und gegebenenfalls Restore-Tests'],
+            ['Übergabe', 'Betriebsdokumentation, Monitoring, Backup, Patchweg, Zuständigkeit und Abnahme'],
+          ],
+        },
+      },
       {
         heading: 'Verbindlicher Rahmen der Durchführung',
         paragraphs: [
@@ -146,9 +163,26 @@ export const projectExecutionContent: Record<string, ReviewedLessonContent> = {
     sources: officialSources,
   },
   abschlussdokumentation: {
-    reviewedOn: '10. August 2026',
+    reviewedOn: '8. September 2026',
     intro: 'Die Abschlussdokumentation macht den eigenen Arbeitsprozess für den Prüfungsausschuss bewertbar. Sie beschreibt nicht jeden Klick, sondern Ausgangslage, Planung, Entscheidungen, Umsetzung, Kontrollen, Abweichungen und Ergebnis in einer fachlich nachvollziehbaren Linie. Verbindlich sind stets die aktuellen Form- und Abgabevorgaben der zuständigen IHK.',
     sections: [
+      {
+        heading: 'Welche FISI-Leistung im Bericht sichtbar werden muss',
+        paragraphs: [
+          'Ein FISI-Projektbericht erklärt Architektur- und Betriebsentscheidungen. Er macht nachvollziehbar, wie eine Änderung in die vorhandene Infrastruktur integriert wurde und warum sie unter den gegebenen Anforderungen sicher, wirtschaftlich und wartbar ist. Eine Folge von Screenshots oder Befehlen belegt diese Kompetenz nicht.',
+          'Besonders aussagekräftig sind reduzierte Soll- und Ist-Netzpläne, Datenfluss- oder Zonenmodelle, Tabellen zu Kapazität und Kosten, eine begründete Variantenentscheidung sowie ausgewählte Test- und Messwerte. Adressen, Namen, Schlüssel und andere schutzwürdige Angaben werden anonymisiert, ohne den fachlichen Zusammenhang zu zerstören.',
+        ],
+        table: {
+          headers: ['FISI-Projektart', 'Zentrale Nachweise in der Dokumentation'],
+          rows: [
+            ['Netzwerk und Security', 'Zonen- und Kommunikationsmodell, Regelbedarf, Routing, Negativtests und verbleibende Risiken'],
+            ['Server- oder Dienstmigration', 'Abhängigkeiten, Dimensionierung, Migrationswellen, Datenprüfung, Downtime und Rückfallplan'],
+            ['Virtualisierung oder Storage', 'Ressourcenberechnung, Redundanz, Kompatibilität, Ausfallszenario und Monitoring'],
+            ['Backup und Wiederherstellung', 'Schutzbedarf, RPO/RTO, Aufbewahrung, Verschlüsselung und protokollierter Restore-Test'],
+            ['Identitäts- und Zugriffsdienst', 'Rollenmodell, Authentisierung, Berechtigungsfluss, Protokollierung und Sperrtests'],
+          ],
+        },
+      },
       {
         heading: 'Drei Dokumentarten, drei Zielgruppen',
         paragraphs: ['Projektbericht, Kundendokumentation und Pflichtenheft erfüllen unterschiedliche Aufgaben. Inhalte dürfen sich sinnvoll ergänzen, sollten aber nicht ohne Zielgruppenbezug mehrfach wiederholt werden.'],

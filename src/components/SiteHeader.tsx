@@ -18,6 +18,7 @@ export async function SiteHeader() {
               <strong>Grundlagenfächer</strong>
               <Link href="/lernpfade/netzwerkgrundlagen">Netzwerkgrundlagen</Link>
               <Link href="/lernpfade/hardwaregrundlagen">Hardwaregrundlagen</Link>
+              <Link href="/lernpfade/datenbanken">Datenbanken</Link>
               <strong>Prüfungsvorbereitung</strong>
               <Link href="/lernpfade/pruefungsvorbereitung-teil-1">Schriftliche Abschlussprüfung Teil 1</Link>
               <Link href="/lernpfade/pruefungsvorbereitung-teil-2">Schriftliche Abschlussprüfung Teil 2</Link>

@@ -2,9 +2,11 @@ import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 import { hardwareLessons } from '@/data/hardwareStructure'
 import { networkLessons } from '@/data/networkStructure'
-import { partOneChapters } from '@/data/examPreparationPaths'
+import { databaseLessons } from '@/data/databaseStructure'
+import { partOneChapters, systemIntegrationPartTwoChapters } from '@/data/examPreparationPaths'
 
-const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons, 'pruefungsvorbereitung-teil-1': partOneChapters.filter((chapter) => chapter.slug !== 'pruefungssimulation'), 'abschlussprojekt-systemintegration': [{ slug: 'praktikum', title: 'Das Praktikum' }, { slug: 'projektantrag', title: 'Der Projektantrag' }, { slug: 'projektdurchfuehrung', title: 'Die Durchführung des Projekts' }, { slug: 'abschlussdokumentation', title: 'Die Abschlussdokumentation' }] } as const
+const projectLessons = [{ slug: 'praktikum', title: 'Das Praktikum' }, { slug: 'projektantrag', title: 'Der Projektantrag' }, { slug: 'projektdurchfuehrung', title: 'Die Durchführung des Projekts' }, { slug: 'abschlussdokumentation', title: 'Die Abschlussdokumentation' }, { slug: 'abschlusspraesentation', title: 'Die Abschlusspräsentation' }, { slug: 'fachgespraech', title: 'Das Fachgespräch' }] as const
+const catalogs = { hardwaregrundlagen: hardwareLessons, netzwerkgrundlagen: networkLessons, datenbanken: databaseLessons, 'pruefungsvorbereitung-teil-1': partOneChapters.filter((chapter) => chapter.slug !== 'pruefungssimulation'), 'pruefungsvorbereitung-teil-2-systemintegration': systemIntegrationPartTwoChapters, 'abschlussprojekt-systemintegration': projectLessons, 'abschlussprojekt-anwendungsentwicklung': projectLessons, 'abschlussprojekt-daten-und-prozessanalyse': projectLessons, 'abschlussprojekt-digitale-vernetzung': projectLessons } as const
 type LearningPath = keyof typeof catalogs
 
 async function currentUser(request: Request) {

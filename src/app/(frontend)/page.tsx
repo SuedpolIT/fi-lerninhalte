@@ -12,6 +12,7 @@ const fallbackPaths: LearningPath[] = [
   { id: 'foundations', title: 'Grundlagenfächer', category: 'foundations', modules: [
     { title: 'Netzwerkgrundlagen' },
     { title: 'Hardwaregrundlagen' },
+    { title: 'Datenbanken' },
   ]},
   { id: 'exam', title: 'Prüfungsvorbereitung', category: 'exam', modules: [
     { title: 'Prüfungsvorbereitung für die schriftliche Abschlussprüfung Teil 1' },
@@ -42,6 +43,10 @@ export default async function HomePage() {
     getHeiseNews(6),
   ])
   const paths = ((result.docs.length ? result.docs : fallbackPaths) as LearningPath[]).map((path) => {
+    if (path.category === 'foundations') {
+      const modules = path.modules || []
+      return { ...path, modules: modules.some((module) => module.title === 'Datenbanken') ? modules : [...modules, { title: 'Datenbanken' }] }
+    }
     if (path.category !== 'exam' || !path.modules) return path
     const modules = path.modules.map((module) => previousProjectPathTitles.has(module.title) ? { ...module, title: projectPathTitle } : module.title === 'Prüfungsvorbereitung Teil 1' ? { ...module, title: partOneTitle } : module.title === 'Prüfungsvorbereitung Teil 2 - FISI' ? { ...module, title: partTwoTitle } : module)
     const projectModule = modules.find((module) => module.title === projectPathTitle)
@@ -79,7 +84,7 @@ export default async function HomePage() {
       </section>
 
       <section className="quick-links"><div className="container quick-grid">
-        <a href="#grundlagen"><span className="quick-number">01</span><div><strong>Grundlagenfächer</strong><small>2 Lernbereiche</small></div><span>→</span></a>
+        <a href="#grundlagen"><span className="quick-number">01</span><div><strong>Grundlagenfächer</strong><small>3 Lernbereiche</small></div><span>→</span></a>
         <a href="#pruefung"><span className="quick-number">02</span><div><strong>Prüfungsvorbereitung</strong><small>3 Lernbereiche</small></div><span>→</span></a>
         <a href="#news"><span className="quick-number">03</span><div><strong>IT-News</strong><small>Quelle: heise online</small></div><span>→</span></a>
       </div></section>
@@ -92,7 +97,7 @@ export default async function HomePage() {
             <div className="course-grid">{path.modules?.map((module, moduleIndex) => {
               const materials = resolvedMaterials(module)
               const moduleTitle = module.title
-              const learningPathHref = moduleTitle === 'Hardwaregrundlagen' ? '/lernpfade/hardwaregrundlagen' : moduleTitle === 'Netzwerkgrundlagen' ? '/lernpfade/netzwerkgrundlagen' : moduleTitle === partOneTitle ? '/lernpfade/pruefungsvorbereitung-teil-1' : moduleTitle === partTwoTitle ? '/lernpfade/pruefungsvorbereitung-teil-2' : moduleTitle === projectPathTitle ? '/lernpfade/abschlussprojekt' : null
+              const learningPathHref = moduleTitle === 'Hardwaregrundlagen' ? '/lernpfade/hardwaregrundlagen' : moduleTitle === 'Netzwerkgrundlagen' ? '/lernpfade/netzwerkgrundlagen' : moduleTitle === 'Datenbanken' ? '/lernpfade/datenbanken' : moduleTitle === partOneTitle ? '/lernpfade/pruefungsvorbereitung-teil-1' : moduleTitle === partTwoTitle ? '/lernpfade/pruefungsvorbereitung-teil-2' : moduleTitle === projectPathTitle ? '/lernpfade/abschlussprojekt' : null
               return <section className="course-card" key={module.id || `${path.id}-${moduleIndex}`}>
                 <div className="course-index">{String(moduleIndex + 1).padStart(2, '0')}</div>
                 <div className="course-body"><span className="course-type">{path.title}</span><h4>{moduleTitle}</h4>{module.description && <p>{module.description}</p>}

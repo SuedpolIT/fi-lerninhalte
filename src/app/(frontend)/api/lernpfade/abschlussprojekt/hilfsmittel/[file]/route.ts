@@ -15,6 +15,10 @@ const files = {
   'grundgeruest-projektdokumentation': { name: 'grundgeruest-projektdokumentation.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
   'muster-abschlussprojekt-fisi': { name: 'muster-abschlussprojekt-fisi.zip', type: 'application/zip' },
   'muster-abschlussprojekt-fiae': { name: 'muster-abschlussprojekt-fiae.zip', type: 'application/zip' },
+  'bewertungsmatrix-praesentation': { name: 'bewertungsmatrix-praesentation.jpg', type: 'image/jpeg' },
+  'checkliste-projektpraesentation': { name: 'checkliste-projektpraesentation.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
+  'muster-projektpraesentation-edge': { name: 'muster-projektpraesentation-edge.ppt', type: 'application/vnd.ms-powerpoint' },
+  'bewertungsmatrix-fachgespraech': { name: 'bewertungsmatrix-fachgespraech.jpg', type: 'image/jpeg' },
 } as const
 
 type Props = { params: Promise<{ file: string }> }

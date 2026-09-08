@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { lessonProgressEvent } from './LessonProgressControl'
 
 type Props = {
-  learningPath: 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'pruefungsvorbereitung-teil-1' | 'abschlussprojekt-systemintegration'
+  learningPath: 'hardwaregrundlagen' | 'netzwerkgrundlagen' | 'datenbanken' | 'pruefungsvorbereitung-teil-1' | 'pruefungsvorbereitung-teil-2-systemintegration' | 'abschlussprojekt-systemintegration' | 'abschlussprojekt-anwendungsentwicklung' | 'abschlussprojekt-daten-und-prozessanalyse' | 'abschlussprojekt-digitale-vernetzung'
   slug: string
   nextHref: string
   nextTitle: string

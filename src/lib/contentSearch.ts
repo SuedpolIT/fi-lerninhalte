@@ -2,6 +2,8 @@ import { hardwareContent } from '@/data/hardwareContent'
 import { hardwareLessons } from '@/data/hardwareStructure'
 import { networkLessons } from '@/data/networkStructure'
 import { networkContent } from '@/data/networkContent'
+import { databaseLessons } from '@/data/databaseStructure'
+import { databaseContent } from '@/data/databaseContent'
 
 export type SearchResult = { title: string; path: string; chapter: string; subject: string; excerpt: string }
 
@@ -43,6 +45,7 @@ export function searchLearningContent(query: string): SearchResult[] {
   const lessons = [
     ...hardwareLessons.map((item) => ({ ...item, subject: 'Hardwaregrundlagen', basePath: '/lernpfade/hardwaregrundlagen', body: contentText(item.slug) })),
     ...networkLessons.map((item) => ({ ...item, subject: 'Netzwerkgrundlagen', basePath: '/lernpfade/netzwerkgrundlagen', body: contentText(item.slug, networkContent) })),
+    ...databaseLessons.map((item) => ({ ...item, subject: 'Datenbanken', basePath: '/lernpfade/datenbanken', body: contentText(item.slug, databaseContent) })),
   ]
 
   return lessons.map((lesson) => {

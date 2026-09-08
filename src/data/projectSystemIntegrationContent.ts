@@ -1,12 +1,32 @@
 import type { ReviewedLessonContent } from '@/data/hardwareContent'
 import { projectExecutionContent } from '@/data/projectExecutionContent'
+import { projectPresentationContent } from '@/data/projectPresentationContent'
+import { projectTechnicalDiscussionContent } from '@/data/projectTechnicalDiscussionContent'
 
 export const projectSystemIntegrationContent: Record<string, ReviewedLessonContent> = {
   ...projectExecutionContent,
+  ...projectPresentationContent,
+  ...projectTechnicalDiscussionContent,
   praktikum: {
-    reviewedOn: '10. August 2026',
+    reviewedOn: '8. September 2026',
     intro: 'Das Praktikum verbindet die bisherige Ausbildung mit echten betrieblichen Abläufen. Für angehende Fachinformatikerinnen und Fachinformatiker für Systemintegration ist es zugleich die wichtigste Gelegenheit, ein geeignetes Umfeld, mögliche Projektaufgaben und einen betrieblichen Auftrag für die Abschlussprüfung kennenzulernen.',
     sections: [
+      {
+        heading: 'Das besondere Profil der Systemintegration',
+        paragraphs: [
+          'Systemintegration bedeutet, einzelne Komponenten zu einem dauerhaft betreibbaren Gesamtsystem zu verbinden. Im Praktikum sollte deshalb nicht nur die Bedienung eines Produkts kennengelernt werden. Entscheidend sind die Beziehungen zwischen Netzwerk, Server- und Cloud-Diensten, Identitäten, Endgeräten, Sicherheit, Überwachung, Datensicherung und den betrieblichen Prozessen.',
+          'Ein geeigneter Einsatz lässt Auszubildende schrittweise Verantwortung übernehmen: zunächst Systeme und Abhängigkeiten erfassen, danach Änderungen planen, Risiken bewerten, in einer kontrollierten Umgebung umsetzen, mit reproduzierbaren Tests prüfen und schließlich an Betrieb oder Kunden übergeben.',
+        ],
+        table: {
+          headers: ['FISI-Kompetenz', 'Geeignete praktische Erfahrung'],
+          rows: [
+            ['Systemzusammenhänge', 'Datenflüsse, Abhängigkeiten, Schnittstellen und Fehlerfolgen über mehrere Komponenten hinweg nachvollziehen'],
+            ['Betriebsfähigkeit', 'Monitoring, Backup, Patchen, Berechtigungen, Wartung und Wiederanlauf von Anfang an mitdenken'],
+            ['Sichere Administration', 'Netze segmentieren, Rechte begrenzen, Änderungen protokollieren und sensible Daten schützen'],
+            ['Serviceorientierung', 'Anforderungen verständlich aufnehmen und technische Ergebnisse zielgruppengerecht übergeben'],
+          ],
+        },
+      },
       {
         heading: 'Ein geeigneter Praktikumsbetrieb',
         paragraphs: [
@@ -117,9 +137,26 @@ export const projectSystemIntegrationContent: Record<string, ReviewedLessonConte
     ],
   },
   projektantrag: {
-    reviewedOn: '10. August 2026',
+    reviewedOn: '8. September 2026',
     intro: 'Der Projektantrag beschreibt, welches reale betriebliche Problem gelöst werden soll, welchen eigenen Anteil der Prüfling übernimmt und wie das Vorhaben innerhalb des zulässigen Zeitrahmens geplant wird. Er ist keine vorweggenommene Projektdokumentation, muss dem Prüfungsausschuss aber bereits eine klare Beurteilung von Berufsbezug, Komplexität, Vorgehen und Machbarkeit ermöglichen.',
     sections: [
+      {
+        heading: 'FISI-Projektideen vom Produkt zur bewertbaren Aufgabe entwickeln',
+        paragraphs: [
+          'Ein Projektthema wird nicht allein dadurch geeignet, dass eine anspruchsvolle Technik eingesetzt wird. Bewertbar wird es, wenn ein realer betrieblicher Bedarf mehrere eigene Entscheidungen erfordert und das Ergebnis als integrierter, sicher betreibbarer Service übergeben wird. Der Antrag beschreibt daher nicht „Installation von Produkt X“, sondern die Veränderung eines Systemzusammenhangs.',
+          'Die 40 Stunden umfassen beim FISI die betriebliche Projektarbeit einschließlich der Dokumentation mit praxisbezogenen Unterlagen. Der Umfang zwingt zu einer klaren Abgrenzung: Ein Standort, ein Dienst oder ein definierter Migrationsabschnitt kann passend sein; die vollständige Erneuerung einer Unternehmens-IT ist es regelmäßig nicht.',
+        ],
+        table: {
+          headers: ['Zu allgemein oder ausführungsorientiert', 'Als FISI-Projekt sinnvoll konkretisiert'],
+          rows: [
+            ['„Firewall installieren“', 'Segmentierung eines Verwaltungsnetzes mit Schutzbedarfsanalyse, Variantenvergleich, Regelkonzept, Migration, Tests und Übergabe'],
+            ['„Server migrieren“', 'Ablösung eines Dateidienstes mit Kapazitätsanalyse, Berechtigungskonzept, Migrations- und Rückfallplan sowie Abnahmetests'],
+            ['„WLAN einrichten“', 'Planung eines getrennten Mitarbeiter- und Gast-WLANs mit Ausleuchtung, Authentisierung, Netztrennung, Datenschutz und Monitoring'],
+            ['„Backup einführen“', 'Entwicklung und Umsetzung eines Sicherungs- und Wiederherstellungskonzepts mit RPO/RTO, Variantenvergleich und Restore-Test'],
+            ['„Monitoring aufsetzen“', 'Einführung einer zentralen Überwachung mit Servicezielen, Alarmwegen, Rollen, Pilotierung und Betriebsübergabe'],
+          ],
+        },
+      },
       {
         heading: 'Einstiegsvoraussetzungen und Zuständigkeit',
         paragraphs: [

@@ -22,10 +22,22 @@ const documentationFiles = [
   { slug: 'muster-abschlussprojekt-fiae', type: 'ZIP', title: 'Muster-Abschlussprojekt FIAE', description: 'Ergänzendes Beispiel für Dokumentstruktur und Anlagen; fachliche Inhalte sind nicht auf FISI übertragbar.' },
 ] as const
 
+const presentationFiles = [
+  { slug: 'bewertungsmatrix-praesentation', type: 'JPG', title: 'Bewertungsmatrix Präsentation', description: 'Bewertungsbeispiel zu Aufbau, Sprache, Zielgruppenorientierung, Medieneinsatz, Visualisierung und Körpersprache.' },
+  { slug: 'checkliste-projektpraesentation', type: 'DOCX', title: 'Checkliste Projektpräsentation', description: 'Kontrolliert die wichtigsten Inhalte vom Einstieg über Planung und Durchführung bis zu Abnahme und Fazit.' },
+  { slug: 'muster-projektpraesentation-edge', type: 'PPT', title: 'Musterpräsentation „Integration Edge“', description: 'Älteres Beispiel einer vollständigen FISI-Projektpräsentation. Produktstand und Gestaltung sind nicht als aktuelle Vorgabe zu übernehmen.' },
+] as const
+
+const technicalDiscussionFiles = [
+  { slug: 'bewertungsmatrix-fachgespraech', type: 'JPG', title: 'Bewertungsmatrix Fachgespräch', description: 'Bewertungsbeispiel zu Fachhintergrund, Problemlösung sowie Argumentation und Begründung.' },
+] as const
+
 const variants = {
   projektantrag: { title: 'Dateien zum Projektantrag', files: applicationFiles },
   projektdurchfuehrung: { title: 'Vorlagen für Anforderungen und Umsetzung', files: executionFiles },
   abschlussdokumentation: { title: 'Hilfsmittel zur Abschlussdokumentation', files: documentationFiles },
+  abschlusspraesentation: { title: 'Hilfsmittel zur Abschlusspräsentation', files: presentationFiles },
+  fachgespraech: { title: 'Hilfsmittel zum Fachgespräch', files: technicalDiscussionFiles },
 } as const
 
 export async function ProjectDownloads({ lessonHref, variant = 'projektantrag' }: { lessonHref: string; variant?: keyof typeof variants }) {
@@ -34,7 +46,10 @@ export async function ProjectDownloads({ lessonHref, variant = 'projektantrag' }
   return <section className={`project-downloads${user ? '' : ' is-locked'}`} aria-labelledby="project-downloads-heading">
     <span className="section-kicker">Hilfsmittel</span>
     <h2 id="project-downloads-heading">{selection.title}</h2>
-    <p>{user ? 'Die Originalunterlagen stehen lokal und geschützt zum Download bereit.' : 'Die Hilfsmittel stehen ausschließlich angemeldeten Nutzern zur Verfügung.'}</p>
-    {user ? <div className="project-download-list">{selection.files.map((file) => <a href={`/api/lernpfade/abschlussprojekt/hilfsmittel/${file.slug}`} download key={file.slug}><span>{file.type}</span><div><strong>{file.title}</strong><small>{file.description}</small></div><b aria-hidden="true">↓</b></a>)}</div> : <Link className="lesson-download-button lesson-download-login" href={`/login?next=${encodeURIComponent(lessonHref)}`}>Für Downloads anmelden <span aria-hidden="true">→</span></Link>}
+    <p>{user ? 'Die Originalunterlagen stehen lokal und geschützt zum Download bereit.' : 'Diese Hilfsmittel werden angeboten. Der Download steht ausschließlich angemeldeten Nutzern zur Verfügung.'}</p>
+    <div className="project-download-list">{selection.files.map((file) => user
+      ? <a href={`/api/lernpfade/abschlussprojekt/hilfsmittel/${file.slug}`} download key={file.slug}><span>{file.type}</span><div><strong>{file.title}</strong><small>{file.description}</small></div><b aria-hidden="true">↓</b></a>
+      : <div className="project-download-preview" key={file.slug}><span>{file.type}</span><div><strong>{file.title}</strong><small>{file.description}</small></div><b aria-hidden="true">🔒</b></div>)}</div>
+    {!user && <Link className="lesson-download-button lesson-download-login" href={`/login?next=${encodeURIComponent(lessonHref)}`}>Für Downloads anmelden <span aria-hidden="true">→</span></Link>}
   </section>
 }

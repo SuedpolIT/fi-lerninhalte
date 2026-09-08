@@ -59,11 +59,13 @@ export const systemIntegrationPartTwoSections = [
   },
 ] as const
 
-export const systemIntegrationPartTwoChapters = systemIntegrationPartTwoSections.flatMap((section, sectionIndex) =>
-  section.chapters.map((chapter, chapterIndex) => ({
+export const systemIntegrationPartTwoChapters = systemIntegrationPartTwoSections.flatMap((section) =>
+  section.chapters.map((chapter) => ({
     ...chapter,
     sectionSlug: section.slug,
     sectionTitle: section.title,
-    number: `${String(sectionIndex + 1).padStart(2, '0')}.${String(chapterIndex + 1).padStart(2, '0')}`,
   })),
-)
+).map((chapter, chapterIndex) => ({
+  ...chapter,
+  number: String(chapterIndex + 1).padStart(2, '0'),
+}))
